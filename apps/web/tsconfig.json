@@ -1,0 +1,10 @@
+{
+  "extends": "@up-skills-hub/config/tsconfig/nextjs.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["./src/*"] },
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  "include": ["next-env.d.ts", "src", "e2e", ".next/types/**/*.ts", "*.ts", "*.mts"],
+  "exclude": ["node_modules"]
+}

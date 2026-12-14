@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request a Service — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F6E56',
+        'primary-hover': '#0A5644',
+        'primary-pressed': '#08463A',
+        'primary-container': '#E3F2EC',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#0A4F3E',
+        'accent': '#F5B700',
+        'accent-hover': '#E0A700',
+        'accent-container': '#FFF4D1',
+        'on-accent': '#13201C',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F6F8F5',
+        'surface-inverse': '#0C2A23',
+        'on-surface': '#13201C',
+        'on-surface-variant': '#4A5A55',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DCE3DF',
+        'outline-strong': '#9AAAA4',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#1A63A0',
+        'info-container': '#E1EEF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] relative flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background: Services Page (Dimmed behind modal) -->
+    <div aria-hidden="true" class="flex-1 flex flex-col">
+      <header class="bg-surface border-b border-outline">
+        <div class="max-w-[1200px] mx-auto px-xl min-h-[72px] flex items-center justify-between gap-lg">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi3NJvE-0oP7QAUkAK1emKKw-0TSTEva0FH344G-9b3DMctmUMs4mV4Wd_uMVDrhJ_ncVv46DReiTfGR1vT5U4y8KxY_8S56TyO0ZjZC-IxAxE3Gs-u1wDT3ufvX9NUZIN8QFgAZmXbp1T7pG7hWVeJXzFKbEZQd2ascstesJ7bzN02GhAw1Suy4bNphkWyjMtajvR-G7XEfRbd2mTfuKd7QTIvBv9ets9RtEB0g4uh-1JwxzynwHlQo4" alt="Up Skills Hub" class="h-8 w-auto">
+          <nav class="hidden xl:flex items-center gap-lg">
+            <span class="font-label text-label text-on-surface">Home</span>
+            <span class="font-label text-label text-on-surface">Courses</span>
+            <span class="font-label text-label text-on-surface">Internship Program</span>
+            <span class="font-label text-label text-on-surface">Talent Marketplace</span>
+            <span class="font-label text-label text-primary border-b-2 border-primary py-xs">Services</span>
+            <span class="font-label text-label text-on-surface">Success Stories</span>
+            <span class="font-label text-label text-on-surface">About Us</span>
+            <span class="font-label text-label text-on-surface">Contact</span>
+            <span class="font-label text-label text-on-surface">Login</span>
+          </nav>
+          <div class="flex items-center gap-sm">
+            <span class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-accent text-on-accent font-label text-label">Hire Talent</span>
+            <span class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-primary text-on-primary font-label text-label">Apply / Join Training</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="bg-surface-alt py-4xl border-b border-outline">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-sm max-w-[760px]">
+          <span class="font-overline text-overline uppercase text-primary">OUR SERVICES</span>
+          <h1 class="font-h1 text-h1 text-on-surface">Our Services</h1>
+          <p class="font-body text-body-lg text-on-surface-variant">
+            Reliable IT training, software delivery, branding, and digital support delivered by our Kigali mentors and vetted graduates.
+          </p>
+        </div>
+      </section>
+
+      <section class="bg-surface py-4xl">
+        <div class="max-w-[1200px] mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIHeF2DucBzau0k6QMJ7FEy8M3HXSvxf4CP3_v_7S61IoNMecDXTiNu0R2x7GpkKWaqn5wRK-Iz56XPO5aIYzSbh55d8aTlasS2l5eF9Ggp7ybMw91mCT56kWFMY77aIr067Ud1xwX5AMZrtxalq7cMrOtuy6RAr1cX1F6tsjX-E3fVVQvCDXGeHdcYWe8zi0DMMP5e4bPK1thLWUNG59LWEPVmR15ns-d9CuoPsBH32KWMQzKYGw4" alt class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+          </div>
+          <div class="lg:col-span-6 flex flex-col gap-lg">
+            <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
+              <i data-lucide="globe" class="w-6 h-6"></i>
+            </div>
+            <h2 class="font-h3 text-h3 text-on-surface">Website &amp; App Creation</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Our engineering squads design and ship fast, mobile-ready websites, portals, and custom applications for local businesses.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Dimmed Scrim + Modal + Top-Right Success Toast -->
+    <div class="fixed inset-0 z-50 bg-on-surface/55 flex items-start justify-center pt-5xl px-xl pb-2xl overflow-y-auto">
+
+      <!-- Success Toast (Top Right) -->
+      <div role="status" aria-live="polite" class="fixed top-xl right-xl z-50 bg-surface border border-success rounded-lg p-lg shadow-[0_16px_40px_rgba(19,32,28,0.16)] flex items-center gap-md max-w-md">
+        <div class="w-9 h-9 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+          <i data-lucide="check-circle-2" class="w-5 h-5" aria-hidden="true"></i>
+        </div>
+        <span data-design-text-token="label" class="font-label text-label text-on-surface">Request sent. We will contact you within 24 hours.</span>
+        <button type="button" aria-label="Dismiss notification" class="text-on-surface-variant hover:text-on-surface p-xs">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- 640px Wide White Modal Dialog -->
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-[640px] bg-surface border border-outline rounded-xl p-2xl shadow-[0_16px_40px_rgba(19,32,28,0.16)] flex flex-col gap-xl my-auto">
+        <!-- Modal Header -->
+        <header class="flex items-center justify-between gap-md pb-lg border-b border-outline">
+          <h2 id="modal-title" data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Request a Service</h2>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-surface text-on-surface border border-outline hover:border-outline-strong hover:bg-surface-alt focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <i data-lucide="x" class="w-5 h-5" aria-hidden="true"></i>
+          </button>
+        </header>
+
+        <!-- Modal Form -->
+        <form class="flex flex-col gap-lg" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <label class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Full name <span class="text-error">*</span></span>
+              <input type="text" value="Jean Bosco Nkurunziza" placeholder="Your full name" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">
+            </label>
+
+            <label class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Organisation <span class="text-error">*</span></span>
+              <input type="text" value="Kigali Fresh Ltd" placeholder="Company or NGO name" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
+            <label class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Phone <span class="text-error">*</span></span>
+              <input type="tel" inputmode="numeric" value="+250 788 412 890" placeholder="+250 7XX XXX XXX" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">
+            </label>
+
+            <label class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Email <span class="text-error">*</span></span>
+              <input type="email" inputmode="email" value="bosco@kigalifresh.rw" placeholder="you@organisation.rw" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">
+            </label>
+          </div>
+
+          <!-- Service Pre-selected Dropdown -->
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label" class="font-label text-label text-on-surface">Service <span class="text-error">*</span></span>
+            <select class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">
+              <option value="training">Training</option>
+              <option value="academic-internship">Academic Internship</option>
+              <option value="website-app" selected>Website &amp; App Creation</option>
+              <option value="it-support">IT Support</option>
+              <option value="branding">Branding &amp; Design</option>
+              <option value="marketing">Digital Marketing for Business</option>
+            </select>
+          </label>
+
+          <!-- Describe what you need -->
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label" class="font-label text-label text-on-surface">Describe what you need <span class="text-error">*</span></span>
+            <textarea rows="3" placeholder="Tell us about your goals, timeline, and key deliverables..." class="p-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">We need an online ordering portal for wholesale produce buyers with MTN MoMo checkout.</textarea>
+          </label>
+
+          <!-- Approximate budget in RWF (optional) -->
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label" class="font-label text-label text-on-surface">Approximate budget in RWF <span class="text-on-surface-variant font-body">(optional)</span></span>
+            <input type="text" value="1,200,000 RWF" placeholder="e.g. 800,000 RWF" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md tabular-nums hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2">
+          </label>
+
+          <!-- Consent checkbox -->
+          <label class="flex items-start gap-md cursor-pointer">
+            <input type="checkbox" checked class="mt-0.5 rounded-sm border-outline-strong text-primary focus:ring-primary">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              I agree that Up Skills Hub may contact me regarding this service request.
+            </span>
+          </label>
+
+          <!-- Modal Footer Buttons -->
+          <footer class="flex items-center justify-end gap-md pt-lg border-t border-outline">
+            <button data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center h-12 px-xl rounded-md bg-transparent text-primary font-label text-label hover:bg-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label">Cancel</span>
+            </button>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center h-12 px-2xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label">Send request</span>
+            </button>
+          </footer>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+.next
+coverage
+apps/web/src/lib/api/schema.d.ts
+design
+
+# Hand-written docs: keep the authors' formatting.
+*.md

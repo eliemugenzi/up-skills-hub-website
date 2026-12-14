@@ -1,0 +1,609 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Development — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F6E56',
+        'primary-hover': '#0A5644',
+        'primary-pressed': '#08463A',
+        'primary-container': '#E3F2EC',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#0A4F3E',
+        'accent': '#F5B700',
+        'accent-hover': '#E0A700',
+        'accent-container': '#FFF4D1',
+        'on-accent': '#13201C',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F6F8F5',
+        'surface-inverse': '#0C2A23',
+        'on-surface': '#13201C',
+        'on-surface-variant': '#4A5A55',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DCE3DF',
+        'outline-strong': '#9AAAA4',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#1A63A0',
+        'info-container': '#E1EEF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navbar (reused verbatim from Home, active item: Courses) -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline">
+      <div class="max-w-[1200px] mx-auto px-xl min-h-[72px] flex items-center justify-between gap-lg">
+        <a href="../home/Home.html" class="shrink-0 flex items-center focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi3NJvE-0oP7QAUkAK1emKKw-0TSTEva0FH344G-9b3DMctmUMs4mV4Wd_uMVDrhJ_ncVv46DReiTfGR1vT5U4y8KxY_8S56TyO0ZjZC-IxAxE3Gs-u1wDT3ufvX9NUZIN8QFgAZmXbp1T7pG7hWVeJXzFKbEZQd2ascstesJ7bzN02GhAw1Suy4bNphkWyjMtajvR-G7XEfRbd2mTfuKd7QTIvBv9ets9RtEB0g4uh-1JwxzynwHlQo4" alt="Up Skills Hub" class="h-8 w-auto">
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-lg">
+          <a href="../home/Home.html" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Home</a>
+          <a href="../courses/Courses.html" data-design-text-token="label" class="font-label text-label text-primary border-b-2 border-primary py-xs whitespace-nowrap">Courses</a>
+          <a href="../home/Home.html#internship" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Internship Program</a>
+          <a href="../home/Home.html#marketplace" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Talent Marketplace</a>
+          <a href="../home/Home.html#services" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Services</a>
+          <a href="../home/Home.html#stories" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Success Stories</a>
+          <a href="../home/Home.html#about" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">About Us</a>
+          <a href="#contact" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Contact</a>
+          <a href="#login" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Login</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- COMPONENT: button-accent -->
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-accent text-on-accent font-label text-label whitespace-nowrap hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label">Hire Talent</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-primary text-on-primary font-label text-label whitespace-nowrap hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label">Apply / Join Training</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Hero Band on surface-alt -->
+      <section class="bg-surface-alt py-4xl border-b border-outline">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-lg">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-xs font-caption text-caption text-on-surface-variant">
+            <a href="../courses/Courses.html" class="hover:text-primary transition-colors duration-state-change ease-state-change">Courses</a>
+            <span aria-hidden="true">/</span>
+            <span class="text-on-surface font-label">Frontend Development</span>
+          </nav>
+
+          <div class="flex flex-col gap-sm max-w-[760px]">
+            <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">DEVELOPMENT</span>
+            <h1 data-design-text-token="h1" class="font-h1 text-h1-mobile lg:text-h1 text-on-surface">Frontend Development</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+              Learn how to build fast, accessible websites and React interfaces that qualify you for paid client tasks and junior developer roles.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-xl pt-sm">
+            <span data-design-text-token="label" class="inline-flex items-center gap-sm font-label text-label text-on-surface">
+              <i data-lucide="clock" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+              3 months
+            </span>
+            <span data-design-text-token="label" class="inline-flex items-center gap-sm font-label text-label text-on-surface">
+              <i data-lucide="monitor" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+              Online &amp; Onsite
+            </span>
+            <span data-design-text-token="label" class="inline-flex items-center gap-sm font-label text-label text-on-surface">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-primary" aria-hidden="true"></i>
+              Beginner friendly
+            </span>
+            <span data-design-text-token="caption" class="inline-flex items-center gap-xs font-caption text-caption bg-accent-container text-on-accent px-md py-xs rounded-full">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5" aria-hidden="true"></i>
+              Start Anytime
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Two-Column Main Content + 3. Sticky Summary Card -->
+      <section class="bg-surface py-4xl lg:py-5xl">
+        <div class="max-w-[1200px] mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-start">
+
+          <!-- Left Column (8 of 12) -->
+          <div class="lg:col-span-8 flex flex-col gap-3xl">
+
+            <!-- Course Overview -->
+            <div class="flex flex-col gap-md">
+              <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Course overview</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+                This 3-month practical track takes you from writing your first HTML tags to shipping interactive React web applications. You practice every concept by building real pages, receiving weekly code reviews from Kigali engineers, and preparing a portfolio ready for our Talent Marketplace.
+              </p>
+            </div>
+
+            <!-- Skills You Will Learn (2-Column Checklist) -->
+            <div class="flex flex-col gap-lg">
+              <h2 data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Skills you will learn</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+                <div class="bg-surface-alt border border-outline rounded-lg p-lg flex items-center gap-md">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">HTML5 &amp; CSS3</span>
+                </div>
+                <div class="bg-surface-alt border border-outline rounded-lg p-lg flex items-center gap-md">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Responsive design</span>
+                </div>
+                <div class="bg-surface-alt border border-outline rounded-lg p-lg flex items-center gap-md">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">JavaScript</span>
+                </div>
+                <div class="bg-surface-alt border border-outline rounded-lg p-lg flex items-center gap-md">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">React</span>
+                </div>
+                <div class="bg-surface-alt border border-outline rounded-lg p-lg flex items-center gap-md">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Git &amp; GitHub</span>
+                </div>
+                <div class="bg-surface-alt border border-outline rounded-lg p-lg flex items-center gap-md">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Deploying websites</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Course Schedule Table -->
+            <div class="flex flex-col gap-lg">
+              <h2 data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Course schedule</h2>
+              <div class="bg-surface border border-outline rounded-lg overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-surface-alt border-b border-outline">
+                      <th data-design-text-token="caption" class="px-xl py-md font-caption text-caption uppercase text-on-surface-variant">Mode</th>
+                      <th data-design-text-token="caption" class="px-xl py-md font-caption text-caption uppercase text-on-surface-variant">Days</th>
+                      <th data-design-text-token="caption" class="px-xl py-md font-caption text-caption uppercase text-on-surface-variant">Time</th>
+                      <th data-design-text-token="caption" class="px-xl py-md font-caption text-caption uppercase text-on-surface-variant">Location</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="h-14 border-b border-outline hover:bg-surface-alt transition-colors duration-state-change ease-state-change">
+                      <td class="px-xl py-md">
+                        <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">Online</span>
+                      </td>
+                      <td data-design-text-token="body-sm" class="px-xl py-md font-body text-body-sm text-on-surface">Mon / Wed / Fri</td>
+                      <td data-design-text-token="body-sm" class="px-xl py-md font-body text-body-sm text-on-surface tabular-nums">18:00–20:00</td>
+                      <td data-design-text-token="body-sm" class="px-xl py-md font-body text-body-sm text-on-surface-variant">Live remote cohort</td>
+                    </tr>
+                    <tr class="h-14 hover:bg-surface-alt transition-colors duration-state-change ease-state-change">
+                      <td class="px-xl py-md">
+                        <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">Onsite</span>
+                      </td>
+                      <td data-design-text-token="body-sm" class="px-xl py-md font-body text-body-sm text-on-surface">Tue / Thu</td>
+                      <td data-design-text-token="body-sm" class="px-xl py-md font-body text-body-sm text-on-surface tabular-nums">09:00–12:00</td>
+                      <td data-design-text-token="body-sm" class="px-xl py-md font-body text-body-sm text-on-surface-variant">Kigali campus (KG 7 Ave)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Requirements List -->
+            <div class="flex flex-col gap-lg">
+              <h2 data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Requirements</h2>
+              <ul class="flex flex-col gap-md">
+                <li class="flex items-center gap-md">
+                  <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="laptop" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Own laptop (Windows, macOS, or Linux)</span>
+                </li>
+                <li class="flex items-center gap-md">
+                  <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="mouse-pointer-click" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Basic computer skills (browsing, files, typing)</span>
+                </li>
+                <li class="flex items-center gap-md">
+                  <div class="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Secondary school level or equivalent</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- FAQ Accordion (3 Questions) -->
+            <div class="flex flex-col gap-lg">
+              <h2 data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Frequently asked questions</h2>
+              <div class="flex flex-col gap-md">
+                <details open class="bg-surface border border-outline rounded-lg p-xl group">
+                  <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-h4 text-h4 text-on-surface">
+                    <span data-design-text-token="h4">Do I need coding experience before joining?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-primary shrink-0 transition-transform duration-state-change group-open:rotate-180" aria-hidden="true"></i>
+                  </summary>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-md pt-md border-t border-outline">
+                    No prior coding is required. We start from the fundamentals of HTML and CSS in week one and build up step by step with mentor support.
+                  </p>
+                </details>
+
+                <details class="bg-surface border border-outline rounded-lg p-xl group">
+                  <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-h4 text-h4 text-on-surface">
+                    <span data-design-text-token="h4">What happens after I complete the 3-month course?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-primary shrink-0 transition-transform duration-state-change group-open:rotate-180" aria-hidden="true"></i>
+                  </summary>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-md pt-md border-t border-outline">
+                    Graduates receive a verified certificate, join our Internship Program, and unlock a public Talent Marketplace profile to apply for paid client tasks.
+                  </p>
+                </details>
+
+                <details class="bg-surface border border-outline rounded-lg p-xl group">
+                  <summary class="flex items-center justify-between gap-md cursor-pointer list-none font-h4 text-h4 text-on-surface">
+                    <span data-design-text-token="h4">Can I switch between Online and Onsite sessions?</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-primary shrink-0 transition-transform duration-state-change group-open:rotate-180" aria-hidden="true"></i>
+                  </summary>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-md pt-md border-t border-outline">
+                    Yes. You can attend our Kigali campus labs whenever you want in-person mentorship, or join live evening classes remotely.
+                  </p>
+                </details>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Right Column (4 of 12): Sticky Summary Card -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-[96px]">
+            <div class="bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg shadow-[0_8px_24px_rgba(19,32,28,0.08)]">
+              <!-- Segmented Control: Online / Onsite -->
+              <div class="bg-surface-alt border border-outline rounded-md p-xs grid grid-cols-2 gap-xs" role="group" aria-label="Select study mode">
+                <button id="mode-online-btn" type="button" aria-pressed="true" class="h-10 rounded-sm bg-primary text-on-primary font-label text-label transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary">Online</button>
+                <button id="mode-onsite-btn" type="button" aria-pressed="false" class="h-10 rounded-sm bg-transparent text-on-surface-variant font-label text-label hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary">Onsite</button>
+              </div>
+
+              <!-- Fee -->
+              <div class="flex flex-col gap-xs pb-md border-b border-outline">
+                <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Course tuition</span>
+                <div class="flex items-baseline gap-sm">
+                  <span id="summary-fee" data-design-text-token="h1" class="font-h1 text-h1 text-on-surface tabular-nums">150,000 RWF</span>
+                </div>
+                <span id="summary-mode-note" data-design-text-token="caption" class="font-caption text-caption text-primary">Online evening cohort · Mon/Wed/Fri 18:00–20:00</span>
+              </div>
+
+              <!-- Key Meta -->
+              <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Duration</span>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">3 months</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Next intake</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-accent-container text-on-accent px-md py-xs rounded-full">Start anytime</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Certificate</span>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Included</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col gap-md pt-xs">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label">Apply Now</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-sm h-12 px-xl rounded-md bg-surface text-primary border-[1.5px] border-primary font-label text-label hover:bg-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+                  <i data-lucide="file-text" class="w-4 h-4" aria-hidden="true"></i>
+                  <span data-design-text-token="label">Download Course Outline</span>
+                </button>
+              </div>
+
+              <p data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant text-center pt-xs">
+                Questions? Call +250 788 000 123
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+      <!-- 4. Related Courses (3 Cards) -->
+      <section class="bg-surface-alt py-4xl lg:py-5xl border-t border-outline">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-2xl">
+          <div class="flex items-center justify-between gap-lg">
+            <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Related courses</h2>
+            <a href="../courses/Courses.html" data-design-text-token="label" class="inline-flex items-center gap-xs font-label text-label text-primary hover:text-primary-hover">
+              <span>View all courses</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <article class="bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="server" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="caption" class="font-caption text-caption bg-accent-container text-on-accent px-md py-xs rounded-full">Start Anytime</span>
+              </div>
+              <header class="flex flex-col gap-xs flex-1">
+                <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">DEVELOPMENT</span>
+                <h3 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Backend Development</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Design secure REST APIs, relational databases, and cloud deployments with Node.js.</p>
+              </header>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span data-design-text-token="caption" class="inline-flex items-center gap-xs font-caption text-caption text-on-surface-variant">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                  3 months
+                </span>
+                <span data-design-text-token="label" class="font-label text-label text-on-surface tabular-nums">120,000 RWF</span>
+              </div>
+              <footer>
+                <button type="button" class="w-full h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label">View Course Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <article class="bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="smartphone" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="caption" class="font-caption text-caption bg-accent-container text-on-accent px-md py-xs rounded-full">Start Anytime</span>
+              </div>
+              <header class="flex flex-col gap-xs flex-1">
+                <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">DEVELOPMENT</span>
+                <h3 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Mobile Development</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Create cross-platform Android and iOS apps using Flutter and mobile money APIs.</p>
+              </header>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span data-design-text-token="caption" class="inline-flex items-center gap-xs font-caption text-caption text-on-surface-variant">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                  4 months
+                </span>
+                <span data-design-text-token="label" class="font-label text-label text-on-surface tabular-nums">140,000 RWF</span>
+              </div>
+              <footer>
+                <button type="button" class="w-full h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label">View Course Details</span>
+                </button>
+              </footer>
+            </article>
+
+            <article class="bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change h-full">
+              <div class="flex items-center justify-between gap-sm">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                  <i data-lucide="palette" class="w-6 h-6" aria-hidden="true"></i>
+                </div>
+                <span data-design-text-token="caption" class="font-caption text-caption bg-accent-container text-on-accent px-md py-xs rounded-full">Start Anytime</span>
+              </div>
+              <header class="flex flex-col gap-xs flex-1">
+                <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">DESIGN</span>
+                <h3 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Graphic Design</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant line-clamp-2">Master brand identity, typography, social campaign visuals, and print-ready layouts.</p>
+              </header>
+              <div class="flex items-center justify-between pt-sm border-t border-outline">
+                <span data-design-text-token="caption" class="inline-flex items-center gap-xs font-caption text-caption text-on-surface-variant">
+                  <i data-lucide="clock" class="w-4 h-4 text-primary" aria-hidden="true"></i>
+                  2 months
+                </span>
+                <span data-design-text-token="label" class="font-label text-label text-on-surface tabular-nums">95,000 RWF</span>
+              </div>
+              <footer>
+                <button type="button" class="w-full h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label">View Course Details</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (reused verbatim from Home) -->
+    <footer id="contact" class="bg-surface-inverse text-on-surface-inverse border-t border-outline-strong/20 pt-4xl pb-2xl">
+      <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2xl">
+          <!-- Brand Column -->
+          <div class="lg:col-span-1 flex flex-col gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ws60weeH-Kv5mM6iD23HhDLvYtXAydUsdGOWwwrhHYE013uHb_blx6nVCMRz6n4MLaYSV90h4yhlr9YIUb4B93wmLMEu_-zDvxGGmvzUhgXN-FVMKwVoTd2wtwV1Roo40dq_q-5uIzbijDufZs4HCPoz49eiR_nty1BShVm7nVXVxklBECEs2AHSaNzfvePZHihH4pDqBDSwswOqxqzZV56tVUNqmlDeKbwh-2LZGCSUaVsPHMZgB2M" alt="Up Skills Hub" class="h-8 w-auto self-start">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
+              Training young digital professionals in Rwanda and connecting them with paid work.
+            </p>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Quick links</h3>
+            <ul class="flex flex-col gap-sm">
+              <li><a href="../home/Home.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Home</a></li>
+              <li><a href="../home/Home.html#about" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">About Us</a></li>
+              <li><a href="../home/Home.html#internship" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Internship Program</a></li>
+              <li><a href="../home/Home.html#marketplace" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Talent Marketplace</a></li>
+              <li><a href="../home/Home.html#services" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Services</a></li>
+            </ul>
+          </div>
+
+          <!-- Courses -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Courses</h3>
+            <ul class="flex flex-col gap-sm">
+              <li><a href="#top" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Frontend Development</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Backend Development</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Cybersecurity</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Power BI &amp; Data Analysis</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Graphic Design</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Contact</h3>
+            <ul class="flex flex-col gap-sm">
+              <li class="flex items-center gap-sm text-outline">
+                <i data-lucide="phone" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+250 788 000 123</span>
+              </li>
+              <li class="flex items-center gap-sm text-outline">
+                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">hello@upskillshub.rw</span>
+              </li>
+              <li class="flex items-start gap-sm text-outline">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">KG 7 Ave, Kigali Heights, Kigali, Rwanda</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Follow us + Embedded Map -->
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Follow us</h3>
+            <div class="flex items-center gap-sm">
+              <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6Z"></path></svg>
+              </a>
+            </div>
+
+            <div class="bg-primary-pressed border border-outline-strong/30 rounded-lg p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between text-on-surface-inverse">
+                <span data-design-text-token="caption" class="font-caption text-caption">Kigali Campus Map</span>
+                <i data-lucide="map" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-outline">Kacyiru · KG 7 Ave, 2nd Floor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-xl border-t border-outline-strong/20 flex flex-col sm:flex-row items-center justify-between gap-md">
+          <span data-design-text-token="caption" class="font-caption text-caption text-outline">© 2026 Up Skills Hub. All rights reserved.</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-outline">Kigali, Rwanda</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const onlineBtn = document.getElementById('mode-online-btn');
+      const onsiteBtn = document.getElementById('mode-onsite-btn');
+      const feeEl = document.getElementById('summary-fee');
+      const noteEl = document.getElementById('summary-mode-note');
+
+      function setMode(mode) {
+        const isOnline = mode === 'online';
+        onlineBtn.setAttribute('aria-pressed', isOnline ? 'true' : 'false');
+        onsiteBtn.setAttribute('aria-pressed', isOnline ? 'false' : 'true');
+
+        onlineBtn.classList.toggle('bg-primary', isOnline);
+        onlineBtn.classList.toggle('text-on-primary', isOnline);
+        onlineBtn.classList.toggle('bg-transparent', !isOnline);
+        onlineBtn.classList.toggle('text-on-surface-variant', !isOnline);
+
+        onsiteBtn.classList.toggle('bg-primary', !isOnline);
+        onsiteBtn.classList.toggle('text-on-primary', !isOnline);
+        onsiteBtn.classList.toggle('bg-transparent', isOnline);
+        onsiteBtn.classList.toggle('text-on-surface-variant', isOnline);
+
+        if (isOnline) {
+          feeEl.textContent = '150,000 RWF';
+          noteEl.textContent = 'Online evening cohort · Mon/Wed/Fri 18:00–20:00';
+        } else {
+          feeEl.textContent = '180,000 RWF';
+          noteEl.textContent = 'Onsite Kigali campus · Tue/Thu 09:00–12:00';
+        }
+      }
+
+      onlineBtn.addEventListener('click', () => setMode('online'));
+      onsiteBtn.addEventListener('click', () => setMode('onsite'));
+    })();
+  </script>
+
+
+</body></html>

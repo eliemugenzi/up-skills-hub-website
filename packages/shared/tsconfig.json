@@ -1,0 +1,8 @@
+{
+  "extends": "@up-skills-hub/config/tsconfig/library.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "types": []
+  },
+  "include": ["src", "vitest.config.mts"]
+}

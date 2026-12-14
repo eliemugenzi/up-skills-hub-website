@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Success Stories — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F6E56',
+        'primary-hover': '#0A5644',
+        'primary-pressed': '#08463A',
+        'primary-container': '#E3F2EC',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#0A4F3E',
+        'accent': '#F5B700',
+        'accent-hover': '#E0A700',
+        'accent-container': '#FFF4D1',
+        'on-accent': '#13201C',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F6F8F5',
+        'surface-inverse': '#0C2A23',
+        'on-surface': '#13201C',
+        'on-surface-variant': '#4A5A55',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DCE3DF',
+        'outline-strong': '#9AAAA4',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#1A63A0',
+        'info-container': '#E1EEF9',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navbar (reused verbatim from Home, active item: Success Stories) -->
+    <header class="sticky top-0 z-50 bg-surface border-b border-outline">
+      <div class="max-w-[1200px] mx-auto px-xl min-h-[72px] flex items-center justify-between gap-lg">
+        <a href="../home/Home.html" class="shrink-0 flex items-center focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 rounded-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5bjm_SSE5qeiCGxIko4sW66yh017sFQLns8iWcjjbGXgkd3foAYDeltzL_DwBW_MumW4csnE-an2396BaGTMsiWAaFmG-nB9BbclYA-Drr284C0eJILLRsuaJheX8gNYQ5LUwFAIbf717_gSBCbynlMJvDh7BDrBpCnc9h55_xxifL0s1aHvTKY7jWxTPeTiAmiQa4P0u3O53Wl3AvSV4NhV1pbu7Cl2wZaZ6_PO_ksEoUMuKc3aq4no" alt="Up Skills Hub" class="h-8 w-auto">
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-lg">
+          <a href="../home/Home.html" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Home</a>
+          <a href="../courses/Courses.html" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Courses</a>
+          <a href="../internship-program/InternshipProgram.html" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Internship Program</a>
+          <a href="../home/Home.html#marketplace" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Talent Marketplace</a>
+          <a href="../services/Services.html" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Services</a>
+          <a href="#top" data-design-text-token="label" class="font-label text-label text-primary border-b-2 border-primary py-xs whitespace-nowrap">Success Stories</a>
+          <a href="../home/Home.html#about" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">About Us</a>
+          <a href="#contact" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Contact</a>
+          <a href="#login" data-design-text-token="label" class="font-label text-label text-on-surface hover:text-primary py-xs whitespace-nowrap transition-colors duration-state-change ease-state-change">Login</a>
+        </nav>
+
+        <div class="flex items-center gap-sm shrink-0">
+          <!-- COMPONENT: button-accent -->
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-accent text-on-accent font-label text-label whitespace-nowrap hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label">Hire Talent</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-primary text-on-primary font-label text-label whitespace-nowrap hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label">Apply / Join Training</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Header + Underline Tabs -->
+      <section class="bg-surface-alt pt-4xl border-b border-outline">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-2xl">
+          <div class="flex flex-col gap-sm max-w-[680px]">
+            <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">SUCCESS STORIES</span>
+            <h1 data-design-text-token="h1" class="font-h1 text-h1-mobile lg:text-h1 text-on-surface">Success Stories</h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+              Meet the Rwandan graduates and interns turning practical training into paid client projects and full-time tech careers.
+            </p>
+          </div>
+
+          <!-- Underline Tabs -->
+          <div role="tablist" aria-label="Story categories" class="flex items-center gap-2xl">
+            <button role="tab" aria-selected="true" type="button" class="pb-md border-b-[3px] border-primary font-label text-label text-primary whitespace-nowrap">
+              Testimonials
+            </button>
+            <button role="tab" aria-selected="false" type="button" class="pb-md border-b-[3px] border-transparent font-label text-label text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              Internship experiences
+            </button>
+            <button role="tab" aria-selected="false" type="button" class="pb-md border-b-[3px] border-transparent font-label text-label text-on-surface-variant hover:text-on-surface whitespace-nowrap transition-colors duration-state-change ease-state-change">
+              Projects by trainees
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Testimonials Tab Active: Featured Large Testimonial + 3-Column Masonry Grid -->
+      <section class="bg-surface py-4xl lg:py-5xl">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-4xl">
+
+          <!-- Featured Large Testimonial -->
+          <article class="bg-surface-alt border border-outline rounded-xl p-2xl grid grid-cols-1 lg:grid-cols-12 gap-2xl items-center">
+            <div class="lg:col-span-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfeA08uB6jqysqLjXKJYp6cJ4qmcwU1AwVdvqhyxp0X7IzzIyy65elvOG10FRthhT_9599fwSGK7BSsrb0EELPlcMG_nh1heS3exAIbOAlydP2d6QOuynxGSqOIeHfcPXNkpUvybCCtJHsNmF3LkDuY1I0BQt3N0jrYxGej1EL42jdztta9_ckLnrkL3ZA0U81zWnThqyGkuznjhcezHRcMbovtA4wpKlC7mAvoYMHylGSnhSZ" alt="Aline Uwase, Frontend Developer" class="w-full aspect-square object-cover rounded-lg border border-outline">
+            </div>
+            <div class="lg:col-span-7 flex flex-col gap-lg">
+              <i data-lucide="quote" class="w-10 h-10 text-accent fill-accent" aria-hidden="true"></i>
+              <blockquote data-design-text-token="h3" class="font-h3 text-h3 text-on-surface text-pretty">
+                “Joining Up Skills Hub completely changed how I learned to code. Instead of just watching tutorials, I built responsive interfaces for real Kigali businesses, got weekly feedback from senior engineers, and earned my first paid project before graduation.”
+              </blockquote>
+              <div class="flex flex-col gap-xs pt-md border-t border-outline">
+                <span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Aline Uwase</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary font-label">Frontend Development · Class of 2026</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Frontend Developer at a Kigali startup</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3-Column Masonry Grid of 6 Smaller Testimonial Cards -->
+          <div class="columns-1 md:columns-2 lg:columns-3 gap-xl space-y-xl">
+
+            <article class="break-inside-avoid bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change">
+              <i data-lucide="quote" class="w-7 h-7 text-accent fill-accent" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                “Within two weeks of completing Power BI &amp; Data Analysis, I delivered a sales reporting dashboard for a local distributor through the Talent Marketplace.”
+              </p>
+              <div class="flex items-center gap-md pt-md border-t border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlwW_gS0WplDQw_2JP979pEveGrgQz3kNKSjjSWWUQZmbF8CokrcXTTXg30EeKgRF-4411pOb8yPGircj0uXK1bacqFqG2qlAgH3QC_JbphmQlQk5ppFcZPVTcmL7ZMU5KJMKfOcJJcY03WZy4MW_omPamRPfdrRjgBI1iNoCltpGlTpAaAMI52lRnBI7DpwJ39UFfvBHFaotQYO4ij-lk4AGUHLxgER1wejoL4yz-lSiNIw" alt="Eric Mugisha" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Eric Mugisha</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Power BI &amp; Data Analysis</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="break-inside-avoid bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change">
+              <i data-lucide="quote" class="w-7 h-7 text-accent fill-accent" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                “The mentorship and live client briefs gave me the confidence to launch my own brand design practice.”
+              </p>
+              <div class="flex items-center gap-md pt-md border-t border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJt3S31HUhwFll44xk8tBbLhGAg7LvzHSI9gZj1W_HgO17p5mStcGRCVWz_b7a-3zpSt8GZyEYiutQqPz94dv4SiMAON7uBh60Lp3DzBPAbSGoPDB4RvpGTKU4M9_FYnDflsFFxOuk-0wnSojgbuxK9BIpfVhmtLIQOhPC8nlB98irWkP8uNHM9xEhD2JLB47BAz79Uoc5VJ2QCaEC7AER-kLhx2GaXvztP5auQjj9TpUbTGFy6Q" alt="Nadine Iradukunda" class="w-11 h-11 rounded-full object-cover shrink-0">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Nadine Iradukunda</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Graphic Design</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="break-inside-avoid bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change">
+              <i data-lucide="quote" class="w-7 h-7 text-accent fill-accent" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                “Our cybersecurity labs simulated real network incidents. That hands-on practice helped me pass my junior SOC analyst interview in Kigali.”
+              </p>
+              <div class="flex items-center gap-md pt-md border-t border-outline">
+                <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-label text-label flex items-center justify-center shrink-0">JC</div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Jean Claude Nshimiyimana</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Cybersecurity &amp; Ethical Hacking</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="break-inside-avoid bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change">
+              <i data-lucide="quote" class="w-7 h-7 text-accent fill-accent" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                “I joined with zero backend experience. Today I maintain Node.js APIs and PostgreSQL databases for an agritech platform.”
+              </p>
+              <div class="flex items-center gap-md pt-md border-t border-outline">
+                <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-label text-label flex items-center justify-center shrink-0">DM</div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Diane Mukamana</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Backend Development</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="break-inside-avoid bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change">
+              <i data-lucide="quote" class="w-7 h-7 text-accent fill-accent" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                “Building a Flutter delivery app during my internship showed employers what I could actually ship, not just grades on a transcript.”
+              </p>
+              <div class="flex items-center gap-md pt-md border-t border-outline">
+                <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-label text-label flex items-center justify-center shrink-0">PH</div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Patrick Habimana</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Mobile Development</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="break-inside-avoid bg-surface border border-outline rounded-lg p-xl flex flex-col gap-lg hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change">
+              <i data-lucide="quote" class="w-7 h-7 text-accent fill-accent" aria-hidden="true"></i>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                “I now manage WordPress sites and SEO campaigns for three local hospitality businesses.”
+              </p>
+              <div class="flex items-center gap-md pt-md border-t border-outline">
+                <div class="w-11 h-11 rounded-full bg-primary-container text-on-primary-container font-label text-label flex items-center justify-center shrink-0">CU</div>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Claudine Uwimana</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Digital Marketing &amp; SEO</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Projects by Trainees Preview Row -->
+      <section class="bg-surface-alt py-4xl lg:py-5xl border-t border-outline">
+        <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-3xl">
+          <div class="flex flex-col gap-sm max-w-[640px]">
+            <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">PORTFOLIO SHOWCASE</span>
+            <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Projects by trainees</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-xl items-stretch">
+            <!-- Project 1 -->
+            <article class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB7QTaZJHb7S6Qp_Sk0l0MqNtMNUOFMk7zK_XbdFqbHjBMRUUlNF9Z0ywVIdUC0FJSGyhvHu3njRqwsgDjEFDw26IWpTrW4IgNTns7rVnStNxmEuSKeEeL1BUj5F2ql1Hf0dwY72gmhuyCjVevkYYgWE86xicLF4K59Pasr3PUJ7YYhVPGNX4Kszi1ylaRJTEdRq5_QwE9VciWrtsU4LEue0u6nhponXFyu6JF819Z0O39qXsvkZYkO1H6YrQXUnYM" alt="Kigali Farmers Market app screenshot" class="w-full aspect-video object-cover border-b border-outline">
+              <div class="p-xl flex flex-col gap-md flex-1">
+                <h3 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Kigali Farmers Market app</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">React</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">Firebase</span>
+                </div>
+                <div class="flex items-center justify-between gap-md pt-md mt-auto border-t border-outline">
+                  <a href="#profile-aline" class="flex items-center gap-sm hover:opacity-80">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfeA08uB6jqysqLjXKJYp6cJ4qmcwU1AwVdvqhyxp0X7IzzIyy65elvOG10FRthhT_9599fwSGK7BSsrb0EELPlcMG_nh1heS3exAIbOAlydP2d6QOuynxGSqOIeHfcPXNkpUvybCCtJHsNmF3LkDuY1I0BQt3N0jrYxGej1EL42jdztta9_ckLnrkL3ZA0U81zWnThqyGkuznjhcezHRcMbovtA4wpKlC7mAvoYMHylGSnhSZ" alt="Aline Uwase" class="w-8 h-8 rounded-full object-cover shrink-0">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Aline Uwase</span>
+                  </a>
+                  <a href="#project-1" data-design-text-token="label" class="inline-flex items-center gap-xs font-label text-label text-primary hover:text-primary-hover">
+                    <span>View project</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcPk2xx5UbXP5-XOR5qq4WYHDxmL3acUMYzvmyF8Y2ceDysXkR6p4YLzgqk2daBnInxovIq0hj1xsEE_RE4BcrwHh9H0fBBtD8vvkYa92DoNnoediXwuXAQcLYL6MPgnWUna9CP-jnXxtmHanEXeL-HSJ4UuxxBt-agyuS1gNKp_7QJEH9eElNRItY9uUKU9vdnYdSpyIElCu-Ebszer-TmW3S8Nze1YNtlZQVnU-SzB7kRRaaES5j0HygaO5ytOk" alt="RwandaPay Invoice Portal screenshot" class="w-full aspect-video object-cover border-b border-outline">
+              <div class="p-xl flex flex-col gap-md flex-1">
+                <h3 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">RwandaPay Invoice Portal</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">Node.js</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">PostgreSQL</span>
+                </div>
+                <div class="flex items-center justify-between gap-md pt-md mt-auto border-t border-outline">
+                  <a href="#profile-nadine" class="flex items-center gap-sm hover:opacity-80">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJt3S31HUhwFll44xk8tBbLhGAg7LvzHSI9gZj1W_HgO17p5mStcGRCVWz_b7a-3zpSt8GZyEYiutQqPz94dv4SiMAON7uBh60Lp3DzBPAbSGoPDB4RvpGTKU4M9_FYnDflsFFxOuk-0wnSojgbuxK9BIpfVhmtLIQOhPC8nlB98irWkP8uNHM9xEhD2JLB47BAz79Uoc5VJ2QCaEC7AER-kLhx2GaXvztP5auQjj9TpUbTGFy6Q" alt="Nadine Iradukunda" class="w-8 h-8 rounded-full object-cover shrink-0">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Nadine Iradukunda</span>
+                  </a>
+                  <a href="#project-2" data-design-text-token="label" class="inline-flex items-center gap-xs font-label text-label text-primary hover:text-primary-hover">
+                    <span>View project</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col hover:border-outline-strong hover:shadow-[0_8px_24px_rgba(19,32,28,0.08)] transition-all duration-state-change ease-state-change h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZ8udf2WUaS8u56cPWtUzCgNNruNqu6fzQJIMDFb5hPw7a82OOnbo0tJbpwmTJmiujswVjQcgmz6UTQQh3LawNIFYbbwqMzzkZ8vNjTqUftGM7GLUnT-BLGjwM9QPCXCNgcFB2_D54TQEiRtF5TDMzdoDvzKA1NdcJWuheiSrPG3nSjJwaiGQjyX-hVFSJFDOB9prlh0_WIBanK7ZzLFMDqKMsXVrA9cRsUTeCq1NZKcn1uGlkZ8A4yvn9LVHxZjkf2kU" alt="Nyungwe Eco-Tourism Dashboard screenshot" class="w-full aspect-video object-cover border-b border-outline">
+              <div class="p-xl flex flex-col gap-md flex-1">
+                <h3 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Nyungwe Eco-Tourism Dashboard</h3>
+                <div class="flex flex-wrap items-center gap-xs">
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">Power BI</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-md py-xs rounded-full">SQL</span>
+                </div>
+                <div class="flex items-center justify-between gap-md pt-md mt-auto border-t border-outline">
+                  <a href="#profile-eric" class="flex items-center gap-sm hover:opacity-80">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlwW_gS0WplDQw_2JP979pEveGrgQz3kNKSjjSWWUQZmbF8CokrcXTTXg30EeKgRF-4411pOb8yPGircj0uXK1bacqFqG2qlAgH3QC_JbphmQlQk5ppFcZPVTcmL7ZMU5KJMKfOcJJcY03WZy4MW_omPamRPfdrRjgBI1iNoCltpGlTpAaAMI52lRnBI7DpwJ39UFfvBHFaotQYO4ij-lk4AGUHLxgER1wejoL4yz-lSiNIw" alt="Eric Mugisha" class="w-8 h-8 rounded-full object-cover shrink-0">
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">Eric Mugisha</span>
+                  </a>
+                  <a href="#project-3" data-design-text-token="label" class="inline-flex items-center gap-xs font-label text-label text-primary hover:text-primary-hover">
+                    <span>View project</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (reused verbatim from Home) -->
+    <footer id="contact" class="bg-surface-inverse text-on-surface-inverse border-t border-outline-strong/20 pt-4xl pb-2xl">
+      <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-3xl">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2xl">
+          <div class="lg:col-span-1 flex flex-col gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB3WoG-LUU4l9c9pIIEuf_UfhGufjnbzVvO6QCe9-8BUK9MAqzSMo8wy0dkhsZ2E_173CjlM0bd-4JXzh-uQkZKG-xYXCLBpjc_md7FEmmbKl0D0Go_wBanq9imY8-Nip7WDTvLcel9p3O813eWu5I6HRtwv645ptbXma7diH-23cylC8GxMh6JashuSucnp8CmWXP3gwVMw2wghayE3QvRWF-gZDrvOYr7fZGXBNF8QLr1beTnu6cjdhY" alt="Up Skills Hub" class="h-8 w-auto self-start">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
+              Training young digital professionals in Rwanda and connecting them with paid work.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Quick links</h3>
+            <ul class="flex flex-col gap-sm">
+              <li><a href="../home/Home.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Home</a></li>
+              <li><a href="../home/Home.html#about" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">About Us</a></li>
+              <li><a href="../internship-program/InternshipProgram.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Internship Program</a></li>
+              <li><a href="../home/Home.html#marketplace" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Talent Marketplace</a></li>
+              <li><a href="../services/Services.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Services</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Courses</h3>
+            <ul class="flex flex-col gap-sm">
+              <li><a href="../course-details/CourseDetails.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Frontend Development</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Backend Development</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Cybersecurity</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Power BI &amp; Data Analysis</a></li>
+              <li><a href="../courses/Courses.html" data-design-text-token="body-sm" class="font-body text-body-sm text-outline hover:text-on-surface-inverse">Graphic Design</a></li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Contact</h3>
+            <ul class="flex flex-col gap-sm">
+              <li class="flex items-center gap-sm text-outline">
+                <i data-lucide="phone" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+250 788 000 123</span>
+              </li>
+              <li class="flex items-center gap-sm text-outline">
+                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">hello@upskillshub.rw</span>
+              </li>
+              <li class="flex items-start gap-sm text-outline">
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true"></i>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">KG 7 Ave, Kigali Heights, Kigali, Rwanda</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Follow us</h3>
+            <div class="flex items-center gap-sm">
+              <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              </a>
+              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+              </a>
+              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6Z"></path></svg>
+              </a>
+            </div>
+
+            <div class="bg-primary-pressed border border-outline-strong/30 rounded-lg p-md flex flex-col gap-xs">
+              <div class="flex items-center justify-between text-on-surface-inverse">
+                <span data-design-text-token="caption" class="font-caption text-caption">Kigali Campus Map</span>
+                <i data-lucide="map" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption text-outline">Kacyiru · KG 7 Ave, 2nd Floor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-xl border-t border-outline-strong/20 flex flex-col sm:flex-row items-center justify-between gap-md">
+          <span data-design-text-token="caption" class="font-caption text-caption text-outline">© 2026 Up Skills Hub. All rights reserved.</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-outline">Kigali, Rwanda</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

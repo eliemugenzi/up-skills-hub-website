@@ -1,0 +1,123 @@
+# Up Skills Hub
+
+Website and talent marketplace for Up Skills Hub, an IT training centre in Kigali, Rwanda. It has three parts:
+
+1. Public marketing site: courses, internship programme, services, success stories, about, contact.
+2. Talent Marketplace: employers post paid tasks, trainees apply, employers hire, and both sides rate each other.
+3. Three role dashboards: Trainee, Employer, Admin.
+
+## Source of truth
+
+Read these before changing behaviour or UI. If code and docs disagree, the docs win; ask before deviating.
+
+- `docs/SRD.md`: full requirements. Requirement IDs (e.g. `FR-PST-02`) appear in commit messages, tests and code comments where useful.
+- `DESIGN.md`: design system (colours, Figtree type scale, spacing, radius, components). UI must use its tokens only.
+- `docs/stitch-screens.md`: list of the 48 screens and what each contains.
+- `design/`: Stitch exports (HTML/Tailwind and images). Use them as visual reference and rebuild them as clean, reusable components. Never paste exported HTML in as-is.
+- `apps/web/public/brand/`: logo files. Never redraw or recolour the logo.
+
+## Architecture
+
+A pnpm + Turborepo monorepo with two apps and shared packages:
+
+- `apps/api`: **NestJS** REST API, the only layer that owns business logic and talks to the database.
+- `apps/web`: **Next.js** (App Router) frontend: public site, marketplace and the three dashboards. It holds no business rules and no database access; it calls the API.
+- `packages/shared`: Zod schemas, DTO types, enums (roles, task statuses), constants, and the money formatter, used by both apps so validation and types never drift.
+- `packages/config`: shared ESLint, Prettier and tsconfig.
+
+The flow is browser → Next.js (server components and server actions call the API) → NestJS → PostgreSQL. Payment providers call NestJS webhooks directly.
+
+## Stack
+
+**Backend (`apps/api`)**
+
+- NestJS + TypeScript (strict), one module per domain: `auth`, `users`, `trainees`, `employers`, `courses`, `leads`, `tasks`, `applications`, `messages`, `ratings`, `payments`, `disputes`, `content`, `reports`, `settings`, `audit`, plus infrastructure modules `mailer`, `storage` and `database` (`src/database`).
+- PostgreSQL + TypeORM 1.x. Entities live in their domain module (`<name>.entity.ts`, extending `BaseEntity` from `src/database/base.entity.ts`) and are registered with `TypeOrmModule.forFeature`. The schema changes only through migrations in `apps/api/src/database/migrations`; `synchronize` is always off.
+- Auth: Passport strategies `trainee-local` (Trainee ID + password), `employer-local` (email + password) and `admin-local`. Short-lived JWT access token plus rotating refresh token, both in httpOnly, Secure, SameSite cookies. Argon2 password hashing.
+- Authorisation: global `JwtAuthGuard` with an `@Public()` opt-out, a `RolesGuard` with `@Roles('admin')`, and ownership checks in services (an employer only touches their own tasks).
+- Validation: `nestjs-zod` with the schemas from `packages/shared`. Global exception filter returns `{ statusCode, code, message, details? }`.
+- OpenAPI via `@nestjs/swagger` at `/docs` (not served in production). `pnpm --filter api openapi:export` writes `apps/api/openapi.json` (no database needed), and the web app's typed client (`openapi-typescript` + `openapi-fetch`) is generated from that file. Declare every response with `@ZodResponse({ status, type })` so the client is typed.
+- Security: Helmet, CORS limited to the web origin, `@nestjs/throttler` on auth and public forms, login lockout after 5 failures.
+- Background jobs: `@nestjs/schedule` for expiring tasks past their deadline and rating-window reminders (BullMQ + Redis later if needed).
+- Email: `MailerService` with templates (dev transport logs or uses Mailpit). Storage: `StorageService` for S3-compatible buckets (SeaweedFS's S3 API in dev, because MinIO no longer publishes public images). Payments: `PaymentsService` with a provider adapter interface (MTN MoMo, Airtel Money, card aggregator) and a `FakeProvider` for dev and tests.
+
+**Frontend (`apps/web`)**
+
+- Next.js App Router + TypeScript (strict), React Server Components by default; client components only where interaction needs them.
+- Tailwind CSS with the theme generated from DESIGN.md tokens. No hard-coded hex values or font sizes in components.
+- Figtree via `next/font/google` (weights 400, 500, 600, 700, 800).
+- Data: the generated typed API client; TanStack Query for client-side fetching in dashboards; React Hook Form + Zod schemas from `packages/shared`.
+- Auth: the API sets cookies; `src/proxy.ts` (Next 16's name for middleware) redirects unauthenticated users away from `/trainee`, `/employer` and `/admin`. This is for UX only, because the API enforces access.
+- i18n: next-intl, English only at launch; all user-facing strings in `messages/en.json`.
+
+**Tooling and tests:** pnpm workspaces, Turborepo, Docker Compose (Postgres, SeaweedFS, Mailpit), Jest + Supertest for API unit and e2e tests, Vitest + Testing Library for web components, Playwright for full user flows across both apps.
+
+## Project layout
+
+```
+apps/
+  api/
+    src/modules/<domain>/   controller, service, dto, module, *.spec.ts
+    src/common/             guards, decorators, filters, interceptors
+    src/database/           data source, BaseEntity, migrations/, seed.ts
+    src/config/env.ts       Zod schema for every environment variable
+    test/                   e2e tests (Supertest)
+  web/
+    src/app/(public)/       /, /courses, /courses/[slug], /internship, /services, /success-stories, /about, /contact
+    src/app/(marketplace)/  /talent, /talent/[slug], /jobs, /jobs/[id], /jobs/new
+    src/app/(auth)/         /login, /register/employer, /forgot-password, /reset-password, /first-login, /admin/login
+    src/app/trainee/  src/app/employer/  src/app/admin/   dashboards
+    src/components/ui/      design-system primitives (Button, Input, Card, Badge, Tabs, Table, Dialog, Drawer, Toast...)
+    src/components/<domain>/
+    src/lib/api/            schema.d.ts (generated), client.ts (browser), server.ts (server components)
+    src/proxy.ts            redirects logged-out visitors away from dashboards
+    messages/  public/brand/
+packages/shared/  packages/config/
+docs/  design/  DESIGN.md  CLAUDE.md
+```
+
+## Business rules (enforced in the API, mirrored in the UI)
+
+- **Roles:** visitor, trainee, employer, admin. Every endpoint is protected unless marked `@Public()`. Hiding a button in the web app is not access control.
+- **Trainees** cannot self-register. Only an admin creates them. The API generates a Trainee ID `USH-YYYY-NNNN`, emails a temporary password and forces a password change on first login.
+- **Employers** submit a sign-up request. The account stays `PENDING` until an admin approves it; on approval the API emails a generated password. Only approved employers can post tasks.
+- **Money:** integer RWF only, no decimals or floats. Display as `300,000 RWF` using the shared formatter.
+- **Posting fee:** `ceil(budget × feePercent / 100)` with a minimum fee. Defaults: fee 1%, minimum fee 500 RWF, minimum budget 10,000 RWF. All three are admin settings stored in the database, never constants.
+- **Task status machine** (allowed transitions defined once in `tasks` and unit-tested):
+  `PENDING_PAYMENT → PENDING_APPROVAL → OPEN → IN_PROGRESS → COMPLETED`, plus `REJECTED` (from PENDING_APPROVAL), `CANCELLED` (employer, before selection), `EXPIRED` (deadline passed with no selection), `DISPUTED` (from IN_PROGRESS or COMPLETED).
+- **Payment status** changes only from verified provider webhooks (signature checked, idempotent by gateway reference), never from the browser. No card data is stored.
+- Only the posting fee goes through the platform. The task budget is paid directly between employer and trainee and recorded as an off-platform payment that the trainee confirms.
+- **Applications:** one per trainee per task (unique constraint); a trainee can withdraw before selection. Exactly one trainee is selected per task; selecting one notifies the rest.
+- **Messaging** opens only between the employer and the selected trainee of a task.
+- **Ratings:** 1–5 stars plus an optional comment (max 500 characters), one per direction per task, only after COMPLETED, within 14 days, editable for 48 hours. Admins can hide a review but never change its stars.
+- **Privacy** (Rwanda Law N° 058/2021): consent field on every form that collects personal data; public profile endpoints never return trainee phone or email; admin actions are written to `AuditLog`.
+
+## Conventions
+
+- Business logic lives in NestJS services; controllers stay thin. Only services inject TypeORM repositories or the `DataSource`; controllers never touch the database.
+- Never trust the client: validate every request body, query and param on the API with the shared Zod schemas.
+- Any change to an API contract updates `packages/shared` and regenerates the web client in the same commit.
+- Web: use primitives from `components/ui` before writing new styled markup. One primary button per view. Every list has empty, loading and error states.
+- Accessibility: labelled inputs, keyboard support, visible focus ring (green on light backgrounds, yellow on dark), at least 4.5:1 text contrast, 44px tap targets, responsive from 360px.
+- Secrets live in `.env` files per app (never committed); keep each `.env.example` up to date.
+- Tests: unit-test every service rule (fees, status transitions, rating windows, permissions); write an API e2e test for every endpoint's auth and role rules; a Playwright test for each completed user flow.
+- Small, focused commits written as `feat(api/tasks): enforce status transitions (FR-HIR-03)`.
+
+## Commands
+
+pnpm is pinned in `package.json` (`packageManager`); run `corepack enable pnpm` once if `pnpm` is not on your PATH.
+
+- `pnpm dev` (runs api on :4000 and web on :3000 through Turborepo), `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (API e2e against the test database, then Playwright)
+- `docker compose up -d` starts Postgres on host port 5434 (databases `up_skills_hub` and `up_skills_hub_test`), the SeaweedFS S3 API on 9100 and Mailpit on 1025 (SMTP) / 8025 (web UI). Host ports can be changed with the variables in `docker-compose.yml`.
+- `pnpm --filter api db:migrate`, `pnpm --filter api db:migration:generate <Name>` (diff entities against the database), `pnpm --filter api db:migration:create <Name>` (empty migration), `pnpm --filter api db:seed`
+- `pnpm --filter api openapi:export` then `pnpm --filter web api:generate` regenerates the typed client after an API contract change.
+- `pnpm --filter web exec playwright install chromium` once before the first Playwright run.
+
+Keep this section accurate when scripts change.
+
+## Working agreement
+
+- Plan before large changes and wait for approval.
+- Build in the SRD's phase order (section 12.1). Do not start a later phase's features without being asked.
+- Open questions Q1–Q10 in SRD section 11 are not final. Use the SRD's proposed defaults, keep them configurable, and flag anything that depends on them.
+- Before saying work is done, run lint, typecheck and tests for both apps, and say what you could not verify.
