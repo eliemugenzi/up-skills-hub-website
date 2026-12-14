@@ -1,0 +1,35 @@
+{
+  "CourseDetails": {
+    "breadcrumbCourses": "Courses",
+    "allModes": "Online & Onsite",
+    "facts": { "duration": "Duration", "modes": "Study mode", "level": "Level" },
+    "detailsLabel": "Course details",
+    "summaryLabel": "Course summary",
+    "modeLabel": "Study mode",
+    "overview": "Course overview",
+    "skills": "Skills you will learn",
+    "schedule": {
+      "title": "Course schedule",
+      "mode": "Mode",
+      "days": "Days",
+      "time": "Time",
+      "location": "Location"
+    },
+    "requirements": "Requirements",
+    "faq": "Frequently asked questions",
+    "summary": {
+      "fee": "Tuition fee ({mode})",
+      "feeOnRequest": "Fee on request",
+      "session": "{days} · {time}",
+      "duration": "Duration",
+      "nextIntake": "Next intake",
+      "apply": "Apply Now",
+      "outline": "Download Course Outline",
+      "questions": "Questions? Call <link></link>"
+    },
+    "related": {
+      "title": "Related courses",
+      "viewAll": "View all courses"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "CourseApplication": {
+    "meta": {
+      "title": "Apply for {course}",
+      "description": "Apply for the {course} course at Up Skills Hub. Choose online or onsite in Kigali and our admissions team will call you."
+    },
+    "title": "Apply for {course}",
+    "intro": "Complete your details below and our admissions team will confirm your seat within 2 working days.",
+    "changeCourse": "Choose another course",
+    "duration": "Duration: {duration}",
+    "fields": {
+      "fullName": "Full name",
+      "fullNamePlaceholder": "Enter your full name",
+      "phone": "Phone number",
+      "phonePlaceholder": "78 123 4567",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
+      "mode": "Preferred mode",
+      "modeError": "Choose online or onsite.",
+      "preferredStart": "Preferred start date",
+      "educationLevel": "Education level",
+      "educationPlaceholder": "Select your level",
+      "message": "Message",
+      "messagePlaceholder": "Share your learning goals or any questions for our team…"
+    },
+    "modeFee": "Fee: {fee}",
+    "education": {
+      "secondary": "Secondary school (A-Level)",
+      "diploma": "Diploma / TVET",
+      "university": "University student or graduate",
+      "other": "Other"
+    },
+    "consent": "I agree that Up Skills Hub may process my data to handle this application, as described in the <link>privacy policy</link>.",
+    "submit": "Submit application",
+    "invalidError": "Some details were not accepted. Please check the form and try again.",
+    "success": {
+      "title": "Application received!",
+      "text": "We emailed a confirmation to {email}. Our team will call you within 2 working days.",
+      "nextTitle": "What happens next",
+      "steps": {
+        "call": {
+          "title": "Admissions call",
+          "text": "We confirm your preferred online or onsite schedule and answer any questions."
+        },
+        "onboarding": {
+          "title": "Tuition and onboarding",
+          "text": "Complete your registration and receive your cohort starter guide."
+        },
+        "start": {
+          "title": "Start learning",
+          "text": "Join your first session, meet your mentor and begin building real projects."
+        }
+      },
+      "moreCourses": "Explore more courses",
+      "home": "Back to Home"
+    }
+  }
+}

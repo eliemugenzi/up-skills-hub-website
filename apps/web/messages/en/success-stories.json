@@ -1,0 +1,39 @@
+{
+  "SuccessStories": {
+    "meta": {
+      "title": "Success Stories",
+      "description": "Stories from Up Skills Hub graduates and interns, and projects our trainees have built for real clients in Rwanda."
+    },
+    "header": {
+      "overline": "Success stories",
+      "title": "Success Stories",
+      "intro": "Meet the graduates and interns turning practical training into paid client projects and tech careers."
+    },
+    "tabs": {
+      "label": "Story categories",
+      "testimonials": "Testimonials",
+      "internships": "Internship experiences",
+      "projects": "Projects by trainees"
+    },
+    "testimonials": {
+      "emptyTitle": "No testimonials yet",
+      "emptyText": "Graduate stories will appear here soon."
+    },
+    "internships": {
+      "emptyTitle": "No internship stories yet",
+      "emptyText": "Stories from our interns will appear here soon."
+    },
+    "projects": {
+      "overline": "Portfolio showcase",
+      "title": "Projects by trainees",
+      "viewAll": "See all projects",
+      "viewProject": "View project",
+      "viewProjectLabel": "View {title} (opens in a new tab)",
+      "builtBy": "Built by",
+      "profileLabel": "{name}'s profile",
+      "emptyTitle": "No projects yet",
+      "emptyText": "Projects built by our trainees will appear here soon."
+    },
+    "loading": "Loading…"
+  }
+}

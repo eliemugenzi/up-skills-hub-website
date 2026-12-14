@@ -1,0 +1,18 @@
+{
+  "CourseCard": {
+    "fee": "Tuition fee",
+    "from": "From {price}",
+    "enroll": "Enroll",
+    "enrollIn": "Enroll in {course}",
+    "viewDetails": "View Course Details",
+    "detailsFor": "View details for {course}",
+    "categories": {
+      "development": "Development",
+      "data": "Data",
+      "design": "Design",
+      "security": "Security",
+      "business": "Business",
+      "office": "Office"
+    }
+  }
+}

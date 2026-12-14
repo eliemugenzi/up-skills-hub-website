@@ -1,0 +1,32 @@
+{
+  "ServiceRequest": {
+    "title": "Request a Service",
+    "fields": {
+      "fullName": "Full name",
+      "organisation": "Organisation",
+      "organisationPlaceholder": "Company or NGO name",
+      "phone": "Phone",
+      "phonePlaceholder": "078 123 4567",
+      "email": "Email",
+      "emailPlaceholder": "you@organisation.rw",
+      "service": "Service",
+      "servicePlaceholder": "Choose a service",
+      "description": "Describe what you need",
+      "descriptionPlaceholder": "Your goals, timeline and the main things you need delivered",
+      "budget": "Approximate budget",
+      "budgetHelper": "Whole Rwandan francs, for example 800000."
+    },
+    "consent": "I agree that Up Skills Hub may use these details to respond to my request, as described in the <link>privacy policy</link>.",
+    "errors": {
+      "budget": "Enter the budget as a whole number of RWF, for example 800000.",
+      "invalid": "Some details are missing or not valid. Please check the form and try again."
+    },
+    "cancel": "Cancel",
+    "submit": "Send request",
+    "success": {
+      "title": "Request sent",
+      "text": "Thank you. We will contact you within 24 hours about {service}.",
+      "close": "Close"
+    }
+  }
+}

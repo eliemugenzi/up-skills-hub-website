@@ -1,0 +1,63 @@
+{
+  "Home": {
+    "meta": {
+      "title": "Up Skills Hub: Digital Skills Training & Talent Marketplace in Rwanda",
+      "description": "Practical IT courses, internships and paid tasks for young people in Kigali. Employers hire trained talent through our Talent Marketplace."
+    },
+    "hero": {
+      "exploreCourses": "Explore Courses",
+      "hireTalent": "Hire Our Talent"
+    },
+    "pillars": { "overline": "What is Up Skills Hub" },
+    "courses": {
+      "overline": "Our courses",
+      "title": "Learn skills employers need",
+      "viewAll": "View all {count} courses",
+      "emptyTitle": "New courses are coming soon",
+      "emptyText": "Check back shortly, or contact us to hear about the next intake."
+    },
+    "internship": {
+      "overline": "Internship Program",
+      "title": "Bridge training and your first tech job",
+      "apply": "Apply for Internship"
+    },
+    "marketplace": {
+      "overline": "Talent Marketplace",
+      "title": "Hire trained talent in 4 steps",
+      "browseTalent": "Browse Talent",
+      "steps": {
+        "post": {
+          "title": "Employer posts a task",
+          "text": "Share the scope, deadline and budget in RWF."
+        },
+        "apply": {
+          "title": "Trainees apply",
+          "text": "Compare portfolios, skills and ratings, then choose one trainee."
+        },
+        "complete": {
+          "title": "Work is completed",
+          "text": "Work together through private messages until the task is done."
+        },
+        "pay": {
+          "title": "Employer pays",
+          "text": "Pay the trainee directly once you approve the work, then rate each other."
+        }
+      }
+    },
+    "stories": {
+      "overline": "Success stories",
+      "title": "Graduates building Rwanda's digital future",
+      "viewAll": "Read more success stories"
+    },
+    "services": {
+      "overline": "Our services",
+      "title": "Digital solutions for growing businesses",
+      "viewAll": "See all services"
+    },
+    "cta": {
+      "title": "Ready to grow?",
+      "joinTraining": "Join Training",
+      "hireTalent": "Hire Our Talent"
+    }
+  }
+}

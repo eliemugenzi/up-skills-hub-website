@@ -1,0 +1,34 @@
+{
+  "Internship": {
+    "meta": {
+      "title": "Internship Program",
+      "description": "Academic and professional internships in Kigali: 3 to 6 months of real projects, weekly mentorship, a certificate and a public profile with access to paid tasks."
+    },
+    "hero": {
+      "overline": "Internship Program",
+      "title": "Internship Program",
+      "apply": "Apply for Internship"
+    },
+    "about": {
+      "overline": "About the internship",
+      "title": "Who can apply and how long it lasts",
+      "whoCanApply": "Who can apply",
+      "duration": "Duration",
+      "tracks": "Tracks",
+      "selectionTitle": "How selection works"
+    },
+    "benefits": {
+      "overline": "Benefits",
+      "title": "Everything you need to grow with confidence"
+    },
+    "spotlight": {
+      "overline": "Intern spotlight",
+      "title": "Stories from our recent interns",
+      "viewAll": "Read more intern stories"
+    },
+    "cta": {
+      "title": "Ready to start?",
+      "apply": "Apply for Internship"
+    }
+  }
+}
