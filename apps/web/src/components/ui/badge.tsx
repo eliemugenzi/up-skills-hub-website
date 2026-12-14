@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn';
  * word: colour is never the only signal.
  */
 export const badgeVariants = cva(
-  'inline-flex h-7 items-center rounded-full px-3 text-caption whitespace-nowrap',
+  'inline-flex h-7 items-center rounded-full px-md text-caption whitespace-nowrap',
   {
     variants: {
       tone: {

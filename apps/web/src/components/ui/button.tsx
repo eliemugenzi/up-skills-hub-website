@@ -5,7 +5,7 @@ import { cn } from '@/lib/cn';
 
 /** DESIGN.md section 6, Buttons. Use one primary button per view. */
 export const buttonVariants = cva(
-  'focus-ring inline-flex items-center justify-center gap-2 rounded-md text-label whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50',
+  'inline-flex items-center justify-center gap-sm rounded-md text-label whitespace-nowrap transition-colors disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
@@ -19,12 +19,14 @@ export const buttonVariants = cva(
         destructive: 'bg-error text-on-primary hover:opacity-90',
       },
       size: {
-        default: 'h-12 px-6',
-        compact: 'h-11 px-5',
+        default: 'h-12 px-xl',
+        compact: 'h-11 px-lg',
       },
       fullWidth: { true: 'w-full' },
+      /** Background the button sits on: sets a green or yellow focus ring (DESIGN.md §6). */
+      surface: { light: 'focus-ring', dark: 'focus-ring-on-dark' },
     },
-    defaultVariants: { variant: 'primary', size: 'default' },
+    defaultVariants: { variant: 'primary', size: 'default', surface: 'light' },
   },
 );
 
@@ -35,13 +37,14 @@ export function Button({
   variant,
   size,
   fullWidth,
+  surface,
   type = 'button',
   ...props
 }: ComponentProps<'button'> & ButtonVariantProps) {
   return (
     <button
       type={type}
-      className={cn(buttonVariants({ variant, size, fullWidth }), className)}
+      className={cn(buttonVariants({ variant, size, fullWidth, surface }), className)}
       {...props}
     />
   );
@@ -53,9 +56,13 @@ export function ButtonLink({
   variant,
   size,
   fullWidth,
+  surface,
   ...props
 }: ComponentProps<typeof Link> & ButtonVariantProps) {
   return (
-    <Link className={cn(buttonVariants({ variant, size, fullWidth }), className)} {...props} />
+    <Link
+      className={cn(buttonVariants({ variant, size, fullWidth, surface }), className)}
+      {...props}
+    />
   );
 }

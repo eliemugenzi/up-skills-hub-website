@@ -1,0 +1,13 @@
+{
+  "Common": {
+    "close": "Close",
+    "optional": "(optional)",
+    "requiredNote": "Fields marked * are required.",
+    "photoComing": "Photo coming soon",
+    "breadcrumb": "Breadcrumb",
+    "startAnytime": "Start Anytime",
+    "modes": { "online": "Online", "onsite": "Onsite" },
+    "formError": "Something went wrong. Please check your connection and try again.",
+    "sending": "Sending…"
+  }
+}

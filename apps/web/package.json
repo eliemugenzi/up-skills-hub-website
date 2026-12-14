@@ -15,15 +15,20 @@
     "api:generate": "openapi-typescript ../api/openapi.json -o src/lib/api/schema.d.ts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.16",
     "@up-skills-hub/shared": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "lucide-react": "^1.91.0",
     "next": "^16.0.0",
     "next-intl": "^4.4.0",
     "openapi-fetch": "^0.15.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "tailwind-merge": "^3.3.1"
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",
@@ -35,9 +40,9 @@
     "@types/react-dom": "^19.2.0",
     "@up-skills-hub/config": "workspace:*",
     "@vitejs/plugin-react": "^5.0.0",
-    "eslint-config-prettier": "^10.1.8",
     "eslint": "^9.39.0",
     "eslint-config-next": "^16.0.0",
+    "eslint-config-prettier": "^10.1.8",
     "jsdom": "^27.0.0",
     "openapi-typescript": "^7.10.0",
     "tailwindcss": "^4.1.0",

@@ -28,7 +28,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const locale = await getLocale();
   return (
     <html lang={locale} className={figtree.variable}>
-      <body className="min-h-screen bg-surface font-sans text-body text-on-surface">
+      <body className="min-h-screen bg-surface font-sans text-body-md text-on-surface">
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

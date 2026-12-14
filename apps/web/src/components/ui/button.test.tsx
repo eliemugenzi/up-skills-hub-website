@@ -32,3 +32,20 @@ describe('Button', () => {
     );
   });
 });
+
+describe('focus ring', () => {
+  it('uses the green ring on light backgrounds and the yellow ring on dark ones', () => {
+    render(
+      <>
+        <ButtonLink href="/courses">Light</ButtonLink>
+        <ButtonLink href="/talent" surface="dark">
+          Dark
+        </ButtonLink>
+      </>,
+    );
+    expect(screen.getByRole('link', { name: 'Light' })).toHaveClass('focus-ring');
+    const dark = screen.getByRole('link', { name: 'Dark' });
+    expect(dark).toHaveClass('focus-ring-on-dark');
+    expect(dark).not.toHaveAttribute('surface');
+  });
+});
