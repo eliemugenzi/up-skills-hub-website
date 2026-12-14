@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 3100;
+// PLAYWRIGHT_PORT lets the tests reuse a dev server that is already running.
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 3100);
 
 /**
  * Full user flows. Starts its own Next.js server; the API and Docker services

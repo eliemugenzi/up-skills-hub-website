@@ -13,7 +13,7 @@ Read these before changing behaviour or UI. If code and docs disagree, the docs 
 - `docs/SRD.md`: full requirements. Requirement IDs (e.g. `FR-PST-02`) appear in commit messages, tests and code comments where useful.
 - `DESIGN.md`: design system (colours, Figtree type scale, spacing, radius, components). UI must use its tokens only.
 - `docs/stitch-screens.md`: list of the 48 screens and what each contains.
-- `design/`: Stitch exports (HTML/Tailwind and images). Use them as visual reference and rebuild them as clean, reusable components. Never paste exported HTML in as-is.
+- `design/`: Stitch exports (HTML/Tailwind and images). Use them as visual reference and rebuild them as clean, reusable components. Never paste exported HTML in as-is. Build screens from them with the `stitch-to-page` skill (`.claude/skills/stitch-to-page`).
 - `apps/web/public/brand/`: logo files. Never redraw or recolour the logo.
 
 ## Architecture
@@ -106,6 +106,8 @@ docs/  design/  DESIGN.md  CLAUDE.md
 ## Commands
 
 pnpm is pinned in `package.json` (`packageManager`); run `corepack enable pnpm` once if `pnpm` is not on your PATH.
+
+Two project skills wrap the commands below: `run-project` (`.claude/skills/run-project`: diagnose, prepare, start, status and stop the stack) and `check-project` (`.claude/skills/check-project`: every check before saying work is done).
 
 - `pnpm dev` (runs api on :4000 and web on :3000 through Turborepo), `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (API e2e against the test database, then Playwright)
 - `docker compose up -d` starts Postgres on host port 5434 (databases `up_skills_hub` and `up_skills_hub_test`), the SeaweedFS S3 API on 9100 and Mailpit on 1025 (SMTP) / 8025 (web UI). Host ports can be changed with the variables in `docker-compose.yml`.

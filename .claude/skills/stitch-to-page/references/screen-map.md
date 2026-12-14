@@ -1,0 +1,77 @@
+# Screen map: Stitch ID → route, requirements, data
+
+Use the row for the screen you are building. Routes follow CLAUDE.md's project layout; routes marked *(proposed)* are not fixed by any doc, so mention them in your plan. Requirement IDs point to `docs/SRD.md`. The phase is from SRD §12.1: building a screen from a later phase is fine when the user asked for it, but say which earlier features it depends on (for example, a page that needs login when auth is not built yet).
+
+"Data" says where the content comes from. **API** means the content is managed in the Admin Dashboard (SRD §2.1: no code change is needed to update it), so it must come from the NestJS API, never from message files or hard-coded arrays.
+
+## Public website (`src/app/(public)/`, shared header and footer in `(public)/layout.tsx`)
+
+| ID | Route | Requirements | Data | Phase | Notes |
+| --- | --- | --- | --- | --- | --- |
+| P1 | `/` | FR-HOME-01–09, FR-GLB-01–06 | API: hero text and image, published courses (max 9), featured testimonials, services, achievements | 2 | Builds the site header and footer used by every public page. |
+| P2 | `/courses` | FR-CRS-01–03 | API: published courses in admin order | 2 | Mode, category, search and sort in URL search params. |
+| P3 | `/courses/[slug]` | FR-CRD-01–04 | API: course by slug, related courses | 2 | Mode toggle changes the fee; outline button hidden when there is no PDF. |
+| P4 | `/courses/[slug]/apply` *(proposed)* | FR-CRD-05 | API: course; submit creates a CourseApplication | 2 | `code.html` is the form, `feedback.html` the success state. |
+| P5 | `/internship` | FR-INT-01, FR-INT-02 | API: editable programme text | 2 | |
+| P6 | `/internship/apply` *(proposed)* | FR-INT-03 | Submit creates an InternshipApplication with CV upload | 2 | 3-step form; CV PDF max 5 MB. |
+| P7 | `/services` | FR-SRV-01 | API: services | 2 | |
+| P8 | Dialog on `/services` (`?request=<service-slug>` deep link) | FR-SRV-02 | Submit creates a ServiceRequest | 2 | The export shows the dialog over the Services page. |
+| P9 | `/success-stories` | FR-STR-01–03 | API: testimonials, internship stories, projects | 2 | Tabs in a `?tab=` search param. |
+| P10 | `/about` | FR-ABT-01 | API: mission, vision, team, achievements, approach | 2 | |
+| P11 | `/contact` | FR-CNT-01–03 | API: contact details; submit creates a ContactMessage | 2 | Spam protection (honeypot); WhatsApp button is "Could". |
+
+## Login and accounts (`src/app/(auth)/`)
+
+| ID | Route | Requirements | Data | Phase | Notes |
+| --- | --- | --- | --- | --- | --- |
+| A1 | `/login` (`?as=trainee` or `employer`), `/admin/login` | FR-AUTH-01, 04, 07, 08 | Auth endpoints | 1 | Admin login reuses the form and is not linked from the site. |
+| A2 | `/register/employer` | FR-AUTH-05 | Submit creates a pending employer | 1 | Includes the "under review" state. |
+| A3 | `/forgot-password`, `/reset-password` | FR-AUTH-06 | Auth endpoints | 1 | Reset link valid 60 minutes. |
+| A4 | `/first-login` | FR-AUTH-03 | Auth endpoints | 1 | Password rules: 8+ characters, letters and numbers. |
+
+## Talent Marketplace (`src/app/(marketplace)/`, shared tabs header)
+
+| ID | Route | Requirements | Data | Phase | Notes |
+| --- | --- | --- | --- | --- | --- |
+| M1 | `/talent` | FR-TAL-01–03 | API: public trainee profiles | 3 | Filters and page in URL params; 12 per page. |
+| M2 | `/talent/[slug]` | FR-PRF-01–04, FR-PRF-02 | API: public profile (never phone or email) | 3 | "Hire Now" dialog needs an approved employer session. |
+| M3 | `/jobs` | FR-JOB-01, 02 | API: open tasks | 3 | |
+| M4 | `/jobs/[id]` | FR-JOB-03, 04 | API: task; apply creates an Application | 3 | Apply drawer for logged-in trainees; banner for others. |
+| M5 | `/jobs/new` | FR-PST-01, 02, 05 | API: skills list, fee settings | 3 | Fee preview must use fee settings from the API (never constants). |
+| M6 | `/jobs/[id]/pay` *(proposed)* | FR-PST-03, NFR-05 | Payments API | 3 | Status changes only from webhooks: the page polls, the browser never confirms. |
+| M7 | `/jobs/[id]/payment-received` *(proposed)* | FR-PST-03, 04 | Payments API | 3 | |
+
+## Dashboards (`src/app/trainee/`, `src/app/employer/`, `src/app/admin/`, shared sidebar layout per role)
+
+| ID | Route | Requirements | Phase |
+| --- | --- | --- | --- |
+| T1 | `/trainee`, `/trainee/profile` | FR-TRN-01 | 4 (empty shell in 1) |
+| T2 | `/trainee/skills`, `/trainee/portfolio` | FR-TRN-02, 03 | 4 |
+| T3 | `/trainee/jobs` | FR-TRN-04, 05 | 4 |
+| T4 | `/trainee/messages` | FR-TRN-07, FR-HIR-02 | 4 |
+| T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
+| E1 | `/employer` | FR-EMP-01 | 4 (empty shell in 1) |
+| E2 | `/employer/jobs` | FR-EMP-02 | 4 |
+| E3 | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
+| E4 | `/employer/messages` | FR-EMP-05, FR-HIR-02 | 4 |
+| E5 | `/employer/jobs/[id]/complete` *(proposed)* | FR-HIR-04, 05 | 4 |
+| E6 | `/employer/payments` | FR-EMP-04 | 4 |
+| AD1 | `/admin` | — | 1 (shell) |
+| AD2 | `/admin/trainees` | FR-ADM-01 | 1 |
+| AD3 | `/admin/employers` | FR-ADM-02 | 1 |
+| AD4 | `/admin/tasks` | FR-ADM-04 | 3 |
+| AD5 | `/admin/courses` | FR-ADM-03 | 2 |
+| AD6 | `/admin/payments` | FR-ADM-05 | 3 |
+| AD7 | `/admin/leads` | FR-ADM-07 | 2 |
+| AD8 | `/admin/reports` | FR-ADM-09 | 4 |
+| AD9 | `/admin/content` | FR-ADM-08, FR-ADM-10 | 2 |
+
+All dashboard data comes from the API behind the role's login. Tables follow DESIGN.md §6 (Tables) and every list needs empty, loading and error states.
+
+## Shared and mobile screens
+
+| ID | What to build |
+| --- | --- |
+| S1–S4 | Not new routes. Mobile references for P1, P3, M3/M4 and the trainee dashboard: use them to check your responsive layout at 360px. |
+| S5 | `src/app/not-found.tsx` and `src/app/error.tsx` (exists: not-found). |
+| S6 | `src/components/ui/empty-state.tsx`, used by every list. |
