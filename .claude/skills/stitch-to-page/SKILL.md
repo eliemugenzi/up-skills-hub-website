@@ -69,7 +69,7 @@ A screen is a large change, and CLAUDE.md asks for a plan and approval before la
 
 ### Primitives first
 
-Map Stitch's `data-component-type`/`variant` annotations to `components/ui`: `button/primary|secondary|accent|text` → `Button` or `ButtonLink` (`text` is `variant="ghost"`), status chips → `Badge`. When the export needs a primitive that does not exist yet (Input, Select, Checkbox, Card, Tabs, Dialog, Drawer, Table, EmptyState…), create it in `components/ui/` following DESIGN.md §6, with variants via `cva`, `cn()` for class merging, and a Vitest test. Do this rather than styling raw elements inside a page, because the next screen will need the same primitive.
+Map Stitch's `data-component-type`/`variant` annotations to `components/ui`: `button/primary|secondary|accent|text` → `Button` or `ButtonLink` (Stitch's `accent` is the green `variant="hire"`, `text` is `variant="ghost"`), status chips → `Badge`. When the export needs a primitive that does not exist yet (Input, Select, Checkbox, Card, Tabs, Dialog, Drawer, Table, EmptyState…), create it in `components/ui/` following DESIGN.md §6, with variants via `cva`, `cn()` for class merging, and a Vitest test. Do this rather than styling raw elements inside a page, because the next screen will need the same primitive.
 
 ### Translate classes
 
@@ -84,7 +84,7 @@ Follow `references/token-map.md`. In short: colours, font sizes, named spacing (
 
 ### Images and icons
 
-- The logo is always `<Logo />` (white tone on dark backgrounds). Never inline Stitch's logo SVG or image.
+- The logo is always `<Logo />` (the badge plus the written name; `tone="inverse"` on dark backgrounds). Never inline Stitch's logo SVG or image.
 - Never hotlink `lh3.googleusercontent.com` images: they are AI placeholders and expire. Real photos come from the API or storage through `next/image`. Until they exist, render a neutral placeholder (a `bg-surface-alt` block with an icon, at the right aspect ratio) and list "photos needed" in your report (SRD §2.5: Up Skills Hub supplies photos).
 - Icons: `lucide-react` (`data-lucide="bar-chart-3"` → `BarChart3`), `strokeWidth={1.75}`, `aria-hidden` when decorative. If the inspector says a name is missing, pick the current Lucide name. Feature icons sit in a 48px `bg-primary-container` circle (DESIGN.md §5).
 
@@ -100,7 +100,7 @@ Rebuild each inline script with React and the platform, not by porting DOM code:
 ### Rules the export often breaks
 
 - Top navigation order and buttons must match FR-GLB-01/02; mobile menu under 1024px keeps both buttons (FR-GLB-03).
-- One primary button per view; the accent (yellow) button only for "Hire Talent" and the hero "Hire Our Talent". Repeated card buttons follow the DESIGN.md card specs.
+- One primary button per view; the green `hire` button only for "Hire Talent", "Hire Our Talent" and "Hire Now". Repeated card buttons follow the DESIGN.md card specs.
 - Public profiles never show trainee phone or email (FR-PRF-02).
 - Accessibility (NFR-07): one `h1`, headings in order, labelled inputs, visible focus ring (`focus-ring`, or `focus-ring-on-dark` on dark sections), 44px tap targets, 4.5:1 contrast, alt text that describes the photo, and status shown in words and not only colour.
 - Every list has empty, loading (`loading.tsx` or Suspense) and error (`error.tsx`) states.
