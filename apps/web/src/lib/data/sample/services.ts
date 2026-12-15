@@ -14,7 +14,7 @@ export const sampleServices: Service[] = [
       'Hands-on curriculum across 9 core tech tracks',
       'Completion certificates and skill assessments',
     ],
-    imageUrl: null,
+    imageUrl: '/images/stock/service-training.jpg',
     sortOrder: 1,
   },
   {
@@ -29,7 +29,7 @@ export const sampleServices: Service[] = [
       'Official supervisor evaluations and logbook sign-off',
       'Direct pathway to paid Talent Marketplace tasks',
     ],
-    imageUrl: null,
+    imageUrl: '/images/stock/internship-mentor.jpg',
     sortOrder: 2,
   },
   {
@@ -44,7 +44,7 @@ export const sampleServices: Service[] = [
       'Custom web dashboards and Android/iOS mobile apps',
       'Local payment integration and post-launch support',
     ],
-    imageUrl: null,
+    imageUrl: '/images/stock/service-website-app.jpg',
     sortOrder: 3,
   },
   {
@@ -59,7 +59,7 @@ export const sampleServices: Service[] = [
       'Microsoft 365, email and cloud backup management',
       'Security audits and device maintenance plans',
     ],
-    imageUrl: null,
+    imageUrl: '/images/stock/service-it-support.jpg',
     sortOrder: 4,
   },
   {
@@ -74,7 +74,7 @@ export const sampleServices: Service[] = [
       'Pitch decks, brochures and event banners',
       'Social media templates ready for your team',
     ],
-    imageUrl: null,
+    imageUrl: '/images/stock/service-branding.jpg',
     sortOrder: 5,
   },
   {
@@ -89,7 +89,7 @@ export const sampleServices: Service[] = [
       'Social media calendars and paid ad management',
       'Monthly analytics and campaign performance reports',
     ],
-    imageUrl: null,
+    imageUrl: '/images/stock/service-digital-marketing.jpg',
     sortOrder: 6,
   },
 ];

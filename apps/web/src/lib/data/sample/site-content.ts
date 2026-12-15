@@ -8,8 +8,8 @@ export const sampleSiteContent: SiteContent = {
     highlight: 'Real Job Opportunities',
     subtext:
       'Train on practical tech projects in Kigali and get matched directly with employers for paid tasks and full-time roles.',
-    imageUrl: null,
-    imageAlt: 'Young Rwandan trainees working together on laptops at Up Skills Hub',
+    imageUrl: '/images/stock/hero-trainees.jpg',
+    imageAlt: 'Two young trainees working together on a laptop',
   },
   intro: {
     heading: 'From classroom learning to paid digital work',
@@ -90,14 +90,14 @@ export const sampleSiteContent: SiteContent = {
         text: 'Practise interviews, polish your CV and present your portfolio to hiring partners.',
       },
     ],
-    imageUrl: null,
-    imageAlt: 'An intern reviewing code with a mentor at Up Skills Hub',
+    imageUrl: '/images/stock/internship-mentor.jpg',
+    imageAlt: 'A mentor reviewing work on a laptop with two interns',
   },
   about: {
     intro:
       'Up Skills Hub is an IT training centre in Kigali. We train young people in practical digital skills, place them in internships, and connect them with employers through our Talent Marketplace.',
-    imageUrl: null,
-    imageAlt: 'The Up Skills Hub training space in Kigali',
+    imageUrl: '/images/stock/training-space.jpg',
+    imageAlt: 'A computer training room with rows of desktop workstations',
     mission:
       'To equip young Rwandans with practical digital skills and connect them to real, paid work.',
     vision: 'A Rwanda where every young person with talent can build a digital career.',
