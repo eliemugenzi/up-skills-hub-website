@@ -9,27 +9,26 @@
       "title": "About Up Skills Hub"
     },
     "missionVision": {
-      "title": "What drives us",
       "mission": "Our Mission",
       "vision": "Our Vision"
     },
     "achievements": {
-      "overline": "Our impact",
-      "title": "Our Achievements"
+      "overline": "Our achievements",
+      "title": "Measurable impact across Rwanda"
     },
     "approach": {
-      "overline": "How we train",
-      "title": "Our Training Approach"
+      "overline": "Our training approach",
+      "title": "How we turn learners into professionals"
     },
     "team": {
-      "overline": "The people behind Up Skills Hub",
-      "title": "Our Team",
+      "overline": "Our team",
+      "title": "Meet the mentors and builders",
       "linkedin": "{name} on LinkedIn (opens in a new tab)",
       "emptyTitle": "Meet the team soon",
       "emptyText": "Our team profiles will appear here shortly."
     },
     "cta": {
-      "title": "Ready to grow?",
+      "title": "Ready to grow with us?",
       "joinTraining": "Join Training",
       "hireTalent": "Hire Our Talent"
     },

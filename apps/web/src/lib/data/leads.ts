@@ -22,7 +22,10 @@ async function simulateSubmission(): Promise<LeadResult> {
   return { ok: true };
 }
 
-export async function submitCourseApplication(_input: CourseApplicationInput): Promise<LeadResult> {
+export async function submitCourseApplication(
+  _input: CourseApplicationInput,
+  _files: { paymentProof: File | null },
+): Promise<LeadResult> {
   return simulateSubmission();
 }
 

@@ -1,5 +1,5 @@
 import { type Course } from '@up-skills-hub/shared';
-import { CircleCheck } from 'lucide-react';
+import { Briefcase, CircleCheck, Lightbulb } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { type ReactNode } from 'react';
 import { Accordion } from '@/components/ui/accordion';
@@ -18,17 +18,17 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 }
 
 /**
- * P3 left column (FR-CRD-02): overview, skills, schedule per mode,
- * requirements and FAQ. Sections with no content from the Admin are left out.
- * `before` and `afterRequirements` hold the mobile-only mode toggle and outline button.
+ * P3 left column (DESIGN.md §8 Program details, FR-CRD-02): overview, what
+ * you will learn, jobs you can do, main tools used at work, how you can start
+ * your own business, then schedule, requirements and FAQ. Sections with no
+ * content from the Admin are left out. `afterRequirements` holds the
+ * mobile-only outline button.
  */
 export async function CourseContent({
   course,
-  before,
   afterRequirements,
 }: {
   course: Course;
-  before?: ReactNode;
   afterRequirements?: ReactNode;
 }) {
   const [t, common] = await Promise.all([
@@ -38,7 +38,6 @@ export async function CourseContent({
 
   return (
     <div className="flex min-w-0 flex-col gap-3xl">
-      {before}
       <Block id="course-overview" title={t('overview')}>
         <p className="max-w-prose text-body-md whitespace-pre-line text-on-surface-variant">
           {course.overview}
@@ -59,6 +58,49 @@ export async function CourseContent({
                   aria-hidden
                 />
                 {skill}
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
+
+      {course.jobs.length ? (
+        <Block id="course-jobs" title={t('jobs')}>
+          <ul className="flex flex-col gap-md">
+            {course.jobs.map((job) => (
+              <li key={job} className="flex items-center gap-md text-body-md text-on-surface">
+                <IconCircle className="size-8 [&_svg]:size-4">
+                  <Briefcase strokeWidth={1.75} aria-hidden />
+                </IconCircle>
+                {job}
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
+
+      {course.tools.length ? (
+        <Block id="course-tools" title={t('tools')}>
+          <ul className="flex flex-wrap gap-sm">
+            {course.tools.map((tool) => (
+              <li key={tool}>
+                <Badge tone="skill">{tool}</Badge>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
+
+      {course.businessIdeas.length ? (
+        <Block id="course-business" title={t('business')}>
+          <ul className="flex flex-col gap-md rounded-lg bg-secondary-container p-xl">
+            {course.businessIdeas.map((idea) => (
+              <li
+                key={idea}
+                className="flex items-start gap-md text-body-md text-on-secondary-container"
+              >
+                <Lightbulb className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} aria-hidden />
+                {idea}
               </li>
             ))}
           </ul>

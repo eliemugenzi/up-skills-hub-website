@@ -1,18 +1,22 @@
 {
   "CourseCard": {
-    "fee": "Tuition fee",
-    "from": "From {price}",
-    "enroll": "Enroll",
-    "enrollIn": "Enroll in {course}",
-    "viewDetails": "View Course Details",
-    "detailsFor": "View details for {course}",
+    "duration": "Duration",
+    "perMonth": "{fee} / month",
+    "feeOnRequest": "Fee on request",
+    "enroll": "Register",
+    "enrollIn": "Register for {course}",
+    "viewDetails": "View Program",
+    "detailsFor": "View program: {course}",
     "categories": {
-      "development": "Development",
-      "data": "Data",
-      "design": "Design",
-      "security": "Security",
-      "business": "Business",
-      "office": "Office"
+      "software-development": "Software Development",
+      "cloud-devops": "Cloud & DevOps",
+      "cybersecurity": "Cybersecurity",
+      "ai-data": "AI & Data",
+      "business-marketing": "Business & Marketing",
+      "design-media": "Design & Media",
+      "office-professional": "Office & Professional Skills",
+      "accounting-finance": "Accounting & Finance",
+      "languages-exams": "Languages & Exams"
     }
   }
 }

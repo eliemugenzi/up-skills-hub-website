@@ -7,7 +7,7 @@
     "header": {
       "overline": "Success stories",
       "title": "Success Stories",
-      "intro": "Meet the graduates and interns turning practical training into paid client projects and tech careers."
+      "intro": "Meet the Rwandan graduates and interns turning practical training into paid client projects and full-time tech careers."
     },
     "tabs": {
       "label": "Story categories",
@@ -34,6 +34,16 @@
       "emptyTitle": "No projects yet",
       "emptyText": "Projects built by our trainees will appear here soon."
     },
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "card": {
+      "brand": "Up Skills Hub",
+      "graduateOverline": "Up Skills Hub · Graduate",
+      "traineeStory": "Trainee Story",
+      "graduate": "Up Skills Hub Graduate",
+      "campus": "Kigali Campus",
+      "alumni": "Verified Alumni Graphic",
+      "practical": "Practical Training · Kigali",
+      "graphicAlt": "Testimonial graphic designed by {name}"
+    }
   }
 }

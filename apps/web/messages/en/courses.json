@@ -1,41 +1,40 @@
 {
   "Courses": {
     "meta": {
-      "title": "Courses",
-      "description": "Practical, mentor-led IT courses in Kigali, online and onsite: development, data, design, security, business and office skills. Start anytime."
+      "title": "Our Programs",
+      "description": "Career-focused programs in IT, Business, AI and Languages at Up Skills Hub, onsite in Remera, Kigali or online. Start anytime."
     },
     "breadcrumbHome": "Home",
-    "breadcrumbCourses": "Courses",
-    "title": "Our Courses",
-    "intro": "Practical, mentor-led programmes that take you from beginner to paid digital work in Rwanda.",
-    "loading": "Loading courses…",
-    "resultsLabel": "Course list",
-    "count": "{count, plural, =0 {No courses} one {# course} other {# courses}}",
+    "breadcrumbCourses": "Programs",
+    "title": "Our Programs",
+    "intro": "{count} career-focused programs in IT, Business, AI and Languages. Registration fee: {fee}.",
+    "loading": "Loading programs…",
+    "resultsLabel": "Program list",
+    "count": "{count, plural, =0 {No programs} one {# program} other {# programs}}",
     "filters": {
-      "searchLabel": "Search courses",
-      "searchPlaceholder": "Search courses",
-      "mode": "Mode:",
-      "category": "Category:",
+      "searchLabel": "Search programs",
+      "searchPlaceholder": "Search programs",
+      "category": "Program categories",
       "all": "All",
-      "sortLabel": "Sort courses",
+      "sortLabel": "Sort programs",
       "sort": {
         "featured": "Sort: Featured",
-        "price-asc": "Price: Low to High",
-        "price-desc": "Price: High to Low"
+        "price-asc": "Fee: Low to High",
+        "price-desc": "Fee: High to Low"
       }
     },
     "empty": {
-      "title": "No courses match your filters",
-      "text": "Try another mode or category, or check the spelling of your search.",
+      "title": "No programs match your search",
+      "text": "Try another category, or check the spelling of your search.",
       "clear": "Clear filters"
     },
     "none": {
-      "title": "New courses are coming soon",
+      "title": "New programs are coming soon",
       "text": "Check back shortly, or contact us to hear about the next intake."
     },
     "advice": {
-      "title": "Not sure which course fits you?",
-      "text": "Tell us your background and career goals, and our admissions team in Kigali will recommend the right course.",
+      "title": "Not sure which program fits you?",
+      "text": "Tell us your background and career goals, and our Kigali admissions team will recommend the right track.",
       "action": "Talk to an advisor"
     }
   }

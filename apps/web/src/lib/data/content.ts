@@ -1,12 +1,14 @@
 import 'server-only';
 import {
   type Course,
+  type EnrolmentInfo,
   type Service,
   type SiteContent,
   type SuccessProject,
   type TeamMember,
   type Testimonial,
   courseSchema,
+  enrolmentInfoSchema,
   serviceSchema,
   siteContentSchema,
   successProjectSchema,
@@ -14,7 +16,7 @@ import {
   testimonialSchema,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
-import { sampleCourses } from './sample/courses';
+import { sampleCourses, sampleEnrolmentInfo } from './sample/courses';
 import { sampleServices } from './sample/services';
 import { sampleSiteContent } from './sample/site-content';
 import { sampleProjects, sampleTestimonials } from './sample/stories';
@@ -44,6 +46,11 @@ export async function listCourses(options: { limit?: number } = {}): Promise<Cou
 
 export async function getCourse(slug: string): Promise<Course | null> {
   return (await listCourses()).find((course) => course.slug === slug) ?? null;
+}
+
+/** Registration fee and payment details for the Programs page and registration form. */
+export async function getEnrolmentInfo(): Promise<EnrolmentInfo> {
+  return enrolmentInfoSchema.parse(sampleEnrolmentInfo);
 }
 
 export async function listServices(): Promise<Service[]> {

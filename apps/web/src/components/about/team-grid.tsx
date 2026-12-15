@@ -11,13 +11,23 @@ import { Section, SectionHeader } from '@/components/ui/section';
 export async function TeamGrid({ team }: { team: TeamMember[] }) {
   const t = await getTranslations('About.team');
   return (
-    <Section tone="alt" aria-labelledby="team-title" containerClassName="flex flex-col gap-3xl">
+    <Section aria-labelledby="team-title" containerClassName="flex flex-col gap-3xl">
       <SectionHeader id="team-title" overline={t('overline')} title={t('title')} />
       {team.length ? (
         <ul className="grid grid-cols-1 gap-xl sm:grid-cols-2 lg:grid-cols-4">
           {team.map((member) => (
-            <Card as="li" key={member.id} className="flex flex-col items-center gap-md text-center">
-              <Avatar name={member.name} src={member.photoUrl} size="xl" />
+            <Card
+              as="li"
+              key={member.id}
+              interactive
+              className="flex flex-col items-center gap-md text-center"
+            >
+              <Avatar
+                name={member.name}
+                src={member.photoUrl}
+                size="xl"
+                className="border border-outline"
+              />
               <div className="flex flex-col gap-xs">
                 <h3 className="text-h4 text-on-surface">{member.name}</h3>
                 <p className="text-body-sm text-on-surface-variant">{member.role}</p>
@@ -28,7 +38,7 @@ export async function TeamGrid({ team }: { team: TeamMember[] }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('linkedin', { name: member.name })}
-                  className="inline-flex size-11 items-center justify-center rounded-md border border-outline text-on-surface transition-colors duration-120 ease-out hover:border-primary hover:text-primary focus-ring"
+                  className="mt-auto inline-flex size-11 items-center justify-center rounded-md bg-primary-container text-primary transition-colors duration-120 ease-out hover:bg-primary hover:text-on-primary focus-ring"
                 >
                   <SocialIcon network="linkedin" className="size-5" />
                 </a>

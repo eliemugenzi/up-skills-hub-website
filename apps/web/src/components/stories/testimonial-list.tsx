@@ -1,12 +1,12 @@
 import { type Testimonial } from '@up-skills-hub/shared';
 import { MessageSquareQuote } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
-import { FeaturedTestimonial } from './featured-testimonial';
-import { TestimonialCard } from './testimonial-card';
+import { STORY_TESTIMONIAL_LAYOUTS, TestimonialCard } from './testimonial-card';
 
 /**
- * FR-STR-02: one featured story large, the rest as testimonial cards in a
- * masonry-style column layout (1 column on phones, 2 from 640px, 3 from 1024px).
+ * FR-STR-02, P9: testimonial cards (DESIGN.md §7), cycling the export's six
+ * graphic layouts, in a 1 / 2 / 3 column grid
+ * (from 640px and 1024px), with an empty state.
  */
 export function TestimonialList({
   testimonials,
@@ -25,21 +25,16 @@ export function TestimonialList({
     );
   }
 
-  const featured = testimonials.find((t) => t.featured) ?? testimonials[0]!;
-  const rest = testimonials.filter((t) => t.id !== featured.id);
-
   return (
-    <div className="flex flex-col gap-4xl">
-      <FeaturedTestimonial testimonial={featured} />
-      {rest.length ? (
-        <ul className="columns-1 gap-xl sm:columns-2 lg:columns-3">
-          {rest.map((testimonial) => (
-            <li key={testimonial.id} className="mb-xl break-inside-avoid">
-              <TestimonialCard testimonial={testimonial} />
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+    <ul className="grid grid-cols-1 gap-2xl sm:grid-cols-2 lg:grid-cols-3">
+      {testimonials.map((testimonial, index) => (
+        <li key={testimonial.id}>
+          <TestimonialCard
+            testimonial={testimonial}
+            layout={STORY_TESTIMONIAL_LAYOUTS[index % STORY_TESTIMONIAL_LAYOUTS.length]}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

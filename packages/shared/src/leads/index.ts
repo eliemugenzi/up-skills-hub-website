@@ -29,20 +29,60 @@ const emailSchema = z.email('Enter a valid email address.');
 /** A calendar date from an <input type="date">: YYYY-MM-DD. */
 export const isoDateSchema = z.iso.date('Choose a date.');
 
-export const EDUCATION_LEVELS = ['secondary', 'diploma', 'university', 'other'] as const;
+export const EDUCATION_LEVELS = ['secondary', 'university', 'graduate', 'other'] as const;
+export const GENDERS = ['female', 'male'] as const;
+/** Country options on the registration form; ISO codes, plus OTHER. */
+export const APPLICANT_COUNTRIES = ['RW', 'KE', 'UG', 'BI', 'CD', 'OTHER'] as const;
+export const REFERRAL_SOURCES = ['whatsapp', 'social', 'flyer', 'website', 'ads'] as const;
 
-export const courseApplicationSchema = z.object({
-  fullName: requiredText(120, 'Enter your full name.'),
-  phone: rwandaPhoneSchema,
-  email: emailSchema,
-  courseSlug: z.string().min(1, 'Choose a course.'),
-  mode: courseModeSchema,
-  preferredStart: isoDateSchema,
-  educationLevel: z.enum(EDUCATION_LEVELS, 'Choose your education level.'),
-  message: trimmed(1000).optional(),
-  consent: consentSchema,
-});
+const slugSchema = z.string().regex(/^[a-z0-9-]+$/);
+
+/**
+ * P4 registration (FR-CRD-05, revised by the client): one form in four steps
+ * (what to learn, about you, education, payment and confirm). Applicants
+ * pick one or more programs, an optional language or exam course, or the
+ * academic internship track. The optional payment screenshot is a file,
+ * checked separately (PAYMENT_PROOF_UPLOAD).
+ */
+export const courseApplicationSchema = z
+  .object({
+    // Step 1: what to learn
+    programSlugs: z.array(slugSchema).max(10),
+    /** Optional language or exam preparation course; empty when none. */
+    languageSlug: z.union([slugSchema, z.literal('')]).optional(),
+    academicInternship: z.boolean(),
+    mode: courseModeSchema,
+    // Step 2: about you
+    fullName: requiredText(120, 'Enter your full name.'),
+    email: emailSchema,
+    phone: rwandaPhoneSchema,
+    gender: z.enum(GENDERS, 'Choose your gender.'),
+    country: z.enum(APPLICANT_COUNTRIES, 'Choose your country.'),
+    homeAddress: requiredText(200, 'Enter your home address.'),
+    // Step 3: education
+    institution: requiredText(160, 'Enter your school, university or workplace.'),
+    fieldOfStudy: requiredText(120, 'Enter your department or field of study.'),
+    educationLevel: z.enum(EDUCATION_LEVELS, 'Choose your level.'),
+    hasLaptop: z.boolean(),
+    // Step 4: payment and confirm
+    /** Unanswered radios arrive as null from the form. */
+    referralSource: z.enum(REFERRAL_SOURCES).nullable().optional(),
+    message: trimmed(1000).optional(),
+    /** The registration and program fees are required and non-refundable. */
+    feeTerms: z.literal(true, { error: 'Please confirm to submit your registration.' }),
+    consent: consentSchema,
+  })
+  .refine((v) => v.programSlugs.length > 0 || Boolean(v.languageSlug) || v.academicInternship, {
+    path: ['programSlugs'],
+    message: 'Choose at least one program, a language course or the internship track.',
+  });
 export type CourseApplicationInput = z.infer<typeof courseApplicationSchema>;
+
+/** P4: the optional payment screenshot is a PNG, JPG or PDF of at most 5 MB. */
+export const PAYMENT_PROOF_UPLOAD = {
+  mimeTypes: ['image/png', 'image/jpeg', 'application/pdf'],
+  maxBytes: 5 * 1024 * 1024,
+} as const;
 
 export const INTERNSHIP_TYPES = ['academic', 'professional'] as const;
 

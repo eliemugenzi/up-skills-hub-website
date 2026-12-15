@@ -15,12 +15,18 @@ export const CONTENT_ICONS = [
   'bar-chart',
   'briefcase',
   'building',
+  'calculator',
+  'cloud',
+  'code',
   'compass',
+  'cpu',
   'file-spreadsheet',
   'folder-check',
+  'folder-kanban',
   'globe',
   'graduation-cap',
   'handshake',
+  'languages',
   'laptop',
   'layers',
   'layout',
@@ -47,18 +53,26 @@ export const COURSE_MODES = ['online', 'onsite'] as const;
 export const courseModeSchema = z.enum(COURSE_MODES);
 export type CourseMode = z.infer<typeof courseModeSchema>;
 
+/** Program categories, in the order of the Programs page tabs (P2). */
 export const COURSE_CATEGORIES = [
-  'development',
-  'data',
-  'design',
-  'security',
-  'business',
-  'office',
+  'software-development',
+  'cloud-devops',
+  'cybersecurity',
+  'ai-data',
+  'business-marketing',
+  'design-media',
+  'office-professional',
+  'accounting-finance',
+  'languages-exams',
 ] as const;
 export const courseCategorySchema = z.enum(COURSE_CATEGORIES);
 export type CourseCategory = z.infer<typeof courseCategorySchema>;
 
-/** FR-CRS-01, FR-CRD-02. Prices are per mode; null when the mode is not offered. */
+/**
+ * FR-CRS-01, FR-CRD-02 and DESIGN.md §7–8 (Program card, Program details).
+ * Programs are charged per month (`monthlyFee`, null when the fee is on
+ * request); `durationMonths` gives the total estimate on the details page.
+ */
 export const courseSchema = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
@@ -67,10 +81,17 @@ export const courseSchema = z.object({
   shortDescription: z.string(),
   overview: z.string(),
   skillsLearned: z.array(z.string()),
+  /** Jobs the program prepares you for. */
+  jobs: z.array(z.string()),
+  /** Main tools used at work. */
+  tools: z.array(z.string()),
+  /** How you can start your own business with these skills. */
+  businessIdeas: z.array(z.string()),
   duration: z.string(),
+  durationMonths: z.number().positive(),
   level: z.string(),
   modes: z.array(courseModeSchema).min(1),
-  price: z.object({ online: rwfAmountSchema.nullable(), onsite: rwfAmountSchema.nullable() }),
+  monthlyFee: rwfAmountSchema.nullable(),
   schedule: z.array(
     z.object({
       mode: courseModeSchema,
@@ -87,6 +108,22 @@ export const courseSchema = z.object({
   sortOrder: z.number().int(),
 });
 export type Course = z.infer<typeof courseSchema>;
+
+/**
+ * Registration details shown on the Programs page and the registration form
+ * (P2, P4): the one-off registration fee and where to pay it.
+ */
+export const enrolmentInfoSchema = z.object({
+  registrationFee: rwfAmountSchema,
+  mobileMoney: z.object({ code: z.string(), name: z.string() }),
+  /** Short name of the onsite area, e.g. "Remera". */
+  area: z.string(),
+  /** Onsite campus, e.g. "Remera, KG 173 Street". */
+  campus: z.string(),
+  /** Where applicants bring documents, e.g. "our office in Remera, near Grand Legacy Hotel". */
+  office: z.string(),
+});
+export type EnrolmentInfo = z.infer<typeof enrolmentInfoSchema>;
 
 /** FR-SRV-01. */
 export const serviceSchema = z.object({
@@ -110,6 +147,12 @@ export const testimonialSchema = z.object({
   currentRole: z.string().nullable(),
   quote: z.string(),
   photoUrl: z.string().nullable(),
+  /** Optional cohort label on designed testimonial cards, e.g. "Cohort 2026". */
+  cohort: z.string().nullable().optional(),
+  /** Optional short track label on the testimonial graphic, e.g. "Data & BI". */
+  tag: z.string().nullable().optional(),
+  /** DESIGN.md §7: the square testimonial graphic designed by the trainee or intern. */
+  imageUrl: z.string().nullable().optional(),
   featured: z.boolean(),
 });
 export type Testimonial = z.infer<typeof testimonialSchema>;
@@ -151,15 +194,40 @@ export const siteContentSchema = z.object({
   }),
   intro: z.object({ heading: z.string(), pillars: z.array(iconTextSchema) }),
   achievements: z.array(
-    z.object({ icon: contentIconSchema, value: z.string(), label: z.string() }),
+    z.object({
+      icon: contentIconSchema,
+      value: z.string(),
+      label: z.string(),
+      /** Optional one-line context under the label, e.g. "Trained across our programs". */
+      description: z.string().optional(),
+    }),
   ),
+  /** P5 Academic Internship & Mentorship (FR-INT-01, FR-INT-02). */
   internship: z.object({
     intro: z.string(),
-    whoCanApply: z.string(),
-    duration: z.string(),
-    tracks: z.string(),
-    selectionSteps: z.array(z.object({ title: z.string(), text: z.string() })),
+    /** Fees by level, in whole RWF. */
+    levels: z.array(
+      z.object({
+        level: z.string(),
+        duration: z.string(),
+        programFee: rwfAmountSchema,
+        mentorshipFee: rwfAmountSchema,
+        requirements: z.string(),
+      }),
+    ),
+    /** One-off fee that issues the Intern ID. */
+    registrationFee: rwfAmountSchema,
+    /** Interns can start at any time rather than in fixed intakes. */
+    flexibleIntake: z.boolean(),
+    /** How the internship works, in order (registration to certificate). */
+    steps: z.array(z.object({ title: z.string(), text: z.string() })),
     benefits: z.array(iconTextSchema),
+    /** Fields of study accepted, grouped by area. */
+    areas: z.array(
+      z.object({ icon: contentIconSchema, title: z.string(), fields: z.array(z.string()) }),
+    ),
+    /** The approach, e.g. Learn → Build → Get mentored → Complete your project → Grow. */
+    journey: z.array(z.string()),
     imageUrl: z.string().nullable(),
     imageAlt: z.string(),
   }),
@@ -178,6 +246,8 @@ export const siteContentSchema = z.object({
     openingHours: z.string(),
     /** Search text for the embedded map, e.g. "Kigali Heights, KG 7 Ave, Kigali". */
     mapQuery: z.string(),
+    /** Short area name for headings and the map pin, e.g. "Remera, Kigali". */
+    area: z.string().optional(),
     whatsapp: z.string().nullable(),
   }),
   social: z.array(

@@ -12,7 +12,7 @@ export async function TrainingApproach({
   const t = await getTranslations('About.approach');
   if (!approach.length) return null;
   return (
-    <Section aria-labelledby="approach-title" containerClassName="flex flex-col gap-3xl">
+    <Section tone="alt" aria-labelledby="approach-title" containerClassName="flex flex-col gap-3xl">
       <SectionHeader id="approach-title" overline={t('overline')} title={t('title')} />
       <StepSequence steps={approach} />
     </Section>

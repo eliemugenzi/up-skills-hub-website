@@ -1,34 +1,31 @@
 import { type Course, formatRwf } from '@up-skills-hub/shared';
 import { Clock } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ContentIcon } from '@/components/ui/content-icon';
 import { IconCircle } from '@/components/ui/icon-circle';
-import { lowestPrice } from './course-price';
+import { StartAnytimeBadge } from './start-anytime-badge';
 
 /**
- * Course card (DESIGN.md §6): icon tile, "Start Anytime" pill, name, 2-line
- * description, duration and fee, and a full-width action.
- * - `enroll` (Home, FR-HOME-03): "Enroll" opens the application form.
- * - `details` (Courses page, FR-CRS-01): "View Course Details".
+ * Program card (DESIGN.md §7): icon tile, green "Start Anytime" pill, teal
+ * category overline, name, 2-line description, duration and the fee per
+ * month, and a full-width primary action.
+ * - `enroll` (Home, FR-HOME-03): "Register" opens the registration form.
+ * - `details` (Programs page, FR-CRS-01): "View Program".
  */
 export async function CourseCard({
   course,
   action = 'enroll',
   headingLevel = 3,
-  showCategory = false,
-  showModes = false,
+  showCategory = true,
 }: {
   course: Course;
   action?: 'enroll' | 'details';
   headingLevel?: 2 | 3;
   showCategory?: boolean;
-  showModes?: boolean;
 }) {
-  const [t, common] = await Promise.all([getTranslations('CourseCard'), getTranslations('Common')]);
-  const price = lowestPrice(course);
+  const t = await getTranslations('CourseCard');
   const Heading = headingLevel === 2 ? 'h2' : 'h3';
 
   return (
@@ -37,11 +34,11 @@ export async function CourseCard({
         <IconCircle>
           <ContentIcon name={course.icon} />
         </IconCircle>
-        {course.startAnytime ? <Badge tone="highlight">{common('startAnytime')}</Badge> : null}
+        {course.startAnytime ? <StartAnytimeBadge /> : null}
       </div>
       <div className="flex flex-1 flex-col gap-xs">
         {showCategory ? (
-          <p className="text-overline text-primary uppercase">
+          <p className="text-overline text-accent uppercase">
             {t(`categories.${course.category}`)}
           </p>
         ) : null}
@@ -50,32 +47,17 @@ export async function CourseCard({
           {course.shortDescription}
         </p>
       </div>
-      <div className="flex flex-col gap-md border-t border-outline pt-md">
-        <div className="flex flex-wrap items-center justify-between gap-sm">
-          <span className="inline-flex items-center gap-xs text-caption text-on-surface-variant">
-            <Clock className="size-4 text-primary" strokeWidth={1.75} aria-hidden />
-            {course.duration}
-          </span>
-          {showModes ? (
-            <span className="flex gap-xs">
-              {course.modes.map((mode) => (
-                <Badge key={mode} tone="skill">
-                  {common(`modes.${mode}`)}
-                </Badge>
-              ))}
-            </span>
-          ) : null}
-        </div>
-        {price ? (
-          <p className="flex items-baseline justify-between gap-sm">
-            <span className="text-caption text-on-surface-variant">{t('fee')}</span>
-            <span className="text-h4 text-on-surface tabular-nums">
-              {price.varies
-                ? t('from', { price: formatRwf(price.amount) })
-                : formatRwf(price.amount)}
-            </span>
-          </p>
-        ) : null}
+      <div className="flex flex-wrap items-center justify-between gap-sm border-t border-outline pt-sm">
+        <span className="inline-flex items-center gap-xs text-caption text-on-surface-variant">
+          <Clock className="size-4 text-primary" strokeWidth={1.75} aria-hidden />
+          <span className="sr-only">{t('duration')}: </span>
+          {course.duration}
+        </span>
+        <span className="text-h4 text-on-surface tabular-nums">
+          {course.monthlyFee === null
+            ? t('feeOnRequest')
+            : t('perMonth', { fee: formatRwf(course.monthlyFee) })}
+        </span>
       </div>
       {action === 'enroll' ? (
         <ButtonLink

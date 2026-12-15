@@ -5,41 +5,45 @@ const courses = [
   makeCourse({
     slug: 'frontend',
     name: 'Frontend Development',
-    category: 'development',
-    price: { online: 120000, onsite: 150000 },
+    category: 'software-development',
+    shortDescription: 'Build websites with React.',
+    monthlyFee: 70000,
   }),
   makeCourse({
     slug: 'mobile',
-    name: 'Mobile Development',
-    category: 'development',
-    modes: ['onsite'],
-    price: { online: null, onsite: 140000 },
+    name: 'Mobile App Development',
+    category: 'software-development',
+    shortDescription: 'Flutter apps.',
+    monthlyFee: 80000,
   }),
   makeCourse({
     slug: 'office',
     name: 'Microsoft Office',
-    category: 'office',
-    price: { online: 65000, onsite: 65000 },
+    category: 'office-professional',
+    shortDescription: 'Excel and Word.',
+    monthlyFee: 60000,
   }),
   makeCourse({
     slug: 'free',
     name: 'Unpriced',
-    category: 'data',
-    price: { online: null, onsite: null },
+    category: 'ai-data',
+    shortDescription: 'Fee on request.',
+    monthlyFee: null,
   }),
 ];
 const slugs = (list: { slug: string }[]) => list.map((course) => course.slug);
 
 describe('parseCourseFilters', () => {
   it('reads valid values and trims the search', () => {
-    expect(
-      parseCourseFilters({ mode: 'online', category: 'data', q: '  react ', sort: 'price-asc' }),
-    ).toEqual({ mode: 'online', category: 'data', q: 'react', sort: 'price-asc' });
+    expect(parseCourseFilters({ category: 'ai-data', q: '  react ', sort: 'price-asc' })).toEqual({
+      category: 'ai-data',
+      q: 'react',
+      sort: 'price-asc',
+    });
   });
 
   it('falls back to "all" and "featured" for unknown or repeated values', () => {
-    expect(parseCourseFilters({ mode: 'hybrid', category: ['x', 'data'], sort: 'name' })).toEqual({
-      mode: null,
+    expect(parseCourseFilters({ category: ['x', 'ai-data'], sort: 'name' })).toEqual({
       category: null,
       q: '',
       sort: 'featured',
@@ -59,24 +63,20 @@ describe('filterCourses (FR-CRS-02)', () => {
     expect(hasActiveFilters(base)).toBe(false);
   });
 
-  it('filters by mode, category and name (case-insensitive)', () => {
-    expect(slugs(filterCourses(courses, { ...base, mode: 'online' }))).toEqual([
-      'frontend',
-      'office',
-      'free',
-    ]);
-    expect(slugs(filterCourses(courses, { ...base, category: 'development' }))).toEqual([
+  it('filters by category and by name or description (case-insensitive)', () => {
+    expect(slugs(filterCourses(courses, { ...base, category: 'software-development' }))).toEqual([
       'frontend',
       'mobile',
     ]);
-    expect(slugs(filterCourses(courses, { ...base, q: 'DEVELOP', mode: 'onsite' }))).toEqual([
+    expect(slugs(filterCourses(courses, { ...base, q: 'DEVELOP' }))).toEqual([
       'frontend',
       'mobile',
     ]);
+    expect(slugs(filterCourses(courses, { ...base, q: 'excel' }))).toEqual(['office']);
     expect(filterCourses(courses, { ...base, q: 'cooking' })).toEqual([]);
   });
 
-  it('sorts by lowest fee with unpriced courses last', () => {
+  it('sorts by monthly fee with fee-on-request programs last', () => {
     expect(slugs(filterCourses(courses, { ...base, sort: 'price-asc' }))).toEqual([
       'office',
       'frontend',

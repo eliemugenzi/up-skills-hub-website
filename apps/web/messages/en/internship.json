@@ -1,33 +1,42 @@
 {
   "Internship": {
     "meta": {
-      "title": "Internship Program",
-      "description": "Academic and professional internships in Kigali: 3 to 6 months of real projects, weekly mentorship, a certificate and a public profile with access to paid tasks."
+      "title": "Academic Internship & Mentorship Program",
+      "description": "Academic internships and mentorship in Kigali for secondary, university and master's students: real projects, structured mentorship and a verified certificate. Flexible intake."
     },
     "hero": {
-      "overline": "Internship Program",
-      "title": "Internship Program",
+      "overline": "Academic Internship & Mentorship",
+      "title": "Academic Internship & Mentorship Program",
       "apply": "Apply for Internship"
     },
-    "about": {
-      "overline": "About the internship",
-      "title": "Who can apply and how long it lasts",
-      "whoCanApply": "Who can apply",
+    "fees": {
+      "overline": "Program & fees",
+      "title": "Internship levels & fees",
+      "caption": "Internship levels, duration, fees and requirements",
+      "level": "Level",
       "duration": "Duration",
-      "tracks": "Tracks",
-      "selectionTitle": "How selection works"
+      "programFee": "Program fee",
+      "mentorshipFee": "Mentorship & certificate fee",
+      "requirements": "Requirements",
+      "registration": "A <strong>{fee}</strong> registration fee gives you your Intern ID.",
+      "flexibleIntake": "Flexible intake",
+      "flexibleIntakeText": "Intake is flexible."
+    },
+    "process": {
+      "overline": "The process",
+      "title": "How our internship works"
     },
     "benefits": {
       "overline": "Benefits",
-      "title": "Everything you need to grow with confidence"
+      "title": "What you will gain"
     },
-    "spotlight": {
-      "overline": "Intern spotlight",
-      "title": "Stories from our recent interns",
-      "viewAll": "Read more intern stories"
+    "areas": {
+      "overline": "Fields of study",
+      "title": "Available internship areas"
     },
-    "cta": {
-      "title": "Ready to start?",
+    "closing": {
+      "journey": "Our approach",
+      "title": "Gain practical skills. Build real projects. Get mentored. Prepare for your future.",
       "apply": "Apply for Internship"
     }
   }

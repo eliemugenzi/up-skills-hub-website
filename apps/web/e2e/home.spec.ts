@@ -6,28 +6,57 @@ test.describe('P1 Home', () => {
     await expect(page).toHaveTitle(/Up Skills Hub/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Real Job Opportunities');
+    await expect(page.getByRole('link', { name: 'Explore Programs' })).toHaveAttribute(
+      'href',
+      '/courses',
+    );
+    await expect(page.getByText('610+', { exact: true })).toBeVisible();
     for (const name of [
-      'Learn skills employers need',
-      'Bridge training and your first tech job',
+      'From classroom learning to paid digital work',
+      'Programs',
+      'Academic Internship & Mentorship',
       'Hire trained talent in 4 steps',
       "Graduates building Rwanda's digital future",
       'Digital solutions for growing businesses',
       'Ready to grow?',
     ]) {
-      await expect(page.getByRole('heading', { level: 2, name })).toBeVisible();
+      await expect(
+        page.getByRole('main').getByRole('heading', { level: 2, name, exact: true }),
+      ).toBeVisible();
     }
   });
 
-  test('links course cards to their application form and shows the course count', async ({
+  test('shows six programs, filters them by category tab and links to all programs', async ({
     page,
   }) => {
     await page.goto('/');
-    const enroll = page.getByRole('link', { name: /^Enroll in / });
-    await expect(enroll).toHaveCount(9);
-    await expect(enroll.first()).toHaveAttribute('href', /^\/courses\/[a-z0-9-]+\/apply$/);
-    await expect(page.getByRole('link', { name: 'View all 9 courses' })).toHaveAttribute(
+    const programs = page.locator('#courses');
+    await expect(programs.getByRole('article')).toHaveCount(6);
+    await expect(programs.getByRole('link', { name: /^View all \d+ programs$/ })).toHaveAttribute(
       'href',
       '/courses',
+    );
+
+    const tabs = programs.getByRole('navigation', { name: 'Program categories' });
+    await expect(tabs.getByRole('link', { name: 'All' })).toHaveAttribute('aria-current', 'page');
+    const second = tabs.getByRole('link').nth(1);
+    const label = (await second.textContent()) ?? '';
+    await second.click();
+    await expect(page).toHaveURL(/\?category=[a-z-]+/);
+    await expect(tabs.getByRole('link', { name: label })).toHaveAttribute('aria-current', 'page');
+    await expect(
+      programs.getByRole('article').or(programs.getByText(/No programs/)),
+    ).not.toHaveCount(0);
+  });
+
+  test('shows internship fees by level', async ({ page }) => {
+    await page.goto('/');
+    const fees = page.getByRole('table', { name: 'Internship fees by level' });
+    await expect(fees).toBeVisible();
+    await expect(fees.getByRole('row')).not.toHaveCount(1);
+    await expect(page.getByRole('link', { name: 'Apply for Internship' })).toHaveAttribute(
+      'href',
+      '/internship/apply',
     );
   });
 
@@ -58,7 +87,7 @@ test.describe('site header', () => {
     const menu = page.getByRole('dialog', { name: 'Menu' });
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Hire Talent' })).toBeVisible();
-    await expect(menu.getByRole('link', { name: 'Apply / Join Training' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Register / Join Training' })).toBeVisible();
     await expect(menu.getByRole('navigation').getByRole('link')).toHaveCount(9);
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();

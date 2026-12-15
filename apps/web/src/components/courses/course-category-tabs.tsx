@@ -1,0 +1,51 @@
+'use client';
+
+import { COURSE_CATEGORIES } from '@up-skills-hub/shared';
+import { useTranslations } from 'next-intl';
+import { cn } from '@/lib/cn';
+import { useCourseParams } from './use-course-params';
+
+/**
+ * Category tabs on the Programs page (FR-CRS-02, DESIGN.md §7 Tabs): underline
+ * tabs that wrap onto more lines when space runs out. Each is a toggle button
+ * that sets `?category=`; the selected one is blue and announced as pressed.
+ */
+export function CourseCategoryTabs() {
+  const t = useTranslations('Courses.filters');
+  const categories = useTranslations('CourseCard.categories');
+  const { get, setParam } = useCourseParams();
+  const selected = get('category');
+  const known = (COURSE_CATEGORIES as readonly string[]).includes(selected ?? '');
+  const tabs = [
+    { value: null, label: t('all') },
+    ...COURSE_CATEGORIES.map((value) => ({ value, label: categories(value) })),
+  ];
+
+  return (
+    <div
+      role="group"
+      aria-label={t('category')}
+      className="flex flex-wrap items-center gap-x-xl border-b border-outline"
+    >
+      {tabs.map((tab) => {
+        const pressed = tab.value === null ? !known : tab.value === selected;
+        return (
+          <button
+            key={tab.value ?? 'all'}
+            type="button"
+            aria-pressed={pressed}
+            onClick={() => setParam('category', tab.value)}
+            className={cn(
+              '-mb-px inline-flex min-h-11 items-center border-b-3 py-md text-label whitespace-nowrap transition-colors duration-120 ease-out focus-ring',
+              pressed
+                ? 'border-primary text-primary'
+                : 'border-transparent text-on-surface-variant hover:text-on-surface',
+            )}
+          >
+            {tab.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

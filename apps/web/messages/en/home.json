@@ -2,23 +2,35 @@
   "Home": {
     "meta": {
       "title": "Up Skills Hub: Digital Skills Training & Talent Marketplace in Rwanda",
-      "description": "Practical IT courses, internships and paid tasks for young people in Kigali. Employers hire trained talent through our Talent Marketplace."
+      "description": "IT, business and AI skills training, academic internships and paid tasks for young people in Kigali. Employers hire trained talent through our Talent Marketplace."
     },
     "hero": {
-      "exploreCourses": "Explore Courses",
-      "hireTalent": "Hire Our Talent"
+      "explorePrograms": "Explore Programs",
+      "hireTalent": "Hire Our Talent",
+      "featuredCaption": "Active cohorts in Kigali & online"
     },
-    "pillars": { "overline": "What is Up Skills Hub" },
+    "pillars": {
+      "overline": "What is Up Skills Hub"
+    },
     "courses": {
-      "overline": "Our courses",
-      "title": "Learn skills employers need",
-      "viewAll": "View all {count} courses",
-      "emptyTitle": "New courses are coming soon",
+      "overline": "Our programs",
+      "title": "Programs",
+      "categoriesLabel": "Program categories",
+      "allCategories": "All",
+      "viewAll": "View all {count} programs",
+      "emptyTitle": "New programs are coming soon",
+      "emptyCategoryTitle": "No programs in this category yet",
       "emptyText": "Check back shortly, or contact us to hear about the next intake."
     },
     "internship": {
-      "overline": "Internship Program",
-      "title": "Bridge training and your first tech job",
+      "overline": "Academic Internship & Mentorship",
+      "title": "Academic Internship & Mentorship",
+      "intro": "Turn classroom knowledge into real-world experience.",
+      "feesCaption": "Internship fees by level",
+      "level": "Level",
+      "mentorshipFee": "Mentorship & Certificate Fee",
+      "programFee": "Program Fee",
+      "stepsTitle": "How the internship works",
       "apply": "Apply for Internship"
     },
     "marketplace": {

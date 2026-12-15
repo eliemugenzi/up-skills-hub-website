@@ -1,15 +1,17 @@
 {
   "CourseDetails": {
-    "breadcrumbCourses": "Courses",
+    "breadcrumbCourses": "Programs",
     "allModes": "Online & Onsite",
     "facts": { "duration": "Duration", "modes": "Study mode", "level": "Level" },
-    "detailsLabel": "Course details",
-    "summaryLabel": "Course summary",
-    "modeLabel": "Study mode",
-    "overview": "Course overview",
-    "skills": "Skills you will learn",
+    "detailsLabel": "Program details",
+    "summaryLabel": "Program summary",
+    "overview": "Program overview",
+    "skills": "What you will learn",
+    "jobs": "Jobs you can do",
+    "tools": "Main tools used at work",
+    "business": "How you can start your own business",
     "schedule": {
-      "title": "Course schedule",
+      "title": "Schedule",
       "mode": "Mode",
       "days": "Days",
       "time": "Time",
@@ -18,18 +20,20 @@
     "requirements": "Requirements",
     "faq": "Frequently asked questions",
     "summary": {
-      "fee": "Tuition fee ({mode})",
+      "fee": "Program fee",
+      "perMonth": "/ month",
       "feeOnRequest": "Fee on request",
-      "session": "{days} · {time}",
       "duration": "Duration",
+      "total": "Total estimate",
       "nextIntake": "Next intake",
-      "apply": "Apply Now",
+      "registrationNote": "Plus a one-time registration fee of {fee}, paid when you register.",
+      "apply": "Register",
       "outline": "Download Course Outline",
       "questions": "Questions? Call <link></link>"
     },
     "related": {
-      "title": "Related courses",
-      "viewAll": "View all courses"
+      "title": "Related programs",
+      "viewAll": "View all programs"
     }
   }
 }
