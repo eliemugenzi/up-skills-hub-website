@@ -102,6 +102,7 @@ docs/  design/  DESIGN.md  CLAUDE.md
 - Secrets live in `.env` files per app (never committed); keep each `.env.example` up to date.
 - Tests: unit-test every service rule (fees, status transitions, rating windows, permissions); write an API e2e test for every endpoint's auth and role rules; a Playwright test for each completed user flow.
 - Small, focused commits written as `feat(api/tasks): enforce status transitions (FR-HIR-03)`.
+- Never commit to `main`; it changes only through merged pull requests. Branch from an up-to-date `main` as `feat-<name>` (new capability), `bug-<name>` (fix) or `chore-<name>` (tooling, config, docs, deps, refactors, sample data). Skills: `new-branch`, `commit-changes`, `open-pr` (`.claude/skills/`).
 
 ## Commands
 
