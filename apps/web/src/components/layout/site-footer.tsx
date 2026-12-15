@@ -38,9 +38,10 @@ export async function SiteFooter() {
         <div className="grid grid-cols-1 gap-2xl sm:grid-cols-2 lg:grid-cols-5">
           <div className="flex flex-col gap-md">
             <Link href="/" className="self-start rounded-sm focus-ring-on-dark">
-              <Logo tone="white" className="h-8" />
+              <Logo tone="inverse" />
             </Link>
-            <p className="text-body-sm text-outline">{t('footer.tagline')}</p>
+            <p className="text-label text-accent-on-dark">{t('footer.slogan')}</p>
+            <p className="text-body-sm text-balance text-outline">{t('footer.tagline')}</p>
           </div>
 
           <FooterColumn title={t('footer.quickLinks')}>
@@ -65,20 +66,28 @@ export async function SiteFooter() {
 
           <FooterColumn title={t('footer.contact')}>
             <li className="flex items-center gap-sm">
-              <Phone className="size-4 shrink-0 text-accent" strokeWidth={1.75} aria-hidden />
+              <Phone
+                className="size-4 shrink-0 text-accent-on-dark"
+                strokeWidth={1.75}
+                aria-hidden
+              />
               <a href={telHref(contact.phone)} className={`${linkClasses} tabular-nums`}>
                 {contact.phone}
               </a>
             </li>
             <li className="flex items-center gap-sm">
-              <Mail className="size-4 shrink-0 text-accent" strokeWidth={1.75} aria-hidden />
+              <Mail
+                className="size-4 shrink-0 text-accent-on-dark"
+                strokeWidth={1.75}
+                aria-hidden
+              />
               <a href={`mailto:${contact.email}`} className={linkClasses}>
                 {contact.email}
               </a>
             </li>
             <li className="flex items-start gap-sm">
               <MapPin
-                className="mt-0.5 size-4 shrink-0 text-accent"
+                className="mt-0.5 size-4 shrink-0 text-accent-on-dark"
                 strokeWidth={1.75}
                 aria-hidden
               />
@@ -98,7 +107,7 @@ export async function SiteFooter() {
                     aria-label={t('footer.socialLink', {
                       network: socialNetworkNames[item.network],
                     })}
-                    className="inline-flex size-11 items-center justify-center rounded-md bg-primary-pressed text-on-surface-inverse transition-colors duration-120 ease-out hover:bg-primary focus-ring-on-dark"
+                    className="inline-flex size-11 items-center justify-center rounded-md bg-on-surface-inverse/10 text-on-surface-inverse transition-colors duration-120 ease-out hover:bg-primary focus-ring-on-dark"
                   >
                     <SocialIcon network={item.network} className="size-5" />
                   </a>

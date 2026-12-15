@@ -3,7 +3,7 @@ import { type ComponentProps } from 'react';
 import { cn } from '@/lib/cn';
 
 /**
- * DESIGN.md section 6, Chips and badges. A badge always contains the status
+ * DESIGN.md section 7, Chips and badges. A badge always contains the status
  * word: colour is never the only signal.
  */
 export const badgeVariants = cva(
@@ -17,7 +17,9 @@ export const badgeVariants = cva(
         success: 'bg-success-container text-success',
         warning: 'bg-warning-container text-warning',
         error: 'bg-error-container text-error',
-        highlight: 'bg-accent-container text-on-accent',
+        highlight: 'bg-accent-container text-on-accent-container',
+        // "Start Anytime" and "Flexible intake" pills (DESIGN.md §3).
+        growth: 'bg-secondary-container text-on-secondary-container',
       },
     },
     defaultVariants: { tone: 'neutral' },

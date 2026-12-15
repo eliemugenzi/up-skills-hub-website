@@ -49,7 +49,7 @@ export function MobileNav({
       >
         <div className="flex flex-col gap-xl" onClick={closeOnLink}>
           <div className="grid grid-cols-1 gap-sm sm:grid-cols-2">
-            <ButtonLink href={HEADER_ACTIONS.hireTalent} variant="accent" fullWidth>
+            <ButtonLink href={HEADER_ACTIONS.hireTalent} variant="hire" fullWidth>
               {labels.hireTalent}
             </ButtonLink>
             <ButtonLink href={HEADER_ACTIONS.joinTraining} fullWidth>

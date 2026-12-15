@@ -3,8 +3,8 @@
     "navLabel": "Main navigation",
     "nav": {
       "home": "Home",
-      "courses": "Courses",
-      "internship": "Internship Program",
+      "courses": "Programs",
+      "internship": "Academic Internship",
       "marketplace": "Talent Marketplace",
       "services": "Services",
       "stories": "Success Stories",
@@ -13,7 +13,7 @@
       "login": "Login"
     },
     "hireTalent": "Hire Talent",
-    "joinTraining": "Apply / Join Training",
+    "joinTraining": "Register / Join Training",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menuTitle": "Menu",
@@ -21,13 +21,14 @@
     "footer": {
       "tagline": "Training young digital professionals in Rwanda and connecting them with paid work.",
       "quickLinks": "Quick links",
-      "courses": "Courses",
-      "contact": "Contact",
+      "courses": "Programs",
+      "contact": "Contact Us",
       "followUs": "Follow us",
       "socialLink": "Up Skills Hub on {network}",
       "mapTitle": "Map showing the Up Skills Hub campus in Kigali",
       "copyright": "© {year} Up Skills Hub. All rights reserved.",
-      "location": "Kigali, Rwanda"
+      "location": "Kigali, Rwanda",
+      "slogan": "Excellence in IT Services"
     }
   }
 }

@@ -9,7 +9,7 @@ import { NavLinks } from './nav-links';
 
 /**
  * Sticky public header (FR-GLB-01–03, DESIGN.md §6 Top navigation): logo,
- * nine links, "Hire Talent" (accent) and "Apply / Join Training" (primary).
+ * nine links, "Hire Talent" (secondary) and "Register / Join Training" (primary).
  * The full menu needs 1280px; below that it collapses into the MobileNav.
  *
  * TODO(FR-GLB-04): when a user is logged in, replace "Login" with their name
@@ -21,14 +21,15 @@ export async function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-outline bg-surface">
-      <Container className="flex h-18 items-center justify-between gap-md">
+      {/* The full menu needs the extra width at 1280px, so the header spans wider than page content (the export uses 1240px). */}
+      <Container className="flex h-18 items-center justify-between gap-md xl:max-w-none xl:px-lg">
         <Link href="/" className="shrink-0 rounded-sm focus-ring">
-          <Logo priority className="h-7 xl:h-8" />
+          <Logo priority />
         </Link>
         <NavLinks items={items} label={t('navLabel')} />
         <div className="flex items-center gap-sm">
           <div className="hidden items-center gap-sm sm:flex">
-            <ButtonLink href={HEADER_ACTIONS.hireTalent} variant="accent" size="compact">
+            <ButtonLink href={HEADER_ACTIONS.hireTalent} variant="hire" size="compact">
               {t('hireTalent')}
             </ButtonLink>
             <ButtonLink href={HEADER_ACTIONS.joinTraining} size="compact">

@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: t('title'), template: `%s | ${t('title')}` },
     description: t('description'),
     icons: {
-      icon: '/brand/up-skills-hub-app-icon.svg',
-      apple: '/brand/up-skills-hub-app-icon.png',
+      icon: '/brand/up-skills-hub-emblem-192.png',
+      apple: '/brand/up-skills-hub-emblem-apple.png',
     },
   };
 }
