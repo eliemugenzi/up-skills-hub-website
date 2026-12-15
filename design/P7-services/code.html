@@ -10,32 +10,38 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#0F6E56',
-        'primary-hover': '#0A5644',
-        'primary-pressed': '#08463A',
-        'primary-container': '#E3F2EC',
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
         'on-primary': '#FFFFFF',
-        'on-primary-container': '#0A4F3E',
-        'accent': '#F5B700',
-        'accent-hover': '#E0A700',
-        'accent-container': '#FFF4D1',
-        'on-accent': '#13201C',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
         'surface': '#FFFFFF',
-        'surface-alt': '#F6F8F5',
-        'surface-inverse': '#0C2A23',
-        'on-surface': '#13201C',
-        'on-surface-variant': '#4A5A55',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
         'on-surface-inverse': '#FFFFFF',
-        'outline': '#DCE3DF',
-        'outline-strong': '#9AAAA4',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
         'success': '#17703D',
         'success-container': '#E2F4E8',
         'warning': '#9A5B00',
         'warning-container': '#FFF1D6',
         'error': '#C2362B',
         'error-container': '#FCE5E2',
-        'info': '#1A63A0',
-        'info-container': '#E1EEF9',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
       },
       borderRadius: {
         'sm': '6px',
@@ -68,7 +74,7 @@ globalThis.tailwind.config = {
       },
       fontSize: {
         'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
-        'display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
         'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
@@ -115,7 +121,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-50 bg-surface border-b border-outline">
       <div class="max-w-[1200px] mx-auto px-xl min-h-[72px] flex items-center justify-between gap-lg">
         <a href="../home/Home.html" class="shrink-0 flex items-center focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 rounded-sm">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi3NJvE-0oP7QAUkAK1emKKw-0TSTEva0FH344G-9b3DMctmUMs4mV4Wd_uMVDrhJ_ncVv46DReiTfGR1vT5U4y8KxY_8S56TyO0ZjZC-IxAxE3Gs-u1wDT3ufvX9NUZIN8QFgAZmXbp1T7pG7hWVeJXzFKbEZQd2ascstesJ7bzN02GhAw1Suy4bNphkWyjMtajvR-G7XEfRbd2mTfuKd7QTIvBv9ets9RtEB0g4uh-1JwxzynwHlQo4" alt="Up Skills Hub" class="h-8 w-auto">
+          <span class="inline-flex items-center gap-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAMC_Y6TtsZcJScObc2Kmfec2xXPDHFdRx8tkpjaQlBR0VKqYx2z0HSaGiYWSo4zIpzqD2Hy8cF9jgYIKNEiY2DTHXOFhDPJM3lqnvv05MffVfdz2IbFMwO_PnV-lyY9A9gHOoLORe4LQpMeKI2JRrld_qpJDnt5qZulaoseLhe3-YmAW_uE6PCeHwl-Wlhca40qQnWi9kt0YiupvSL6tM7dRKvLCUYnDg6xdV2tE5M_GKz8EBJ4dPRfQE" alt="Up Skills Hub" class="h-14 w-14 rounded-full object-contain shrink-0"><span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface whitespace-nowrap">Up Skills Hub</span></span>
         </a>
 
         <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-lg">
@@ -132,7 +138,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-sm shrink-0">
           <!-- COMPONENT: button-accent -->
-          <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-accent text-on-accent font-label text-label whitespace-nowrap hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-secondary text-on-secondary font-label text-label whitespace-nowrap hover:bg-secondary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label">Hire Talent</span>
           </button>
 
@@ -149,7 +155,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 1. Header -->
       <section class="bg-surface-alt py-4xl border-b border-outline">
         <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-sm max-w-[760px]">
-          <span data-design-text-token="overline" class="font-overline text-overline uppercase text-primary">OUR SERVICES</span>
+          <span data-design-text-token="overline" class="font-overline text-overline uppercase text-accent">OUR SERVICES</span>
           <h1 data-design-text-token="h1" class="font-h1 text-h1-mobile lg:text-h1 text-on-surface">Our Services</h1>
           <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
             Reliable IT training, software delivery, branding, and digital support delivered by our Kigali mentors and vetted graduates.
@@ -162,7 +168,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface py-4xl lg:py-5xl">
         <div class="max-w-[1200px] mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
           <div class="lg:col-span-6">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAbJUkiGjcsO5V1nl-l8NcYRb-zEh0n2gn9DAdu6za91AhMtpbvOsh_tlobMMO6u1K1tluIxCzWAyORjtRuJVUzopLHec9DxUByg4bVS_EpqT30_CT7H2Sn5_3qYcHh_OAWHdcYP2o7v-ts4IWfZccvHxv7nUgU4eXKJac0Ph7794HldhOVihZ5W52k9xbjI2YZvapq3rud67cLcEXJaeN28_wYqlRmwlA8x1GrBRh6I88BoDBQzQ" alt="Corporate and youth IT training cohort at Up Skills Hub" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5HGOSx4dLQtlQHZC5zfczSNLRq-7MAP1dE0GlenV0I6NRxI9my4dH-IMXIXlxvfJOIhvHhM526IRd8fIlGn7C8na0VAwQ4SRWuq41JyA4iPMroJngaLNPr-kCwxZkhpxdIHH_DNeeCqnsKKjsQ95XtePCfG4fcLdb6WNmct5a05Dur0C8pTlonSRo4bQLo7ba8okIfeLkfspWKkr89yZzPVf-s0aGrzQ1hs8UcPrmorTdWSKf9Q" alt="Corporate and youth IT training cohort at Up Skills Hub" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
           <div class="lg:col-span-6 flex flex-col gap-lg">
             <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -227,7 +233,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <div class="lg:col-span-6 order-1 lg:order-2">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1zEBxEOF96OE09f1nSIABQaXgfWqDaUsuKtB7CB3K6gT04d9Ch3oog_QUdNSr39UQk3rYhEvkPiK6tVxEG3dPfvQ-ErSbi1gg99VJNEtZtkSGoEqJZKVPsRTDEdJuiYDqMmA4SlfmGqlJm7H8sZ0O_4msXH1RSLKQSp_d0OGhG9u8sYT0ddLV53kv3IYtWrTQTwhEtAEgnP95Ihu4wuqJkO_ri-iHXDELNxDC2MeikOsGST5hr6-llvtDf0n3ug" alt="Academic internship mentorship session" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB01XMB3F7LLhQO143HU7JJp2s-ohxHEH4P48L7BX35-06B9jmEzDZMSDpfrZjKFKKX_u8SIB-K9ejdNwehEoU5XxhXurWmrIBNznlt-jmGX3z42Xf-cfcvS_k_uxJ3IuCoJALNmJtOmnJHcN0n4P-WHssFBLdRgbEjab6LLa-383b467wlqE5BR8j5IfDmanzXhLkX_Syj9ynAH4fxxH40iZNi28ID8Ws-FySqQhO0rJ9Y0v4ghAa7JgCJteuiVw" alt="Academic internship mentorship session" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
         </div>
       </section>
@@ -236,7 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface py-4xl lg:py-5xl">
         <div class="max-w-[1200px] mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
           <div class="lg:col-span-6">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIHeF2DucBzau0k6QMJ7FEy8M3HXSvxf4CP3_v_7S61IoNMecDXTiNu0R2x7GpkKWaqn5wRK-Iz56XPO5aIYzSbh55d8aTlasS2l5eF9Ggp7ybMw91mCT56kWFMY77aIr067Ud1xwX5AMZrtxalq7cMrOtuy6RAr1cX1F6tsjX-E3fVVQvCDXGeHdcYWe8zi0DMMP5e4bPK1thLWUNG59LWEPVmR15ns-d9CuoPsBH32KWMQzKYGw4" alt="Software developers building a web and mobile application" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCB0OLGgQ4zrrSC6KaQUaixZgJ6bWqapo3cGqRef3AQgQn9Y0Sz8I4rUhxB1zGFn6zTGRUGzmhoewufv88PzwH7rgbB9ixDbxdzjxF2t2mwYmjSjVI2gDEmw71mICN9gZJnwXsunMskyfRaNfceSnI2RZLeY7HWx2Ma-PXmTl5dfxJ0N6mW0G97mltcqe07p0uyHXq_ERkpsXasfZTIfGkmVNyB9mw0B9mQJ0ALR9B9HbDUvOFX4iw2" alt="Software developers building a web and mobile application" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
           <div class="lg:col-span-6 flex flex-col gap-lg">
             <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -301,7 +307,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <div class="lg:col-span-6 order-1 lg:order-2">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVP53jZFDk_U0UMQ1jRXZ2lhJYH5HXkrZ-R0OmfnrfvGjnbIRM_Qzf9aKd16rxzWgMSdShT9ulGeDGolYDMYGmqCcn0sID-SkzKHA-Y86Ylqp6o6FGqOlaUMA434uSrbvfDBzjgGEJgva5l1tl4gSoknBtqEwqpgH696mOXIoGfhodNGTystNWR0A0vKuDhtJw4lyVZAx5BzDNMfws3I5iPT9Pk0p3ZrsmaRq5mISMuX5Vhk07fGQ3SuRy" alt="IT specialist configuring office hardware and network" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeyPvzvaZER2cVxas3v4xhHImq-dvjC1Xgdw54Nxj8G8B9Y9zUSqxK4RJvClvGw5giXm7zQ61RfqSEsOGKWmOhEeB2aOKRig0qvg2AkRxDT6A-V5U-9dycNMjifnX1ovX7xd0kT06jZPF2ETUgR0efxBqio9GS_x8C49Jv8CIZNnSUuHbHlvOiLb99lYScL5vJrdntM3jMC83ShX9sT4xCPrU7iEKm24AfuEHY6Ck58Oe1iJ1chuoJBF_7" alt="IT specialist configuring office hardware and network" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
         </div>
       </section>
@@ -310,7 +316,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface py-4xl lg:py-5xl">
         <div class="max-w-[1200px] mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
           <div class="lg:col-span-6">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDia48OQcvN-8318DxOduTKJtbL0IWDSGELs-S4a8xCEuXxGZ-tD1XNnPz_91tPGOvyUDZGU4xx2fGLhlj22EDLWL1eyLVAGiximN0fUlMYTGMnbaJx2L0vuLUuNAfB76Oc9KIgLZ6tLaU9rc62vCnaXt1LMT0SNLczat1JJ3nRPicvDtCf9m_vfxQV9xpC8ihvglS2SvfqqpMoYPrkL9TlqLXvimTXTWZO7CT6o7vOZpG039MUSoxBrRHFpsSVSywa" alt="Designer working on brand identity and color palette" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBpPBUWsusatI_gHp7vJC1S7-DVe38qYBQxF2LdcMU4fLodU4LgT6WVwx43c6cPsHZAgXl5_CT-HlnuOKZ6JS9naE81wU82aL7BSkm-f0y_et-85jyNHV8zhyIXYpYR6BhWcOH3ATxtBYAsDgTeEm9OnuSMfRR_iPeMhFUzick458O_EmsBAR7l2VPogh5rmHFsDfML_GfD0lc8U--GNFloTMyML9Uop7C7MtPxCJCXHpXxSKxmqmg3_vCBKZ8Q7WL" alt="Designer working on brand identity and color palette" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
           <div class="lg:col-span-6 flex flex-col gap-lg">
             <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
@@ -375,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
           <div class="lg:col-span-6 order-1 lg:order-2">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYb29-w00eOC_VoS4fKiY9T-WULYlYw4EmSiX3o-SYHY6Dh1Mzvfb8Jy7nOnZ2oQ_H-yPZU_tfte9aJ46e_SsgilMQTWJlzObOfQ4mB8PF6xhcEkuWu0bIAiuDrq7-E0bzq2T5N6v8BRuia-slxQkcIstbys23R46CSlyl7dcpUQZPIX-DZ4qmf0pxObXmfZsFrURF1OlbehscDKf5Tl9Roh4tq9QIHLn90pAzNdENQaTGfFBtqujjnhEV4vhVfbviSyE" alt="Digital marketing specialists reviewing analytics" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYvQMFwWECmFyvliCbhi2NfEU7Imf2Nb1vOL-u8oHPb-hBUyMM4EIbAt5XgZoeIHRJcPqFaZuKl2WHZfIqKR2X-dMECpCnIVDLKLyJo_PlXTEMHfuVkz5O7rE7F1WWjDZtasAND2XH2RlrLATGpV0e618TNOxrH-D5Z_6ETBTx5qNmE-PADQZY7hftzJs1M-vVOJAi1Z_h_zFrRGWrajMqNFmwBI8lhoZlRbixIOjX4OGN4sQjx1XoKpcZvYexq1CuwPU" alt="Digital marketing specialists reviewing analytics" class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
         </div>
       </section>
@@ -399,7 +405,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface-inverse text-on-surface-inverse py-4xl lg:py-5xl">
         <div class="max-w-[1200px] mx-auto px-xl flex flex-col items-center text-center gap-xl">
           <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface-inverse">Have a project in mind?</h2>
-          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-12 px-2xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-12 px-2xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent-on-dark focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label">Request a Service</span>
           </button>
         </div>
@@ -412,7 +418,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-3xl">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2xl">
           <div class="lg:col-span-1 flex flex-col gap-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ws60weeH-Kv5mM6iD23HhDLvYtXAydUsdGOWwwrhHYE013uHb_blx6nVCMRz6n4MLaYSV90h4yhlr9YIUb4B93wmLMEu_-zDvxGGmvzUhgXN-FVMKwVoTd2wtwV1Roo40dq_q-5uIzbijDufZs4HCPoz49eiR_nty1BShVm7nVXVxklBECEs2AHSaNzfvePZHihH4pDqBDSwswOqxqzZV56tVUNqmlDeKbwh-2LZGCSUaVsPHMZgB2M" alt="Up Skills Hub" class="h-8 w-auto self-start">
+            <div class="flex items-center gap-md"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAMC_Y6TtsZcJScObc2Kmfec2xXPDHFdRx8tkpjaQlBR0VKqYx2z0HSaGiYWSo4zIpzqD2Hy8cF9jgYIKNEiY2DTHXOFhDPJM3lqnvv05MffVfdz2IbFMwO_PnV-lyY9A9gHOoLORe4LQpMeKI2JRrld_qpJDnt5qZulaoseLhe3-YmAW_uE6PCeHwl-Wlhca40qQnWi9kt0YiupvSL6tM7dRKvLCUYnDg6xdV2tE5M_GKz8EBJ4dPRfQE" alt="Up Skills Hub" class="h-24 w-24 rounded-full bg-surface p-xs object-contain shrink-0"><span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface-inverse">Up Skills Hub</span></div>
             <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
               Training young digital professionals in Rwanda and connecting them with paid work.
             </p>
@@ -444,15 +450,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Contact</h3>
             <ul class="flex flex-col gap-sm">
               <li class="flex items-center gap-sm text-outline">
-                <i data-lucide="phone" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <i data-lucide="phone" class="w-4 h-4 text-accent-on-dark shrink-0" aria-hidden="true"></i>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+250 788 000 123</span>
               </li>
               <li class="flex items-center gap-sm text-outline">
-                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <i data-lucide="mail" class="w-4 h-4 text-accent-on-dark shrink-0" aria-hidden="true"></i>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm">hello@upskillshub.rw</span>
               </li>
               <li class="flex items-start gap-sm text-outline">
-                <i data-lucide="map-pin" class="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true"></i>
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-on-dark shrink-0 mt-1" aria-hidden="true"></i>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm">KG 7 Ave, Kigali Heights, Kigali, Rwanda</span>
               </li>
             </ul>
@@ -461,21 +467,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-md">
             <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Follow us</h3>
             <div class="flex items-center gap-sm">
-              <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+              <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-secondary text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
-              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-md bg-secondary text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
               </a>
-              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-md bg-secondary text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6Z"></path></svg>
               </a>
             </div>
 
-            <div class="bg-primary-pressed border border-outline-strong/30 rounded-lg p-md flex flex-col gap-xs">
+            <div class="bg-secondary border border-outline-strong/30 rounded-lg p-md flex flex-col gap-xs">
               <div class="flex items-center justify-between text-on-surface-inverse">
                 <span data-design-text-token="caption" class="font-caption text-caption">Kigali Campus Map</span>
-                <i data-lucide="map" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+                <i data-lucide="map" class="w-4 h-4 text-accent-on-dark" aria-hidden="true"></i>
               </div>
               <span data-design-text-token="caption" class="font-caption text-caption text-outline">Kacyiru · KG 7 Ave, 2nd Floor</span>
             </div>

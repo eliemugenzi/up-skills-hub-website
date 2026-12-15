@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Application Received — Up Skills Hub</title>
+  <title>Registration Received — Up Skills Hub</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -10,32 +10,38 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#0F6E56',
-        'primary-hover': '#0A5644',
-        'primary-pressed': '#08463A',
-        'primary-container': '#E3F2EC',
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
         'on-primary': '#FFFFFF',
-        'on-primary-container': '#0A4F3E',
-        'accent': '#F5B700',
-        'accent-hover': '#E0A700',
-        'accent-container': '#FFF4D1',
-        'on-accent': '#13201C',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
         'surface': '#FFFFFF',
-        'surface-alt': '#F6F8F5',
-        'surface-inverse': '#0C2A23',
-        'on-surface': '#13201C',
-        'on-surface-variant': '#4A5A55',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
         'on-surface-inverse': '#FFFFFF',
-        'outline': '#DCE3DF',
-        'outline-strong': '#9AAAA4',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
         'success': '#17703D',
         'success-container': '#E2F4E8',
         'warning': '#9A5B00',
         'warning-container': '#FFF1D6',
         'error': '#C2362B',
         'error-container': '#FCE5E2',
-        'info': '#1A63A0',
-        'info-container': '#E1EEF9',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
       },
       borderRadius: {
         'sm': '6px',
@@ -68,7 +74,7 @@ globalThis.tailwind.config = {
       },
       fontSize: {
         'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
-        'display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
         'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
@@ -115,7 +121,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <header class="sticky top-0 z-50 bg-surface border-b border-outline">
       <div class="max-w-[1200px] mx-auto px-xl min-h-[72px] flex items-center justify-between gap-lg">
         <a href="../home/Home.html" class="shrink-0 flex items-center focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 rounded-sm">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi3NJvE-0oP7QAUkAK1emKKw-0TSTEva0FH344G-9b3DMctmUMs4mV4Wd_uMVDrhJ_ncVv46DReiTfGR1vT5U4y8KxY_8S56TyO0ZjZC-IxAxE3Gs-u1wDT3ufvX9NUZIN8QFgAZmXbp1T7pG7hWVeJXzFKbEZQd2ascstesJ7bzN02GhAw1Suy4bNphkWyjMtajvR-G7XEfRbd2mTfuKd7QTIvBv9ets9RtEB0g4uh-1JwxzynwHlQo4" alt="Up Skills Hub" class="h-8 w-auto">
+          <span class="inline-flex items-center gap-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAXEPDbrmqkjunc9rSi9ZvpLBlWofyimKDWFtLKXpXiCbmUuoU5z3hctKaBzfTZBKyzfK8YYE_A-dhf8gFYxYX5BFwuhEH3sm90Fe8otnwE39uR-pqs6OslGJFBrgm7UhG53sZpWMjXtLMUGDt6UZt6N0kWsQ_wdACOFv1t8dDKL3CUOJNHK5eMjnAQmr5fsHqUPrAkm8Ye6vhrnM4VWgO5dix53OtasCo3OP9qZjD-lvpuwIsrEOPyO-w" alt="Up Skills Hub" class="h-14 w-14 rounded-full object-contain shrink-0"><span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface whitespace-nowrap">Up Skills Hub</span></span>
         </a>
 
         <nav aria-label="Primary navigation" class="hidden xl:flex items-center gap-lg">
@@ -132,7 +138,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-sm shrink-0">
           <!-- COMPONENT: button-accent -->
-          <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-accent text-on-accent font-label text-label whitespace-nowrap hover:bg-accent-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+          <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-secondary text-on-secondary font-label text-label whitespace-nowrap hover:bg-secondary-hover focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label">Hire Talent</span>
           </button>
 
@@ -153,10 +159,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <i data-lucide="check-circle-2" class="w-9 h-9" aria-hidden="true"></i>
           </div>
 
-          <div class="flex flex-col gap-sm max-w-[520px]">
-            <h1 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Application received!</h1>
+          <div class="flex flex-col gap-sm max-w-[540px]">
+            <h1 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Registration received!</h1>
             <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
-              We emailed a confirmation to aline@example.com. Our team will call you within 2 working days.
+              We emailed you a copy of your answers. Once your 5,000 RWF payment is confirmed you will receive your Trainee ID or Intern ID.
             </p>
           </div>
 
@@ -174,25 +180,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <li class="flex items-start gap-md">
                 <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-caption text-caption flex items-center justify-center shrink-0 mt-0.5">2</span>
                 <div class="flex flex-col">
-                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Tuition &amp; onboarding</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Complete registration and receive your cohort starter guide and campus pass.</span>
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">Payment confirmation &amp; ID</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Once your 5,000 RWF registration fee is verified, you receive your Trainee ID or Intern ID.</span>
                 </div>
               </li>
               <li class="flex items-start gap-md">
                 <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-caption text-caption flex items-center justify-center shrink-0 mt-0.5">3</span>
                 <div class="flex flex-col">
                   <span data-design-text-token="label" class="font-label text-label text-on-surface">Start learning</span>
-                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Join your first session, meet your mentor, and begin building real projects.</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Join your first session in Remera or online, meet your mentor, and begin building real projects.</span>
                 </div>
               </li>
             </ol>
           </div>
 
-          <!-- Actions: Explore more courses (secondary) & Back to Home (ghost) -->
+          <!-- Actions: Explore more programs (secondary) & Back to Home (ghost) -->
           <div class="flex flex-wrap items-center justify-center gap-md pt-xs">
             <!-- COMPONENT: button-secondary -->
             <a href="../courses/Courses.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center h-12 px-xl rounded-md bg-surface text-primary border-[1.5px] border-primary font-label text-label hover:bg-primary-container focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
-              <span data-design-text-token="label">Explore more courses</span>
+              <span data-design-text-token="label">Explore more programs</span>
             </a>
 
             <!-- COMPONENT: button-tertiary -->
@@ -210,7 +216,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-[1200px] mx-auto px-xl flex flex-col gap-3xl">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2xl">
           <div class="lg:col-span-1 flex flex-col gap-md">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC8ws60weeH-Kv5mM6iD23HhDLvYtXAydUsdGOWwwrhHYE013uHb_blx6nVCMRz6n4MLaYSV90h4yhlr9YIUb4B93wmLMEu_-zDvxGGmvzUhgXN-FVMKwVoTd2wtwV1Roo40dq_q-5uIzbijDufZs4HCPoz49eiR_nty1BShVm7nVXVxklBECEs2AHSaNzfvePZHihH4pDqBDSwswOqxqzZV56tVUNqmlDeKbwh-2LZGCSUaVsPHMZgB2M" alt="Up Skills Hub" class="h-8 w-auto self-start">
+            <div class="flex items-center gap-md"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAXEPDbrmqkjunc9rSi9ZvpLBlWofyimKDWFtLKXpXiCbmUuoU5z3hctKaBzfTZBKyzfK8YYE_A-dhf8gFYxYX5BFwuhEH3sm90Fe8otnwE39uR-pqs6OslGJFBrgm7UhG53sZpWMjXtLMUGDt6UZt6N0kWsQ_wdACOFv1t8dDKL3CUOJNHK5eMjnAQmr5fsHqUPrAkm8Ye6vhrnM4VWgO5dix53OtasCo3OP9qZjD-lvpuwIsrEOPyO-w" alt="Up Skills Hub" class="h-24 w-24 rounded-full bg-surface p-xs object-contain shrink-0"><span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface-inverse">Up Skills Hub</span></div>
             <p data-design-text-token="body-sm" class="font-body text-body-sm text-outline">
               Training young digital professionals in Rwanda and connecting them with paid work.
             </p>
@@ -242,15 +248,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Contact</h3>
             <ul class="flex flex-col gap-sm">
               <li class="flex items-center gap-sm text-outline">
-                <i data-lucide="phone" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <i data-lucide="phone" class="w-4 h-4 text-accent-on-dark shrink-0" aria-hidden="true"></i>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">+250 788 000 123</span>
               </li>
               <li class="flex items-center gap-sm text-outline">
-                <i data-lucide="mail" class="w-4 h-4 text-accent shrink-0" aria-hidden="true"></i>
+                <i data-lucide="mail" class="w-4 h-4 text-accent-on-dark shrink-0" aria-hidden="true"></i>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm">hello@upskillshub.rw</span>
               </li>
               <li class="flex items-start gap-sm text-outline">
-                <i data-lucide="map-pin" class="w-4 h-4 text-accent shrink-0 mt-1" aria-hidden="true"></i>
+                <i data-lucide="map-pin" class="w-4 h-4 text-accent-on-dark shrink-0 mt-1" aria-hidden="true"></i>
                 <span data-design-text-token="body-sm" class="font-body text-body-sm">KG 7 Ave, Kigali Heights, Kigali, Rwanda</span>
               </li>
             </ul>
@@ -259,21 +265,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-md">
             <h3 data-design-text-token="label" class="font-label text-label text-on-surface-inverse">Follow us</h3>
             <div class="flex items-center gap-sm">
-              <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+              <a href="#contact" aria-label="LinkedIn" class="w-10 h-10 rounded-md bg-secondary text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               </a>
-              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+              <a href="#contact" aria-label="Instagram" class="w-10 h-10 rounded-md bg-secondary text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
               </a>
-              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-md bg-primary-pressed text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
+              <a href="#contact" aria-label="YouTube" class="w-10 h-10 rounded-md bg-secondary text-on-surface-inverse flex items-center justify-center hover:bg-primary transition-colors duration-state-change ease-state-change">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path><path d="m10 15 5-3-5-3v6Z"></path></svg>
               </a>
             </div>
 
-            <div class="bg-primary-pressed border border-outline-strong/30 rounded-lg p-md flex flex-col gap-xs">
+            <div class="bg-secondary border border-outline-strong/30 rounded-lg p-md flex flex-col gap-xs">
               <div class="flex items-center justify-between text-on-surface-inverse">
                 <span data-design-text-token="caption" class="font-caption text-caption">Kigali Campus Map</span>
-                <i data-lucide="map" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+                <i data-lucide="map" class="w-4 h-4 text-accent-on-dark" aria-hidden="true"></i>
               </div>
               <span data-design-text-token="caption" class="font-caption text-caption text-outline">Kacyiru · KG 7 Ave, 2nd Floor</span>
             </div>

@@ -10,32 +10,38 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'primary': '#0F6E56',
-        'primary-hover': '#0A5644',
-        'primary-pressed': '#08463A',
-        'primary-container': '#E3F2EC',
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
         'on-primary': '#FFFFFF',
-        'on-primary-container': '#0A4F3E',
-        'accent': '#F5B700',
-        'accent-hover': '#E0A700',
-        'accent-container': '#FFF4D1',
-        'on-accent': '#13201C',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
         'surface': '#FFFFFF',
-        'surface-alt': '#F6F8F5',
-        'surface-inverse': '#0C2A23',
-        'on-surface': '#13201C',
-        'on-surface-variant': '#4A5A55',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
         'on-surface-inverse': '#FFFFFF',
-        'outline': '#DCE3DF',
-        'outline-strong': '#9AAAA4',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
         'success': '#17703D',
         'success-container': '#E2F4E8',
         'warning': '#9A5B00',
         'warning-container': '#FFF1D6',
         'error': '#C2362B',
         'error-container': '#FCE5E2',
-        'info': '#1A63A0',
-        'info-container': '#E1EEF9',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
       },
       borderRadius: {
         'sm': '6px',
@@ -68,7 +74,7 @@ globalThis.tailwind.config = {
       },
       fontSize: {
         'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
-        'display-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
         'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
         'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
@@ -115,7 +121,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div aria-hidden="true" class="flex-1 flex flex-col">
       <header class="bg-surface border-b border-outline">
         <div class="max-w-[1200px] mx-auto px-xl min-h-[72px] flex items-center justify-between gap-lg">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDi3NJvE-0oP7QAUkAK1emKKw-0TSTEva0FH344G-9b3DMctmUMs4mV4Wd_uMVDrhJ_ncVv46DReiTfGR1vT5U4y8KxY_8S56TyO0ZjZC-IxAxE3Gs-u1wDT3ufvX9NUZIN8QFgAZmXbp1T7pG7hWVeJXzFKbEZQd2ascstesJ7bzN02GhAw1Suy4bNphkWyjMtajvR-G7XEfRbd2mTfuKd7QTIvBv9ets9RtEB0g4uh-1JwxzynwHlQo4" alt="Up Skills Hub" class="h-8 w-auto">
+          <span class="inline-flex items-center gap-sm"><img src="https://lh3.googleusercontent.com/aida/ALJJyrAMC_Y6TtsZcJScObc2Kmfec2xXPDHFdRx8tkpjaQlBR0VKqYx2z0HSaGiYWSo4zIpzqD2Hy8cF9jgYIKNEiY2DTHXOFhDPJM3lqnvv05MffVfdz2IbFMwO_PnV-lyY9A9gHOoLORe4LQpMeKI2JRrld_qpJDnt5qZulaoseLhe3-YmAW_uE6PCeHwl-Wlhca40qQnWi9kt0YiupvSL6tM7dRKvLCUYnDg6xdV2tE5M_GKz8EBJ4dPRfQE" alt="Up Skills Hub" class="h-14 w-14 rounded-full object-contain shrink-0"><span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface whitespace-nowrap">Up Skills Hub</span></span>
           <nav class="hidden xl:flex items-center gap-lg">
             <span class="font-label text-label text-on-surface">Home</span>
             <span class="font-label text-label text-on-surface">Courses</span>
@@ -128,7 +134,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-label text-label text-on-surface">Login</span>
           </nav>
           <div class="flex items-center gap-sm">
-            <span class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-accent text-on-accent font-label text-label">Hire Talent</span>
+            <span class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-secondary text-on-secondary font-label text-label">Hire Talent</span>
             <span class="inline-flex items-center justify-center h-11 px-lg rounded-md bg-primary text-on-primary font-label text-label">Apply / Join Training</span>
           </div>
         </div>
@@ -147,7 +153,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-surface py-4xl">
         <div class="max-w-[1200px] mx-auto px-xl grid grid-cols-1 lg:grid-cols-12 gap-3xl items-center">
           <div class="lg:col-span-6">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIHeF2DucBzau0k6QMJ7FEy8M3HXSvxf4CP3_v_7S61IoNMecDXTiNu0R2x7GpkKWaqn5wRK-Iz56XPO5aIYzSbh55d8aTlasS2l5eF9Ggp7ybMw91mCT56kWFMY77aIr067Ud1xwX5AMZrtxalq7cMrOtuy6RAr1cX1F6tsjX-E3fVVQvCDXGeHdcYWe8zi0DMMP5e4bPK1thLWUNG59LWEPVmR15ns-d9CuoPsBH32KWMQzKYGw4" alt class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCB0OLGgQ4zrrSC6KaQUaixZgJ6bWqapo3cGqRef3AQgQn9Y0Sz8I4rUhxB1zGFn6zTGRUGzmhoewufv88PzwH7rgbB9ixDbxdzjxF2t2mwYmjSjVI2gDEmw71mICN9gZJnwXsunMskyfRaNfceSnI2RZLeY7HWx2Ma-PXmTl5dfxJ0N6mW0G97mltcqe07p0uyHXq_ERkpsXasfZTIfGkmVNyB9mw0B9mQJ0ALR9B9HbDUvOFX4iw2" alt class="w-full aspect-[4/3] object-cover rounded-xl border border-outline">
           </div>
           <div class="lg:col-span-6 flex flex-col gap-lg">
             <div class="w-12 h-12 rounded-full bg-primary-container text-primary flex items-center justify-center">
