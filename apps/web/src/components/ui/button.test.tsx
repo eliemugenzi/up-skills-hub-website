@@ -22,7 +22,7 @@ describe('Button', () => {
 
   it('renders ButtonLink as a link', () => {
     render(
-      <ButtonLink href="/courses" variant="accent">
+      <ButtonLink href="/courses" variant="hire">
         Hire Our Talent
       </ButtonLink>,
     );
@@ -34,7 +34,7 @@ describe('Button', () => {
 });
 
 describe('focus ring', () => {
-  it('uses the green ring on light backgrounds and the yellow ring on dark ones', () => {
+  it('uses the blue ring on light backgrounds and the light-teal ring on dark ones', () => {
     render(
       <>
         <ButtonLink href="/courses">Light</ButtonLink>
@@ -47,5 +47,32 @@ describe('focus ring', () => {
     const dark = screen.getByRole('link', { name: 'Dark' });
     expect(dark).toHaveClass('focus-ring-on-dark');
     expect(dark).not.toHaveAttribute('surface');
+  });
+});
+
+describe('on dark surfaces', () => {
+  it('outlines filled buttons in cream so they stand out from the dark green', () => {
+    render(
+      <>
+        <ButtonLink href="/courses" surface="dark">
+          Join Training
+        </ButtonLink>
+        <ButtonLink href="/talent" variant="hire" surface="dark">
+          Hire Our Talent
+        </ButtonLink>
+        <ButtonLink href="/talent" variant="hire">
+          Hire Talent
+        </ButtonLink>
+      </>,
+    );
+    expect(screen.getByRole('link', { name: 'Join Training' })).toHaveClass(
+      'border-on-surface-inverse',
+    );
+    expect(screen.getByRole('link', { name: 'Hire Our Talent' })).toHaveClass(
+      'border-on-surface-inverse',
+    );
+    expect(screen.getByRole('link', { name: 'Hire Talent' })).not.toHaveClass(
+      'border-on-surface-inverse',
+    );
   });
 });

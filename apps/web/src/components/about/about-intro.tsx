@@ -7,7 +7,7 @@ import { Section, SectionHeader } from '@/components/ui/section';
 export async function AboutIntro({ about }: { about: SiteContent['about'] }) {
   const t = await getTranslations('About.intro');
   return (
-    <Section tone="alt" containerClassName="flex flex-col gap-3xl">
+    <Section containerClassName="flex flex-col gap-2xl">
       <SectionHeader level={1} overline={t('overline')} title={t('title')} intro={about.intro} />
       <Media
         src={about.imageUrl}

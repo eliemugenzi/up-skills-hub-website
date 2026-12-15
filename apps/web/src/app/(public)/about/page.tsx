@@ -36,7 +36,7 @@ export default async function AboutPage() {
         <ButtonLink href="/courses" surface="dark" className="px-2xl">
           {t('joinTraining')}
         </ButtonLink>
-        <ButtonLink href="/talent" variant="accent" surface="dark" className="px-2xl">
+        <ButtonLink href="/talent" variant="hire" surface="dark" className="px-2xl">
           {t('hireTalent')}
         </ButtonLink>
       </CtaBand>

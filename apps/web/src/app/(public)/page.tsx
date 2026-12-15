@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { CoursesPreview } from '@/components/home/courses-preview';
+import { parseHomeCategory } from '@/components/home/home-category';
 import { Hero } from '@/components/home/hero';
 import { InternshipTeaser } from '@/components/home/internship-teaser';
 import { MarketplaceSteps } from '@/components/home/marketplace-steps';
@@ -17,8 +18,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: { absolute: t('title') }, description: t('description') };
 }
 
-/** P1 Home (FR-HOME-01–09): the whole offer, top to bottom. */
-export default async function HomePage() {
+/** P1 Home (FR-HOME-01–09): the whole offer, top to bottom (DESIGN.md §8 section order). */
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const category = parseHomeCategory((await searchParams).category);
   const [t, content, allCourses, testimonials, services] = await Promise.all([
     getTranslations('Home.cta'),
     getSiteContent(),
@@ -31,7 +37,7 @@ export default async function HomePage() {
     <>
       <Hero hero={content.hero} achievements={content.achievements} />
       <Pillars intro={content.intro} />
-      <CoursesPreview courses={allCourses.slice(0, 9)} total={allCourses.length} />
+      <CoursesPreview courses={allCourses} category={category} />
       <InternshipTeaser internship={content.internship} />
       <MarketplaceSteps />
       <StoriesPreview testimonials={testimonials} />
@@ -40,7 +46,7 @@ export default async function HomePage() {
         <ButtonLink href="/courses" surface="dark" className="px-2xl">
           {t('joinTraining')}
         </ButtonLink>
-        <ButtonLink href="/talent" variant="accent" surface="dark" className="px-2xl">
+        <ButtonLink href="/talent" variant="hire" surface="dark" className="px-2xl">
           {t('hireTalent')}
         </ButtonLink>
       </CtaBand>

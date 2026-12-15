@@ -7,19 +7,23 @@ import { cn } from '@/lib/cn';
  */
 export function ApplicationShell({
   width = 'form',
+  before,
   children,
 }: {
   width?: 'form' | 'form-wide';
+  /** Shown above the card, e.g. an info strip. */
+  before?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <div className="bg-surface-alt py-4xl lg:py-5xl">
       <div
         className={cn(
-          'mx-auto w-full px-lg sm:px-xl',
+          'mx-auto flex w-full flex-col gap-3xl px-lg sm:px-xl',
           width === 'form' ? 'max-w-form' : 'max-w-form-wide',
         )}
       >
+        {before}
         <div className="flex flex-col gap-2xl rounded-lg border border-outline bg-surface p-xl sm:p-2xl">
           {children}
         </div>

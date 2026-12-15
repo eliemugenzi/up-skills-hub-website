@@ -15,34 +15,40 @@
  */
 @theme {
   --color-*: initial;
-  --color-primary: #0f6e56;
-  --color-primary-hover: #0a5644;
-  --color-primary-pressed: #08463a;
-  --color-primary-container: #e3f2ec;
+  --color-primary: #0048a8;
+  --color-primary-hover: #003a8a;
+  --color-primary-pressed: #002f70;
+  --color-primary-container: #e3ecf8;
   --color-on-primary: #ffffff;
-  --color-on-primary-container: #0a4f3e;
-  --color-accent: #f5b700;
-  --color-accent-hover: #e0a700;
-  --color-accent-container: #fff4d1;
-  --color-on-accent: #13201c;
+  --color-on-primary-container: #00336f;
+  --color-secondary: #1b4d33;
+  --color-secondary-hover: #153d28;
+  --color-secondary-container: #e4efe8;
+  --color-on-secondary: #ffffff;
+  --color-on-secondary-container: #1b4d33;
+  --color-accent: #1a7585;
+  --color-accent-container: #e0f1f3;
+  --color-on-accent-container: #0f5560;
+  --color-accent-on-dark: #7fd4df;
+  --color-star: #e0a100;
   --color-surface: #ffffff;
-  --color-surface-alt: #f6f8f5;
-  --color-surface-inverse: #0c2a23;
-  --color-on-surface: #13201c;
-  --color-on-surface-variant: #4a5a55;
-  --color-on-surface-inverse: #ffffff;
-  --color-outline: #dce3df;
-  --color-outline-strong: #9aaaa4;
+  --color-surface-alt: #f7f5ec;
+  --color-surface-inverse: #143d29;
+  --color-on-surface: #14202b;
+  --color-on-surface-variant: #4a5866;
+  --color-on-surface-inverse: #f7f5ec;
+  --color-outline: #dde2e6;
+  --color-outline-strong: #9aa6b0;
   --color-success: #17703d;
   --color-success-container: #e2f4e8;
   --color-warning: #9a5b00;
   --color-warning-container: #fff1d6;
   --color-error: #c2362b;
   --color-error-container: #fce5e2;
-  --color-info: #1a63a0;
-  --color-info-container: #e1eef9;
+  --color-info: #0048a8;
+  --color-info-container: #e3ecf8;
   /* Hero photo overlay: surface-inverse at 70% (DESIGN.md section 2). */
-  --color-overlay: rgb(12 42 35 / 0.7);
+  --color-overlay: rgb(20 61 41 / 0.7);
 
   --text-*: initial;
   --text-display: 3.5rem;
@@ -108,8 +114,8 @@
   --radius-xl: 24px;
 
   --shadow-*: initial;
-  --shadow-card-hover: 0 8px 24px rgb(19 32 28 / 0.08);
-  --shadow-overlay: 0 16px 40px rgb(19 32 28 / 0.16);
+  --shadow-card-hover: 0 8px 24px rgb(20 32 43 / 0.08);
+  --shadow-overlay: 0 16px 40px rgb(20 32 43 / 0.16);
 
   --breakpoint-*: initial;
   --breakpoint-sm: 40rem; /* 640px */
@@ -129,7 +135,7 @@
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Visible focus ring: green on light backgrounds, yellow on dark ones. */
+/* Visible focus ring: primary blue on light backgrounds, light teal on dark ones. */
 @utility focus-ring {
   &:focus-visible {
     outline: 3px solid var(--color-primary);
@@ -139,7 +145,7 @@
 
 @utility focus-ring-on-dark {
   &:focus-visible {
-    outline: 3px solid var(--color-accent);
+    outline: 3px solid var(--color-accent-on-dark);
     outline-offset: 2px;
   }
 }

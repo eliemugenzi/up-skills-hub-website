@@ -20,23 +20,48 @@ describe('rwandaPhoneSchema', () => {
 
 describe('courseApplicationSchema', () => {
   const valid = {
+    programSlugs: ['frontend-development'],
+    languageSlug: '',
+    academicInternship: false,
+    mode: 'onsite',
     fullName: 'Test Applicant',
-    phone: '0781234567',
     email: 'applicant@example.com',
-    courseSlug: 'frontend-development',
-    mode: 'online',
-    preferredStart: '2027-01-10',
+    phone: '788 123 456',
+    gender: 'female',
+    country: 'RW',
+    homeAddress: 'Remera, Gasabo, Kigali',
+    institution: 'University of Rwanda',
+    fieldOfStudy: 'Computer Science',
     educationLevel: 'university',
+    hasLaptop: true,
+    referralSource: 'whatsapp',
+    feeTerms: true,
     consent: true,
   };
 
-  it('accepts a complete application', () => {
+  it('accepts a complete registration', () => {
     expect(courseApplicationSchema.safeParse(valid).success).toBe(true);
   });
 
-  it('requires consent (Rwanda Law N° 058/2021)', () => {
-    const result = courseApplicationSchema.safeParse({ ...valid, consent: false });
+  it('accepts a language course or the internship track instead of a program', () => {
+    const base = { ...valid, programSlugs: [] };
+    expect(
+      courseApplicationSchema.safeParse({ ...base, languageSlug: 'french-a1-b2' }).success,
+    ).toBe(true);
+    expect(courseApplicationSchema.safeParse({ ...base, academicInternship: true }).success).toBe(
+      true,
+    );
+  });
+
+  it('needs something to learn', () => {
+    const result = courseApplicationSchema.safeParse({ ...valid, programSlugs: [] });
     expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.path).toEqual(['programSlugs']);
+  });
+
+  it('requires the fee confirmation and consent (Rwanda Law N° 058/2021)', () => {
+    expect(courseApplicationSchema.safeParse({ ...valid, feeTerms: false }).success).toBe(false);
+    expect(courseApplicationSchema.safeParse({ ...valid, consent: false }).success).toBe(false);
   });
 });
 

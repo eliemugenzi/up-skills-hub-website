@@ -1,9 +1,9 @@
 import { type Course } from '@up-skills-hub/shared';
-import { Clock, GraduationCap, Monitor, Sparkles } from 'lucide-react';
+import { Clock, GraduationCap, Monitor } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Container } from '@/components/ui/section';
+import { StartAnytimeBadge } from './start-anytime-badge';
 
 /** P3 hero band: breadcrumb, category, name, one-line promise and key facts. */
 export async function CourseHero({ course }: { course: Course }) {
@@ -28,7 +28,7 @@ export async function CourseHero({ course }: { course: Course }) {
           items={[{ label: t('breadcrumbCourses'), href: '/courses' }, { label: course.name }]}
         />
         <div className="flex max-w-form-wide flex-col gap-sm">
-          <p className="text-overline text-primary uppercase">
+          <p className="text-overline text-accent uppercase">
             {card(`categories.${course.category}`)}
           </p>
           <h1 className="text-h1-mobile text-balance text-on-surface lg:text-h1">{course.name}</h1>
@@ -46,10 +46,7 @@ export async function CourseHero({ course }: { course: Course }) {
           ))}
           {course.startAnytime ? (
             <li>
-              <Badge tone="highlight" className="gap-xs">
-                <Sparkles className="size-3.5" strokeWidth={1.75} aria-hidden />
-                {common('startAnytime')}
-              </Badge>
+              <StartAnytimeBadge withIcon />
             </li>
           ) : null}
         </ul>

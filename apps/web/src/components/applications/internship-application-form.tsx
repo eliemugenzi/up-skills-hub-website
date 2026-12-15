@@ -207,7 +207,7 @@ export function InternshipApplicationForm({
     <>
       <header className="flex flex-col gap-xl border-b border-outline pb-xl">
         <div className="flex flex-col gap-xs">
-          <p className="text-overline text-primary uppercase">{t('overline')}</p>
+          <p className="text-overline text-accent uppercase">{t('overline')}</p>
           <h1 className="text-h2-mobile text-balance text-on-surface lg:text-h2">{t('title')}</h1>
         </div>
         <Stepper

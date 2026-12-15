@@ -6,7 +6,7 @@ import { IconCircle } from '@/components/ui/icon-circle';
 import { Media } from '@/components/ui/media';
 import { Section } from '@/components/ui/section';
 
-/** Splits the headline so the highlighted phrase can be marked in yellow. */
+/** Splits the headline so the highlighted phrase can be shown in teal. */
 function splitHeadline(headline: string, highlight: string): [string, string, string] {
   const index = highlight ? headline.indexOf(highlight) : -1;
   if (index < 0) return [headline, '', ''];
@@ -14,9 +14,10 @@ function splitHeadline(headline: string, highlight: string): [string, string, st
 }
 
 /**
- * FR-HOME-01 hero (DESIGN.md §7): split layout with the editable headline,
- * sub-text, "Explore Courses" and "Hire Our Talent", a photo with a yellow
- * dot, and a row of trust stats (achievements, FR-ABT-01).
+ * FR-HOME-01 hero (DESIGN.md §8): split layout with the teal overline, the
+ * editable headline with one phrase in teal, sub-text, "Explore Programs" and
+ * "Hire Our Talent", a photo with a teal dot, and a row of three trust stats
+ * (achievements, FR-ABT-01).
  */
 export async function Hero({
   hero,
@@ -33,30 +34,25 @@ export async function Hero({
   return (
     <Section>
       <div className="grid grid-cols-1 items-center gap-3xl lg:grid-cols-12">
-        <div className="flex flex-col gap-xl lg:col-span-7">
-          <p className="text-overline text-primary uppercase">{hero.overline}</p>
+        <div className="flex flex-col gap-xl lg:col-span-6">
+          <p className="text-overline text-accent uppercase">{hero.overline}</p>
           <h1 className="text-display-mobile text-balance text-on-surface lg:text-display">
             {before}
-            {highlighted ? (
-              // Yellow background with dark ink: never yellow text on white (DESIGN.md §2).
-              <mark className="inline rounded-sm bg-accent px-sm text-on-accent [box-decoration-break:clone]">
-                {highlighted}
-              </mark>
-            ) : null}
+            {highlighted ? <span className="text-accent">{highlighted}</span> : null}
             {after}
           </h1>
           <p className="max-w-prose text-body-lg text-pretty text-on-surface-variant">
             {hero.subtext}
           </p>
           <div className="flex flex-wrap items-center gap-lg pt-xs">
-            <ButtonLink href="/courses">{t('exploreCourses')}</ButtonLink>
-            <ButtonLink href="/talent" variant="accent">
+            <ButtonLink href="/courses">{t('explorePrograms')}</ButtonLink>
+            <ButtonLink href="/talent" variant="hire">
               {t('hireTalent')}
             </ButtonLink>
           </div>
         </div>
 
-        <div className="relative lg:col-span-5">
+        <div className="relative lg:col-span-6">
           <span
             aria-hidden
             className="absolute -top-md -right-md z-10 size-12 rounded-full bg-accent"
@@ -67,8 +63,11 @@ export async function Hero({
               <IconCircle size="sm">
                 <ContentIcon name="trending-up" />
               </IconCircle>
-              <p className="text-label text-on-surface tabular-nums">
-                {featured.value} {featured.label.toLowerCase()}
+              <p className="flex flex-col">
+                <span className="text-label text-on-surface tabular-nums">
+                  {featured.value} {featured.label.toLowerCase()}
+                </span>
+                <span className="text-caption text-on-surface-variant">{t('featuredCaption')}</span>
               </p>
             </div>
           ) : null}

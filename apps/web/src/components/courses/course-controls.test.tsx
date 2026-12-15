@@ -1,5 +1,5 @@
 import { act, fireEvent, screen } from '@testing-library/react';
-import { CourseFilterChips } from './course-filter-chips';
+import { CourseCategoryTabs } from './course-category-tabs';
 import { CourseSearch, SEARCH_DEBOUNCE_MS } from './course-search';
 import { CourseSortSelect } from './course-sort';
 import { renderWithIntl } from './test-utils';
@@ -18,28 +18,32 @@ beforeEach(() => {
   search = '';
 });
 
-describe('CourseFilterChips', () => {
-  it('marks "All" as pressed when no filter is set', () => {
-    renderWithIntl(<CourseFilterChips />);
-    const mode = screen.getByRole('group', { name: 'Mode:' });
-    expect(mode).toBeInTheDocument();
-    const [all] = screen.getAllByRole('button', { name: 'All' });
-    expect(all).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('button', { name: 'Online' })).toHaveAttribute('aria-pressed', 'false');
+describe('CourseCategoryTabs', () => {
+  it('marks "All" as pressed when no category is set', () => {
+    renderWithIntl(<CourseCategoryTabs />);
+    expect(screen.getByRole('group', { name: 'Program categories' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'AI & Data' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    );
   });
 
-  it('updates the URL without scrolling and keeps other filters', () => {
+  it('updates the URL without scrolling and keeps the search', () => {
     search = 'q=web';
-    renderWithIntl(<CourseFilterChips />);
-    fireEvent.click(screen.getByRole('button', { name: 'Data' }));
-    expect(replace).toHaveBeenCalledWith('/courses?q=web&category=data', { scroll: false });
+    renderWithIntl(<CourseCategoryTabs />);
+    fireEvent.click(screen.getByRole('button', { name: 'AI & Data' }));
+    expect(replace).toHaveBeenCalledWith('/courses?q=web&category=ai-data', { scroll: false });
   });
 
-  it('clears a filter with "All"', () => {
-    search = 'mode=online';
-    renderWithIntl(<CourseFilterChips />);
-    expect(screen.getByRole('button', { name: 'Online' })).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.click(screen.getAllByRole('button', { name: 'All' })[0]!);
+  it('clears the category with "All"', () => {
+    search = 'category=cybersecurity';
+    renderWithIntl(<CourseCategoryTabs />);
+    expect(screen.getByRole('button', { name: 'Cybersecurity' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
     expect(replace).toHaveBeenCalledWith('/courses', { scroll: false });
   });
 });
@@ -49,7 +53,7 @@ describe('CourseSearch', () => {
     vi.useFakeTimers();
     try {
       renderWithIntl(<CourseSearch />);
-      const input = screen.getByRole('searchbox', { name: 'Search courses' });
+      const input = screen.getByRole('searchbox', { name: 'Search programs' });
       fireEvent.change(input, { target: { value: 'rea' } });
       fireEvent.change(input, { target: { value: 'react ' } });
       expect(replace).not.toHaveBeenCalled();
@@ -66,7 +70,7 @@ describe('CourseSearch', () => {
   it('submits straight away on Enter and removes an empty search', () => {
     search = 'q=old';
     renderWithIntl(<CourseSearch />);
-    const input = screen.getByRole('searchbox', { name: 'Search courses' });
+    const input = screen.getByRole('searchbox', { name: 'Search programs' });
     expect(input).toHaveValue('old');
     fireEvent.change(input, { target: { value: '' } });
     fireEvent.submit(screen.getByRole('search'));
@@ -78,7 +82,7 @@ describe('CourseSortSelect', () => {
   it('shows the sort from the URL and drops the default from it', () => {
     search = 'sort=price-asc';
     renderWithIntl(<CourseSortSelect />);
-    const select = screen.getByRole('combobox', { name: 'Sort courses' });
+    const select = screen.getByRole('combobox', { name: 'Sort programs' });
     expect(select).toHaveValue('price-asc');
     fireEvent.change(select, { target: { value: 'featured' } });
     expect(replace).toHaveBeenCalledWith('/courses', { scroll: false });

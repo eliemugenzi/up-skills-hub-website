@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { CourseContent } from '@/components/courses/course-content';
 import { CourseHero } from '@/components/courses/course-hero';
-import { CourseModeProvider, CourseModeToggle } from '@/components/courses/course-mode';
 import {
   CourseMobileBar,
   type CourseSummaryData,
@@ -13,7 +12,7 @@ import {
 import { pickRelatedCourses } from '@/components/courses/related-courses';
 import { RelatedCoursesSection } from '@/components/courses/related-courses-section';
 import { Container } from '@/components/ui/section';
-import { getCourse, getSiteContent, listCourses } from '@/lib/data/content';
+import { getCourse, getEnrolmentInfo, getSiteContent, listCourses } from '@/lib/data/content';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,36 +26,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: course.name, description: course.shortDescription };
 }
 
-/** P3 Course details (FR-CRD-01–04): decide on one course and apply. */
+/** P3 Program details (FR-CRD-01–04, DESIGN.md §8): decide on one program and register. */
 export default async function CourseDetailsPage({ params }: Props) {
   const { slug } = await params;
-  const [course, courses, content, t] = await Promise.all([
+  const [course, courses, content, enrolment, t] = await Promise.all([
     getCourse(slug),
     listCourses(),
     getSiteContent(),
+    getEnrolmentInfo(),
     getTranslations('CourseDetails'),
   ]);
   if (!course) notFound();
 
-  // Only what the client components need crosses to the browser.
   const summary: CourseSummaryData = {
     slug: course.slug,
-    price: course.price,
-    schedule: course.schedule,
+    monthlyFee: course.monthlyFee,
     duration: course.duration,
+    durationMonths: course.durationMonths,
     startAnytime: course.startAnytime,
     outlinePdfUrl: course.outlinePdfUrl,
   };
 
   return (
-    <CourseModeProvider modes={course.modes}>
+    <>
       <CourseHero course={course} />
       <section aria-label={t('detailsLabel')} className="bg-surface py-4xl lg:py-5xl">
         <Container className="grid grid-cols-1 items-start gap-3xl lg:grid-cols-12">
           <div className="lg:col-span-8">
             <CourseContent
               course={course}
-              before={<CourseModeToggle className="sm:max-w-90 lg:hidden" />}
               afterRequirements={
                 course.outlinePdfUrl ? (
                   <OutlineLink href={course.outlinePdfUrl} className="lg:hidden" />
@@ -68,12 +66,16 @@ export default async function CourseDetailsPage({ params }: Props) {
             aria-label={t('summaryLabel')}
             className="hidden lg:sticky lg:top-24 lg:col-span-4 lg:block"
           >
-            <CourseSummaryCard course={summary} phone={content.contact.phone} />
+            <CourseSummaryCard
+              course={summary}
+              registrationFee={enrolment.registrationFee}
+              phone={content.contact.phone}
+            />
           </aside>
         </Container>
       </section>
       <RelatedCoursesSection courses={pickRelatedCourses(course, courses)} />
       <CourseMobileBar course={summary} />
-    </CourseModeProvider>
+    </>
   );
 }

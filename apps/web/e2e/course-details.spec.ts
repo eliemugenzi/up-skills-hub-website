@@ -1,28 +1,30 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Course details (FR-CRD-01–04)', () => {
-  test('switching mode changes the fee and the apply link', async ({ page }) => {
+test.describe('Program details (FR-CRD-01–04)', () => {
+  test('shows the program sections, fee per month and register link', async ({ page }) => {
     await page.goto('/courses/frontend-development');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Frontend Development' }),
     ).toBeVisible();
     for (const section of [
-      'Course overview',
-      'Skills you will learn',
-      'Course schedule',
+      'What you will learn',
+      'Jobs you can do',
+      'Main tools used at work',
+      'How you can start your own business',
+      'Schedule',
       'Requirements',
     ]) {
       await expect(page.getByRole('heading', { level: 2, name: section })).toBeVisible();
     }
 
-    const onsite = page.getByRole('radio', { name: 'Onsite' }).locator('visible=true');
-    await onsite.click();
-    await expect(onsite).toHaveAttribute('aria-checked', 'true');
-
-    const apply = page.getByRole('link', { name: 'Apply Now' }).locator('visible=true');
-    await expect(apply).toHaveAttribute('href', '/courses/frontend-development/apply?mode=onsite');
-    await expect(page.getByText('150,000 RWF').locator('visible=true').first()).toBeVisible();
-
+    const register = page.getByRole('link', { name: 'Register' }).locator('visible=true').last();
+    await expect(register).toHaveAttribute('href', '/courses/frontend-development/apply');
+    await expect(
+      page
+        .getByText(/70,000 RWF/)
+        .locator('visible=true')
+        .first(),
+    ).toBeVisible();
     await expect(
       page.getByRole('link', { name: 'Download Course Outline' }).locator('visible=true'),
     ).toHaveAttribute('download');
@@ -37,11 +39,11 @@ test.describe('Course details (FR-CRD-01–04)', () => {
   });
 
   test('hides the outline button when there is no PDF', async ({ page }) => {
-    await page.goto('/courses/backend-development');
+    await page.goto('/courses/full-stack-development');
     await expect(page.getByRole('link', { name: 'Download Course Outline' })).toHaveCount(0);
   });
 
-  test('unknown courses return 404', async ({ page }) => {
+  test('unknown programs return 404', async ({ page }) => {
     const response = await page.goto('/courses/no-such-course');
     expect(response?.status()).toBe(404);
   });

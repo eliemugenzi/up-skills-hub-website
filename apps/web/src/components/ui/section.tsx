@@ -75,7 +75,7 @@ export function SectionHeader({
         <p
           className={cn(
             'text-overline uppercase',
-            tone === 'inverse' ? 'text-accent' : 'text-primary',
+            tone === 'inverse' ? 'text-accent-on-dark' : 'text-accent',
           )}
         >
           {overline}

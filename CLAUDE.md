@@ -98,7 +98,7 @@ docs/  design/  DESIGN.md  CLAUDE.md
 - Never trust the client: validate every request body, query and param on the API with the shared Zod schemas.
 - Any change to an API contract updates `packages/shared` and regenerates the web client in the same commit.
 - Web: use primitives from `components/ui` before writing new styled markup. One primary button per view. Every list has empty, loading and error states.
-- Accessibility: labelled inputs, keyboard support, visible focus ring (green on light backgrounds, yellow on dark), at least 4.5:1 text contrast, 44px tap targets, responsive from 360px.
+- Accessibility: labelled inputs, keyboard support, visible focus ring (blue on light backgrounds, light teal on dark), at least 4.5:1 text contrast, 44px tap targets, responsive from 360px.
 - Secrets live in `.env` files per app (never committed); keep each `.env.example` up to date.
 - Tests: unit-test every service rule (fees, status transitions, rating windows, permissions); write an API e2e test for every endpoint's auth and role rules; a Playwright test for each completed user flow.
 - Small, focused commits written as `feat(api/tasks): enforce status transitions (FR-HIR-03)`.
