@@ -108,7 +108,7 @@ export const sampleProjects: SuccessProject[] = [
     title: 'Kigali Farmers Market app',
     description:
       'A mobile-friendly marketplace that lets farmers list fresh produce and take orders from Kigali restaurants.',
-    imageUrl: null,
+    imageUrl: '/images/stock/project-farmers-market.jpg',
     technologies: ['React', 'Firebase'],
     trainees: [{ name: 'Aline Uwase', profileSlug: null }],
     liveUrl: null,
@@ -118,7 +118,7 @@ export const sampleProjects: SuccessProject[] = [
     title: 'Invoice portal for a payments startup',
     description:
       'A portal for small businesses to create invoices and track mobile money payments.',
-    imageUrl: null,
+    imageUrl: '/images/stock/project-invoice-portal.jpg',
     technologies: ['Node.js', 'PostgreSQL'],
     trainees: [{ name: 'Nadine Iradukunda', profileSlug: null }],
     liveUrl: null,
@@ -127,7 +127,7 @@ export const sampleProjects: SuccessProject[] = [
     id: 'p-eco-tourism',
     title: 'Eco-tourism bookings dashboard',
     description: 'A Power BI dashboard tracking visitor bookings and revenue across eco-lodges.',
-    imageUrl: null,
+    imageUrl: '/images/stock/project-eco-tourism.jpg',
     technologies: ['Power BI', 'SQL'],
     trainees: [{ name: 'Eric Mugisha', profileSlug: null }],
     liveUrl: null,
