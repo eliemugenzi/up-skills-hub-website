@@ -2,25 +2,27 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
-  APPLICANT_COUNTRIES,
   EDUCATION_LEVELS,
   type EnrolmentInfo,
   GENDERS,
   HONEYPOT_FIELD,
   REFERRAL_SOURCES,
-  courseApplicationSchema,
+  registrationSchema,
   formatRwf,
+  mobileMoneyDialString,
 } from '@up-skills-hub/shared';
-import { Copy, MapPin } from 'lucide-react';
+import { getCountryCallingCode, isSupportedCountry } from 'libphonenumber-js';
+import { Copy } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { type BaseSyntheticEvent, type ReactNode, useEffect, useRef, useState } from 'react';
-import { type FieldErrors, useForm, useWatch } from 'react-hook-form';
+import { Controller, type FieldErrors, useForm, useWatch } from 'react-hook-form';
 import { type z } from 'zod';
 import { Alert } from '@/components/ui/alert';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Checkbox, RadioCard } from '@/components/ui/checkbox';
 import { ChoiceChip } from '@/components/ui/choice-chip';
+import { Combobox, type ComboboxOption } from '@/components/ui/combobox';
 import { Field, describedBy } from '@/components/ui/field';
 import { FileUpload } from '@/components/ui/file-upload';
 import { Honeypot } from '@/components/ui/honeypot';
@@ -33,11 +35,11 @@ import { ApplicationSuccess } from './application-success';
 import { ConsentField } from './consent-field';
 import { readHoneypot } from './honeypot-value';
 import { checkPaymentProof } from './payment-proof';
-import { type UploadProblem } from './pdf-upload';
+import { type UploadProblem, checkPdfUpload } from './pdf-upload';
 import { type PickerProgram, ProgramPicker } from './program-picker';
 
-type FormInput = z.input<typeof courseApplicationSchema>;
-type FormOutput = z.output<typeof courseApplicationSchema>;
+type FormInput = z.input<typeof registrationSchema>;
+type FormOutput = z.output<typeof registrationSchema>;
 type FieldName = keyof FormInput;
 
 const STEPS = ['learn', 'about', 'education', 'payment'] as const;
@@ -53,18 +55,30 @@ const STEP_FIELDS: FieldName[][] = [
 /** Mode cards in the order of the export: onsite first. */
 const MODES = ['onsite', 'online'] as const;
 
+/** "+250" for Rwanda, "+254" for Kenya…; nothing for places without a dialling code. */
+function callingCode(country: string): string | null {
+  return isSupportedCountry(country) ? `+${getCountryCallingCode(country)}` : null;
+}
+
 /**
- * P4 registration (FR-CRD-05, revised): one form in four steps — what to
- * learn, about you, education, payment and confirm. Going back keeps what
- * was typed. The program from the URL starts selected. The payment
- * screenshot is optional (PNG, JPG or PDF, max 5 MB), checked here and again
- * by the server action. On success the confirmation replaces the form.
+ * P4 registration (FR-CRD-05, FR-INT-03, revised): one form for trainees and
+ * interns, in four steps — what to learn, about you, education, payment and
+ * confirm. Going back keeps what was typed. The program (or the internship)
+ * from the link starts selected. The country is a searchable list of every
+ * country, and the phone number is checked for that country. Files are
+ * optional and checked here and again by the server action: the payment
+ * screenshot (PNG, JPG or PDF, max 5 MB) and, for interns, the
+ * recommendation letter (PDF, max 5 MB). On success the confirmation
+ * replaces the form.
  */
-export function CourseApplicationForm({
+export function RegistrationForm({
   programs,
   languages,
+  countries,
+  defaultCountry,
   initialPrograms = [],
   initialLanguage = '',
+  initialInternship = false,
   enrolment,
   action,
 }: {
@@ -72,18 +86,25 @@ export function CourseApplicationForm({
   programs: PickerProgram[];
   /** Language and exam preparation courses for the optional dropdown. */
   languages: { slug: string; name: string }[];
+  /** Every country (Rwanda first), for the searchable country field. */
+  countries: ComboboxOption[];
+  defaultCountry: string;
   initialPrograms?: string[];
   initialLanguage?: string;
+  /** Ticks the Academic Internship, e.g. from "Apply for Internship". */
+  initialInternship?: boolean;
   enrolment: EnrolmentInfo;
   action: (formData: FormData) => Promise<ApplicationActionResult>;
 }) {
-  const t = useTranslations('CourseApplication');
+  const t = useTranslations('Registration');
   const common = useTranslations('Common');
   const stepHeadingRef = useRef<HTMLHeadingElement>(null);
   const [step, setStep] = useState(0);
   const [moved, setMoved] = useState(false);
   const [proof, setProof] = useState<File | null>(null);
   const [proofError, setProofError] = useState<UploadProblem | undefined>();
+  const [letter, setLetter] = useState<File | null>(null);
+  const [letterError, setLetterError] = useState<UploadProblem | undefined>();
   const [status, setStatus] = useState<'idle' | 'invalid' | 'failed'>('idle');
   const [sentTo, setSentTo] = useState<string | null>(null);
 
@@ -98,15 +119,15 @@ export function CourseApplicationForm({
     clearErrors,
     formState: { errors, isSubmitting },
   } = useForm<FormInput, unknown, FormOutput>({
-    resolver: zodResolver(courseApplicationSchema),
+    resolver: zodResolver(registrationSchema),
     defaultValues: {
       programSlugs: initialPrograms,
       languageSlug: initialLanguage,
-      academicInternship: false,
+      academicInternship: initialInternship,
       fullName: '',
       email: '',
       phone: '',
-      country: 'RW',
+      country: defaultCountry,
       homeAddress: '',
       institution: '',
       fieldOfStudy: '',
@@ -117,6 +138,8 @@ export function CourseApplicationForm({
 
   const selectedPrograms = useWatch({ control, name: 'programSlugs' });
   const academicInternship = useWatch({ control, name: 'academicInternship' });
+  const country = useWatch({ control, name: 'country' });
+  const phonePrefix = callingCode(country);
 
   // Move focus to the new step's heading, but not on first render.
   useEffect(() => {
@@ -155,6 +178,12 @@ export function CourseApplicationForm({
     setProofError(problem ?? undefined);
   }
 
+  function chooseLetter(file: File | null) {
+    const problem = checkPdfUpload(file, { required: false });
+    setLetter(problem ? null : file);
+    setLetterError(problem ?? undefined);
+  }
+
   async function onSubmit(values: FormOutput, event?: BaseSyntheticEvent) {
     setStatus('idle');
     const formData = new FormData();
@@ -163,6 +192,7 @@ export function CourseApplicationForm({
       else if (value !== undefined && value !== null) formData.set(key, String(value));
     }
     if (proof) formData.set('paymentProof', proof);
+    if (letter && values.academicInternship) formData.set('recommendationLetter', letter);
     formData.set(HONEYPOT_FIELD, readHoneypot(event));
     try {
       const result = await action(formData);
@@ -171,6 +201,7 @@ export function CourseApplicationForm({
       } else {
         setStatus(result.reason);
         if (result.files?.paymentProof) setProofError(result.files.paymentProof);
+        if (result.files?.recommendationLetter) setLetterError(result.files.recommendationLetter);
       }
     } catch {
       setStatus('failed');
@@ -377,9 +408,13 @@ export function CourseApplicationForm({
                 id="phone"
                 type="tel"
                 inputMode="tel"
-                autoComplete="tel-national"
-                prefix="+250"
-                placeholder={t('fields.phonePlaceholder')}
+                autoComplete={phonePrefix ? 'tel-national' : 'tel'}
+                prefix={phonePrefix ?? undefined}
+                placeholder={
+                  country === 'RW'
+                    ? t('fields.phonePlaceholder')
+                    : t('fields.phonePlaceholderOther')
+                }
                 {...aria('phone', error('phone'))}
                 {...register('phone')}
               />
@@ -412,18 +447,26 @@ export function CourseApplicationForm({
           </div>
           <div className="grid grid-cols-1 gap-xl sm:grid-cols-2">
             <Field id="country" label={t('fields.country')} required error={error('country')}>
-              <Select
-                id="country"
-                autoComplete="country"
-                {...aria('country', error('country'))}
-                {...register('country')}
-              >
-                {APPLICANT_COUNTRIES.map((country) => (
-                  <option key={country} value={country}>
-                    {t(`countries.${country}`)}
-                  </option>
-                ))}
-              </Select>
+              <Controller
+                control={control}
+                name="country"
+                render={({ field }) => (
+                  <Combobox
+                    id="country"
+                    options={countries}
+                    value={field.value}
+                    onChange={(next) => {
+                      field.onChange(next);
+                      // The phone rule depends on the country: re-check a number already typed.
+                      if (getValues('phone')) void trigger('phone');
+                    }}
+                    onBlur={field.onBlur}
+                    placeholder={t('fields.countrySearch')}
+                    noResultsText={t('fields.countryNoResults')}
+                    {...aria('country', error('country'))}
+                  />
+                )}
+              />
             </Field>
             <Field
               id="homeAddress"
@@ -492,17 +535,25 @@ export function CourseApplicationForm({
           </fieldset>
           <div className="flex flex-col gap-md rounded-lg border border-outline bg-surface-alt p-lg">
             <Checkbox id="hasLaptop" label={t('fields.hasLaptop')} {...register('hasLaptop')} />
-            {academicInternship ? (
-              <p className="flex items-start gap-sm text-body-sm text-on-surface-variant">
-                <MapPin
-                  className="mt-0.5 size-4 shrink-0 text-primary"
-                  strokeWidth={1.75}
-                  aria-hidden
-                />
-                {t('letterNote', { office: enrolment.office })}
-              </p>
-            ) : null}
           </div>
+          {academicInternship ? (
+            <FileUpload
+              id="recommendationLetter"
+              label={t('fields.recommendationLetter')}
+              optionalLabel={common('optional')}
+              helper={t('fields.recommendationLetterHelper', { office: enrolment.office })}
+              accept="application/pdf"
+              file={letter}
+              onFileChange={chooseLetter}
+              error={letterError ? t(`letterErrors.${letterError}`) : undefined}
+              texts={{
+                drop: t('letterUpload.drop'),
+                browse: t('upload.browse'),
+                choose: t('upload.choose'),
+                remove: (name) => t('upload.remove', { name }),
+              }}
+            />
+          ) : null}
         </StepPanel>
 
         {/* Step 4: payment and confirm */}
@@ -639,13 +690,15 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 /** Registration fee and the Mobile Money code, with a copy button. */
 function PaymentCard({ enrolment, fee }: { enrolment: EnrolmentInfo; fee: string }) {
-  const t = useTranslations('CourseApplication.payment');
+  const t = useTranslations('Registration.payment');
   const [copied, setCopied] = useState(false);
   const { code, name } = enrolment.mobileMoney;
+  const dial = mobileMoneyDialString(code);
 
+  /** Copies the whole USSD string (*182*8*1*<code>#), ready to paste into the dialler. */
   async function copy() {
     try {
-      await navigator.clipboard.writeText(code);
+      await navigator.clipboard.writeText(dial);
       setCopied(true);
     } catch {
       setCopied(false);
@@ -659,12 +712,15 @@ function PaymentCard({ enrolment, fee }: { enrolment: EnrolmentInfo; fee: string
         <div className="flex min-w-0 flex-col">
           <span className="text-caption text-on-surface-variant">{t('via')}</span>
           <span className="text-h4 text-on-surface tabular-nums">{t('code', { code, name })}</span>
+          <span className="text-body-sm text-on-surface-variant tabular-nums">
+            {t('dial', { dial })}
+          </span>
         </div>
         <Button
           variant="secondary"
           size="compact"
           onClick={copy}
-          aria-label={t('copyLabel', { code })}
+          aria-label={t('copyLabel', { dial })}
           className="shrink-0"
         >
           <Copy className="size-4" strokeWidth={1.75} aria-hidden />

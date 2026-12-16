@@ -1,11 +1,11 @@
-import { formatRwf, type SiteContent } from '@up-skills-hub/shared';
+import { formatRwf, type InternshipLevel, type SiteContent } from '@up-skills-hub/shared';
 import { Info } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Badge } from '@/components/ui/badge';
 import { Section, SectionHeader } from '@/components/ui/section';
 import { cn } from '@/lib/cn';
 
-type Level = SiteContent['internship']['levels'][number];
+type Level = InternshipLevel;
 
 /** A free programme fee is shown in green emphasis ("0 RWF"), other amounts in ink. */
 function Fee({ amount, className }: { amount: number; className?: string }) {
@@ -27,9 +27,16 @@ function Fee({ amount, className }: { amount: number; className?: string }) {
  * the registration fee and intake note. Stacked cards on small screens and a
  * table from 640px, like the course schedule (DESIGN.md §7 Tables).
  */
-export async function InternshipFees({ internship }: { internship: SiteContent['internship'] }) {
+export async function InternshipFees({
+  internship,
+  levels,
+}: {
+  internship: SiteContent['internship'];
+  /** Fees by level, from the program catalogue (program 42). */
+  levels: InternshipLevel[];
+}) {
   const t = await getTranslations('Internship.fees');
-  const { levels, registrationFee, flexibleIntake } = internship;
+  const { registrationFee, flexibleIntake } = internship;
   const columns = ['duration', 'programFee', 'mentorshipFee', 'requirements'] as const;
   const cell = (level: Level, column: (typeof columns)[number]) =>
     column === 'programFee' || column === 'mentorshipFee' ? (

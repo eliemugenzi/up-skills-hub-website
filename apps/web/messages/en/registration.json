@@ -1,8 +1,11 @@
 {
-  "CourseApplication": {
+  "Registration": {
     "meta": {
       "title": "Register for {course}",
-      "description": "Register for {course} at Up Skills Hub. Join anytime, onsite in Remera, Kigali or online."
+      "description": "Register for {course} at Up Skills Hub. Join anytime, onsite in Remera, Kigali or online.",
+      "internship": "the Academic Internship",
+      "generalTitle": "Register",
+      "generalDescription": "Register for a program or the Academic Internship at Up Skills Hub. Join anytime, onsite in Remera, Kigali or online."
     },
     "infoStrip": "Join anytime · Onsite in {area} or Online · Weekdays & weekends · Registration fee {fee}",
     "title": "Register with Up Skills Hub",
@@ -20,8 +23,8 @@
       "chosen": "Selected programs",
       "remove": "Remove {program}",
       "searchLabel": "Search programs",
-      "searchPlaceholder": "Search {count} programs by name or category...",
-      "meta": "{duration} · {fee}/mo",
+      "searchPlaceholder": "Search {count} programs by name, skill or tool...",
+      "meta": "{duration} · {fee}",
       "noMatch": "No programs match your search.",
       "required": "Choose at least one program, a language course or the internship track."
     },
@@ -53,7 +56,12 @@
       "paymentProofHelper": "PNG, JPG or PDF (max 5 MB)",
       "referral": "Where did you hear about us?",
       "message": "Questions or comments",
-      "messagePlaceholder": "Any questions about schedules, fees, or tracks?"
+      "messagePlaceholder": "Any questions about schedules, fees, or tracks?",
+      "countrySearch": "Search for your country",
+      "countryNoResults": "No country matches your search.",
+      "phonePlaceholderOther": "Your phone number",
+      "recommendationLetter": "Recommendation letter",
+      "recommendationLetterHelper": "From your school or university. PDF, max 5 MB. You can also bring it to {office}."
     },
     "modes": {
       "onsite": {
@@ -65,14 +73,9 @@
         "text": "Flexible guided modules + mentor check-ins"
       }
     },
-    "genders": { "female": "Female", "male": "Male" },
-    "countries": {
-      "RW": "Rwanda",
-      "KE": "Kenya",
-      "UG": "Uganda",
-      "BI": "Burundi",
-      "CD": "DR Congo",
-      "OTHER": "Other"
+    "genders": {
+      "female": "Female",
+      "male": "Male"
     },
     "education": {
       "secondary": "Secondary",
@@ -80,14 +83,14 @@
       "graduate": "Graduate",
       "other": "Other"
     },
-    "letterNote": "Bring your recommendation letter to {office}.",
     "payment": {
       "fee": "Registration fee: {fee} – payment confirms your registration",
       "via": "Pay via MTN / Airtel Mobile Money",
       "code": "Mobile Money: {code} (Name: {name})",
+      "dial": "Dial {dial}",
       "copy": "Copy",
       "copied": "Copied",
-      "copyLabel": "Copy Mobile Money code {code}"
+      "copyLabel": "Copy the payment code {dial}"
     },
     "upload": {
       "drop": "Drag and drop your screenshot, or",
@@ -133,6 +136,14 @@
       },
       "moreCourses": "Explore more programs",
       "home": "Back to Home"
+    },
+    "letterUpload": {
+      "drop": "Drag and drop your letter, or"
+    },
+    "letterErrors": {
+      "required": "Upload your recommendation letter as a PDF.",
+      "type": "Upload a PDF file.",
+      "size": "The file is larger than 5 MB."
     }
   }
 }

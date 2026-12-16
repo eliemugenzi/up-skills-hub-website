@@ -1,29 +1,26 @@
-import { type Course, formatRwf } from '@up-skills-hub/shared';
+import { type Course, estimatedTotal, formatRwf } from '@up-skills-hub/shared';
 import { FileText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { ButtonLink, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { telHref } from '@/lib/contact';
 import { cn } from '@/lib/cn';
+import { formatDuration, formatMonthlyFee } from './program-format';
 import { StartAnytimeBadge } from './start-anytime-badge';
 
 export type CourseSummaryData = Pick<
   Course,
-  'slug' | 'monthlyFee' | 'duration' | 'durationMonths' | 'startAnytime' | 'outlinePdfUrl'
+  'slug' | 'monthlyFee' | 'duration' | 'startAnytime' | 'outlinePdfUrl'
 >;
 
-/** Fee per month times the duration, rounded to whole francs. */
-export function totalEstimate(course: Pick<Course, 'monthlyFee' | 'durationMonths'>) {
-  return course.monthlyFee === null ? null : Math.round(course.monthlyFee * course.durationMonths);
-}
-
 function applyHref(slug: string) {
-  return `/courses/${slug}/apply`;
+  return `/register?program=${slug}`;
 }
 
 /**
  * Sticky summary card (DESIGN.md §8 Program details): fee per month,
- * duration, total estimate, registration fee note, "Register" (FR-CRD-03)
+ * duration, estimated total (month-based programs with a confirmed fee
+ * only), the registration fee on its own line, "Register" (FR-CRD-03)
  * and the outline download, hidden when the Admin has not uploaded a PDF
  * (FR-CRD-04).
  */
@@ -37,7 +34,8 @@ export function CourseSummaryCard({
   phone: string;
 }) {
   const t = useTranslations('CourseDetails.summary');
-  const total = totalEstimate(course);
+  const card = useTranslations('CourseCard');
+  const total = estimatedTotal(course);
 
   return (
     <Card className="flex flex-col gap-lg shadow-card-hover">
@@ -45,7 +43,7 @@ export function CourseSummaryCard({
         <p className="text-caption text-on-surface-variant">{t('fee')}</p>
         <p className="text-h2 text-on-surface tabular-nums">
           {course.monthlyFee === null ? (
-            t('feeOnRequest')
+            card('feeToBeConfirmed')
           ) : (
             <>
               {formatRwf(course.monthlyFee)}
@@ -57,7 +55,7 @@ export function CourseSummaryCard({
       <dl className="flex flex-col gap-md">
         <div className="flex items-center justify-between gap-md">
           <dt className="text-body-sm text-on-surface-variant">{t('duration')}</dt>
-          <dd className="text-label text-on-surface">{course.duration}</dd>
+          <dd className="text-label text-on-surface">{formatDuration(card, course.duration)}</dd>
         </div>
         {total !== null ? (
           <div className="flex items-center justify-between gap-md">
@@ -120,16 +118,16 @@ export function OutlineLink({ href, className }: { href: string; className?: str
  */
 export function CourseMobileBar({ course }: { course: CourseSummaryData }) {
   const t = useTranslations('CourseDetails.summary');
+  const card = useTranslations('CourseCard');
   return (
     <div className="sticky bottom-0 z-10 border-t border-outline bg-surface py-md shadow-overlay lg:hidden">
       <div className="mx-auto flex w-full max-w-content items-center justify-between gap-md px-lg sm:px-xl">
         <p className="min-w-0 text-label text-on-surface">
-          <span className="tabular-nums">
-            {course.monthlyFee === null
-              ? t('feeOnRequest')
-              : `${formatRwf(course.monthlyFee)} ${t('perMonth')}`}
+          <span className="tabular-nums">{formatMonthlyFee(card, course.monthlyFee)}</span>
+          <span className="text-on-surface-variant">
+            {' '}
+            · {formatDuration(card, course.duration)}
           </span>
-          <span className="text-on-surface-variant"> · {course.duration}</span>
         </p>
         <ButtonLink href={applyHref(course.slug)} className="shrink-0">
           {t('apply')}

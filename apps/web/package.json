@@ -19,6 +19,8 @@
     "@up-skills-hub/shared": "workspace:*",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "i18n-iso-countries": "^7.14.0",
+    "libphonenumber-js": "^1.13.18",
     "lucide-react": "^1.91.0",
     "next": "^16.0.0",
     "next-intl": "^4.4.0",

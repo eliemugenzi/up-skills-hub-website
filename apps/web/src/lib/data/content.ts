@@ -1,14 +1,18 @@
 import 'server-only';
 import {
   type Course,
+  type CourseCategory,
   type EnrolmentInfo,
+  type InternshipProgram,
+  type Program,
   type Service,
   type SiteContent,
   type SuccessProject,
   type TeamMember,
   type Testimonial,
-  courseSchema,
+  courseCategorySchema,
   enrolmentInfoSchema,
+  programCatalogueSchema,
   serviceSchema,
   siteContentSchema,
   successProjectSchema,
@@ -16,7 +20,9 @@ import {
   testimonialSchema,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
-import { sampleCourses, sampleEnrolmentInfo } from './sample/courses';
+import courseSeed from './sample/courses.json';
+import { sampleEnrolmentInfo } from './sample/enrolment';
+import internshipSeed from './sample/internship.json';
 import { sampleServices } from './sample/services';
 import { sampleSiteContent } from './sample/site-content';
 import { sampleProjects, sampleTestimonials } from './sample/stories';
@@ -35,17 +41,41 @@ export async function getSiteContent(): Promise<SiteContent> {
   return siteContentSchema.parse(sampleSiteContent);
 }
 
-/** Published courses in the order set by the Admin (FR-CRS-03). */
-export async function listCourses(options: { limit?: number } = {}): Promise<Course[]> {
-  const courses = z
-    .array(courseSchema)
-    .parse(sampleCourses)
-    .toSorted((a, b) => a.sortOrder - b.sortOrder);
-  return options.limit ? courses.slice(0, options.limit) : courses;
+/**
+ * The whole program catalogue in guide order (FR-CRS-01, FR-CRS-03): the 41
+ * training programs and the Academic Internship. `programCatalogueSchema`
+ * rejects a broken catalogue, and every program page is rendered at build
+ * time, so bad seed data fails the build.
+ */
+export async function listPrograms(): Promise<Program[]> {
+  const { defaults, programs } = courseSeed;
+  return programCatalogueSchema
+    .parse([
+      ...programs.map((program) => ({ kind: 'training', ...defaults, ...program })),
+      internshipSeed,
+    ])
+    .toSorted((a, b) => a.number - b.number);
+}
+
+/** The 41 numbered training programs, in guide order. */
+export async function listCourses(): Promise<Course[]> {
+  return (await listPrograms()).filter((program) => program.kind === 'training');
 }
 
 export async function getCourse(slug: string): Promise<Course | null> {
   return (await listCourses()).find((course) => course.slug === slug) ?? null;
+}
+
+/** The Academic Internship & Mentorship Program entry (level fees for /internship). */
+export async function getInternshipProgram(): Promise<InternshipProgram> {
+  const internship = (await listPrograms()).find((program) => program.kind === 'internship');
+  if (!internship) throw new Error('The catalogue has no internship program');
+  return internship;
+}
+
+/** Text lines shown with a category, e.g. language packages that are not programs. */
+export async function getCategoryNotes(): Promise<Partial<Record<CourseCategory, string[]>>> {
+  return z.partialRecord(courseCategorySchema, z.array(z.string())).parse(courseSeed.categoryNotes);
 }
 
 /** Registration fee and payment details for the Programs page and registration form. */

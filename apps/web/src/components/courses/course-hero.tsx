@@ -3,6 +3,7 @@ import { Clock, GraduationCap, Monitor } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { Container } from '@/components/ui/section';
+import { formatDuration } from './program-format';
 import { StartAnytimeBadge } from './start-anytime-badge';
 
 /** P3 hero band: breadcrumb, category, name, one-line promise and key facts. */
@@ -15,7 +16,7 @@ export async function CourseHero({ course }: { course: Course }) {
   const modes =
     course.modes.length > 1 ? t('allModes') : common(`modes.${course.modes[0] ?? 'online'}`);
   const facts = [
-    { icon: Clock, label: t('facts.duration'), value: course.duration },
+    { icon: Clock, label: t('facts.duration'), value: formatDuration(card, course.duration) },
     { icon: Monitor, label: t('facts.modes'), value: modes },
     { icon: GraduationCap, label: t('facts.level'), value: course.level },
   ];

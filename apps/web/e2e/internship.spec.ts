@@ -23,5 +23,5 @@ test('internship page explains the programme and links to the application', asyn
 
   const apply = page.getByRole('main').getByRole('link', { name: 'Apply for Internship' });
   await expect(apply).toHaveCount(2);
-  await expect(apply.first()).toHaveAttribute('href', '/internship/apply');
+  await expect(apply.first()).toHaveAttribute('href', '/register?track=internship');
 });

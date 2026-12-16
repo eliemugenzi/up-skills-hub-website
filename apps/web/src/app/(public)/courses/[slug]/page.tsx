@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { CourseContent } from '@/components/courses/course-content';
 import { CourseHero } from '@/components/courses/course-hero';
@@ -12,10 +12,17 @@ import {
 import { pickRelatedCourses } from '@/components/courses/related-courses';
 import { RelatedCoursesSection } from '@/components/courses/related-courses-section';
 import { Container } from '@/components/ui/section';
-import { getCourse, getEnrolmentInfo, getSiteContent, listCourses } from '@/lib/data/content';
+import {
+  getCourse,
+  getEnrolmentInfo,
+  getInternshipProgram,
+  getSiteContent,
+  listCourses,
+} from '@/lib/data/content';
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** One page per training program (1–41). The internship's page is /internship. */
 export async function generateStaticParams() {
   return (await listCourses()).map((course) => ({ slug: course.slug }));
 }
@@ -36,13 +43,15 @@ export default async function CourseDetailsPage({ params }: Props) {
     getEnrolmentInfo(),
     getTranslations('CourseDetails'),
   ]);
-  if (!course) notFound();
+  if (!course) {
+    if (slug === (await getInternshipProgram()).slug) redirect('/internship');
+    notFound();
+  }
 
   const summary: CourseSummaryData = {
     slug: course.slug,
     monthlyFee: course.monthlyFee,
     duration: course.duration,
-    durationMonths: course.durationMonths,
     startAnytime: course.startAnytime,
     outlinePdfUrl: course.outlinePdfUrl,
   };

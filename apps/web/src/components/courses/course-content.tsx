@@ -19,7 +19,7 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 
 /**
  * P3 left column (DESIGN.md §8 Program details, FR-CRD-02): overview, what
- * you will learn, jobs you can do, main tools used at work, how you can start
+ * you will learn (after the levels or exams of a language program), jobs you can do, main tools used at work, how you can start
  * your own business, then schedule, requirements and FAQ. Sections with no
  * content from the Admin are left out. `afterRequirements` holds the
  * mobile-only outline button.
@@ -43,6 +43,21 @@ export async function CourseContent({
           {course.overview}
         </p>
       </Block>
+
+      {course.options ? (
+        <Block id="course-options" title={t(`options.${course.options.kind}`)}>
+          <p className="text-body-md text-on-surface-variant">
+            {t(`options.${course.options.kind}Text`)}
+          </p>
+          <ul className="flex flex-wrap gap-sm">
+            {course.options.items.map((item) => (
+              <li key={item.slug}>
+                <Badge tone="skill">{item.label}</Badge>
+              </li>
+            ))}
+          </ul>
+        </Block>
+      ) : null}
 
       {course.skillsLearned.length ? (
         <Block id="course-skills" title={t('skills')}>

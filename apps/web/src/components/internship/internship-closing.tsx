@@ -37,7 +37,7 @@ export async function InternshipClosing({ journey }: { journey: string[] }) {
       >
         {t('title')}
       </h2>
-      <ButtonLink href="/internship/apply" surface="dark" className="px-2xl">
+      <ButtonLink href="/register?track=internship" surface="dark" className="px-2xl">
         {t('apply')}
       </ButtonLink>
     </Section>

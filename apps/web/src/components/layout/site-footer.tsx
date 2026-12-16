@@ -7,6 +7,9 @@ import { Container } from '@/components/ui/section';
 import { mapEmbedUrl, telHref } from '@/lib/contact';
 import { getSiteContent, listCourses } from '@/lib/data/content';
 
+/** The footer links to the first programs of the guide. */
+const FOOTER_PROGRAM_COUNT = 5;
+
 const linkClasses =
   'rounded-sm text-body-sm text-outline hover:text-on-surface-inverse focus-ring-on-dark';
 
@@ -19,7 +22,7 @@ export async function SiteFooter() {
     getTranslations('Layout'),
     getTranslations('Layout.nav'),
     getSiteContent(),
-    listCourses({ limit: 5 }),
+    listCourses(),
   ]);
   const { contact, social } = content;
   const quickLinks = [
@@ -55,7 +58,7 @@ export async function SiteFooter() {
           </FooterColumn>
 
           <FooterColumn title={t('footer.courses')}>
-            {courses.map((course) => (
+            {courses.slice(0, FOOTER_PROGRAM_COUNT).map((course) => (
               <li key={course.slug}>
                 <Link href={`/courses/${course.slug}`} className={linkClasses}>
                   {course.name}

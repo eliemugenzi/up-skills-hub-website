@@ -20,7 +20,10 @@
       "viewAll": "View all {count} programs",
       "emptyTitle": "New programs are coming soon",
       "emptyCategoryTitle": "No programs in this category yet",
-      "emptyText": "Check back shortly, or contact us to hear about the next intake."
+      "emptyText": "Check back shortly, or contact us to hear about the next intake.",
+      "searchLabel": "Search programs",
+      "searchPlaceholder": "Search by program, skill, tool or exam",
+      "searchSubmit": "Search"
     },
     "internship": {
       "overline": "Academic Internship & Mentorship",

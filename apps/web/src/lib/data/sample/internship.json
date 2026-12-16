@@ -1,0 +1,34 @@
+{
+  "$comment": "Program 42 of the Professional Course & Career Guide (November 2026). The program fee is 0 RWF; each level pays a mentorship & certificate fee. TODO(FR-ADM-03): the API seeds and serves this entry with the catalogue.",
+  "kind": "internship",
+  "number": 42,
+  "slug": "academic-internship",
+  "name": "Academic Internship & Mentorship Program",
+  "category": "academic-internship",
+  "icon": "graduation-cap",
+  "shortDescription": "Turn classroom knowledge into real-world experience, with mentorship and a certificate.",
+  "durationNote": "Based on recommendation letter",
+  "levels": [
+    {
+      "level": "Secondary students",
+      "duration": "Based on recommendation letter",
+      "programFee": 0,
+      "mentorshipFee": 25000,
+      "requirements": "Recommendation letter and laptop"
+    },
+    {
+      "level": "University students",
+      "duration": "Based on recommendation letter",
+      "programFee": 0,
+      "mentorshipFee": 35000,
+      "requirements": "Recommendation letter and laptop"
+    },
+    {
+      "level": "Master's students",
+      "duration": "Based on recommendation letter",
+      "programFee": 0,
+      "mentorshipFee": 60000,
+      "requirements": "Recommendation letter and laptop"
+    }
+  ]
+}

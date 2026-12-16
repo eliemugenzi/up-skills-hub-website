@@ -1,4 +1,4 @@
-import { formatRwf, type SiteContent } from '@up-skills-hub/shared';
+import { formatRwf, type InternshipLevel, type SiteContent } from '@up-skills-hub/shared';
 import { getTranslations } from 'next-intl/server';
 import { ButtonLink } from '@/components/ui/button';
 import { Media } from '@/components/ui/media';
@@ -9,7 +9,14 @@ import { Section, SectionHeader } from '@/components/ui/section';
  * the steps of the internship (DESIGN.md §8), the Learn → … → Grow approach
  * and "Apply for Internship".
  */
-export async function InternshipTeaser({ internship }: { internship: SiteContent['internship'] }) {
+export async function InternshipTeaser({
+  internship,
+  levels,
+}: {
+  internship: SiteContent['internship'];
+  /** Fees by level, from the program catalogue. */
+  levels: InternshipLevel[];
+}) {
   const t = await getTranslations('Home.internship');
   return (
     <Section id="internship" aria-labelledby="internship-title" className="border-t border-outline">
@@ -23,7 +30,7 @@ export async function InternshipTeaser({ internship }: { internship: SiteContent
             intro={t('intro')}
           />
 
-          {internship.levels.length ? (
+          {levels.length ? (
             <div className="overflow-x-auto rounded-lg border border-outline bg-surface">
               <table className="w-full border-collapse text-left">
                 <caption className="sr-only">{t('feesCaption')}</caption>
@@ -41,7 +48,7 @@ export async function InternshipTeaser({ internship }: { internship: SiteContent
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline">
-                  {internship.levels.map((level) => (
+                  {levels.map((level) => (
                     <tr key={level.level}>
                       <th
                         scope="row"
@@ -90,7 +97,7 @@ export async function InternshipTeaser({ internship }: { internship: SiteContent
             </p>
           ) : null}
 
-          <ButtonLink href="/internship/apply" className="self-start">
+          <ButtonLink href="/register?track=internship" className="self-start">
             {t('apply')}
           </ButtonLink>
         </div>

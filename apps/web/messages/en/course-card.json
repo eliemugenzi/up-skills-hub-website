@@ -2,21 +2,30 @@
   "CourseCard": {
     "duration": "Duration",
     "perMonth": "{fee} / month",
-    "feeOnRequest": "Fee on request",
+    "feeToBeConfirmed": "Fee to be confirmed",
+    "durationToBeConfirmed": "Duration to be confirmed",
+    "durationValue": "{unit, select, weeks {{count, plural, one {# week} other {# weeks}}} other {{count, plural, one {# month} other {# months}}}}",
     "enroll": "Register",
     "enrollIn": "Register for {course}",
     "viewDetails": "View Program",
     "detailsFor": "View program: {course}",
+    "internship": {
+      "programFee": "Program fee {fee}",
+      "levelFees": "Mentorship & certificate fee",
+      "view": "View Internship",
+      "viewFor": "View program: {course}"
+    },
     "categories": {
       "software-development": "Software Development",
       "cloud-devops": "Cloud & DevOps",
       "cybersecurity": "Cybersecurity",
       "ai-data": "AI & Data",
-      "business-marketing": "Business & Marketing",
+      "business-marketing": "Business, Marketing & E-Commerce",
       "design-media": "Design & Media",
       "office-professional": "Office & Professional Skills",
       "accounting-finance": "Accounting & Finance",
-      "languages-exams": "Languages & Exams"
+      "languages-exams": "Languages & Exam Preparation",
+      "academic-internship": "Academic Internship"
     }
   }
 }

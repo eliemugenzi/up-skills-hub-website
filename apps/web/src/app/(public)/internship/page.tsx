@@ -6,7 +6,7 @@ import { InternshipClosing } from '@/components/internship/internship-closing';
 import { InternshipFees } from '@/components/internship/internship-fees';
 import { InternshipHero } from '@/components/internship/internship-hero';
 import { InternshipProcess } from '@/components/internship/internship-process';
-import { getSiteContent } from '@/lib/data/content';
+import { getInternshipProgram, getSiteContent } from '@/lib/data/content';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Internship.meta');
@@ -15,12 +15,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** P5 Academic Internship & Mentorship Program (FR-INT-01, FR-INT-02). */
 export default async function InternshipPage() {
-  const { internship } = await getSiteContent();
+  const [{ internship }, program] = await Promise.all([getSiteContent(), getInternshipProgram()]);
 
   return (
     <>
       <InternshipHero internship={internship} />
-      <InternshipFees internship={internship} />
+      <InternshipFees internship={internship} levels={program.levels} />
       <InternshipProcess steps={internship.steps} />
       <InternshipBenefits benefits={internship.benefits} />
       <InternshipAreas areas={internship.areas} />

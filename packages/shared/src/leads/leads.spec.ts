@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
-  courseApplicationSchema,
-  internshipApplicationSchema,
+  COUNTRY_CODES,
+  isValidApplicantPhone,
+  registrationSchema,
   rwandaPhoneSchema,
 } from './index.js';
 
@@ -18,7 +19,7 @@ describe('rwandaPhoneSchema', () => {
   });
 });
 
-describe('courseApplicationSchema', () => {
+describe('registrationSchema', () => {
   const valid = {
     programSlugs: ['frontend-development'],
     languageSlug: '',
@@ -40,46 +41,93 @@ describe('courseApplicationSchema', () => {
   };
 
   it('accepts a complete registration', () => {
-    expect(courseApplicationSchema.safeParse(valid).success).toBe(true);
+    expect(registrationSchema.safeParse(valid).success).toBe(true);
   });
 
   it('accepts a language course or the internship track instead of a program', () => {
     const base = { ...valid, programSlugs: [] };
-    expect(
-      courseApplicationSchema.safeParse({ ...base, languageSlug: 'french-a1-b2' }).success,
-    ).toBe(true);
-    expect(courseApplicationSchema.safeParse({ ...base, academicInternship: true }).success).toBe(
-      true,
-    );
+    expect(registrationSchema.safeParse({ ...base, languageSlug: 'french-a1' }).success).toBe(true);
+    expect(registrationSchema.safeParse({ ...base, academicInternship: true }).success).toBe(true);
   });
 
   it('needs something to learn', () => {
-    const result = courseApplicationSchema.safeParse({ ...valid, programSlugs: [] });
+    const result = registrationSchema.safeParse({ ...valid, programSlugs: [] });
     expect(result.success).toBe(false);
     expect(result.error?.issues[0]?.path).toEqual(['programSlugs']);
   });
 
   it('requires the fee confirmation and consent (Rwanda Law N° 058/2021)', () => {
-    expect(courseApplicationSchema.safeParse({ ...valid, feeTerms: false }).success).toBe(false);
-    expect(courseApplicationSchema.safeParse({ ...valid, consent: false }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...valid, feeTerms: false }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...valid, consent: false }).success).toBe(false);
   });
 });
 
-describe('internshipApplicationSchema', () => {
-  it('rejects an end date before the start date', () => {
-    const result = internshipApplicationSchema.safeParse({
-      fullName: 'Test Intern',
-      phone: '0781234567',
-      email: 'intern@example.com',
-      institution: 'University of Rwanda',
-      fieldOfStudy: 'Computer Science',
-      internshipType: 'academic',
-      preferredTrack: 'frontend-development',
-      availableFrom: '2027-03-01',
-      availableTo: '2027-02-01',
-      consent: true,
+describe('countries and phone numbers', () => {
+  it('lists every ISO country', () => {
+    expect(COUNTRY_CODES.length).toBeGreaterThanOrEqual(249);
+    expect(COUNTRY_CODES).toEqual(expect.arrayContaining(['RW', 'KE', 'CD', 'FR', 'US', 'CN']));
+  });
+
+  it('checks Rwandan numbers with the Rwanda rule', () => {
+    expect(isValidApplicantPhone('788 123 456', 'RW')).toBe(true);
+    expect(isValidApplicantPhone('0612345678', 'RW')).toBe(false);
+  });
+
+  it.each([
+    ['0712 345 678', 'KE'],
+    ['+254 712 345 678', 'KE'],
+    ['0772 123 456', 'UG'],
+    ['06 12 34 56 78', 'FR'],
+    ['(201) 555-0123', 'US'],
+  ])('accepts %s for %s', (phone, country) => {
+    expect(isValidApplicantPhone(phone, country)).toBe(true);
+  });
+
+  it.each([
+    ['123', 'KE'],
+    ['0712 34', 'KE'],
+    ['not a number', 'FR'],
+  ])('rejects %s for %s', (phone, country) => {
+    expect(isValidApplicantPhone(phone, country)).toBe(false);
+  });
+});
+
+describe('registrationSchema: country and phone', () => {
+  const step2 = {
+    programSlugs: [],
+    academicInternship: false,
+    fullName: 'Test Applicant',
+    email: 'applicant@example.com',
+    gender: 'female',
+    homeAddress: 'Nairobi',
+    // Later steps still empty, as while the applicant is on step 2.
+    feeTerms: false,
+    consent: false,
+  };
+  const phoneIssue = (phone: string, country: string) =>
+    registrationSchema
+      .safeParse({ ...step2, phone, country })
+      .error?.issues.find((issue) => issue.path[0] === 'phone')?.message;
+
+  it('accepts a number valid for the chosen country', () => {
+    expect(phoneIssue('0712 345 678', 'KE')).toBeUndefined();
+  });
+
+  it('reports a number that does not fit the country, even before later steps are filled', () => {
+    expect(phoneIssue('0712 345 678', 'RW')).toBe(
+      'Enter a Rwandan mobile number, e.g. 078 123 4567',
+    );
+    expect(phoneIssue('0712 34', 'KE')).toBe(
+      'Enter a valid phone number for the country you chose.',
+    );
+  });
+
+  it('rejects an unknown country code', () => {
+    const result = registrationSchema.safeParse({
+      ...step2,
+      phone: '0712345678',
+      country: 'OTHER',
     });
-    expect(result.success).toBe(false);
-    expect(result.error?.issues[0]?.path).toEqual(['availableTo']);
+    expect(result.error?.issues.some((issue) => issue.path[0] === 'country')).toBe(true);
   });
 });

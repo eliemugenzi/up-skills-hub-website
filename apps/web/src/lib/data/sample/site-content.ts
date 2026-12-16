@@ -65,29 +65,6 @@ export const sampleSiteContent: SiteContent = {
   ],
   internship: {
     intro: 'Turn classroom knowledge into real-world experience.',
-    levels: [
-      {
-        level: 'Secondary students',
-        duration: 'Based on recommendation letter',
-        programFee: 0,
-        mentorshipFee: 25_000,
-        requirements: 'Recommendation letter and laptop',
-      },
-      {
-        level: 'University students',
-        duration: 'Based on recommendation letter',
-        programFee: 0,
-        mentorshipFee: 35_000,
-        requirements: 'Recommendation letter and laptop',
-      },
-      {
-        level: "Master's students",
-        duration: 'Based on recommendation letter',
-        programFee: 0,
-        mentorshipFee: 60_000,
-        requirements: 'Recommendation letter and laptop',
-      },
-    ],
     registrationFee: 5_000,
     flexibleIntake: true,
     steps: [

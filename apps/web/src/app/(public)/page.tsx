@@ -10,7 +10,13 @@ import { ServicesPreview } from '@/components/home/services-preview';
 import { StoriesPreview } from '@/components/home/stories-preview';
 import { CtaBand } from '@/components/marketing/cta-band';
 import { ButtonLink } from '@/components/ui/button';
-import { getSiteContent, listCourses, listServices, listTestimonials } from '@/lib/data/content';
+import {
+  getInternshipProgram,
+  getSiteContent,
+  listPrograms,
+  listServices,
+  listTestimonials,
+} from '@/lib/data/content';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('Home.meta');
@@ -25,10 +31,11 @@ export default async function HomePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const category = parseHomeCategory((await searchParams).category);
-  const [t, content, allCourses, testimonials, services] = await Promise.all([
+  const [t, content, programs, internshipProgram, testimonials, services] = await Promise.all([
     getTranslations('Home.cta'),
     getSiteContent(),
-    listCourses(),
+    listPrograms(),
+    getInternshipProgram(),
     listTestimonials({ type: 'testimonial', featured: true }),
     listServices(),
   ]);
@@ -37,8 +44,8 @@ export default async function HomePage({
     <>
       <Hero hero={content.hero} achievements={content.achievements} />
       <Pillars intro={content.intro} />
-      <CoursesPreview courses={allCourses} category={category} />
-      <InternshipTeaser internship={content.internship} />
+      <CoursesPreview programs={programs} category={category} />
+      <InternshipTeaser internship={content.internship} levels={internshipProgram.levels} />
       <MarketplaceSteps />
       <StoriesPreview testimonials={testimonials} />
       <ServicesPreview services={services} />

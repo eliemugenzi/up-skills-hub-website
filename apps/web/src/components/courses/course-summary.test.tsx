@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react';
-import { CourseMobileBar, CourseSummaryCard, totalEstimate } from './course-summary';
+import { CourseMobileBar, CourseSummaryCard } from './course-summary';
 import { makeCourse, renderWithIntl } from './test-utils';
 
 describe('CourseSummaryCard', () => {
-  it('shows the fee per month, total estimate, registration fee and Register', () => {
+  it('shows the fee per month, estimated total, registration fee and Register', () => {
     const course = makeCourse({ slug: 'frontend-development', monthlyFee: 70000 });
     renderWithIntl(
       <>
@@ -13,10 +13,12 @@ describe('CourseSummaryCard', () => {
     );
     expect(screen.getByText('70,000 RWF')).toBeInTheDocument();
     expect(screen.getByText('70,000 RWF / month')).toBeInTheDocument();
+    expect(screen.getByText('Estimated total')).toBeInTheDocument();
     expect(screen.getByText('210,000 RWF')).toBeInTheDocument();
+    expect(screen.getAllByText('3 months').length).toBeGreaterThan(0);
     expect(screen.getByText(/one-time registration fee of 5,000 RWF/)).toBeInTheDocument();
     for (const link of screen.getAllByRole('link', { name: 'Register' })) {
-      expect(link).toHaveAttribute('href', '/courses/frontend-development/apply');
+      expect(link).toHaveAttribute('href', '/register?program=frontend-development');
     }
     expect(screen.getByRole('link', { name: '+250 700 000 000' })).toHaveAttribute(
       'href',
@@ -24,14 +26,34 @@ describe('CourseSummaryCard', () => {
     );
   });
 
-  it('hides the outline button without a PDF (FR-CRD-04) and handles a fee on request', () => {
-    const course = makeCourse({ monthlyFee: null });
+  it('hides the outline button without a PDF (FR-CRD-04)', () => {
+    renderWithIntl(
+      <CourseSummaryCard course={makeCourse()} registrationFee={5000} phone="+250 700 000 000" />,
+    );
+    expect(screen.queryByRole('link', { name: /Download Course Outline/ })).not.toBeInTheDocument();
+  });
+
+  it('shows "to be confirmed" and no total while the fee and duration are unconfirmed (CPA)', () => {
+    const course = makeCourse({ monthlyFee: null, duration: null });
+    renderWithIntl(
+      <>
+        <CourseSummaryCard course={course} registrationFee={5000} phone="+250 700 000 000" />
+        <CourseMobileBar course={course} />
+      </>,
+    );
+    expect(screen.getAllByText('Fee to be confirmed').length).toBe(2);
+    expect(screen.getByText('Duration to be confirmed')).toBeInTheDocument();
+    expect(screen.queryByText('Estimated total')).not.toBeInTheDocument();
+    expect(screen.getByText(/one-time registration fee of 5,000 RWF/)).toBeInTheDocument();
+  });
+
+  it('shows weeks and no total for week-based programs', () => {
+    const course = makeCourse({ monthlyFee: 70000, duration: { value: 6, unit: 'weeks' } });
     renderWithIntl(
       <CourseSummaryCard course={course} registrationFee={5000} phone="+250 700 000 000" />,
     );
-    expect(screen.queryByRole('link', { name: /Download Course Outline/ })).not.toBeInTheDocument();
-    expect(screen.getByText('Fee on request')).toBeInTheDocument();
-    expect(screen.queryByText('Total estimate')).not.toBeInTheDocument();
+    expect(screen.getByText('6 weeks')).toBeInTheDocument();
+    expect(screen.queryByText('Estimated total')).not.toBeInTheDocument();
   });
 
   it('offers the outline download when the Admin uploaded one', () => {
@@ -42,12 +64,5 @@ describe('CourseSummaryCard', () => {
     const link = screen.getByRole('link', { name: 'Download Course Outline' });
     expect(link).toHaveAttribute('href', '/outline.pdf');
     expect(link).toHaveAttribute('download');
-  });
-});
-
-describe('totalEstimate', () => {
-  it('rounds part months to whole francs', () => {
-    expect(totalEstimate({ monthlyFee: 70000, durationMonths: 1.5 })).toBe(105000);
-    expect(totalEstimate({ monthlyFee: null, durationMonths: 3 })).toBeNull();
   });
 });
