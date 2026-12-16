@@ -161,8 +161,12 @@ export const sampleSiteContent: SiteContent = {
     imageAlt: 'A mentor reviewing work on a laptop with two interns',
   },
   about: {
-    intro:
-      'Founded in Kigali, Up Skills Hub equips young Rwandans with practical digital skills, pairs them with experienced mentors on live client projects, and connects verified graduates with employers through our Talent Marketplace.',
+    // Real text supplied by Up Skills Hub (December 2026).
+    intro: [
+      '**Up Skills Hub** was founded in November 2024 by **Clarisse Uwizeyimana** to respond to the growing demand for skilled IT professionals in Rwanda. It is located in Remera, Kigali, KG 173 Street.',
+      'The organization aims to empower youth by equipping them with essential IT skills, providing academic internships, and supporting employment opportunities. Since its inception, **Up Skills Hub** has been committed to bridging the gap between education and employment in the tech industry.',
+      'By teaching young people technology skills and guiding them toward job opportunities, the hub helps create a brighter future for the next generation.',
+    ],
     imageUrl: '/images/stock/training-space.jpg',
     imageAlt: 'A computer training room with rows of desktop workstations',
     mission:

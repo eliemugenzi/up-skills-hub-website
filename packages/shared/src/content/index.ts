@@ -284,6 +284,29 @@ export const testimonialSchema = z.object({
 });
 export type Testimonial = z.infer<typeof testimonialSchema>;
 
+/**
+ * FR-STR-02 (client feedback): the CEO's message that opens the Success
+ * Stories page. Admin-editable like the other testimonials.
+ */
+export const leadershipTestimonialSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  /** e.g. "Founder & CEO, Up Skills Hub". */
+  role: z.string(),
+  quote: z.string(),
+  photoUrl: z.string().nullable(),
+});
+export type LeadershipTestimonial = z.infer<typeof leadershipTestimonialSchema>;
+
+/** Partner organisations shown as a logo strip (P7 "Trusted by", Home). Admin-editable. */
+export const partnerSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  logoUrl: z.string(),
+  websiteUrl: z.string().url().nullable(),
+});
+export type Partner = z.infer<typeof partnerSchema>;
+
 /** FR-STR-03. Trainee names link to their public profile when they have one. */
 export const successProjectSchema = z.object({
   id: z.string(),
@@ -295,16 +318,6 @@ export const successProjectSchema = z.object({
   liveUrl: z.string().nullable(),
 });
 export type SuccessProject = z.infer<typeof successProjectSchema>;
-
-/** FR-ABT-01. */
-export const teamMemberSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  role: z.string(),
-  photoUrl: z.string().nullable(),
-  linkedinUrl: z.string().nullable(),
-});
-export type TeamMember = z.infer<typeof teamMemberSchema>;
 
 const iconTextSchema = z.object({ icon: contentIconSchema, title: z.string(), text: z.string() });
 
@@ -352,7 +365,8 @@ export const siteContentSchema = z.object({
     imageAlt: z.string(),
   }),
   about: z.object({
-    intro: z.string(),
+    /** Paragraphs of the About intro; text between ** and ** is shown in bold. */
+    intro: z.array(z.string().min(1)).min(1),
     imageUrl: z.string().nullable(),
     imageAlt: z.string(),
     mission: z.string(),

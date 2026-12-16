@@ -5,9 +5,14 @@ import { getTranslations } from 'next-intl/server';
 import { ProjectGrid } from '@/components/stories/project-grid';
 import { StoriesHeader } from '@/components/stories/stories-header';
 import { parseStoryTab, storyTabHref } from '@/components/stories/stories-tabs';
+import { LeadershipTestimonial } from '@/components/stories/leadership-testimonial';
 import { TestimonialList } from '@/components/stories/testimonial-list';
 import { Section, SectionHeader } from '@/components/ui/section';
-import { listSuccessProjects, listTestimonials } from '@/lib/data/content';
+import {
+  getLeadershipTestimonial,
+  listSuccessProjects,
+  listTestimonials,
+} from '@/lib/data/content';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('SuccessStories.meta');
@@ -16,8 +21,9 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * P9 Success Stories (FR-STR-01–03). The active tab lives in `?tab=` so each
- * category can be linked to. The testimonials tab also previews projects, as
- * in the Stitch design.
+ * category can be linked to. The testimonials tab opens with the CEO's
+ * message (client feedback) and also previews projects, as in the Stitch
+ * design.
  */
 export default async function SuccessStoriesPage({
   searchParams,
@@ -46,15 +52,17 @@ export default async function SuccessStoriesPage({
   }
 
   const type = tab === 'internships' ? 'internship' : 'testimonial';
-  const [testimonials, projects] = await Promise.all([
+  const [testimonials, projects, leader] = await Promise.all([
     listTestimonials({ type }),
     tab === 'testimonials' ? listSuccessProjects() : Promise.resolve([]),
+    tab === 'testimonials' ? getLeadershipTestimonial() : Promise.resolve(null),
   ]);
 
   return (
     <>
       <StoriesHeader active={tab} />
-      <Section aria-labelledby="stories-title">
+      <Section aria-labelledby="stories-title" containerClassName="flex flex-col gap-3xl">
+        {leader ? <LeadershipTestimonial testimonial={leader} /> : null}
         <h2 id="stories-title" className="sr-only">
           {t(`tabs.${tab}`)}
         </h2>

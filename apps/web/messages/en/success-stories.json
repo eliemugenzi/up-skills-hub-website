@@ -2,12 +2,12 @@
   "SuccessStories": {
     "meta": {
       "title": "Success Stories",
-      "description": "Stories from Up Skills Hub graduates and interns, and projects our trainees have built for real clients in Rwanda."
+      "description": "Stories from Up Skills Hub graduates and interns, from Rwanda and beyond, and projects our trainees have built for real clients."
     },
     "header": {
       "overline": "Success stories",
       "title": "Success Stories",
-      "intro": "Meet the Rwandan graduates and interns turning practical training into paid client projects and full-time tech careers."
+      "intro": "Meet the graduates and interns, from Rwanda and beyond, turning practical training into paid client projects and full-time tech careers."
     },
     "tabs": {
       "label": "Story categories",
@@ -44,6 +44,10 @@
       "alumni": "Verified Alumni Graphic",
       "practical": "Practical Training · Kigali",
       "graphicAlt": "Testimonial graphic designed by {name}"
+    },
+    "leadership": {
+      "overline": "A word from our CEO",
+      "photoAlt": "Photo of {name}"
     }
   }
 }

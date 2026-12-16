@@ -4,29 +4,31 @@ import {
   type CourseCategory,
   type EnrolmentInfo,
   type InternshipProgram,
+  type Partner,
   type Program,
   type Service,
   type SiteContent,
   type SuccessProject,
-  type TeamMember,
+  type LeadershipTestimonial,
   type Testimonial,
   courseCategorySchema,
   enrolmentInfoSchema,
+  partnerSchema,
   programCatalogueSchema,
   serviceSchema,
   siteContentSchema,
   successProjectSchema,
-  teamMemberSchema,
+  leadershipTestimonialSchema,
   testimonialSchema,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
 import courseSeed from './sample/courses.json';
 import { sampleEnrolmentInfo } from './sample/enrolment';
 import internshipSeed from './sample/internship.json';
+import { samplePartners } from './sample/partners';
 import { sampleServices } from './sample/services';
 import { sampleSiteContent } from './sample/site-content';
-import { sampleProjects, sampleTestimonials } from './sample/stories';
-import { sampleTeam } from './sample/team';
+import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from './sample/stories';
 
 /*
  * Content loaders for the public site. Pages and components get content only
@@ -83,6 +85,11 @@ export async function getEnrolmentInfo(): Promise<EnrolmentInfo> {
   return enrolmentInfoSchema.parse(sampleEnrolmentInfo);
 }
 
+/** Partner logos, in display order. */
+export async function listPartners(): Promise<Partner[]> {
+  return z.array(partnerSchema).parse(samplePartners);
+}
+
 export async function listServices(): Promise<Service[]> {
   return z
     .array(serviceSchema)
@@ -108,6 +115,7 @@ export async function listSuccessProjects(): Promise<SuccessProject[]> {
   return z.array(successProjectSchema).parse(sampleProjects);
 }
 
-export async function listTeamMembers(): Promise<TeamMember[]> {
-  return z.array(teamMemberSchema).parse(sampleTeam);
+/** FR-STR-02: the CEO's message that opens Success Stories, if there is one. */
+export async function getLeadershipTestimonial(): Promise<LeadershipTestimonial | null> {
+  return leadershipTestimonialSchema.parse(sampleLeadershipTestimonial);
 }

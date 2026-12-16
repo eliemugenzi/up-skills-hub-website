@@ -40,7 +40,7 @@
       "submit": "Send message",
       "invalid": "Some details are missing or not valid. Please check the form and try again.",
       "successTitle": "Message sent",
-      "successText": "Thank you for getting in touch. Our Kigali team will reply within 1 working day.",
+      "successText": "Thank you for getting in touch. Our team will get back to you shortly.",
       "sendAnother": "Send another message"
     },
     "map": {

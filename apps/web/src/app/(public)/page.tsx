@@ -9,11 +9,13 @@ import { Pillars } from '@/components/home/pillars';
 import { ServicesPreview } from '@/components/home/services-preview';
 import { StoriesPreview } from '@/components/home/stories-preview';
 import { CtaBand } from '@/components/marketing/cta-band';
+import { PartnerLogos } from '@/components/marketing/partner-logos';
 import { ButtonLink } from '@/components/ui/button';
 import {
   getInternshipProgram,
   getSiteContent,
   listPrograms,
+  listPartners,
   listServices,
   listTestimonials,
 } from '@/lib/data/content';
@@ -31,14 +33,16 @@ export default async function HomePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const category = parseHomeCategory((await searchParams).category);
-  const [t, content, programs, internshipProgram, testimonials, services] = await Promise.all([
-    getTranslations('Home.cta'),
-    getSiteContent(),
-    listPrograms(),
-    getInternshipProgram(),
-    listTestimonials({ type: 'testimonial', featured: true }),
-    listServices(),
-  ]);
+  const [t, content, programs, internshipProgram, testimonials, services, partners] =
+    await Promise.all([
+      getTranslations('Home.cta'),
+      getSiteContent(),
+      listPrograms(),
+      getInternshipProgram(),
+      listTestimonials({ type: 'testimonial', featured: true }),
+      listServices(),
+      listPartners(),
+    ]);
 
   return (
     <>
@@ -49,6 +53,7 @@ export default async function HomePage({
       <MarketplaceSteps />
       <StoriesPreview testimonials={testimonials} />
       <ServicesPreview services={services} />
+      <PartnerLogos partners={partners} />
       <CtaBand title={t('title')}>
         <ButtonLink href="/courses" surface="dark" className="px-2xl">
           {t('joinTraining')}

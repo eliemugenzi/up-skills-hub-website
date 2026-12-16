@@ -1,4 +1,17 @@
-import type { SuccessProject, Testimonial } from '@up-skills-hub/shared';
+import type { LeadershipTestimonial, SuccessProject, Testimonial } from '@up-skills-hub/shared';
+
+/**
+ * SAMPLE: the CEO's message opening Success Stories. The name and quote are
+ * placeholders until Up Skills Hub supplies the real ones (and a photo).
+ */
+export const sampleLeadershipTestimonial: LeadershipTestimonial = {
+  id: 'ceo',
+  name: 'Samuel Ndayisenga',
+  role: 'Founder & CEO, Up Skills Hub',
+  quote:
+    'We started Up Skills Hub so that talented young people, in Rwanda and from across the region, could learn by building real things. Every story on this page began with someone who decided to try. We are proud to have walked alongside them.',
+  photoUrl: null,
+};
 
 /** Sample testimonials and projects from the Stitch exports. Names are fictitious. */
 export const sampleTestimonials: Testimonial[] = [

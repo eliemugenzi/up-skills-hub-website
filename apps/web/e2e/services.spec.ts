@@ -49,3 +49,15 @@ test('an unknown service does not open the dialog', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Our Services' })).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
+
+test('services page shows the partner logos', async ({ page }) => {
+  await page.goto('/services');
+  const partners = page.locator('section', {
+    has: page.getByRole('heading', { level: 2, name: 'Our partners' }),
+  });
+  await expect(partners.getByRole('img')).toHaveCount(8);
+  await expect(partners.getByRole('img', { name: 'Tsinda Media' })).toBeVisible();
+  await expect(
+    partners.getByRole('img', { name: 'Adventist University of Central Africa (AUCA)' }),
+  ).toBeAttached();
+});

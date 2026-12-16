@@ -113,3 +113,11 @@ test('dashboards redirect logged-out visitors to the right login page', async ({
   await page.goto('/admin/trainees');
   await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Ftrainees$/);
 });
+
+test('home shows the partner logos', async ({ page }) => {
+  await page.goto('/');
+  const partners = page.locator('section', {
+    has: page.getByRole('heading', { level: 2, name: 'Our partners' }),
+  });
+  await expect(partners.getByRole('img')).toHaveCount(8);
+});
