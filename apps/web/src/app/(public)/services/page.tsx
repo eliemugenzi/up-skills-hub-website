@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { CtaBand } from '@/components/marketing/cta-band';
+import { PartnerLogos } from '@/components/marketing/partner-logos';
 import { RequestServiceDialog } from '@/components/services/request-service-dialog';
 import { ServicesList } from '@/components/services/services-list';
 import { ButtonLink } from '@/components/ui/button';
 import { Section, SectionHeader } from '@/components/ui/section';
-import { getService, listServices } from '@/lib/data/content';
+import { getService, listPartners, listServices } from '@/lib/data/content';
 import { requestService } from './actions';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,9 +24,10 @@ export default async function ServicesPage({
 }: {
   searchParams: Promise<{ request?: string | string[] }>;
 }) {
-  const [t, services, { request }] = await Promise.all([
+  const [t, services, partners, { request }] = await Promise.all([
     getTranslations('Services'),
     listServices(),
+    listPartners(),
     searchParams,
   ]);
   const requested = typeof request === 'string' ? request : undefined;
@@ -45,6 +47,7 @@ export default async function ServicesPage({
         />
       </Section>
       <ServicesList services={services} />
+      <PartnerLogos partners={partners} tone="alt" />
       {services.length ? (
         <CtaBand title={t('cta.title')} intro={t('cta.intro')}>
           <ButtonLink href="/services?request" scroll={false} surface="dark" className="px-2xl">

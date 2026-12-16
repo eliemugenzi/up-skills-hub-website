@@ -53,7 +53,10 @@ export const COURSE_MODES = ['online', 'onsite'] as const;
 export const courseModeSchema = z.enum(COURSE_MODES);
 export type CourseMode = z.infer<typeof courseModeSchema>;
 
-/** Program categories, in the order of the Programs page tabs (P2). */
+/**
+ * Program categories, in the order of the Programs page tabs (P2). The last
+ * one holds only the Academic Internship & Mentorship Program.
+ */
 export const COURSE_CATEGORIES = [
   'software-development',
   'cloud-devops',
@@ -64,19 +67,44 @@ export const COURSE_CATEGORIES = [
   'office-professional',
   'accounting-finance',
   'languages-exams',
+  'academic-internship',
 ] as const;
 export const courseCategorySchema = z.enum(COURSE_CATEGORIES);
 export type CourseCategory = z.infer<typeof courseCategorySchema>;
 
+/** Categories of the numbered training programs (every category but the internship). */
+export const trainingCategorySchema = courseCategorySchema.exclude(['academic-internship']);
+export type TrainingCategory = z.infer<typeof trainingCategorySchema>;
+
+/** A program length, e.g. 5 months or 6 weeks. */
+export const programDurationSchema = z.object({
+  value: z.number().int().positive(),
+  unit: z.enum(['months', 'weeks']),
+});
+export type ProgramDuration = z.infer<typeof programDurationSchema>;
+
 /**
- * FR-CRS-01, FR-CRD-02 and DESIGN.md §7–8 (Program card, Program details).
- * Programs are charged per month (`monthlyFee`, null when the fee is on
- * request); `durationMonths` gives the total estimate on the details page.
+ * Levels (English A1, French B2…) or exams (IELTS, DELF…) a language program
+ * covers. Each item has its own slug so the registration form can offer it.
+ */
+export const programOptionsSchema = z.object({
+  kind: z.enum(['levels', 'exams']),
+  items: z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/), label: z.string() })).min(1),
+});
+export type ProgramOptions = z.infer<typeof programOptionsSchema>;
+
+/**
+ * A numbered training program (FR-CRS-01, FR-CRD-02, DESIGN.md §7–8).
+ * `number` is its row in the Professional Course & Career Guide and sets the
+ * default order. `monthlyFee` and `duration` are null only while the client
+ * has not confirmed them (see PROGRAMS_TO_BE_CONFIRMED).
  */
 export const courseSchema = z.object({
+  kind: z.literal('training'),
+  number: z.number().int().positive(),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
-  category: courseCategorySchema,
+  category: trainingCategorySchema,
   icon: contentIconSchema,
   shortDescription: z.string(),
   overview: z.string(),
@@ -87,11 +115,11 @@ export const courseSchema = z.object({
   tools: z.array(z.string()),
   /** How you can start your own business with these skills. */
   businessIdeas: z.array(z.string()),
-  duration: z.string(),
-  durationMonths: z.number().positive(),
+  duration: programDurationSchema.nullable(),
+  monthlyFee: rwfAmountSchema.nullable(),
+  options: programOptionsSchema.nullable(),
   level: z.string(),
   modes: z.array(courseModeSchema).min(1),
-  monthlyFee: rwfAmountSchema.nullable(),
   schedule: z.array(
     z.object({
       mode: courseModeSchema,
@@ -105,9 +133,108 @@ export const courseSchema = z.object({
   outlinePdfUrl: z.string().nullable(),
   imageUrl: z.string().nullable(),
   startAnytime: z.boolean(),
-  sortOrder: z.number().int(),
 });
 export type Course = z.infer<typeof courseSchema>;
+
+/** Fees for one internship level, in whole RWF (FR-INT-01). */
+export const internshipLevelSchema = z.object({
+  level: z.string(),
+  duration: z.string(),
+  programFee: rwfAmountSchema,
+  mentorshipFee: rwfAmountSchema,
+  requirements: z.string(),
+});
+export type InternshipLevel = z.infer<typeof internshipLevelSchema>;
+
+/**
+ * The Academic Internship & Mentorship Program as a catalogue entry. It has
+ * no monthly fee: the program is free and each level pays a mentorship and
+ * certificate fee. Its details page is /internship.
+ */
+export const internshipProgramSchema = z.object({
+  kind: z.literal('internship'),
+  number: z.number().int().positive(),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string(),
+  category: z.literal('academic-internship'),
+  icon: contentIconSchema,
+  shortDescription: z.string(),
+  /** E.g. "Based on recommendation letter". */
+  durationNote: z.string(),
+  levels: z.array(internshipLevelSchema).min(1),
+});
+export type InternshipProgram = z.infer<typeof internshipProgramSchema>;
+
+export const programSchema = z.discriminatedUnion('kind', [courseSchema, internshipProgramSchema]);
+export type Program = z.infer<typeof programSchema>;
+
+/** The guide lists 41 numbered training programs plus the internship. */
+export const TRAINING_PROGRAM_COUNT = 41;
+
+/** Programs whose fee and duration the client has still to confirm. Both must be null. */
+export const PROGRAMS_TO_BE_CONFIRMED: readonly string[] = ['cpa-examination-preparation'];
+
+/**
+ * The whole catalogue. Parsing fails (and so does the web build, which
+ * renders every program page) when the guide's shape is broken: not exactly
+ * 41 training programs and one internship, a repeated number, slug or
+ * option slug, or a missing fee or duration on a confirmed program.
+ */
+export const programCatalogueSchema = z.array(programSchema).superRefine((programs, ctx) => {
+  const training = programs.filter((p) => p.kind === 'training');
+  const internships = programs.filter((p) => p.kind === 'internship');
+  if (training.length !== TRAINING_PROGRAM_COUNT) {
+    ctx.addIssue({
+      code: 'custom',
+      message: `Expected ${TRAINING_PROGRAM_COUNT} training programs, found ${training.length}`,
+    });
+  }
+  if (internships.length !== 1) {
+    ctx.addIssue({
+      code: 'custom',
+      message: `Expected 1 internship program, found ${internships.length}`,
+    });
+  }
+
+  const repeated = (values: (string | number)[]) => [
+    ...new Set(values.filter((value, index) => values.indexOf(value) !== index)),
+  ];
+  for (const number of repeated(programs.map((p) => p.number))) {
+    ctx.addIssue({ code: 'custom', message: `Program number ${number} is used more than once` });
+  }
+  const slugs = [
+    ...programs.map((p) => p.slug),
+    ...training.flatMap((p) => p.options?.items.map((item) => item.slug) ?? []),
+  ];
+  for (const slug of repeated(slugs)) {
+    ctx.addIssue({ code: 'custom', message: `Slug "${slug}" is used more than once` });
+  }
+
+  for (const program of training) {
+    const unconfirmed = PROGRAMS_TO_BE_CONFIRMED.includes(program.slug);
+    for (const field of ['monthlyFee', 'duration'] as const) {
+      const missing = program[field] === null;
+      if (missing !== unconfirmed) {
+        ctx.addIssue({
+          code: 'custom',
+          path: [programs.indexOf(program), field],
+          message: unconfirmed
+            ? `${program.name}: ${field} must stay empty until the client confirms it`
+            : `${program.name}: ${field} is missing`,
+        });
+      }
+    }
+  }
+});
+
+/**
+ * Fee per month times the number of months. Only for month-based programs
+ * with a confirmed fee: week-based and unconfirmed programs have no total.
+ */
+export function estimatedTotal(course: Pick<Course, 'monthlyFee' | 'duration'>): number | null {
+  if (course.monthlyFee === null || course.duration?.unit !== 'months') return null;
+  return course.monthlyFee * course.duration.value;
+}
 
 /**
  * Registration details shown on the Programs page and the registration form
@@ -157,6 +284,29 @@ export const testimonialSchema = z.object({
 });
 export type Testimonial = z.infer<typeof testimonialSchema>;
 
+/**
+ * FR-STR-02 (client feedback): the CEO's message that opens the Success
+ * Stories page. Admin-editable like the other testimonials.
+ */
+export const leadershipTestimonialSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  /** e.g. "Founder & CEO, Up Skills Hub". */
+  role: z.string(),
+  quote: z.string(),
+  photoUrl: z.string().nullable(),
+});
+export type LeadershipTestimonial = z.infer<typeof leadershipTestimonialSchema>;
+
+/** Partner organisations shown as a logo strip (P7 "Trusted by", Home). Admin-editable. */
+export const partnerSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  logoUrl: z.string(),
+  websiteUrl: z.string().url().nullable(),
+});
+export type Partner = z.infer<typeof partnerSchema>;
+
 /** FR-STR-03. Trainee names link to their public profile when they have one. */
 export const successProjectSchema = z.object({
   id: z.string(),
@@ -168,16 +318,6 @@ export const successProjectSchema = z.object({
   liveUrl: z.string().nullable(),
 });
 export type SuccessProject = z.infer<typeof successProjectSchema>;
-
-/** FR-ABT-01. */
-export const teamMemberSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  role: z.string(),
-  photoUrl: z.string().nullable(),
-  linkedinUrl: z.string().nullable(),
-});
-export type TeamMember = z.infer<typeof teamMemberSchema>;
 
 const iconTextSchema = z.object({ icon: contentIconSchema, title: z.string(), text: z.string() });
 
@@ -202,19 +342,12 @@ export const siteContentSchema = z.object({
       description: z.string().optional(),
     }),
   ),
-  /** P5 Academic Internship & Mentorship (FR-INT-01, FR-INT-02). */
+  /**
+   * P5 Academic Internship & Mentorship (FR-INT-01, FR-INT-02). The level fees
+   * live in the program catalogue (InternshipProgram).
+   */
   internship: z.object({
     intro: z.string(),
-    /** Fees by level, in whole RWF. */
-    levels: z.array(
-      z.object({
-        level: z.string(),
-        duration: z.string(),
-        programFee: rwfAmountSchema,
-        mentorshipFee: rwfAmountSchema,
-        requirements: z.string(),
-      }),
-    ),
     /** One-off fee that issues the Intern ID. */
     registrationFee: rwfAmountSchema,
     /** Interns can start at any time rather than in fixed intakes. */
@@ -232,7 +365,8 @@ export const siteContentSchema = z.object({
     imageAlt: z.string(),
   }),
   about: z.object({
-    intro: z.string(),
+    /** Paragraphs of the About intro; text between ** and ** is shown in bold. */
+    intro: z.array(z.string().min(1)).min(1),
     imageUrl: z.string().nullable(),
     imageAlt: z.string(),
     mission: z.string(),

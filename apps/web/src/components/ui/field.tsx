@@ -43,7 +43,7 @@ export function Field({
   const ids = fieldIds(id);
   return (
     <div className={cn('flex flex-col gap-xs', className)}>
-      <label htmlFor={id} className="text-label text-on-surface">
+      <label id={`${id}-label`} htmlFor={id} className="text-label text-on-surface">
         {label}
         {required ? (
           <span className="text-error" aria-hidden>

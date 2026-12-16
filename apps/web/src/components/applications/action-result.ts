@@ -9,5 +9,5 @@ export type ApplicationActionResult =
   | {
       ok: false;
       reason: 'invalid' | 'failed';
-      files?: { cv?: UploadProblem; letter?: UploadProblem; paymentProof?: UploadProblem };
+      files?: { paymentProof?: UploadProblem; recommendationLetter?: UploadProblem };
     };

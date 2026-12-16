@@ -16,7 +16,7 @@ export async function InternshipHero({ internship }: { internship: SiteContent['
           <p className="max-w-prose text-body-lg text-pretty text-on-surface-variant">
             {internship.intro}
           </p>
-          <ButtonLink href="/internship/apply" className="self-start">
+          <ButtonLink href="/register?track=internship" className="self-start">
             {t('apply')}
           </ButtonLink>
         </div>

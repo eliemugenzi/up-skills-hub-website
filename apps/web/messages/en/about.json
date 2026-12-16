@@ -2,7 +2,7 @@
   "About": {
     "meta": {
       "title": "About Us",
-      "description": "Up Skills Hub is an IT training centre in Kigali: our mission, vision, training approach, achievements and team."
+      "description": "Up Skills Hub is an IT training centre in Kigali: our mission, vision, training approach and achievements."
     },
     "intro": {
       "overline": "About us",
@@ -19,13 +19,6 @@
     "approach": {
       "overline": "Our training approach",
       "title": "How we turn learners into professionals"
-    },
-    "team": {
-      "overline": "Our team",
-      "title": "Meet the mentors and builders",
-      "linkedin": "{name} on LinkedIn (opens in a new tab)",
-      "emptyTitle": "Meet the team soon",
-      "emptyText": "Our team profiles will appear here shortly."
     },
     "cta": {
       "title": "Ready to grow with us?",

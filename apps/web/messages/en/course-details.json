@@ -2,7 +2,11 @@
   "CourseDetails": {
     "breadcrumbCourses": "Programs",
     "allModes": "Online & Onsite",
-    "facts": { "duration": "Duration", "modes": "Study mode", "level": "Level" },
+    "facts": {
+      "duration": "Duration",
+      "modes": "Study mode",
+      "level": "Level"
+    },
     "detailsLabel": "Program details",
     "summaryLabel": "Program summary",
     "overview": "Program overview",
@@ -22,9 +26,8 @@
     "summary": {
       "fee": "Program fee",
       "perMonth": "/ month",
-      "feeOnRequest": "Fee on request",
       "duration": "Duration",
-      "total": "Total estimate",
+      "total": "Estimated total",
       "nextIntake": "Next intake",
       "registrationNote": "Plus a one-time registration fee of {fee}, paid when you register.",
       "apply": "Register",
@@ -34,6 +37,12 @@
     "related": {
       "title": "Related programs",
       "viewAll": "View all programs"
+    },
+    "options": {
+      "levels": "Levels",
+      "exams": "Exams covered",
+      "levelsText": "Choose your language and level when you register.",
+      "examsText": "Tell us which exam you are preparing for when you register."
     }
   }
 }

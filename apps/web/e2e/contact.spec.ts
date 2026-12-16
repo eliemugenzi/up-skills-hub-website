@@ -27,4 +27,7 @@ test('contact form validates, then sends and shows the success state', async ({ 
   const success = page.getByRole('heading', { name: 'Message sent' });
   await expect(success).toBeVisible();
   await expect(success).toBeFocused();
+  await expect(
+    page.getByText('Thank you for getting in touch. Our team will get back to you shortly.'),
+  ).toBeVisible();
 });

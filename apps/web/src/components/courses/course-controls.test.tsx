@@ -36,6 +36,20 @@ describe('CourseCategoryTabs', () => {
     expect(replace).toHaveBeenCalledWith('/courses?q=web&category=ai-data', { scroll: false });
   });
 
+  it('goes back to the first page when the category changes', () => {
+    search = 'q=web&page=3';
+    renderWithIntl(<CourseCategoryTabs />);
+    fireEvent.click(screen.getByRole('button', { name: 'AI & Data' }));
+    expect(replace).toHaveBeenCalledWith('/courses?q=web&category=ai-data', { scroll: false });
+  });
+
+  it('shows each tab’s count without changing its name', () => {
+    renderWithIntl(<CourseCategoryTabs counts={{ all: 42, 'ai-data': 5 }} />);
+    const tab = screen.getByRole('button', { name: 'AI & Data' });
+    expect(tab).toHaveTextContent('AI & Data5');
+    expect(screen.getByRole('button', { name: 'All' })).toHaveTextContent('All42');
+  });
+
   it('clears the category with "All"', () => {
     search = 'category=cybersecurity';
     renderWithIntl(<CourseCategoryTabs />);

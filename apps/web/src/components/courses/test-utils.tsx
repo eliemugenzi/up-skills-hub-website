@@ -1,4 +1,4 @@
-import { type Course } from '@up-skills-hub/shared';
+import { type Course, type InternshipProgram } from '@up-skills-hub/shared';
 import { render } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import { type ReactElement } from 'react';
@@ -21,6 +21,8 @@ export function renderWithIntl(ui: ReactElement) {
 /** A complete course for tests; override only what the test is about. */
 export function makeCourse(overrides: Partial<Course> = {}): Course {
   return {
+    kind: 'training',
+    number: 1,
     slug: 'test-course',
     name: 'Test Course',
     category: 'software-development',
@@ -31,8 +33,8 @@ export function makeCourse(overrides: Partial<Course> = {}): Course {
     jobs: ['Job A'],
     tools: ['Tool A'],
     businessIdeas: ['Idea A'],
-    duration: '3 months',
-    durationMonths: 3,
+    duration: { value: 3, unit: 'months' },
+    options: null,
     level: 'Beginner friendly',
     modes: ['online', 'onsite'],
     monthlyFee: 70000,
@@ -42,7 +44,32 @@ export function makeCourse(overrides: Partial<Course> = {}): Course {
     outlinePdfUrl: null,
     imageUrl: null,
     startAnytime: true,
-    sortOrder: 1,
+    ...overrides,
+  };
+}
+
+/** The internship catalogue entry for tests. */
+export function makeInternshipProgram(
+  overrides: Partial<InternshipProgram> = {},
+): InternshipProgram {
+  return {
+    kind: 'internship',
+    number: 42,
+    slug: 'academic-internship',
+    name: 'Academic Internship & Mentorship Program',
+    category: 'academic-internship',
+    icon: 'graduation-cap',
+    shortDescription: 'Real-world experience with mentorship.',
+    durationNote: 'Based on recommendation letter',
+    levels: [
+      {
+        level: 'Secondary students',
+        duration: 'Based on recommendation letter',
+        programFee: 0,
+        mentorshipFee: 25000,
+        requirements: 'Recommendation letter and laptop',
+      },
+    ],
     ...overrides,
   };
 }

@@ -21,6 +21,8 @@ export function useCourseParams() {
       const next = new URLSearchParams(query);
       if (value) next.set(key, value);
       else next.delete(key);
+      // New filters show different results: start again from the first page.
+      if (key !== 'page') next.delete('page');
       const nextQuery = next.toString();
       startTransition(() => {
         setOptimisticQuery(nextQuery);

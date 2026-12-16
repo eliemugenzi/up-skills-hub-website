@@ -1,17 +1,21 @@
 'use client';
 
-import { type CourseCategory, formatRwf } from '@up-skills-hub/shared';
+import { type CourseCategory, type ProgramDuration } from '@up-skills-hub/shared';
 import { CircleAlert, Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useId, useState } from 'react';
+import { formatDuration, formatMonthlyFee } from '@/components/courses/program-format';
+import { matchesQuery } from '@/components/courses/program-search';
 import { Input } from '@/components/ui/input';
 
 export type PickerProgram = {
   slug: string;
   name: string;
   category: CourseCategory;
-  duration: string;
+  duration: ProgramDuration | null;
   monthlyFee: number | null;
+  /** Normalised search text (programKeywords): name, category, skills, tools, jobs. */
+  keywords: string;
 };
 
 /**
@@ -30,18 +34,14 @@ export function ProgramPicker({
   onChange: (slugs: string[]) => void;
   error?: string;
 }) {
-  const t = useTranslations('CourseApplication.programs');
+  const t = useTranslations('Registration.programs');
+  const card = useTranslations('CourseCard');
   const categories = useTranslations('CourseCard.categories');
   const [query, setQuery] = useState('');
   const legendId = useId();
   const errorId = `${legendId}-error`;
 
-  const needle = query.trim().toLocaleLowerCase('en');
-  const visible = programs.filter(
-    (program) =>
-      !needle ||
-      `${program.name} ${categories(program.category)}`.toLocaleLowerCase('en').includes(needle),
-  );
+  const visible = programs.filter((program) => matchesQuery(program.keywords, query));
   const groups = new Map<CourseCategory, PickerProgram[]>();
   for (const program of visible) {
     groups.set(program.category, [...(groups.get(program.category) ?? []), program]);
@@ -135,12 +135,10 @@ export function ProgramPicker({
                     id={`program-${program.slug}-meta`}
                     className="pl-2xl text-caption text-on-surface-variant tabular-nums"
                   >
-                    {program.monthlyFee === null
-                      ? program.duration
-                      : t('meta', {
-                          duration: program.duration,
-                          fee: formatRwf(program.monthlyFee),
-                        })}
+                    {t('meta', {
+                      duration: formatDuration(card, program.duration),
+                      fee: formatMonthlyFee(card, program.monthlyFee),
+                    })}
                   </span>
                 </label>
               ))}

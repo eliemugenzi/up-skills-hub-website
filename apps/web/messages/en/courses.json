@@ -7,13 +7,13 @@
     "breadcrumbHome": "Home",
     "breadcrumbCourses": "Programs",
     "title": "Our Programs",
-    "intro": "{count} career-focused programs in IT, Business, AI and Languages. Registration fee: {fee}.",
+    "intro": "{count} programs in IT, Business, AI and Languages, including our Academic Internship. Registration fee: {fee}.",
     "loading": "Loading programs…",
     "resultsLabel": "Program list",
     "count": "{count, plural, =0 {No programs} one {# program} other {# programs}}",
     "filters": {
       "searchLabel": "Search programs",
-      "searchPlaceholder": "Search programs",
+      "searchPlaceholder": "Search by program, skill, tool or exam",
       "category": "Program categories",
       "all": "All",
       "sortLabel": "Sort programs",
@@ -36,6 +36,15 @@
       "title": "Not sure which program fits you?",
       "text": "Tell us your background and career goals, and our Kigali admissions team will recommend the right track.",
       "action": "Talk to an advisor"
+    },
+    "alsoAvailable": "Also available",
+    "range": "Showing {start}–{end} of {total} programs",
+    "pagination": {
+      "label": "Program pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
     }
   }
 }

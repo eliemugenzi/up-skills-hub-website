@@ -32,7 +32,7 @@ test.describe('P1 Home', () => {
     await page.goto('/');
     const programs = page.locator('#courses');
     await expect(programs.getByRole('article')).toHaveCount(6);
-    await expect(programs.getByRole('link', { name: /^View all \d+ programs$/ })).toHaveAttribute(
+    await expect(programs.getByRole('link', { name: 'View all 42 programs' })).toHaveAttribute(
       'href',
       '/courses',
     );
@@ -49,6 +49,18 @@ test.describe('P1 Home', () => {
     ).not.toHaveCount(0);
   });
 
+  test('searches programs from the home page', async ({ page }) => {
+    await page.goto('/');
+    const search = page.locator('#courses').getByRole('searchbox', { name: 'Search programs' });
+    await search.fill('quickbooks');
+    await search.press('Enter');
+    await expect(page).toHaveURL(/\/courses\?q=quickbooks/);
+    await expect(page.getByRole('link', { name: /^View program: / }).first()).toHaveAttribute(
+      'aria-label',
+      'View program: Accounting, Bookkeeping & Taxation with QuickBooks',
+    );
+  });
+
   test('shows internship fees by level', async ({ page }) => {
     await page.goto('/');
     const fees = page.getByRole('table', { name: 'Internship fees by level' });
@@ -56,7 +68,7 @@ test.describe('P1 Home', () => {
     await expect(fees.getByRole('row')).not.toHaveCount(1);
     await expect(page.getByRole('link', { name: 'Apply for Internship' })).toHaveAttribute(
       'href',
-      '/internship/apply',
+      '/register?track=internship',
     );
   });
 
@@ -100,4 +112,12 @@ test('dashboards redirect logged-out visitors to the right login page', async ({
 
   await page.goto('/admin/trainees');
   await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin%2Ftrainees$/);
+});
+
+test('home shows the partner logos', async ({ page }) => {
+  await page.goto('/');
+  const partners = page.locator('section', {
+    has: page.getByRole('heading', { level: 2, name: 'Our partners' }),
+  });
+  await expect(partners.getByRole('img')).toHaveCount(8);
 });

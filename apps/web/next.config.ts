@@ -9,8 +9,19 @@ const nextConfig: NextConfig = {
   // src/i18n/request.ts reads messages/ from disk at runtime.
   outputFileTracingIncludes: { '/**': ['./messages/**/*'] },
   experimental: {
-    // FR-INT-03: a CV and a cover letter of up to 5 MB each, plus the form fields.
+    // P4 registration: a payment screenshot and a recommendation letter of up to 5 MB each.
     serverActions: { bodySizeLimit: '11mb' },
+  },
+  async redirects() {
+    // Trainees and interns now share one registration form at /register.
+    return [
+      {
+        source: '/courses/:slug/apply',
+        destination: '/register?program=:slug',
+        permanent: true,
+      },
+      { source: '/internship/apply', destination: '/register?track=internship', permanent: true },
+    ];
   },
   async rewrites() {
     // Browser calls go to /api/* on the web origin and are forwarded to the
