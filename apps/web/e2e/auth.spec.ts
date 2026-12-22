@@ -16,6 +16,9 @@ const TRAINEE_EMAIL = 'eric.trainee@example.com';
 const EMPLOYER_EMAIL = 'hiring@kigalitech.example.com';
 const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@upskillshub.rw';
 async function logOut(page: Page) {
+  // Under 1024px the dashboard links and Log out are in the menu.
+  const menu = page.getByRole('button', { name: 'Open menu' });
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page).toHaveURL(/\/login/);
 }
@@ -37,7 +40,7 @@ test('a trainee logs in with their ID, lands on their dashboard and logs out', a
   await page.getByRole('button', { name: 'Log in' }).click();
 
   await expect(page).toHaveURL(/\/trainee$/);
-  await expect(page.getByText(`Signed in as ${TRAINEE_ID}`)).toBeVisible();
+  await expect(page.locator('#main').getByText(TRAINEE_ID, { exact: true })).toBeVisible();
 
   // FR-AUTH-08: a trainee cannot open the employer dashboard.
   await page.goto('/employer');
@@ -76,6 +79,10 @@ test('an employer opening their dashboard logs in on the Employer tab and return
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Log in' }).click();
   await expect(page).toHaveURL(/\/employer$/);
+  // AD5: the approved company's own details.
+  await expect(
+    page.getByRole('heading', { name: 'Welcome, Kigali Tech Ltd. Your account is approved.' }),
+  ).toBeVisible();
   await logOut(page);
 });
 
