@@ -35,7 +35,7 @@ for pair in "web:$WEB_PORT" "api:$API_PORT"; do
   name=${pair%%:*}; port=${pair##*:}; who=$(listener "$port")
   if [ -z "$who" ]; then ok "$port free ($name)"; else warn "$port in use by $who: fine if it is this project's $name; otherwise stop it"; fi
 done
-for pair in "postgres:$PG_PORT" "s3:$S3_PORT" "mail-ui:$MAIL_UI_PORT"; do
+for pair in "postgres:$PG_PORT" "s3:$S3_PORT" "mail-ui:$MAIL_UI_PORT" "storage-ui:$STORAGE_UI_PORT"; do
   name=${pair%%:*}; port=${pair##*:}; who=$(listener "$port")
   if [ -z "$who" ]; then ok "$port free ($name)"
   elif echo "$who" | grep -qiE 'docker|com\.docke|vpnkit'; then ok "$port served by Docker ($name)"

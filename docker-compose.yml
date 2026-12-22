@@ -20,16 +20,31 @@ services:
       timeout: 5s
       retries: 10
 
-  # S3-compatible object storage (stands in for the production bucket).
-  # MinIO no longer publishes public images, so development uses SeaweedFS.
-  # Without an identity config its S3 API accepts any access key in dev.
+  # S3-compatible object storage: the same SeaweedFS image that runs on
+  # Railway (docker/seaweedfs), so development checks the S3 keys like
+  # production. The keys match S3_ACCESS_KEY_ID / S3_SECRET_ACCESS_KEY in
+  # apps/api/.env.example. The filer's file browser lists, downloads and
+  # deletes uploaded files at http://localhost:8888/buckets/up-skills-hub/;
+  # it has no login, so it is published on this machine only.
   storage:
-    image: chrislusf/seaweedfs:4.52
-    command: server -dir=/data -s3 -s3.port=8333 -ip.bind=0.0.0.0
+    build: ./docker/seaweedfs
+    image: up-skills-hub/storage:dev
+    environment:
+      S3_ACCESS_KEY_ID: dev
+      S3_SECRET_ACCESS_KEY: dev
+      S3_BUCKET: up-skills-hub
+      ALLOW_DEV_KEYS: 'true'
+      INTERNAL_BIND: 0.0.0.0
     ports:
       - '${S3_HOST_PORT:-9100}:8333'
+      - '127.0.0.1:${STORAGE_UI_HOST_PORT:-8888}:8888'
     volumes:
       - storage-data:/data
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8333/healthz >/dev/null']
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   mailpit:
     image: axllent/mailpit:latest

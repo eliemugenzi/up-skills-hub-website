@@ -14,6 +14,7 @@ PG_PORT="${POSTGRES_HOST_PORT:-5434}"
 S3_PORT="${S3_HOST_PORT:-9100}"
 SMTP_PORT="${MAILPIT_SMTP_HOST_PORT:-1025}"
 MAIL_UI_PORT="${MAILPIT_UI_HOST_PORT:-8025}"
+STORAGE_UI_PORT="${STORAGE_UI_HOST_PORT:-8888}"
 
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$*"; }
 warn() { printf '  \033[33m!\033[0m %s\n' "$*"; }

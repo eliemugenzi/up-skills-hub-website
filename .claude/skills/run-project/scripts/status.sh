@@ -21,4 +21,5 @@ case "$code" in
 esac
 [ "$(http_code "http://localhost:$API_PORT/docs")" = "200" ] && ok "Swagger UI http://localhost:$API_PORT/docs"
 [ "$(http_code "http://localhost:$MAIL_UI_PORT/")" = "200" ] && ok "Mailpit (dev emails) http://localhost:$MAIL_UI_PORT"
+[ "$(http_code "http://localhost:$STORAGE_UI_PORT/buckets/")" = "200" ] && ok "Uploaded files http://localhost:$STORAGE_UI_PORT/buckets/up-skills-hub/"
 true
