@@ -12,9 +12,8 @@ import { CtaBand } from '@/components/marketing/cta-band';
 import { PartnerLogos } from '@/components/marketing/partner-logos';
 import { ButtonLink } from '@/components/ui/button';
 import {
-  getInternshipProgram,
   getSiteContent,
-  listPrograms,
+  listProgramsIfAvailable,
   listPartners,
   listServices,
   listTestimonials,
@@ -33,23 +32,25 @@ export default async function HomePage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const category = parseHomeCategory((await searchParams).category);
-  const [t, content, programs, internshipProgram, testimonials, services, partners] =
-    await Promise.all([
-      getTranslations('Home.cta'),
-      getSiteContent(),
-      listPrograms(),
-      getInternshipProgram(),
-      listTestimonials({ type: 'TESTIMONIAL', featured: true }),
-      listServices(),
-      listPartners(),
-    ]);
+  const [t, content, programs, testimonials, services, partners] = await Promise.all([
+    getTranslations('Home.cta'),
+    getSiteContent(),
+    // The rest of the home page still shows when the API is down.
+    listProgramsIfAvailable(),
+    listTestimonials({ type: 'TESTIMONIAL', featured: true }),
+    listServices(),
+    listPartners(),
+  ]);
 
   return (
     <>
       <Hero hero={content.hero} achievements={content.achievements} />
       <Pillars intro={content.intro} />
-      <CoursesPreview programs={programs} category={category} />
-      <InternshipTeaser internship={content.internship} levels={internshipProgram.levels} />
+      {programs && <CoursesPreview programs={programs} category={category} />}
+      <InternshipTeaser
+        internship={content.internship}
+        levels={programs?.find((program) => program.kind === 'INTERNSHIP')?.levels ?? []}
+      />
       <MarketplaceSteps />
       <StoriesPreview testimonials={testimonials} />
       <ServicesPreview services={services} />

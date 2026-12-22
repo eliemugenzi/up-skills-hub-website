@@ -60,6 +60,22 @@ export const listPrograms = cache(async (): Promise<Program[]> => {
   return programListResponseSchema.parse(data).programs;
 });
 
+/**
+ * The catalogue, or null when the API cannot give it (down, or an error).
+ * For parts of a page that can do without programs, such as the footer and
+ * the home page sections, so one failing API call does not take the whole
+ * site down. Pages that are about programs use listPrograms() and show the
+ * error page instead.
+ */
+export async function listProgramsIfAvailable(): Promise<Program[] | null> {
+  try {
+    return await listPrograms();
+  } catch (error) {
+    console.error('Programs are unavailable; showing the page without them.', error);
+    return null;
+  }
+}
+
 /** The 41 numbered training programs, in guide order. */
 export async function listCourses(): Promise<Course[]> {
   return (await listPrograms()).filter((program) => program.kind === 'TRAINING');
