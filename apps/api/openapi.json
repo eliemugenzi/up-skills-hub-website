@@ -659,7 +659,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AdminChallengeResponseDto_Output"
+                  "$ref": "#/components/schemas/AdminLoginResponseDto_Output"
                 }
               }
             }
@@ -2972,24 +2972,85 @@
         },
         "required": ["email", "password"]
       },
-      "AdminChallengeResponseDto_Output": {
+      "AdminLoginResponseDto_Output": {
         "type": "object",
         "properties": {
-          "challengeId": {
+          "step": {
             "type": "string",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            "enum": ["CODE_SENT", "SIGNED_IN"]
           },
-          "maskedEmail": {
-            "type": "string"
+          "challenge": {
+            "type": "object",
+            "properties": {
+              "challengeId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "maskedEmail": {
+                "type": "string"
+              },
+              "expiresInMinutes": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["challengeId", "maskedEmail", "expiresInMinutes"],
+            "additionalProperties": false,
+            "nullable": true
           },
-          "expiresInMinutes": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "role": {
+                "type": "string",
+                "enum": ["TRAINEE", "EMPLOYER", "ADMIN"]
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "nullable": true
+              },
+              "mustChangePassword": {
+                "type": "boolean"
+              },
+              "memberId": {
+                "type": "string",
+                "nullable": true
+              },
+              "memberKind": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN", null],
+                "nullable": true
+              },
+              "program": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "displayName",
+              "email",
+              "mustChangePassword",
+              "memberId",
+              "memberKind",
+              "program"
+            ],
+            "additionalProperties": false,
+            "nullable": true
           }
         },
-        "required": ["challengeId", "maskedEmail", "expiresInMinutes"],
+        "required": ["step", "challenge", "user"],
         "additionalProperties": false
       },
       "AdminVerifyDto": {

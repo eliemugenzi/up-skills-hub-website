@@ -17,6 +17,8 @@ if (!process.env.TEST_DATABASE_URL) {
 }
 process.env.DATABASE_URL = process.env.TEST_DATABASE_URL;
 process.env.NODE_ENV = 'test';
+// The suite expects the emailed staff code; a local ADMIN_LOGIN_CODE=OFF must not leak in.
+process.env.ADMIN_LOGIN_CODE = 'ON';
 // Many logins run from one address in the e2e suite; keep the auth limit out of the way.
 process.env.AUTH_THROTTLE_LIMIT = '1000';
 process.env.THROTTLE_LIMIT = '10000';

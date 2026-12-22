@@ -1,10 +1,11 @@
-import { HttpStatus, Injectable, Logger } from '@nestjs/common';
+import { HttpStatus, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
   ADMIN_CODE_MINUTES,
   type AdminChallengeResponse,
+  AdminLoginStep,
   type EmployerLoginInput,
   ErrorCode,
   type ForgotPasswordInput,
@@ -54,7 +55,7 @@ const BAD_EMAIL_MESSAGE = 'Email or password is incorrect.';
  * sessions, first-login password change and password reset.
  */
 @Injectable()
-export class AuthService {
+export class AuthService implements OnModuleInit {
   private readonly logger = new Logger(AuthService.name);
 
   constructor(
@@ -97,8 +98,38 @@ export class AuthService {
     return this.checkPassword(user, password, key, BAD_EMAIL_MESSAGE);
   }
 
-  /** FR-AUTH-09 step 1, after the password matched: email a 6-digit code. */
-  async startAdminChallenge(admin: User): Promise<AdminChallengeResponse> {
+  /** True unless ADMIN_LOGIN_CODE=OFF switched the emailed staff code off. */
+  get adminLoginCodeRequired(): boolean {
+    return this.config.get('ADMIN_LOGIN_CODE', { infer: true }) !== 'OFF';
+  }
+
+  onModuleInit(): void {
+    if (!this.adminLoginCodeRequired) {
+      this.logger.warn(
+        'ADMIN_LOGIN_CODE=OFF: staff sign in with email and password only, without the ' +
+          'emailed code (FR-AUTH-09). Turn it back on as soon as email reaches admins.',
+      );
+    }
+  }
+
+  /**
+   * FR-AUTH-09 step 1, after the password matched: email a code, or sign the
+   * admin straight in when ADMIN_LOGIN_CODE=OFF.
+   */
+  async startAdminLogin(
+    admin: User,
+  ): Promise<
+    | { step: typeof AdminLoginStep.CODE_SENT; challenge: AdminChallengeResponse }
+    | { step: typeof AdminLoginStep.SIGNED_IN; session: IssuedSession }
+  > {
+    if (!this.adminLoginCodeRequired) {
+      return { step: AdminLoginStep.SIGNED_IN, session: await this.completeAdminLogin(admin) };
+    }
+    return { step: AdminLoginStep.CODE_SENT, challenge: await this.startAdminChallenge(admin) };
+  }
+
+  /** Emails a 6-digit code for step 2. */
+  private async startAdminChallenge(admin: User): Promise<AdminChallengeResponse> {
     const code = numericCode();
     const challenge = await this.challenges.save(
       this.challenges.create({
@@ -147,11 +178,17 @@ export class AuthService {
 
     const admin = await this.users.findById(challenge.userId);
     if (!admin || admin.status !== UserStatus.ACTIVE) throw expired;
+    return this.completeAdminLogin(admin);
+  }
+
+  /** Records the staff login in the audit log and opens the session. */
+  private async completeAdminLogin(admin: User): Promise<IssuedSession> {
     await this.audit.record({
       actorId: admin.id,
       action: 'auth.admin_login',
       entity: 'user',
       entityId: admin.id,
+      metadata: this.adminLoginCodeRequired ? undefined : { withoutCode: true },
     });
     // Staff sessions never use "Remember me".
     return this.issueSession(admin, false);

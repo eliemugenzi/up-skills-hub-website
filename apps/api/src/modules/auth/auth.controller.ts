@@ -3,7 +3,8 @@ import { ConfigService } from '@nestjs/config';
 import { AuthGuard } from '@nestjs/passport';
 import { ApiTags } from '@nestjs/swagger';
 import {
-  type AdminChallengeResponse,
+  type AdminLoginResponse,
+  AdminLoginStep,
   AUTH_COOKIES,
   type ResetTokenStatus,
   type SessionResponse,
@@ -26,7 +27,7 @@ import {
   setRefreshCookie,
 } from './auth-cookies';
 import {
-  AdminChallengeResponseDto,
+  AdminLoginResponseDto,
   AdminLoginDto,
   AdminVerifyDto,
   CheckResetTokenDto,
@@ -92,18 +93,27 @@ export class AuthController {
     return this.signIn(res, await this.auth.issueSession(req.user, body.remember));
   }
 
-  /** FR-AUTH-09 step 1: checks the staff password and emails a 6-digit code. */
+  /**
+   * FR-AUTH-09 step 1: checks the staff password and emails a 6-digit code
+   * (CODE_SENT), or signs in at once while ADMIN_LOGIN_CODE=OFF (SIGNED_IN).
+   */
   @Public()
   @AuthThrottle()
   @UseGuards(AuthGuard('admin-local'))
   @Post('login/admin')
   @HttpCode(200)
-  @ZodResponse({ status: 200, type: AdminChallengeResponseDto })
-  loginAdmin(
+  @ZodResponse({ status: 200, type: AdminLoginResponseDto })
+  async loginAdmin(
     @Req() req: LoggedInRequest,
     @Body() _body: AdminLoginDto,
-  ): Promise<AdminChallengeResponse> {
-    return this.auth.startAdminChallenge(req.user);
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<AdminLoginResponse> {
+    const result = await this.auth.startAdminLogin(req.user);
+    if (result.step === AdminLoginStep.CODE_SENT) {
+      return { step: result.step, challenge: result.challenge, user: null };
+    }
+    const { user } = this.signIn(res, result.session);
+    return { step: result.step, challenge: null, user };
   }
 
   /** FR-AUTH-09 step 2: the emailed code completes the staff login. */

@@ -27,7 +27,7 @@ export function StaffLoginForm({
   verify,
   next,
 }: {
-  start: (input: unknown) => Promise<({ ok: true } & Challenge) | Failure>;
+  start: (input: unknown, next?: string) => Promise<({ ok: true } & Challenge) | Failure>;
   verify: (input: unknown, next?: string) => Promise<Failure>;
   next?: string;
 }) {
@@ -53,7 +53,7 @@ export function StaffLoginForm({
   const onCredentials = credentials.handleSubmit(async (values) => {
     setServerError(null);
     try {
-      const result = await start(values);
+      const result = await start(values, next);
       if (result.ok) {
         codeForm.reset({ challengeId: result.challengeId, code: '' });
         setChallenge(result);

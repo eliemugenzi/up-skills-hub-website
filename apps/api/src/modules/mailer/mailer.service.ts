@@ -1,5 +1,6 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { maskEmail } from '@up-skills-hub/shared';
 import { createTransport } from 'nodemailer';
 import { type Env, MailTransport } from '../../config/env';
 import { type EmailBrand, type EmailMessage, renderHtml } from './email-layout';
@@ -60,8 +61,41 @@ function smtp(config: ConfigService<Env, true>): Deliver {
 }
 
 /**
+ * MAIL_TRANSPORT=LOG: sends nothing and writes the email's text version to the
+ * log, so staff can pass on a temporary password or link by hand while no
+ * provider can deliver. The recipient is masked; the text still holds what
+ * the email would have said, passwords included.
+ */
+function log(logger: Logger): Deliver {
+  return async (mail) => {
+    logger.warn(
+      [
+        `NOT SENT (MAIL_TRANSPORT=LOG) to ${maskEmail(mail.to)}: "${mail.subject}"`,
+        mail.text,
+        '--- end of email ---',
+      ].join('\n'),
+    );
+  };
+}
+
+function deliveryFor(
+  transport: MailTransport,
+  config: ConfigService<Env, true>,
+  logger: Logger,
+): Deliver {
+  switch (transport) {
+    case MailTransport.RESEND:
+      return resend(config.get('RESEND_API_KEY', { infer: true }) ?? '');
+    case MailTransport.LOG:
+      return log(logger);
+    default:
+      return smtp(config);
+  }
+}
+
+/**
  * Sends transactional email (NFR-11) through Resend in production and SMTP
- * (Mailpit) elsewhere; MAIL_TRANSPORT overrides the choice. Every send is
+ * (Mailpit) elsewhere; MAIL_TRANSPORT overrides the choice (LOG: see above). Every send is
  * logged; a failed send is logged and re-thrown so the caller decides whether
  * it matters.
  */
@@ -71,16 +105,22 @@ export class MailerService {
   private readonly deliver: Deliver;
   private readonly from: string;
   private readonly brand: EmailBrand;
+  private readonly transport: MailTransport;
 
   constructor(config: ConfigService<Env, true>) {
     const transport = config.get('MAIL_TRANSPORT', { infer: true });
-    this.deliver =
-      transport === MailTransport.RESEND
-        ? resend(config.get('RESEND_API_KEY', { infer: true }) ?? '')
-        : smtp(config);
+    this.transport = transport;
+    this.deliver = deliveryFor(transport, config, this.logger);
     this.from = config.get('MAIL_FROM', { infer: true });
     this.brand = { webOrigin: config.get('WEB_ORIGIN', { infer: true }) };
-    this.logger.log(`Sending email through ${transport}`);
+    if (transport === MailTransport.LOG) {
+      this.logger.warn(
+        'MAIL_TRANSPORT=LOG: no email is sent; each one is written to this log instead, ' +
+          'passwords and links included. Switch to RESEND or SMTP as soon as email works.',
+      );
+    } else {
+      this.logger.log(`Sending email through ${transport}`);
+    }
   }
 
   async send(to: string, message: EmailMessage): Promise<void> {
@@ -92,7 +132,7 @@ export class MailerService {
         text: message.text,
         html: renderHtml(message, this.brand),
       });
-      this.logger.log(`Sent "${message.subject}"`);
+      if (this.transport !== MailTransport.LOG) this.logger.log(`Sent "${message.subject}"`);
     } catch (error) {
       this.logger.error(`Could not send "${message.subject}"`, (error as Error).stack);
       throw error;
