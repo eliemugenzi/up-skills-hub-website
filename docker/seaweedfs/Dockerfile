@@ -11,9 +11,9 @@ FROM chrislusf/seaweedfs:4.52
 COPY start.sh /usr/local/bin/start-storage.sh
 RUN chmod 755 /usr/local/bin/start-storage.sh
 
-# All data (files, the filer's index, the master's state) lives here.
-# On Railway, attach a volume at /data.
-VOLUME /data
+# All data (files, the filer's index, the master's state) lives in /data.
+# No VOLUME instruction: Railway refuses it. Attach a Railway volume at /data
+# instead; docker-compose.yml mounts the storage-data volume there.
 
 EXPOSE 8333
 ENTRYPOINT ["/usr/local/bin/start-storage.sh"]
