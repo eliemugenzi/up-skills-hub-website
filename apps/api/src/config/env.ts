@@ -15,8 +15,14 @@ function isLocalHost(host: string): boolean {
   return LOCAL_HOSTS.has(host.toLowerCase());
 }
 
-/** How the API sends email. */
-export const MailTransport = { SMTP: 'SMTP', RESEND: 'RESEND' } as const;
+/**
+ * How the API sends email. LOG sends nothing and writes each email, passwords
+ * and links included, to the API's log: a stopgap for when no email provider
+ * can deliver in production (no verified domain, SMTP blocked); development
+ * has Mailpit and does not need it. Anyone who can read the logs
+ * can then read those emails, so switch back as soon as email works.
+ */
+export const MailTransport = { SMTP: 'SMTP', RESEND: 'RESEND', LOG: 'LOG' } as const;
 export type MailTransport = (typeof MailTransport)[keyof typeof MailTransport];
 
 /** Resend in production (Railway blocks outgoing SMTP), SMTP (Mailpit) elsewhere. */
@@ -57,7 +63,9 @@ export const envSchema = z
      * Outgoing email. Defaults to RESEND in production and SMTP elsewhere;
      * set MAIL_TRANSPORT=RESEND locally to try real sending.
      */
-    MAIL_TRANSPORT: z.enum([MailTransport.SMTP, MailTransport.RESEND]).optional(),
+    MAIL_TRANSPORT: z
+      .enum([MailTransport.SMTP, MailTransport.RESEND, MailTransport.LOG])
+      .optional(),
     /** Resend API key (https://resend.com/api-keys); needed when sending through Resend. */
     RESEND_API_KEY: z.string().trim().optional(),
     /** SMTP server: Mailpit from docker-compose.yml in development. */
