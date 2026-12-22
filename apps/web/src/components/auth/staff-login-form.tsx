@@ -1,13 +1,14 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { adminLoginSchema, adminVerifySchema } from '@up-skills-hub/shared';
+import { ADMIN_CODE_LENGTH, adminLoginSchema, adminVerifySchema } from '@up-skills-hub/shared';
 import { unstable_rethrow } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { CodeInput } from '@/components/ui/code-input';
 import { describedBy, Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
@@ -34,6 +35,7 @@ export function StaffLoginForm({
   const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const codeHeading = useRef<HTMLHeadingElement>(null);
+  const codeFormRef = useRef<HTMLFormElement>(null);
 
   const credentials = useForm({
     resolver: zodResolver(adminLoginSchema),
@@ -69,8 +71,11 @@ export function StaffLoginForm({
     try {
       const result = await verify(values, next);
       if (result && !result.ok) {
-        if (result.field === 'code') codeForm.setError('code', { message: result.message });
-        else setServerError(result.message);
+        if (result.field === 'code') {
+          // Empty the boxes so the right code can be typed straight away.
+          codeForm.setValue('code', '');
+          codeForm.setError('code', { message: result.message }, { shouldFocus: true });
+        } else setServerError(result.message);
       }
     } catch (error) {
       unstable_rethrow(error);
@@ -81,7 +86,7 @@ export function StaffLoginForm({
   if (challenge) {
     const codeError = codeForm.formState.errors.code?.message;
     return (
-      <form onSubmit={onCode} noValidate className="flex flex-col gap-lg">
+      <form ref={codeFormRef} onSubmit={onCode} noValidate className="flex flex-col gap-lg">
         <div className="flex flex-col gap-xs">
           <h1
             ref={codeHeading}
@@ -99,17 +104,27 @@ export function StaffLoginForm({
         </div>
         {serverError ? <Alert tone="error">{serverError}</Alert> : null}
         <Field id="staff-code" label={t('staff.code')} error={codeError}>
-          <Input
-            id="staff-code"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            placeholder={t('staff.codePlaceholder')}
-            className="tracking-widest"
-            aria-required
-            aria-invalid={codeError ? true : undefined}
-            aria-describedby={describedBy('staff-code', { error: codeError })}
-            {...codeForm.register('code')}
+          <Controller
+            control={codeForm.control}
+            name="code"
+            render={({ field }) => (
+              <CodeInput
+                id="staff-code"
+                ref={field.ref}
+                name={field.name}
+                value={field.value}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                length={ADMIN_CODE_LENGTH}
+                // The last digit sends the form; the button stays for keyboard users.
+                onComplete={() => {
+                  if (!codeForm.formState.isSubmitting) codeFormRef.current?.requestSubmit();
+                }}
+                aria-required
+                aria-invalid={codeError ? true : undefined}
+                aria-describedby={describedBy('staff-code', { error: codeError })}
+              />
+            )}
           />
         </Field>
         <Button type="submit" fullWidth disabled={codeForm.formState.isSubmitting}>
