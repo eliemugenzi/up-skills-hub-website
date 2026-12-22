@@ -51,7 +51,7 @@ export default async function SuccessStoriesPage({
     );
   }
 
-  const type = tab === 'internships' ? 'internship' : 'testimonial';
+  const type = tab === 'internships' ? 'INTERNSHIP' : 'TESTIMONIAL';
   const [testimonials, projects, leader] = await Promise.all([
     listTestimonials({ type }),
     tab === 'testimonials' ? listSuccessProjects() : Promise.resolve([]),

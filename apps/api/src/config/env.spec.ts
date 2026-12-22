@@ -3,6 +3,7 @@ import { validateEnv } from './env';
 const valid = {
   WEB_ORIGIN: 'http://localhost:3000',
   DATABASE_URL: 'postgres://ush:ush@localhost:5434/up_skills_hub',
+  JWT_ACCESS_SECRET: 'a-test-secret-that-is-at-least-32-characters-long',
 };
 
 describe('validateEnv', () => {
@@ -16,7 +17,45 @@ describe('validateEnv', () => {
     });
   });
 
+  it('rejects a short JWT secret', () => {
+    expect(() => validateEnv({ ...valid, JWT_ACCESS_SECRET: 'short' })).toThrow(
+      /JWT_ACCESS_SECRET/,
+    );
+  });
+
   it('rejects a missing DATABASE_URL', () => {
     expect(() => validateEnv({ WEB_ORIGIN: valid.WEB_ORIGIN })).toThrow(/DATABASE_URL/);
+  });
+
+  describe('in production', () => {
+    const production = {
+      ...valid,
+      NODE_ENV: 'production',
+      WEB_ORIGIN: 'https://upskillshub.rw',
+      DATABASE_URL: 'postgres://app:secret@postgres.railway.internal:5432/railway',
+      COOKIE_SECURE: 'true',
+      SMTP_HOST: 'smtp.example.com',
+      SMTP_PORT: '587',
+      S3_ENDPOINT: 'https://storage.example.com',
+      S3_ACCESS_KEY_ID: 'key-id',
+      S3_SECRET_ACCESS_KEY: 'key-secret',
+    };
+
+    it('accepts real email, storage and https settings', () => {
+      expect(validateEnv(production)).toMatchObject({
+        NODE_ENV: 'production',
+        COOKIE_SECURE: true,
+      });
+    });
+
+    it.each([
+      ['WEB_ORIGIN', { WEB_ORIGIN: 'http://upskillshub.rw' }],
+      ['COOKIE_SECURE', { COOKIE_SECURE: 'false' }],
+      ['SMTP_HOST', { SMTP_HOST: undefined }],
+      ['S3_ENDPOINT', { S3_ENDPOINT: undefined }],
+      ['S3_ACCESS_KEY_ID', { S3_ACCESS_KEY_ID: undefined }],
+    ])('refuses the development default for %s', (name, change) => {
+      expect(() => validateEnv({ ...production, ...change })).toThrow(new RegExp(name));
+    });
   });
 });

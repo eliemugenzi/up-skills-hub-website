@@ -2,13 +2,13 @@ import { pickRelatedCourses } from './related-courses';
 import { makeCourse } from './test-utils';
 
 describe('pickRelatedCourses', () => {
-  const current = makeCourse({ slug: 'frontend', category: 'software-development' });
+  const current = makeCourse({ slug: 'frontend', category: 'SOFTWARE_DEVELOPMENT' });
   const all = [
-    makeCourse({ slug: 'cybersecurity', category: 'cybersecurity' }),
+    makeCourse({ slug: 'cybersecurity', category: 'CYBERSECURITY' }),
     current,
-    makeCourse({ slug: 'office-professional', category: 'office-professional' }),
-    makeCourse({ slug: 'backend', category: 'software-development' }),
-    makeCourse({ slug: 'design', category: 'design-media' }),
+    makeCourse({ slug: 'office-professional', category: 'OFFICE_PROFESSIONAL' }),
+    makeCourse({ slug: 'backend', category: 'SOFTWARE_DEVELOPMENT' }),
+    makeCourse({ slug: 'design', category: 'DESIGN_MEDIA' }),
   ];
 
   it('puts the same category first, then the rest in Admin order, without the course itself', () => {

@@ -49,7 +49,7 @@ export type ContentIcon = z.infer<typeof contentIconSchema>;
 /** Money is whole Rwandan francs (SRD §2.4). */
 export const rwfAmountSchema = z.number().int().nonnegative();
 
-export const COURSE_MODES = ['online', 'onsite'] as const;
+export const COURSE_MODES = ['ONLINE', 'ONSITE'] as const;
 export const courseModeSchema = z.enum(COURSE_MODES);
 export type CourseMode = z.infer<typeof courseModeSchema>;
 
@@ -58,28 +58,28 @@ export type CourseMode = z.infer<typeof courseModeSchema>;
  * one holds only the Academic Internship & Mentorship Program.
  */
 export const COURSE_CATEGORIES = [
-  'software-development',
-  'cloud-devops',
-  'cybersecurity',
-  'ai-data',
-  'business-marketing',
-  'design-media',
-  'office-professional',
-  'accounting-finance',
-  'languages-exams',
-  'academic-internship',
+  'SOFTWARE_DEVELOPMENT',
+  'CLOUD_DEVOPS',
+  'CYBERSECURITY',
+  'AI_DATA',
+  'BUSINESS_MARKETING',
+  'DESIGN_MEDIA',
+  'OFFICE_PROFESSIONAL',
+  'ACCOUNTING_FINANCE',
+  'LANGUAGES_EXAMS',
+  'ACADEMIC_INTERNSHIP',
 ] as const;
 export const courseCategorySchema = z.enum(COURSE_CATEGORIES);
 export type CourseCategory = z.infer<typeof courseCategorySchema>;
 
 /** Categories of the numbered training programs (every category but the internship). */
-export const trainingCategorySchema = courseCategorySchema.exclude(['academic-internship']);
+export const trainingCategorySchema = courseCategorySchema.exclude(['ACADEMIC_INTERNSHIP']);
 export type TrainingCategory = z.infer<typeof trainingCategorySchema>;
 
 /** A program length, e.g. 5 months or 6 weeks. */
 export const programDurationSchema = z.object({
   value: z.number().int().positive(),
-  unit: z.enum(['months', 'weeks']),
+  unit: z.enum(['MONTHS', 'WEEKS']),
 });
 export type ProgramDuration = z.infer<typeof programDurationSchema>;
 
@@ -88,19 +88,34 @@ export type ProgramDuration = z.infer<typeof programDurationSchema>;
  * covers. Each item has its own slug so the registration form can offer it.
  */
 export const programOptionsSchema = z.object({
-  kind: z.enum(['levels', 'exams']),
+  kind: z.enum(['LEVELS', 'EXAMS']),
   items: z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/), label: z.string() })).min(1),
 });
 export type ProgramOptions = z.infer<typeof programOptionsSchema>;
 
 /**
+ * How a program's fee is paid: every month of the program, or once.
+ * Exam preparation programs are paid once; every other program monthly
+ * (client rule, see isExamPreparation).
+ */
+export const PAYMENT_FREQUENCIES = ['MONTHLY', 'ONCE'] as const;
+export const paymentFrequencySchema = z.enum(PAYMENT_FREQUENCIES);
+export type PaymentFrequency = z.infer<typeof paymentFrequencySchema>;
+
+/** Exam preparation programs (English, French, CPA…), recognised by name. */
+export function isExamPreparation(program: { name: string }): boolean {
+  return /\bexam(ination)? preparation\b/i.test(program.name);
+}
+
+/**
  * A numbered training program (FR-CRS-01, FR-CRD-02, DESIGN.md §7–8).
  * `number` is its row in the Professional Course & Career Guide and sets the
- * default order. `monthlyFee` and `duration` are null only while the client
+ * default order. `fee` is paid each month or once (`paymentFrequency`).
+ * `fee` and `duration` are null only while the client
  * has not confirmed them (see PROGRAMS_TO_BE_CONFIRMED).
  */
 export const courseSchema = z.object({
-  kind: z.literal('training'),
+  kind: z.literal('TRAINING'),
   number: z.number().int().positive(),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
@@ -116,7 +131,8 @@ export const courseSchema = z.object({
   /** How you can start your own business with these skills. */
   businessIdeas: z.array(z.string()),
   duration: programDurationSchema.nullable(),
-  monthlyFee: rwfAmountSchema.nullable(),
+  fee: rwfAmountSchema.nullable(),
+  paymentFrequency: paymentFrequencySchema,
   options: programOptionsSchema.nullable(),
   level: z.string(),
   modes: z.array(courseModeSchema).min(1),
@@ -152,11 +168,11 @@ export type InternshipLevel = z.infer<typeof internshipLevelSchema>;
  * certificate fee. Its details page is /internship.
  */
 export const internshipProgramSchema = z.object({
-  kind: z.literal('internship'),
+  kind: z.literal('INTERNSHIP'),
   number: z.number().int().positive(),
   slug: z.string().regex(/^[a-z0-9-]+$/),
   name: z.string(),
-  category: z.literal('academic-internship'),
+  category: z.literal('ACADEMIC_INTERNSHIP'),
   icon: contentIconSchema,
   shortDescription: z.string(),
   /** E.g. "Based on recommendation letter". */
@@ -181,8 +197,8 @@ export const PROGRAMS_TO_BE_CONFIRMED: readonly string[] = ['cpa-examination-pre
  * option slug, or a missing fee or duration on a confirmed program.
  */
 export const programCatalogueSchema = z.array(programSchema).superRefine((programs, ctx) => {
-  const training = programs.filter((p) => p.kind === 'training');
-  const internships = programs.filter((p) => p.kind === 'internship');
+  const training = programs.filter((p) => p.kind === 'TRAINING');
+  const internships = programs.filter((p) => p.kind === 'INTERNSHIP');
   if (training.length !== TRAINING_PROGRAM_COUNT) {
     ctx.addIssue({
       code: 'custom',
@@ -212,7 +228,15 @@ export const programCatalogueSchema = z.array(programSchema).superRefine((progra
 
   for (const program of training) {
     const unconfirmed = PROGRAMS_TO_BE_CONFIRMED.includes(program.slug);
-    for (const field of ['monthlyFee', 'duration'] as const) {
+    const expected = isExamPreparation(program) ? 'ONCE' : 'MONTHLY';
+    if (program.paymentFrequency !== expected) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [programs.indexOf(program), 'paymentFrequency'],
+        message: `${program.name}: must be paid ${expected === 'ONCE' ? 'once' : 'monthly'}`,
+      });
+    }
+    for (const field of ['fee', 'duration'] as const) {
       const missing = program[field] === null;
       if (missing !== unconfirmed) {
         ctx.addIssue({
@@ -228,13 +252,26 @@ export const programCatalogueSchema = z.array(programSchema).superRefine((progra
 });
 
 /**
- * Fee per month times the number of months. Only for month-based programs
- * with a confirmed fee: week-based and unconfirmed programs have no total.
+ * What the whole program costs: a one-time fee as it is, or the monthly fee
+ * times the number of months. Monthly programs counted in weeks, and
+ * programs whose fee is not confirmed, have no total.
  */
-export function estimatedTotal(course: Pick<Course, 'monthlyFee' | 'duration'>): number | null {
-  if (course.monthlyFee === null || course.duration?.unit !== 'months') return null;
-  return course.monthlyFee * course.duration.value;
+export function estimatedTotal(
+  course: Pick<Course, 'fee' | 'paymentFrequency' | 'duration'>,
+): number | null {
+  if (course.fee === null) return null;
+  if (course.paymentFrequency === 'ONCE') return course.fee;
+  if (course.duration?.unit !== 'MONTHS') return null;
+  return course.fee * course.duration.value;
 }
+
+/** GET /api/programs: the published catalogue in display order (FR-CRS-01, FR-CRS-03). */
+export const programListResponseSchema = z.object({ programs: z.array(programSchema) });
+export type ProgramListResponse = z.infer<typeof programListResponseSchema>;
+
+/** GET /api/programs/:slug. */
+export const programResponseSchema = z.object({ program: programSchema });
+export type ProgramResponse = z.infer<typeof programResponseSchema>;
 
 /**
  * Registration details shown on the Programs page and the registration form
@@ -268,7 +305,7 @@ export type Service = z.infer<typeof serviceSchema>;
 /** FR-HOME-06, FR-STR-02. `internship` entries are intern experiences. */
 export const testimonialSchema = z.object({
   id: z.string(),
-  type: z.enum(['testimonial', 'internship']),
+  type: z.enum(['TESTIMONIAL', 'INTERNSHIP']),
   name: z.string(),
   course: z.string(),
   currentRole: z.string().nullable(),
@@ -386,7 +423,7 @@ export const siteContentSchema = z.object({
   }),
   social: z.array(
     z.object({
-      network: z.enum(['linkedin', 'instagram', 'youtube', 'facebook', 'x']),
+      network: z.enum(['LINKEDIN', 'INSTAGRAM', 'YOUTUBE', 'FACEBOOK', 'X']),
       url: z.url(),
     }),
   ),

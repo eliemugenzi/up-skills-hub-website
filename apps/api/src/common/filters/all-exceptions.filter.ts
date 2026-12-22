@@ -10,6 +10,7 @@ import { type ApiError, ErrorCode } from '@up-skills-hub/shared';
 import { type Response } from 'express';
 import { ZodSerializationException, ZodValidationException } from 'nestjs-zod';
 import { ZodError } from 'zod';
+import { ApiException } from '../exceptions/api.exception';
 
 const codeByStatus: Partial<Record<number, ErrorCode>> = {
   [HttpStatus.BAD_REQUEST]: ErrorCode.BAD_REQUEST,
@@ -50,6 +51,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
       // The handler returned data that does not match its response schema: a bug on our side.
       this.logger.error('Response failed schema validation', String(exception.getZodError()));
       return this.internalError();
+    }
+
+    if (exception instanceof ApiException) {
+      return {
+        statusCode: exception.getStatus(),
+        code: exception.code,
+        message: exception.message,
+        ...(exception.details === undefined ? {} : { details: exception.details }),
+      };
     }
 
     if (exception instanceof HttpException) {

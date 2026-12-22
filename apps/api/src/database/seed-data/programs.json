@@ -1,21 +1,21 @@
 {
-  "$comment": "Programs 1–41 from the Professional Course & Career Guide (November 2026). Number, name, category, fee per month and duration follow the guide exactly. Texts of the programs in sampleTexts are samples written for the site until the guide's texts arrive. TODO(FR-ADM-03): the API seeds and serves this catalogue.",
+  "$comment": "Programs 1–41 from the Professional Course & Career Guide (November 2026). Number, name, category, fee and duration follow the guide exactly; exam preparation programs (37, 40, 41) are paid once, all others monthly. Texts of the programs in sampleTexts are samples written for the site until the guide's texts arrive. Loaded into the programs table by `pnpm --filter api db:seed` (updates) and `db:seed:programs` (insert only, safe in production); the database is the source of truth after that (FR-ADM-03).",
   "sampleTexts": [
     3, 5, 6, 7, 8, 11, 13, 16, 17, 19, 21, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38,
     39
   ],
   "defaults": {
     "level": "Beginner friendly",
-    "modes": ["onsite", "online"],
+    "modes": ["ONSITE", "ONLINE"],
     "schedule": [
       {
-        "mode": "onsite",
+        "mode": "ONSITE",
         "days": "Weekdays or weekends",
         "time": "Morning, afternoon or evening cohorts",
         "location": "Remera, KG 173 Street"
       },
       {
-        "mode": "online",
+        "mode": "ONLINE",
         "days": "Self-paced",
         "time": "Guided modules + weekly mentor check-ins",
         "location": null
@@ -44,22 +44,20 @@
     "imageUrl": null,
     "startAnytime": true
   },
-  "categoryNotes": {
-    "languages-exams": ["Full Package – All Programs About Language", "Candida Libre Preparation"]
-  },
   "programs": [
     {
       "number": 1,
       "slug": "software-engineering",
       "name": "Software Engineering",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "code",
       "shortDescription": "Master algorithms, system design, testing, and production coding workflows.",
       "overview": "Master algorithms, system design, testing, and production coding workflows. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 5,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -81,14 +79,15 @@
       "number": 2,
       "slug": "frontend-development",
       "name": "Frontend Development",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "layout",
       "shortDescription": "Build fast, responsive websites and web apps with HTML, Tailwind CSS, JavaScript, and React.",
       "overview": "This 3-month practical track takes you from writing your first HTML tags to shipping interactive React web applications. You practise every concept by building real pages, get weekly code reviews from Kigali engineers, and prepare a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -112,14 +111,15 @@
       "number": 3,
       "slug": "backend-development",
       "name": "Backend Development",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "server",
       "shortDescription": "Build the server side of web apps: APIs, databases, authentication and deployment.",
       "overview": "Build the server side of web apps: APIs, databases, authentication and deployment. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -141,14 +141,15 @@
       "number": 4,
       "slug": "full-stack-development",
       "name": "Full-Stack Development",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "layers",
       "shortDescription": "Build modern web apps end-to-end with React, Node.js, and PostgreSQL.",
       "overview": "Build modern web apps end-to-end with React, Node.js, and PostgreSQL. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 5,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -170,14 +171,15 @@
       "number": 5,
       "slug": "api-development-integration",
       "name": "API Development & Integration",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "layers",
       "shortDescription": "Design, build and connect APIs, including payment and messaging integrations.",
       "overview": "Design, build and connect APIs, including payment and messaging integrations. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -199,14 +201,15 @@
       "number": 6,
       "slug": "database-management",
       "name": "Database Management",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "server",
       "shortDescription": "Design, query and look after the databases that businesses run on.",
       "overview": "Design, query and look after the databases that businesses run on. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -228,14 +231,15 @@
       "number": 7,
       "slug": "software-testing-qa",
       "name": "Software Testing & QA",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "folder-check",
       "shortDescription": "Find bugs before users do, with manual and automated testing.",
       "overview": "Find bugs before users do, with manual and automated testing. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -257,14 +261,15 @@
       "number": 8,
       "slug": "e-commerce-development",
       "name": "E-Commerce Development",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "laptop",
       "shortDescription": "Build online shops with catalogues, carts, payments and order management.",
       "overview": "Build online shops with catalogues, carts, payments and order management. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 100000,
+      "fee": 100000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -283,14 +288,15 @@
       "number": 9,
       "slug": "mobile-app-development",
       "name": "Mobile App Development",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "smartphone",
       "shortDescription": "Create cross-platform Android and iOS apps with Flutter and mobile payments.",
       "overview": "Create cross-platform Android and iOS apps with Flutter and mobile payments. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -312,14 +318,15 @@
       "number": 10,
       "slug": "devops-cloud-computing",
       "name": "DevOps & Cloud Computing",
-      "category": "cloud-devops",
+      "category": "CLOUD_DEVOPS",
       "icon": "cloud",
       "shortDescription": "Automate CI/CD pipelines, Docker containers, and scalable AWS infrastructure.",
       "overview": "Automate CI/CD pipelines, Docker containers, and scalable AWS infrastructure. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -341,14 +348,15 @@
       "number": 11,
       "slug": "cloud-administration",
       "name": "Cloud Administration",
-      "category": "cloud-devops",
+      "category": "CLOUD_DEVOPS",
       "icon": "cloud",
       "shortDescription": "Run and secure cloud servers, storage, networks and user accounts.",
       "overview": "Run and secure cloud servers, storage, networks and user accounts. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -370,14 +378,15 @@
       "number": 12,
       "slug": "cybersecurity-fundamentals-ethical-hacking",
       "name": "Cybersecurity Fundamentals & Ethical Hacking",
-      "category": "cybersecurity",
+      "category": "CYBERSECURITY",
       "icon": "shield-check",
       "shortDescription": "Learn network defense, vulnerability testing, and incident response in practical security labs.",
       "overview": "Learn network defense, vulnerability testing, and incident response in practical security labs. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -399,14 +408,15 @@
       "number": 13,
       "slug": "web-network-security-digital-forensics",
       "name": "Web, Network Security & Digital Forensics",
-      "category": "cybersecurity",
+      "category": "CYBERSECURITY",
       "icon": "shield-check",
       "shortDescription": "Secure websites and networks, and investigate incidents with forensic tools.",
       "overview": "Secure websites and networks, and investigate incidents with forensic tools. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -425,14 +435,15 @@
       "number": 14,
       "slug": "soc-analyst-incident-response",
       "name": "SOC Analyst, Incident Response & Cyber Threat Intelligence",
-      "category": "cybersecurity",
+      "category": "CYBERSECURITY",
       "icon": "shield-check",
       "shortDescription": "Monitor SIEM alerts, investigate breaches, and defend enterprise networks.",
       "overview": "Monitor SIEM alerts, investigate breaches, and defend enterprise networks. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -454,14 +465,15 @@
       "number": 15,
       "slug": "ai-for-business",
       "name": "AI for Business",
-      "category": "ai-data",
+      "category": "AI_DATA",
       "icon": "cpu",
       "shortDescription": "Apply AI automation, prompt engineering, and analytics workflows to real business operations.",
       "overview": "Apply AI automation, prompt engineering, and analytics workflows to real business operations. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -484,14 +496,15 @@
       "number": 16,
       "slug": "generative-ai-prompt-engineering",
       "name": "Generative AI & Prompt Engineering",
-      "category": "ai-data",
+      "category": "AI_DATA",
       "icon": "lightbulb",
       "shortDescription": "Get reliable results from AI tools for writing, research, images and everyday work.",
       "overview": "Get reliable results from AI tools for writing, research, images and everyday work. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -510,14 +523,15 @@
       "number": 17,
       "slug": "ai-engineering",
       "name": "AI Engineering",
-      "category": "ai-data",
+      "category": "AI_DATA",
       "icon": "cpu",
       "shortDescription": "Build applications on top of AI models, from chatbots to document assistants.",
       "overview": "Build applications on top of AI models, from chatbots to document assistants. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -536,14 +550,15 @@
       "number": 18,
       "slug": "machine-learning",
       "name": "Machine Learning",
-      "category": "ai-data",
+      "category": "AI_DATA",
       "icon": "cpu",
       "shortDescription": "Train predictive models with Python, scikit-learn, and real datasets.",
       "overview": "Train predictive models with Python, scikit-learn, and real datasets. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -565,14 +580,15 @@
       "number": 19,
       "slug": "e-commerce-digital-selling",
       "name": "E-Commerce & Digital Selling",
-      "category": "business-marketing",
+      "category": "BUSINESS_MARKETING",
       "icon": "trending-up",
       "shortDescription": "Sell products and services online through marketplaces, social media and your own shop.",
       "overview": "Sell products and services online through marketplaces, social media and your own shop. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -591,14 +607,15 @@
       "number": 20,
       "slug": "power-bi-data-analysis",
       "name": "Power BI & Data Analysis",
-      "category": "ai-data",
+      "category": "AI_DATA",
       "icon": "bar-chart",
       "shortDescription": "Clean business datasets, write SQL queries, and build executive Power BI dashboards for teams.",
       "overview": "Clean business datasets, write SQL queries, and build executive Power BI dashboards for teams. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -620,14 +637,15 @@
       "number": 21,
       "slug": "microsoft-excel-for-business",
       "name": "Microsoft Excel for Business",
-      "category": "office-professional",
+      "category": "OFFICE_PROFESSIONAL",
       "icon": "file-spreadsheet",
       "shortDescription": "Use Excel with confidence for budgets, reports and business data.",
       "overview": "Use Excel with confidence for budgets, reports and business data. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -649,14 +667,15 @@
       "number": 22,
       "slug": "graphic-ui-ux-design-branding",
       "name": "Graphic, UI/UX Design & Branding",
-      "category": "design-media",
+      "category": "DESIGN_MEDIA",
       "icon": "palette",
       "shortDescription": "Master brand identity, UI/UX prototyping, and campaign visuals in Figma.",
       "overview": "Master brand identity, UI/UX prototyping, and campaign visuals in Figma. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -678,14 +697,15 @@
       "number": 23,
       "slug": "web-design",
       "name": "Web Design",
-      "category": "design-media",
+      "category": "DESIGN_MEDIA",
       "icon": "layout",
       "shortDescription": "Design clear, attractive websites that work on phones and computers.",
       "overview": "Design clear, attractive websites that work on phones and computers. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -704,14 +724,15 @@
       "number": 24,
       "slug": "canva-visual-design",
       "name": "Canva & Visual Design",
-      "category": "design-media",
+      "category": "DESIGN_MEDIA",
       "icon": "palette",
       "shortDescription": "Create professional posters, social posts, presentations and brand kits with Canva.",
       "overview": "Create professional posters, social posts, presentations and brand kits with Canva. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -730,14 +751,15 @@
       "number": 25,
       "slug": "modern-marketing",
       "name": "Modern Marketing",
-      "category": "business-marketing",
+      "category": "BUSINESS_MARKETING",
       "icon": "megaphone",
       "shortDescription": "Grow brands with digital campaigns, SEO, content strategy, and analytics.",
       "overview": "Grow brands with digital campaigns, SEO, content strategy, and analytics. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 100000,
+      "fee": 100000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -756,14 +778,15 @@
       "number": 26,
       "slug": "social-media-management",
       "name": "Social Media Management",
-      "category": "business-marketing",
+      "category": "BUSINESS_MARKETING",
       "icon": "megaphone",
       "shortDescription": "Plan, create and grow social media accounts for brands and businesses.",
       "overview": "Plan, create and grow social media accounts for brands and businesses. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -782,14 +805,15 @@
       "number": 27,
       "slug": "multimedia-content-creation",
       "name": "Multimedia & Content Creation",
-      "category": "design-media",
+      "category": "DESIGN_MEDIA",
       "icon": "pen-tool",
       "shortDescription": "Shoot, edit and publish photos, videos and audio for brands and your own channels.",
       "overview": "Shoot, edit and publish photos, videos and audio for brands and your own channels. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -811,14 +835,15 @@
       "number": 28,
       "slug": "ai-automation-for-business",
       "name": "AI Automation for Business",
-      "category": "ai-data",
+      "category": "AI_DATA",
       "icon": "wrench",
       "shortDescription": "Automate repetitive business tasks with AI and no-code tools.",
       "overview": "Automate repetitive business tasks with AI and no-code tools. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -837,14 +862,15 @@
       "number": 29,
       "slug": "global-project-management-mastery",
       "name": "Global Project Management Mastery",
-      "category": "office-professional",
+      "category": "OFFICE_PROFESSIONAL",
       "icon": "folder-kanban",
       "shortDescription": "Plan, run and deliver projects on time and on budget with recognised methods.",
       "overview": "Plan, run and deliver projects on time and on budget with recognised methods. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -866,14 +892,15 @@
       "number": 30,
       "slug": "microsoft-office",
       "name": "Microsoft Office",
-      "category": "office-professional",
+      "category": "OFFICE_PROFESSIONAL",
       "icon": "file-spreadsheet",
       "shortDescription": "Master Word, Excel, PowerPoint and Outlook for everyday office work.",
       "overview": "Master Word, Excel, PowerPoint and Outlook for everyday office work. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -895,14 +922,15 @@
       "number": 31,
       "slug": "professional-presentation-communication",
       "name": "Professional Presentation & Communication",
-      "category": "office-professional",
+      "category": "OFFICE_PROFESSIONAL",
       "icon": "users",
       "shortDescription": "Speak, write and present with confidence at work.",
       "overview": "Speak, write and present with confidence at work. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -924,14 +952,15 @@
       "number": 32,
       "slug": "wordpress-development",
       "name": "WordPress Development",
-      "category": "software-development",
+      "category": "SOFTWARE_DEVELOPMENT",
       "icon": "globe",
       "shortDescription": "Build, customise and maintain WordPress websites for real clients.",
       "overview": "Build, customise and maintain WordPress websites for real clients. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -950,14 +979,15 @@
       "number": 33,
       "slug": "business-technology-digital-transformation",
       "name": "Business Technology & Digital Transformation",
-      "category": "business-marketing",
+      "category": "BUSINESS_MARKETING",
       "icon": "rocket",
       "shortDescription": "Help organisations choose and adopt the right digital tools.",
       "overview": "Help organisations choose and adopt the right digital tools. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -979,14 +1009,15 @@
       "number": 34,
       "slug": "entrepreneurship-digital-business",
       "name": "Entrepreneurship & Digital Business",
-      "category": "business-marketing",
+      "category": "BUSINESS_MARKETING",
       "icon": "briefcase",
       "shortDescription": "Turn an idea into a digital business: plan it, launch it and grow it.",
       "overview": "Turn an idea into a digital business: plan it, launch it and grow it. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -1005,14 +1036,15 @@
       "number": 35,
       "slug": "sales-copywriting-prompting",
       "name": "Sales Copywriting & Prompting",
-      "category": "business-marketing",
+      "category": "BUSINESS_MARKETING",
       "icon": "pen-tool",
       "shortDescription": "Write words that sell, and use AI to write faster without losing quality.",
       "overview": "Write words that sell, and use AI to write faster without losing quality. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -1034,14 +1066,15 @@
       "number": 36,
       "slug": "accounting-bookkeeping-taxation-quickbooks",
       "name": "Accounting, Bookkeeping & Taxation with QuickBooks",
-      "category": "accounting-finance",
+      "category": "ACCOUNTING_FINANCE",
       "icon": "calculator",
       "shortDescription": "Manage ledgers, payroll, and RRA tax filings using QuickBooks Online.",
       "overview": "Manage ledgers, payroll, and RRA tax filings using QuickBooks Online. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 80000,
+      "fee": 80000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 3,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": null,
       "skillsLearned": [
@@ -1063,11 +1096,12 @@
       "number": 37,
       "slug": "cpa-examination-preparation",
       "name": "CPA Examination Preparation",
-      "category": "accounting-finance",
+      "category": "ACCOUNTING_FINANCE",
       "icon": "calculator",
       "shortDescription": "Prepare for the CPA examinations with structured revision and mock exams.",
       "overview": "Prepare for the CPA examinations with structured revision and mock exams. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": null,
+      "fee": null,
+      "paymentFrequency": "ONCE",
       "duration": null,
       "options": null,
       "skillsLearned": [
@@ -1086,17 +1120,18 @@
       "number": 38,
       "slug": "english-french-a1-a2",
       "name": "English & French A1–A2",
-      "category": "languages-exams",
+      "category": "LANGUAGES_EXAMS",
       "icon": "languages",
       "shortDescription": "Start English or French from the beginning and build everyday communication.",
       "overview": "Start English or French from the beginning and build everyday communication. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 60000,
+      "fee": 60000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": {
-        "kind": "levels",
+        "kind": "LEVELS",
         "items": [
           {
             "slug": "english-a1",
@@ -1132,17 +1167,18 @@
       "number": 39,
       "slug": "english-french-b1-b2",
       "name": "English & French B1–B2",
-      "category": "languages-exams",
+      "category": "LANGUAGES_EXAMS",
       "icon": "languages",
       "shortDescription": "Take your English or French to an independent level for study and work.",
       "overview": "Take your English or French to an independent level for study and work. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "MONTHLY",
       "duration": {
         "value": 2,
-        "unit": "months"
+        "unit": "MONTHS"
       },
       "options": {
-        "kind": "levels",
+        "kind": "LEVELS",
         "items": [
           {
             "slug": "english-b1",
@@ -1178,17 +1214,18 @@
       "number": 40,
       "slug": "english-exam-preparation",
       "name": "English Exam Preparation",
-      "category": "languages-exams",
+      "category": "LANGUAGES_EXAMS",
       "icon": "languages",
       "shortDescription": "Boost reading, writing, listening, and speaking scores with mock exams.",
       "overview": "Boost reading, writing, listening, and speaking scores with mock exams. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "ONCE",
       "duration": {
         "value": 6,
-        "unit": "weeks"
+        "unit": "WEEKS"
       },
       "options": {
-        "kind": "exams",
+        "kind": "EXAMS",
         "items": [
           {
             "slug": "ielts",
@@ -1236,17 +1273,18 @@
       "number": 41,
       "slug": "french-exam-preparation",
       "name": "French Exam Preparation",
-      "category": "languages-exams",
+      "category": "LANGUAGES_EXAMS",
       "icon": "languages",
       "shortDescription": "Prepare for French certification exams with guided practice and mock tests.",
       "overview": "Prepare for French certification exams with guided practice and mock tests. You practise every concept on real projects, get weekly feedback from Kigali practitioners, and finish with a portfolio ready for our Talent Marketplace.",
-      "monthlyFee": 70000,
+      "fee": 70000,
+      "paymentFrequency": "ONCE",
       "duration": {
         "value": 6,
-        "unit": "weeks"
+        "unit": "WEEKS"
       },
       "options": {
-        "kind": "exams",
+        "kind": "EXAMS",
         "items": [
           {
             "slug": "delf-a1-b2",

@@ -1,24 +1,47 @@
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
+import { latestEmail } from './mailpit';
+
+/*
+ * P4 registration against the real API: registrations are saved in the
+ * development database (each run adds some, with e2e-…@example.com
+ * addresses) and the confirmation email is read from Mailpit.
+ */
+
+/** Picks onsite or online for one chosen program or language course. */
+async function chooseMode(page: Page, course: string, mode: 'Onsite' | 'Online') {
+  await page
+    .getByRole('radiogroup', { name: `How you will follow ${course}` })
+    .getByRole('radio', { name: mode })
+    .click();
+}
+
+const uniqueEmail = (who: string) =>
+  `e2e-${who}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}@example.com`;
 
 test.describe('P4 registration', () => {
-  test('walks through the four steps and shows the confirmation', async ({ page }) => {
+  test('walks through the four steps, with a mode per program, and is saved', async ({ page }) => {
+    const email = uniqueEmail('trainee');
+    const since = Date.now();
     await page.goto('/register?program=frontend-development');
     await expect(
       page.getByRole('heading', { level: 1, name: 'Register with Up Skills Hub' }),
     ).toBeVisible();
     await expect(page.getByRole('button', { name: 'Remove Frontend Development' })).toBeVisible();
 
-    // Step 1: a mode is required.
+    // Step 1: each program, and the language course, needs onsite or online.
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page.getByText('Choose onsite or online.')).toBeVisible();
-    await page.getByLabel(/Onsite – /).check();
+    await chooseMode(page, 'Frontend Development', 'Onsite');
+    await page.getByRole('checkbox', { name: 'AI for Business' }).check();
+    await chooseMode(page, 'AI for Business', 'Online');
     await page.getByLabel('Language or exam preparation').selectOption('french-a1');
+    await chooseMode(page, 'French A1', 'Online');
     await page.getByRole('button', { name: 'Continue' }).click();
 
     // Step 2: about you, with a phone check.
     await expect(page.getByRole('heading', { level: 2, name: 'About you' })).toBeFocused();
     await page.getByLabel('Full name').fill('Test Applicant');
-    await page.getByLabel('Email').fill('applicant@example.com');
+    await page.getByLabel('Email').fill(email);
     await page.getByLabel('Phone number').fill('7812');
     await page.getByLabel('Female').check();
     await page.getByLabel('Home address').fill('Remera, Gasabo, Kigali');
@@ -51,6 +74,39 @@ test.describe('P4 registration', () => {
     await expect(page.getByRole('link', { name: 'Explore more programs' })).toHaveAttribute(
       'href',
       '/courses',
+    );
+
+    // The API saved it and confirmed each choice with its mode and fee.
+    const confirmation = await latestEmail(page, email, since);
+    expect(confirmation).toContain('Frontend Development · Onsite · 70,000 RWF per month');
+    expect(confirmation).toContain('AI for Business · Online · 80,000 RWF per month');
+    expect(confirmation).toContain('French A1 · Online · 60,000 RWF per month');
+  });
+
+  test('an exam preparation is registered as paid once', async ({ page }) => {
+    const email = uniqueEmail('exam');
+    const since = Date.now();
+    await page.goto('/register?program=english-exam-preparation');
+    await chooseMode(page, 'English Exam Preparation', 'Onsite');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel('Full name').fill('Test Exam Candidate');
+    await page.getByLabel('Email').fill(email);
+    await page.getByLabel('Phone number').fill('788 123 456');
+    await page.getByLabel('Female').check();
+    await page.getByLabel('Home address').fill('Kicukiro, Kigali');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel(/Current school/).fill('Lycée de Kigali');
+    await page.getByLabel(/Department or field/).fill('Languages');
+    await page.getByRole('radio', { name: 'Secondary' }).check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel(/I confirm the information is correct/).check();
+    await page.getByLabel(/I agree that Up Skills Hub may process my data/).check();
+    await page.getByRole('button', { name: 'Submit registration' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Registration received!' }),
+    ).toBeVisible();
+    expect(await latestEmail(page, email, since)).toContain(
+      'English Exam Preparation · Onsite · 70,000 RWF paid once',
     );
   });
 
@@ -127,13 +183,13 @@ test.describe('P4 registration', () => {
   test('an intern from Kenya registers with a Kenyan number and a recommendation letter', async ({
     page,
   }) => {
+    // The internship has no onsite/online choice.
     await page.goto('/register?track=internship');
-    await page.getByLabel(/Online – /).check();
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(page.getByRole('heading', { level: 2, name: 'About you' })).toBeFocused();
     await page.getByLabel('Full name').fill('Test Intern');
-    await page.getByLabel('Email').fill('intern@example.com');
+    await page.getByLabel('Email').fill(uniqueEmail('intern'));
     const country = page.getByRole('combobox', { name: 'Country' });
     await expect(country).toHaveValue('Rwanda');
     await page.getByLabel('Phone number').fill('0712 345 678');

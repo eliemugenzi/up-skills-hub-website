@@ -4,7 +4,7 @@ import { makeCourse, renderWithIntl } from './test-utils';
 
 describe('CourseSummaryCard', () => {
   it('shows the fee per month, estimated total, registration fee and Register', () => {
-    const course = makeCourse({ slug: 'frontend-development', monthlyFee: 70000 });
+    const course = makeCourse({ slug: 'frontend-development', fee: 70000 });
     renderWithIntl(
       <>
         <CourseSummaryCard course={course} registrationFee={5000} phone="+250 700 000 000" />
@@ -34,7 +34,7 @@ describe('CourseSummaryCard', () => {
   });
 
   it('shows "to be confirmed" and no total while the fee and duration are unconfirmed (CPA)', () => {
-    const course = makeCourse({ monthlyFee: null, duration: null });
+    const course = makeCourse({ fee: null, duration: null });
     renderWithIntl(
       <>
         <CourseSummaryCard course={course} registrationFee={5000} phone="+250 700 000 000" />
@@ -47,12 +47,22 @@ describe('CourseSummaryCard', () => {
     expect(screen.getByText(/one-time registration fee of 5,000 RWF/)).toBeInTheDocument();
   });
 
-  it('shows weeks and no total for week-based programs', () => {
-    const course = makeCourse({ monthlyFee: 70000, duration: { value: 6, unit: 'weeks' } });
+  it('shows an exam preparation as paid once, with weeks and no separate total', () => {
+    const course = makeCourse({
+      fee: 70000,
+      paymentFrequency: 'ONCE',
+      duration: { value: 6, unit: 'WEEKS' },
+    });
     renderWithIntl(
-      <CourseSummaryCard course={course} registrationFee={5000} phone="+250 700 000 000" />,
+      <>
+        <CourseSummaryCard course={course} registrationFee={5000} phone="+250 700 000 000" />
+        <CourseMobileBar course={course} />
+      </>,
     );
-    expect(screen.getByText('6 weeks')).toBeInTheDocument();
+    expect(screen.getByText('paid once')).toBeInTheDocument();
+    expect(screen.getByText('70,000 RWF, paid once')).toBeInTheDocument();
+    expect(screen.queryByText('/ month')).not.toBeInTheDocument();
+    expect(screen.getAllByText('6 weeks').length).toBeGreaterThan(0);
     expect(screen.queryByText('Estimated total')).not.toBeInTheDocument();
   });
 

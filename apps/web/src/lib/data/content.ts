@@ -1,4 +1,6 @@
 import 'server-only';
+import { connection } from 'next/server';
+import { cache } from 'react';
 import {
   type Course,
   type CourseCategory,
@@ -14,7 +16,7 @@ import {
   courseCategorySchema,
   enrolmentInfoSchema,
   partnerSchema,
-  programCatalogueSchema,
+  programListResponseSchema,
   serviceSchema,
   siteContentSchema,
   successProjectSchema,
@@ -22,9 +24,9 @@ import {
   testimonialSchema,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
-import courseSeed from './sample/courses.json';
+import { publicApi } from '@/lib/api/public';
+import { sampleCategoryNotes } from './sample/category-notes';
 import { sampleEnrolmentInfo } from './sample/enrolment';
-import internshipSeed from './sample/internship.json';
 import { samplePartners } from './sample/partners';
 import { sampleServices } from './sample/services';
 import { sampleSiteContent } from './sample/site-content';
@@ -34,9 +36,13 @@ import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from 
  * Content loaders for the public site. Pages and components get content only
  * through these functions, never from the sample files directly.
  *
- * TODO(FR-ADM-08, FR-ADM-03): replace each body with a call to the public
- * content API (serverApi().GET('/api/…')) once those endpoints exist. The
- * schemas parse the data either way, so the return types will not change.
+ * Programs come from the API (GET /api/programs). Pages that show them are
+ * rendered per request, never at build time (so building needs no API), and
+ * the API's answer is cached for a few minutes (publicApi).
+ *
+ * TODO(FR-ADM-08): replace the other bodies with calls to the public content
+ * API once those endpoints exist. The schemas parse the data either way, so
+ * the return types will not change.
  */
 
 export async function getSiteContent(): Promise<SiteContent> {
@@ -44,24 +50,19 @@ export async function getSiteContent(): Promise<SiteContent> {
 }
 
 /**
- * The whole program catalogue in guide order (FR-CRS-01, FR-CRS-03): the 41
- * training programs and the Academic Internship. `programCatalogueSchema`
- * rejects a broken catalogue, and every program page is rendered at build
- * time, so bad seed data fails the build.
+ * The published catalogue in the Admin's order (FR-CRS-01, FR-CRS-03): the
+ * training programs and the Academic Internship. Fetched once per request.
  */
-export async function listPrograms(): Promise<Program[]> {
-  const { defaults, programs } = courseSeed;
-  return programCatalogueSchema
-    .parse([
-      ...programs.map((program) => ({ kind: 'training', ...defaults, ...program })),
-      internshipSeed,
-    ])
-    .toSorted((a, b) => a.number - b.number);
-}
+export const listPrograms = cache(async (): Promise<Program[]> => {
+  await connection();
+  const { data, error } = await publicApi().GET('/api/programs');
+  if (!data) throw new Error(`Could not load programs from the API: ${JSON.stringify(error)}`);
+  return programListResponseSchema.parse(data).programs;
+});
 
 /** The 41 numbered training programs, in guide order. */
 export async function listCourses(): Promise<Course[]> {
-  return (await listPrograms()).filter((program) => program.kind === 'training');
+  return (await listPrograms()).filter((program) => program.kind === 'TRAINING');
 }
 
 export async function getCourse(slug: string): Promise<Course | null> {
@@ -70,14 +71,14 @@ export async function getCourse(slug: string): Promise<Course | null> {
 
 /** The Academic Internship & Mentorship Program entry (level fees for /internship). */
 export async function getInternshipProgram(): Promise<InternshipProgram> {
-  const internship = (await listPrograms()).find((program) => program.kind === 'internship');
+  const internship = (await listPrograms()).find((program) => program.kind === 'INTERNSHIP');
   if (!internship) throw new Error('The catalogue has no internship program');
   return internship;
 }
 
 /** Text lines shown with a category, e.g. language packages that are not programs. */
 export async function getCategoryNotes(): Promise<Partial<Record<CourseCategory, string[]>>> {
-  return z.partialRecord(courseCategorySchema, z.array(z.string())).parse(courseSeed.categoryNotes);
+  return z.partialRecord(courseCategorySchema, z.array(z.string())).parse(sampleCategoryNotes);
 }
 
 /** Registration fee and payment details for the Programs page and registration form. */

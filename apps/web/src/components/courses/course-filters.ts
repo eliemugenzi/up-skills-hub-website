@@ -1,4 +1,5 @@
 import { COURSE_CATEGORIES, type CourseCategory, type Program } from '@up-skills-hub/shared';
+import { fromUrlValue, toUrlValue } from '@/lib/url-enum';
 import { matchesQuery, nameRelevance, programKeywords } from './program-search';
 
 /**
@@ -36,7 +37,7 @@ function oneOf<T extends string>(options: readonly T[], value: string | undefine
 
 export function parseCourseFilters(params: CourseSearchParams): CourseFilters {
   return {
-    category: oneOf(COURSE_CATEGORIES, first(params.category)),
+    category: fromUrlValue(COURSE_CATEGORIES, first(params.category)),
     q: (first(params.q) ?? '').trim().slice(0, MAX_QUERY_LENGTH),
     sort: oneOf(COURSE_SORTS, first(params.sort)) ?? 'featured',
     page: parsePage(first(params.page)),
@@ -96,7 +97,7 @@ export function categoryCounts(
 /** The Programs URL for the given filters, leaving defaults out (`/courses?category=ai-data&page=2`). */
 export function coursesHref(filters: CourseFilters, page: number): string {
   const params = new URLSearchParams();
-  if (filters.category) params.set('category', filters.category);
+  if (filters.category) params.set('category', toUrlValue(filters.category));
   if (filters.q) params.set('q', filters.q);
   if (filters.sort !== 'featured') params.set('sort', filters.sort);
   if (page > 1) params.set('page', String(page));
@@ -108,16 +109,19 @@ export function hasActiveFilters(filters: CourseFilters): boolean {
   return Boolean(filters.category || filters.q);
 }
 
-/** The monthly fee used by the fee sorts; null for the internship and unconfirmed fees. */
+/**
+ * The fee used by the fee sorts, monthly or paid once alike (the amount a
+ * visitor sees first); null for the internship and unconfirmed fees.
+ */
 function sortFee(program: Program): number | null {
-  return program.kind === 'training' ? program.monthlyFee : null;
+  return program.kind === 'TRAINING' ? program.fee : null;
 }
 
 /**
  * Filters by category and by the search words (see program-search.ts), then
  * sorts. "Featured" is the guide order, by program number (FR-CRS-03), with
  * name matches first while searching; fee
- * sorts use the monthly fee, with programs that have none last.
+ * sorts use the fee, with programs that have none last.
  */
 export function filterPrograms(
   programs: Program[],

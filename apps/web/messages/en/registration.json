@@ -20,8 +20,10 @@
     },
     "programs": {
       "label": "Select program(s)",
+      "modeHelp": "For each program, choose Onsite (in-person cohorts at {campus}, weekdays or weekends) or Online (guided modules with mentor check-ins).",
       "chosen": "Selected programs",
       "remove": "Remove {program}",
+      "modeLabel": "How you will follow {program}",
       "searchLabel": "Search programs",
       "searchPlaceholder": "Search {count} programs by name, skill or tool...",
       "meta": "{duration} · {fee}",
@@ -34,7 +36,7 @@
       "internshipTrack": "Or choose the internship track",
       "internship": "Academic Internship",
       "internshipText": "For Secondary, University, and Master's students completing required academic internships with mentorship & certificate.",
-      "mode": "Preferred mode of learning",
+      "mode": "How you will follow it",
       "modeError": "Choose onsite or online.",
       "fullName": "Full name",
       "fullNamePlaceholder": "Enter your full name",
@@ -63,25 +65,15 @@
       "recommendationLetter": "Recommendation letter",
       "recommendationLetterHelper": "From your school or university. PDF, max 5 MB. You can also bring it to {office}."
     },
-    "modes": {
-      "onsite": {
-        "label": "Onsite – {campus}",
-        "text": "In-person cohorts · Weekdays & weekends"
-      },
-      "online": {
-        "label": "Online – self-coaching",
-        "text": "Flexible guided modules + mentor check-ins"
-      }
-    },
     "genders": {
-      "female": "Female",
-      "male": "Male"
+      "FEMALE": "Female",
+      "MALE": "Male"
     },
     "education": {
-      "secondary": "Secondary",
-      "university": "University",
-      "graduate": "Graduate",
-      "other": "Other"
+      "SECONDARY": "Secondary",
+      "UNIVERSITY": "University",
+      "GRADUATE": "Graduate",
+      "OTHER": "Other"
     },
     "payment": {
       "fee": "Registration fee: {fee} – payment confirms your registration",
@@ -104,11 +96,11 @@
       "size": "The file is larger than 5 MB."
     },
     "referrals": {
-      "whatsapp": "WhatsApp",
-      "social": "Instagram / Facebook",
-      "flyer": "Flyer",
-      "website": "Website",
-      "ads": "Ads"
+      "WHATSAPP": "WhatsApp",
+      "SOCIAL": "Instagram / Facebook",
+      "FLYER": "Flyer",
+      "WEBSITE": "Website",
+      "ADS": "Ads"
     },
     "feeTerms": "I confirm the information is correct and understand that both a registration fee and a program fee are required, are non-refundable, and that my registration is confirmed after payment.",
     "consent": "I agree that Up Skills Hub may process my data to handle this registration, as described in the <link>privacy policy</link>.",

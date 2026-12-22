@@ -44,7 +44,7 @@ describe('CourseCategoryTabs', () => {
   });
 
   it('shows each tab’s count without changing its name', () => {
-    renderWithIntl(<CourseCategoryTabs counts={{ all: 42, 'ai-data': 5 }} />);
+    renderWithIntl(<CourseCategoryTabs counts={{ all: 42, AI_DATA: 5 }} />);
     const tab = screen.getByRole('button', { name: 'AI & Data' });
     expect(tab).toHaveTextContent('AI & Data5');
     expect(screen.getByRole('button', { name: 'All' })).toHaveTextContent('All42');

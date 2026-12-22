@@ -1,0 +1,167 @@
+import { expect, type Page, test } from '@playwright/test';
+import { latestEmail } from './mailpit';
+
+/*
+ * Authentication flows (A1–A4) against the real API and the development
+ * database. Needs `docker compose up -d`, the API running and
+ * `pnpm --filter api db:seed`. Emails are read from Mailpit.
+ *
+ * Seeded accounts (apps/api/src/database/seed.ts), password SEED_PASSWORD:
+ * USH-2026-0002 (ready trainee), hiring@kigalitech.example.com (approved
+ * employer), admin@upskillshub.rw (admin).
+ */
+const PASSWORD = process.env.SEED_PASSWORD ?? 'Kigali2026';
+const TRAINEE_ID = 'USH-2026-0002';
+const TRAINEE_EMAIL = 'eric.trainee@example.com';
+const EMPLOYER_EMAIL = 'hiring@kigalitech.example.com';
+const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@upskillshub.rw';
+async function logOut(page: Page) {
+  await page.getByRole('button', { name: 'Log out' }).click();
+  await expect(page).toHaveURL(/\/login/);
+}
+
+test('logged-out visitors are sent from a dashboard to the login page', async ({ page }) => {
+  await page.goto('/trainee');
+  await expect(page).toHaveURL(/\/login\?next=%2Ftrainee$/);
+  await page.goto('/employer');
+  await expect(page).toHaveURL(/\/login\?as=employer&next=%2Femployer$/);
+  await page.goto('/admin');
+  await expect(page).toHaveURL(/\/admin\/login\?next=%2Fadmin/);
+});
+
+test('a trainee logs in with their ID, lands on their dashboard and logs out', async ({ page }) => {
+  await page.goto('/login');
+  await expect(page.getByRole('heading', { level: 1, name: 'Welcome back' })).toBeVisible();
+  await page.getByLabel('Trainee or Intern ID').fill(TRAINEE_ID.toLowerCase());
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Log in' }).click();
+
+  await expect(page).toHaveURL(/\/trainee$/);
+  await expect(page.getByText(`Signed in as ${TRAINEE_ID}`)).toBeVisible();
+
+  // FR-AUTH-08: a trainee cannot open the employer dashboard.
+  await page.goto('/employer');
+  await expect(page).toHaveURL(/\/trainee$/);
+  // Logged-in users skip the login page.
+  await page.goto('/login');
+  await expect(page).toHaveURL(/\/trainee$/);
+
+  await logOut(page);
+  await page.goto('/trainee');
+  await expect(page).toHaveURL(/\/login/);
+});
+
+test('a wrong password shows how many attempts are left', async ({ page }) => {
+  // A fresh unknown ID each run, so repeated runs never lock a real account.
+  const unknownId = `USH-2026-${String((Date.now() % 9000) + 1000)}`;
+  await page.goto('/login');
+  await page.getByLabel('Trainee or Intern ID').fill(unknownId);
+  await page.getByLabel('Password', { exact: true }).fill('wrong-password-1');
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'incorrect' })).toContainText(
+    'attempts left',
+  );
+});
+
+test('an employer opening their dashboard logs in on the Employer tab and returns there', async ({
+  page,
+}) => {
+  await page.goto('/employer');
+  await expect(page).toHaveURL(/\/login\?as=employer&next=/);
+  await expect(page.getByRole('link', { name: 'Employer', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  await page.getByLabel('Email').fill(EMPLOYER_EMAIL);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page).toHaveURL(/\/employer$/);
+  await logOut(page);
+});
+
+test.describe('flows that change shared state', () => {
+  // Codes and reset links are per account: run these once, on desktop only.
+  test.beforeEach(({ page: _page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'Runs once, on desktop.');
+  });
+
+  test('staff log in with the code emailed to them', async ({ page }) => {
+    await page.goto('/admin/login');
+    await page.getByLabel('Email').fill(ADMIN_EMAIL);
+    await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+    const since = Date.now();
+    await page.getByRole('button', { name: 'Continue' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Check your email' })).toBeFocused();
+    const code = /\b(\d{6})\b/.exec(await latestEmail(page, ADMIN_EMAIL, since))![1]!;
+    await page.getByLabel('6-digit verification code').fill(code);
+    await page.getByRole('button', { name: 'Log in' }).click();
+    await expect(page).toHaveURL(/\/admin$/);
+    await logOut(page);
+  });
+
+  test('a trainee resets a forgotten password from the emailed link', async ({ page }) => {
+    await page.goto('/login');
+    await page.getByRole('link', { name: 'Forgot password?' }).click();
+    await expect(page).toHaveURL(/\/forgot-password\?as=trainee/);
+    await page.getByLabel('Trainee or Intern ID').fill(TRAINEE_ID);
+    const since = Date.now();
+    await page.getByRole('button', { name: 'Send reset link' }).click();
+    await expect(page.getByText(/If an account exists, we sent a reset link/)).toBeVisible();
+
+    const link = /(http\S+\/reset-password\?token=[\w-]{43})/.exec(
+      await latestEmail(page, TRAINEE_EMAIL, since),
+    )![1]!;
+    await page.goto(new URL(link).pathname + new URL(link).search);
+    await page.getByLabel('New password').fill('short');
+    await expect(page.getByText('A number: not yet')).toBeAttached();
+    // Reset to the seed password so the other tests keep working.
+    await page.getByLabel('New password').fill(PASSWORD);
+    await page.getByLabel('Confirm password').fill(PASSWORD);
+    await page.getByRole('button', { name: 'Save new password' }).click();
+    await expect(
+      page.getByRole('heading', { name: 'Your password has been changed' }),
+    ).toBeVisible();
+
+    // The link works only once.
+    await page.goto(new URL(link).pathname + new URL(link).search);
+    await expect(page.getByRole('heading', { name: 'This link is not valid' })).toBeVisible();
+  });
+});
+
+test('an unusable reset link shows the invalid state', async ({ page }) => {
+  await page.goto('/reset-password?token=not-a-real-token');
+  await expect(page.getByRole('heading', { name: 'This link is not valid' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Send a new link' })).toHaveAttribute(
+    'href',
+    '/forgot-password',
+  );
+});
+
+test('the employer registration form validates and needs consent', async ({ page }) => {
+  await page.goto('/register/employer');
+  await expect(page.getByRole('heading', { level: 1, name: 'Hire trained talent' })).toBeVisible();
+  await page.getByRole('button', { name: 'Submit for approval' }).click();
+  await expect(page.getByText('Enter the company or your full name.')).toBeVisible();
+  await expect(page.getByText(/Please agree/)).toBeVisible();
+});
+
+test('an employer submits a sign-up request and sees it is under review', async ({
+  page,
+}, testInfo) => {
+  // Each run adds one pending employer (FR-AUTH-05) with a unique example.com address.
+  const email = `e2e-${testInfo.project.name}-${Date.now()}@example.com`;
+  await page.goto('/register/employer');
+  await page.getByLabel(/^Company or full name/).fill('E2E Test Company');
+  await page.getByLabel(/^Contact person/).fill('E2E Tester');
+  await page.getByLabel(/^Work email/).fill(email);
+  await page.getByLabel(/^Phone/).fill('788 123 456');
+  await page.getByLabel(/^Short description/).fill('Automated test request, safe to reject.');
+  await page.getByRole('checkbox').check();
+  await page.getByRole('button', { name: 'Submit for approval' }).click();
+
+  await expect(
+    page.getByRole('heading', { name: 'Thanks! Your request is under review' }),
+  ).toBeFocused();
+  await expect(page.getByText(email)).toBeVisible();
+});

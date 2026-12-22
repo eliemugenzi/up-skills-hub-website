@@ -1,0 +1,18 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { ProgramsModule } from '../programs/programs.module';
+import { TraineesModule } from '../trainees/trainees.module';
+import { Registration, RegistrationChoice } from './registration.entity';
+import { AdminRegistrationsController, RegistrationsController } from './registrations.controller';
+import { RegistrationsService } from './registrations.service';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([Registration, RegistrationChoice]),
+    ProgramsModule,
+    TraineesModule,
+  ],
+  controllers: [RegistrationsController, AdminRegistrationsController],
+  providers: [RegistrationsService],
+})
+export class RegistrationsModule {}

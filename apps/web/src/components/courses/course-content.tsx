@@ -45,9 +45,9 @@ export async function CourseContent({
       </Block>
 
       {course.options ? (
-        <Block id="course-options" title={t(`options.${course.options.kind}`)}>
+        <Block id="course-options" title={t(`options.${course.options.kind}.title`)}>
           <p className="text-body-md text-on-surface-variant">
-            {t(`options.${course.options.kind}Text`)}
+            {t(`options.${course.options.kind}.text`)}
           </p>
           <ul className="flex flex-wrap gap-sm">
             {course.options.items.map((item) => (

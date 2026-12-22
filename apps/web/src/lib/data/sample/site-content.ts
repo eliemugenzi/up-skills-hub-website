@@ -197,9 +197,9 @@ export const sampleSiteContent: SiteContent = {
     whatsapp: '+250 781 796 283',
   },
   social: [
-    { network: 'linkedin', url: 'https://www.linkedin.com/' },
-    { network: 'instagram', url: 'https://www.instagram.com/' },
-    { network: 'youtube', url: 'https://www.youtube.com/' },
-    { network: 'x', url: 'https://x.com/' },
+    { network: 'LINKEDIN', url: 'https://www.linkedin.com/' },
+    { network: 'INSTAGRAM', url: 'https://www.instagram.com/' },
+    { network: 'YOUTUBE', url: 'https://www.youtube.com/' },
+    { network: 'X', url: 'https://x.com/' },
   ],
 };

@@ -64,7 +64,9 @@ export default async function RegistrationPage({ searchParams }: Props) {
     name: option.name,
     category: option.category,
     duration: option.duration,
-    monthlyFee: option.monthlyFee,
+    fee: option.fee,
+    paymentFrequency: option.paymentFrequency,
+    modes: option.modes,
     keywords: programKeywords(option, categories(option.category)),
   }));
 

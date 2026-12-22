@@ -34,12 +34,12 @@ The flow is browser → Next.js (server components and server actions call the A
 - NestJS + TypeScript (strict), one module per domain: `auth`, `users`, `trainees`, `employers`, `courses`, `leads`, `tasks`, `applications`, `messages`, `ratings`, `payments`, `disputes`, `content`, `reports`, `settings`, `audit`, plus infrastructure modules `mailer`, `storage` and `database` (`src/database`).
 - PostgreSQL + TypeORM 1.x. Entities live in their domain module (`<name>.entity.ts`, extending `BaseEntity` from `src/database/base.entity.ts`) and are registered with `TypeOrmModule.forFeature`. The schema changes only through migrations in `apps/api/src/database/migrations`; `synchronize` is always off.
 - Auth: Passport strategies `trainee-local` (Trainee ID + password), `employer-local` (email + password) and `admin-local`. Short-lived JWT access token plus rotating refresh token, both in httpOnly, Secure, SameSite cookies. Argon2 password hashing.
-- Authorisation: global `JwtAuthGuard` with an `@Public()` opt-out, a `RolesGuard` with `@Roles('admin')`, and ownership checks in services (an employer only touches their own tasks).
+- Authorisation: global `JwtAuthGuard` with an `@Public()` opt-out, a `RolesGuard` with `@Roles(Role.ADMIN)`, and ownership checks in services (an employer only touches their own tasks).
 - Validation: `nestjs-zod` with the schemas from `packages/shared`. Global exception filter returns `{ statusCode, code, message, details? }`.
 - OpenAPI via `@nestjs/swagger` at `/docs` (not served in production). `pnpm --filter api openapi:export` writes `apps/api/openapi.json` (no database needed), and the web app's typed client (`openapi-typescript` + `openapi-fetch`) is generated from that file. Declare every response with `@ZodResponse({ status, type })` so the client is typed.
 - Security: Helmet, CORS limited to the web origin, `@nestjs/throttler` on auth and public forms, login lockout after 5 failures.
 - Background jobs: `@nestjs/schedule` for expiring tasks past their deadline and rating-window reminders (BullMQ + Redis later if needed).
-- Email: `MailerService` with templates (dev transport logs or uses Mailpit). Storage: `StorageService` for S3-compatible buckets (SeaweedFS's S3 API in dev, because MinIO no longer publishes public images). Payments: `PaymentsService` with a provider adapter interface (MTN MoMo, Airtel Money, card aggregator) and a `FakeProvider` for dev and tests.
+- Email: `MailerService` with templates (dev transport logs or uses Mailpit). Storage: `StorageService` for S3-compatible buckets, served by our SeaweedFS image (`docker/seaweedfs`) in development and as a private service on Railway. Payments: `PaymentsService` with a provider adapter interface (MTN MoMo, Airtel Money, card aggregator) and a `FakeProvider` for dev and tests.
 
 **Frontend (`apps/web`)**
 
@@ -96,6 +96,7 @@ docs/  design/  DESIGN.md  CLAUDE.md
 
 - Business logic lives in NestJS services; controllers stay thin. Only services inject TypeORM repositories or the `DataSource`; controllers never touch the database.
 - Never trust the client: validate every request body, query and param on the API with the shared Zod schemas.
+- Enum values are UPPER_SNAKE_CASE everywhere: shared constants (`UserStatus.PENDING`), Postgres enum types, API payloads, sample data and message keys built from them. Compare against the shared constants, not string literals. Page URLs are the one exception: they keep lower kebab-case (`/courses?category=software-development`, `/login?as=employer`), converted at the edge with `toUrlValue`/`fromUrlValue` in `apps/web/src/lib/url-enum.ts`. Slugs and Lucide icon names are identifiers, not enum values, and stay as they are.
 - Any change to an API contract updates `packages/shared` and regenerates the web client in the same commit.
 - Web: use primitives from `components/ui` before writing new styled markup. One primary button per view. Every list has empty, loading and error states.
 - Accessibility: labelled inputs, keyboard support, visible focus ring (blue on light backgrounds, light teal on dark), at least 4.5:1 text contrast, 44px tap targets, responsive from 360px.
@@ -111,10 +112,12 @@ pnpm is pinned in `package.json` (`packageManager`); run `corepack enable pnpm` 
 Two project skills wrap the commands below: `run-project` (`.claude/skills/run-project`: diagnose, prepare, start, status and stop the stack) and `check-project` (`.claude/skills/check-project`: every check before saying work is done).
 
 - `pnpm dev` (runs api on :4000 and web on :3000 through Turborepo), `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:e2e` (API e2e against the test database, then Playwright)
-- `docker compose up -d` starts Postgres on host port 5434 (databases `up_skills_hub` and `up_skills_hub_test`), the SeaweedFS S3 API on 9100 and Mailpit on 1025 (SMTP) / 8025 (web UI). Host ports can be changed with the variables in `docker-compose.yml`.
-- `pnpm --filter api db:migrate`, `pnpm --filter api db:migration:generate <Name>` (diff entities against the database), `pnpm --filter api db:migration:create <Name>` (empty migration), `pnpm --filter api db:seed`
+- `docker compose up -d` starts Postgres on host port 5434 (databases `up_skills_hub` and `up_skills_hub_test`), the SeaweedFS S3 API on 9100 (its file browser for uploads at http://localhost:8888/buckets/up-skills-hub/) and Mailpit on 1025 (SMTP) / 8025 (web UI). Host ports can be changed with the variables in `docker-compose.yml`.
+- `pnpm --filter api db:migrate`, `pnpm --filter api db:migration:generate <Name>` (diff entities against the database), `pnpm --filter api db:migration:create <Name>` (empty migration), `pnpm --filter api db:seed` (dev accounts, and the program catalogue from `apps/api/src/database/seed-data`), `pnpm --filter api db:seed:programs` (adds missing programs only; safe in production), `pnpm --filter api db:create-admin <email>` (creates an admin and emails a temporary password; works in production). The web app reads programs from the API, so course pages and the registration form need the API running.
 - `pnpm --filter api openapi:export` then `pnpm --filter web api:generate` regenerates the typed client after an API contract change.
 - `pnpm --filter web exec playwright install chromium` once before the first Playwright run.
+
+- Deployment: Railway, described in `docs/deployment.md`. On every api deploy `pnpm --filter api release` runs migrations, adds missing programs and creates the first admin from `BOOTSTRAP_ADMIN_EMAIL`.
 
 Keep this section accurate when scripts change.
 

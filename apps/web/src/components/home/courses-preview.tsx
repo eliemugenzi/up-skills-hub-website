@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
 import { LinkTabs } from '@/components/ui/link-tabs';
+import { toUrlValue } from '@/lib/url-enum';
 import { Section, SectionHeader } from '@/components/ui/section';
 
 /** How many program cards the home page shows (two rows of three on desktop). */
@@ -38,7 +39,7 @@ export async function CoursesPreview({
     { label: t('allCategories'), href: '/#courses', active: category === null },
     ...COURSE_CATEGORIES.map((key) => ({
       label: categories(key),
-      href: `/?category=${key}#courses`,
+      href: `/?category=${toUrlValue(key)}#courses`,
       active: category === key,
     })),
   ];

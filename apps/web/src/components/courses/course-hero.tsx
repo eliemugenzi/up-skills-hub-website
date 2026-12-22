@@ -14,7 +14,7 @@ export async function CourseHero({ course }: { course: Course }) {
     getTranslations('CourseCard'),
   ]);
   const modes =
-    course.modes.length > 1 ? t('allModes') : common(`modes.${course.modes[0] ?? 'online'}`);
+    course.modes.length > 1 ? t('allModes') : common(`modes.${course.modes[0] ?? 'ONLINE'}`);
   const facts = [
     { icon: Clock, label: t('facts.duration'), value: formatDuration(card, course.duration) },
     { icon: Monitor, label: t('facts.modes'), value: modes },

@@ -20,7 +20,7 @@ export function normalizeSearchText(text: string): string {
 /** Everything a program can be found by, normalised once. */
 export function programKeywords(program: Program, categoryLabel: string): string {
   const parts =
-    program.kind === 'internship'
+    program.kind === 'INTERNSHIP'
       ? [
           program.name,
           program.shortDescription,

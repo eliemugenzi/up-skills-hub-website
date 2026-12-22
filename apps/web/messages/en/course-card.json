@@ -2,9 +2,10 @@
   "CourseCard": {
     "duration": "Duration",
     "perMonth": "{fee} / month",
+    "paidOnce": "{fee}, paid once",
     "feeToBeConfirmed": "Fee to be confirmed",
     "durationToBeConfirmed": "Duration to be confirmed",
-    "durationValue": "{unit, select, weeks {{count, plural, one {# week} other {# weeks}}} other {{count, plural, one {# month} other {# months}}}}",
+    "durationValue": "{unit, select, WEEKS {{count, plural, one {# week} other {# weeks}}} other {{count, plural, one {# month} other {# months}}}}",
     "enroll": "Register",
     "enrollIn": "Register for {course}",
     "viewDetails": "View Program",
@@ -16,16 +17,16 @@
       "viewFor": "View program: {course}"
     },
     "categories": {
-      "software-development": "Software Development",
-      "cloud-devops": "Cloud & DevOps",
-      "cybersecurity": "Cybersecurity",
-      "ai-data": "AI & Data",
-      "business-marketing": "Business, Marketing & E-Commerce",
-      "design-media": "Design & Media",
-      "office-professional": "Office & Professional Skills",
-      "accounting-finance": "Accounting & Finance",
-      "languages-exams": "Languages & Exam Preparation",
-      "academic-internship": "Academic Internship"
+      "SOFTWARE_DEVELOPMENT": "Software Development",
+      "CLOUD_DEVOPS": "Cloud & DevOps",
+      "CYBERSECURITY": "Cybersecurity",
+      "AI_DATA": "AI & Data",
+      "BUSINESS_MARKETING": "Business, Marketing & E-Commerce",
+      "DESIGN_MEDIA": "Design & Media",
+      "OFFICE_PROFESSIONAL": "Office & Professional Skills",
+      "ACCOUNTING_FINANCE": "Accounting & Finance",
+      "LANGUAGES_EXAMS": "Languages & Exam Preparation",
+      "ACADEMIC_INTERNSHIP": "Academic Internship"
     }
   }
 }

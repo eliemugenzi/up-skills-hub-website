@@ -54,4 +54,28 @@ describe('SegmentedControl', () => {
     expect(online).toHaveAttribute('aria-checked', 'true');
     expect(online).toHaveFocus();
   });
+
+  it('can start with nothing chosen, keeping the first option reachable by Tab', () => {
+    const onChange = vi.fn();
+    render(
+      <SegmentedControl
+        label="Mode"
+        options={[
+          { value: 'ONSITE', label: 'Onsite' },
+          { value: 'ONLINE', label: 'Online' },
+        ]}
+        value={null}
+        onChange={onChange}
+        invalid
+      />,
+    );
+    const group = screen.getByRole('radiogroup', { name: 'Mode' });
+    expect(group).toHaveAttribute('aria-invalid', 'true');
+    const [onsite, online] = screen.getAllByRole('radio');
+    expect(onsite).toHaveAttribute('aria-checked', 'false');
+    expect(onsite).toHaveAttribute('tabindex', '0');
+    expect(online).toHaveAttribute('tabindex', '-1');
+    fireEvent.click(online!);
+    expect(onChange).toHaveBeenCalledWith('ONLINE');
+  });
 });

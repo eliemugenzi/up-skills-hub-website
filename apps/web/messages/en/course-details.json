@@ -26,6 +26,7 @@
     "summary": {
       "fee": "Program fee",
       "perMonth": "/ month",
+      "paidOnce": "paid once",
       "duration": "Duration",
       "total": "Estimated total",
       "nextIntake": "Next intake",
@@ -39,10 +40,14 @@
       "viewAll": "View all programs"
     },
     "options": {
-      "levels": "Levels",
-      "exams": "Exams covered",
-      "levelsText": "Choose your language and level when you register.",
-      "examsText": "Tell us which exam you are preparing for when you register."
+      "LEVELS": {
+        "title": "Levels",
+        "text": "Choose your language and level when you register."
+      },
+      "EXAMS": {
+        "title": "Exams covered",
+        "text": "Tell us which exam you are preparing for when you register."
+      }
     }
   }
 }

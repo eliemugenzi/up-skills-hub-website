@@ -8,7 +8,9 @@ export type SegmentedOption<T extends string> = { value: T; label: string };
 /**
  * Two to four mutually exclusive options shown side by side, e.g. Online /
  * Onsite on the course page (DESIGN.md §7). It is a radio group: Tab moves
- * into the selected option and the arrow keys change the selection.
+ * into the selected option (the first one while nothing is chosen) and the
+ * arrow keys change the selection. `value` may be null when the person has to
+ * make the choice themselves, e.g. the mode for each program on the form.
  */
 export function SegmentedControl<T extends string>({
   label,
@@ -16,13 +18,18 @@ export function SegmentedControl<T extends string>({
   value,
   onChange,
   className,
+  invalid,
+  describedBy,
 }: {
   /** Accessible name of the group, e.g. "Study mode". */
   label: string;
   options: SegmentedOption<T>[];
-  value: T;
+  value: T | null;
   onChange: (value: T) => void;
   className?: string;
+  /** Marks the group invalid and points to its error message. */
+  invalid?: boolean;
+  describedBy?: string;
 }) {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -48,13 +55,17 @@ export function SegmentedControl<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
+      aria-invalid={invalid ? true : undefined}
+      aria-describedby={describedBy}
       className={cn(
-        'grid auto-cols-fr grid-flow-col gap-xs rounded-md border border-outline bg-surface-alt p-xs',
+        'grid auto-cols-fr grid-flow-col gap-xs rounded-md border bg-surface-alt p-xs',
+        invalid ? 'border-error' : 'border-outline',
         className,
       )}
     >
       {options.map((option, index) => {
         const checked = option.value === value;
+        const tabbable = checked || (value === null && index === 0);
         return (
           <button
             key={option.value}
@@ -64,7 +75,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={checked}
-            tabIndex={checked ? 0 : -1}
+            tabIndex={tabbable ? 0 : -1}
             onClick={() => onChange(option.value)}
             onKeyDown={(event) => onKeyDown(event, index)}
             className={cn(
