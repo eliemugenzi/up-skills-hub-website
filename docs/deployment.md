@@ -8,7 +8,7 @@ Up Skills Hub runs on Railway as three services built from this repository (web,
 | **api** | NestJS (`apps/api`), config in `apps/api/railway.json` | Only the web service, over Railway's private network |
 | **Postgres** | Railway's PostgreSQL | Only the api service |
 | **storage** | SeaweedFS with its S3 API (`docker/seaweedfs`), files on a Railway volume | Only the api service; files are private |
-| **Email** | An email provider (Resend, Postmark, Brevo, Amazon SES…) | n/a |
+| **Email** | Resend, through its HTTPS API (Railway blocks outgoing SMTP on lower plans) | n/a |
 
 Browsers only talk to the web service. It forwards `/api/*` to the api service, so login cookies stay first-party and no CORS is needed. The api service needs its own public domain only later, when payment providers have to call its webhooks.
 
@@ -33,10 +33,10 @@ Railway rebuilds a service when files under its `watchPatterns` change (a change
 ## First-time setup
 
 1. **Create the project** in Railway and add a PostgreSQL database.
-2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `apps/api/railway.json`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
-3. **Add the web service** from the same repo, with config path `apps/web/railway.json`. Generate a domain, or add your own (`upskillshub.rw`) and set the DNS records Railway shows.
-4. **Add the storage service** from the same repo (see "File storage" below): root directory `docker/seaweedfs`, name it `storage`, attach a volume at `/data`, set its variables. Don't generate a public domain.
-5. **Set up email:** verify your domain with the provider (SPF and DKIM DNS records), so mail does not land in spam. Check whether your Railway plan allows outgoing SMTP. If it does not, the mailer has to switch to the provider's HTTPS API (a small change in `apps/api/src/modules/mailer`).
+2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `/apps/api/railway.json` (with the leading `/`: Railway does not look for config files inside a service's folders, so without this path it guesses its own commands, skips the `release` step and fails to build because `packages/shared` is never built). The build log should then show `pnpm turbo run build --filter=api`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
+3. **Add the web service** from the same repo, with config path `/apps/web/railway.json`. Generate a domain, or add your own (`upskillshub.rw`) and set the DNS records Railway shows.
+4. **Add the storage service** from the same repo (see "File storage" below): root directory `docker/seaweedfs`, config path `/docker/seaweedfs/railway.json`, name it `storage`, attach a volume at `/data`, set its variables. Don't generate a public domain.
+5. **Set up email in Resend:** add and verify your domain (Resend → Domains; add the DNS records it shows), so `MAIL_FROM` can use it and mail does not land in spam. Create an API key with "Sending access" for the api service. Until the domain is verified, Resend refuses to send from it and the API logs `Resend refused the email (403)`.
 6. **Set the variables** below, then deploy both services.
 7. **Log in as the first admin:** the email from `BOOTSTRAP_ADMIN_EMAIL` receives a temporary password. Log in at `/admin/login`, enter the 6-digit code that is emailed next, and choose a new password. You can then clear `BOOTSTRAP_ADMIN_EMAIL`. Leaving it set is harmless; later deploys see that the admin exists and change nothing.
 
@@ -55,7 +55,7 @@ The API checks every variable when it starts (`apps/api/src/config/env.ts`) and 
 | `JWT_ACCESS_SECRET` | A new random value: `openssl rand -base64 48` |
 | `COOKIE_SECURE` | `true` |
 | `TRUST_PROXY` | `1` (the web service is the one hop in front of the API) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` | From your email provider |
+| `RESEND_API_KEY` | Your Resend API key. Production sends through Resend's HTTPS API by default; leave the `SMTP_*` variables unset |
 | `MAIL_FROM` | e.g. `Up Skills Hub <no-reply@upskillshub.rw>`, on the domain you verified |
 | `S3_ENDPOINT` | `http://storage.railway.internal:8333` |
 | `S3_BUCKET` | `${{storage.S3_BUCKET}}` |
@@ -88,7 +88,7 @@ Uploads (payment screenshots, recommendation letters; later photos and CVs) are 
 
 - **Only the API can reach it.** The S3 API is the only port it listens on outside the container, and it accepts only the key pair the API holds. SeaweedFS's other servers, including its file browser, listen on the container's localhost. The service has no public domain. Staff will get files through the admin screens, which check that the user is an admin and record each download in the audit log.
 - **Its data is a Railway volume** mounted at `/data`: the files and SeaweedFS's index of them. Without the volume, every upload is lost on the next deploy.
-- **Railway settings:** root directory `docker/seaweedfs` (Railway then reads `railway.json` there: Dockerfile build, health check `/healthz`). Volume at `/data`, sized for a few GB to start; Railway can grow it later.
+- **Railway settings:** root directory `docker/seaweedfs`, config-as-code path `/docker/seaweedfs/railway.json` (Dockerfile build, health check `/healthz`). The config path is needed even with the root directory set. Volume at `/data`, sized for a few GB to start; Railway can grow it later.
 
 ### Backups
 
