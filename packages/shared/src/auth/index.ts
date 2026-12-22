@@ -243,6 +243,22 @@ export const adminChallengeResponseSchema = z.object({
 });
 export type AdminChallengeResponse = z.infer<typeof adminChallengeResponseSchema>;
 
+/**
+ * What the staff password step did: emailed a code (the normal case), or
+ * signed the admin in directly because the API runs with ADMIN_LOGIN_CODE=OFF
+ * (only while email cannot be delivered).
+ */
+export const AdminLoginStep = { CODE_SENT: 'CODE_SENT', SIGNED_IN: 'SIGNED_IN' } as const;
+export type AdminLoginStep = (typeof AdminLoginStep)[keyof typeof AdminLoginStep];
+
+/** CODE_SENT carries the challenge and no user; SIGNED_IN the user and no challenge. */
+export const adminLoginResponseSchema = z.object({
+  step: z.enum([AdminLoginStep.CODE_SENT, AdminLoginStep.SIGNED_IN]),
+  challenge: adminChallengeResponseSchema.nullable(),
+  user: sessionUserSchema.nullable(),
+});
+export type AdminLoginResponse = z.infer<typeof adminLoginResponseSchema>;
+
 export const resetTokenStatusSchema = z.object({
   status: z.enum(['VALID', 'EXPIRED', 'INVALID']),
 });

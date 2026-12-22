@@ -36,7 +36,7 @@ Railway rebuilds a service when files under its `watchPatterns` change (a change
 2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `/apps/api/railway.json` (with the leading `/`: Railway does not look for config files inside a service's folders, so without this path it guesses its own commands and fails to build because `packages/shared` is never built). The build log should then show `pnpm turbo run build --filter=api`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
 3. **Add the web service** from the same repo, with config path `/apps/web/railway.json`. Generate a domain, or add your own (`upskillshub.rw`) and set the DNS records Railway shows.
 4. **Add the storage service** from the same repo (see "File storage" below): root directory `docker/seaweedfs`, config path `/docker/seaweedfs/railway.json`, name it `storage`, attach a volume at `/data`, set its variables. Don't generate a public domain.
-5. **Set up email in Resend:** add and verify your domain (Resend → Domains; add the DNS records it shows), so `MAIL_FROM` can use it and mail does not land in spam. Create an API key with "Sending access" for the api service. Until the domain is verified, Resend refuses to send from it and the API logs `Resend refused the email (403)`.
+5. **Set up email in Resend:** add and verify your domain (Resend → Domains; add the DNS records it shows), so `MAIL_FROM` can use it and mail does not land in spam. Create an API key with "Sending access" for the api service. Until the domain is verified, Resend refuses to send from it and the API logs `Resend refused the email (403)`. No domain yet? See "Without working email" below.
 6. **Set the variables** below, then deploy both services.
 7. **Log in as the first admin:** the email from `BOOTSTRAP_ADMIN_EMAIL` receives a temporary password. Log in at `/admin/login`, enter the 6-digit code that is emailed next, and choose a new password. You can then clear `BOOTSTRAP_ADMIN_EMAIL`. Leaving it set is harmless; later deploys see that the admin exists and change nothing.
 
@@ -57,6 +57,8 @@ The API checks every variable when it starts (`apps/api/src/config/env.ts`) and 
 | `TRUST_PROXY` | `1` (the web service is the one hop in front of the API) |
 | `RESEND_API_KEY` | Your Resend API key. Production sends through Resend's HTTPS API by default; leave the `SMTP_*` variables unset |
 | `MAIL_FROM` | e.g. `Up Skills Hub <no-reply@upskillshub.rw>`, on the domain you verified |
+| `MAIL_TRANSPORT` | Leave unset (Resend). `LOG` only while email cannot be delivered: see "Without working email" |
+| `ADMIN_LOGIN_CODE` | Leave unset (`ON`). `OFF` only while email cannot reach admins: see "Without working email" |
 | `S3_ENDPOINT` | `http://storage.railway.internal:8333` |
 | `S3_BUCKET` | `${{storage.S3_BUCKET}}` |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | `${{storage.S3_ACCESS_KEY_ID}}`, `${{storage.S3_SECRET_ACCESS_KEY}}` (the same pair as the storage service) |
@@ -81,6 +83,15 @@ The storage service refuses to start with shorter keys or without them.
 | Variable | Value |
 |---|---|
 | `API_URL` | `http://api.railway.internal:4000` (needed at build time and at runtime) |
+
+## Without working email
+
+Until a domain is verified in Resend, Resend delivers only to the address of the Resend account itself, and Railway's Hobby plan blocks SMTP, so Gmail or another SMTP server is no way out either. Two switches on the **production** api service keep the platform usable meanwhile. They are for production only: in development Mailpit catches every email, codes included, so leave both out of your local `.env`. Both are stopgaps with a real security cost; remove them as soon as email works (verify a domain, then delete both variables and redeploy).
+
+- **`MAIL_TRANSPORT=LOG`**: no email is sent. Each one is written to the api service's logs instead, as a warning starting with `NOT SENT (MAIL_TRANSPORT=LOG)`, with its full text: temporary passwords, Trainee and Intern IDs, password-reset links. Staff copy what a person needs from Railway's logs (search for `NOT SENT`) and pass it on by phone or in person. Everyone who can open the project's logs can read these, and Railway keeps logs for a while, so limit who has access to the project and ask people to change their password at first login (the platform requires it anyway).
+- **`ADMIN_LOGIN_CODE=OFF`**: staff sign in at `/admin/login` with email and password only, without the emailed 6-digit code (FR-AUTH-09). The password check, lockout after 5 failures and rate limits still apply, and each login is still written to the audit log, marked `withoutCode`. With `MAIL_TRANSPORT=LOG` the code would only be in the logs anyway.
+
+The api logs a warning at every start while either switch is on.
 
 ## File storage
 

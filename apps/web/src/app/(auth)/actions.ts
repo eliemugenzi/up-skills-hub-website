@@ -2,6 +2,7 @@
 
 import {
   adminLoginSchema,
+  AdminLoginStep,
   adminVerifySchema,
   AUTH_COOKIES,
   employerLoginSchema,
@@ -134,18 +135,26 @@ export async function loginEmployer(input: unknown, next?: string): Promise<Auth
   return signedIn(data.user, response, next);
 }
 
-/** FR-AUTH-09 step 1: password check; the API emails a 6-digit code. */
+/**
+ * FR-AUTH-09 step 1: password check; the API emails a 6-digit code. While the
+ * API runs with ADMIN_LOGIN_CODE=OFF it signs in at once, and this redirects.
+ */
 export async function startStaffLogin(
   input: unknown,
+  next?: string,
 ): Promise<AuthResult<{ challengeId: string; maskedEmail: string; expiresInMinutes: number }>> {
   const parsed = adminLoginSchema.safeParse(input);
   if (!parsed.success) return invalid();
   const api = await serverApi();
-  const { data, error } = await api
+  const { data, error, response } = await api
     .POST('/api/auth/login/admin', { body: parsed.data })
-    .catch((cause: unknown) => ({ data: undefined, error: cause }));
-  if (!data) return failure(error, 'email');
-  return { ok: true, ...data };
+    .catch((cause: unknown) => ({ data: undefined, error: cause, response: undefined }));
+  if (!data || !response) return failure(error, 'email');
+  if (data.step === AdminLoginStep.SIGNED_IN && data.user) {
+    return signedIn(data.user, response, next);
+  }
+  if (!data.challenge) return failure(error, 'email');
+  return { ok: true, ...data.challenge };
 }
 
 /** FR-AUTH-09 step 2: the emailed code. */

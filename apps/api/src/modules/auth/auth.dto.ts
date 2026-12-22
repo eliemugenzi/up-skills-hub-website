@@ -1,5 +1,5 @@
 import {
-  adminChallengeResponseSchema,
+  adminLoginResponseSchema,
   adminLoginSchema,
   adminVerifySchema,
   checkResetTokenSchema,
@@ -24,6 +24,6 @@ export class CheckResetTokenDto extends createZodDto(checkResetTokenSchema) {}
 export class ResetPasswordDto extends createZodDto(resetPasswordSchema) {}
 
 export class SessionResponseDto extends createZodDto(sessionResponseSchema) {}
-export class AdminChallengeResponseDto extends createZodDto(adminChallengeResponseSchema) {}
+export class AdminLoginResponseDto extends createZodDto(adminLoginResponseSchema) {}
 export class ResetTokenStatusDto extends createZodDto(resetTokenStatusSchema) {}
 export class OkResponseDto extends createZodDto(okResponseSchema) {}

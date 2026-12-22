@@ -1152,11 +1152,28 @@ export interface components {
       email: string;
       password: string;
     };
-    AdminChallengeResponseDto_Output: {
-      /** Format: uuid */
-      challengeId: string;
-      maskedEmail: string;
-      expiresInMinutes: number;
+    AdminLoginResponseDto_Output: {
+      /** @enum {string} */
+      step: 'CODE_SENT' | 'SIGNED_IN';
+      challenge: {
+        /** Format: uuid */
+        challengeId: string;
+        maskedEmail: string;
+        expiresInMinutes: number;
+      } | null;
+      user: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        role: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
+        displayName: string;
+        email: string | null;
+        mustChangePassword: boolean;
+        memberId: string | null;
+        /** @enum {string|null} */
+        memberKind: 'TRAINEE' | 'INTERN' | null;
+        program: string | null;
+      } | null;
     };
     AdminVerifyDto: {
       /** Format: uuid */
@@ -1828,7 +1845,7 @@ export interface operations {
           [name: string]: unknown;
         };
         content: {
-          'application/json': components['schemas']['AdminChallengeResponseDto_Output'];
+          'application/json': components['schemas']['AdminLoginResponseDto_Output'];
         };
       };
     };

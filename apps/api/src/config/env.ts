@@ -66,6 +66,11 @@ export const envSchema = z
     MAIL_TRANSPORT: z
       .enum([MailTransport.SMTP, MailTransport.RESEND, MailTransport.LOG])
       .optional(),
+    /**
+     * FR-AUTH-09: staff sign in with an emailed 6-digit code. OFF skips the
+     * code (email and password only); only for while email cannot reach admins.
+     */
+    ADMIN_LOGIN_CODE: z.enum(['ON', 'OFF']).default('ON'),
     /** Resend API key (https://resend.com/api-keys); needed when sending through Resend. */
     RESEND_API_KEY: z.string().trim().optional(),
     /** SMTP server: Mailpit from docker-compose.yml in development. */

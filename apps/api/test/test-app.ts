@@ -142,7 +142,7 @@ export async function loginAsAdmin(
   const code = /\b(\d{6})\b/.exec(mailer.lastTo(email)?.subject ?? '')?.[1];
   const step2 = await request(server)
     .post('/api/auth/login/admin/verify')
-    .send({ challengeId: step1.body.challengeId, code })
+    .send({ challengeId: step1.body.challenge.challengeId, code })
     .expect(200);
   return cookiesFrom(step2.headers['set-cookie']);
 }

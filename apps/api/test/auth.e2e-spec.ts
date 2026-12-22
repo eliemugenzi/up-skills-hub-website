@@ -2,6 +2,7 @@ import { LOGIN_MAX_ATTEMPTS, Role, UserStatus } from '@up-skills-hub/shared';
 import request from 'supertest';
 import { type App } from 'supertest/types';
 import { type DataSource } from 'typeorm';
+import { AuthService } from '../src/modules/auth/auth.service';
 import {
   cookiesFrom,
   createTestApp,
@@ -131,30 +132,67 @@ describe('Auth (e2e)', () => {
         .send({ email: 'admin@example.com', password: PASSWORD })
         .expect(200);
       expect(step1.headers['set-cookie']).toBeUndefined();
-      expect(step1.body).toMatchObject({ maskedEmail: 'a***@example.com', expiresInMinutes: 10 });
+      expect(step1.body).toMatchObject({
+        step: 'CODE_SENT',
+        user: null,
+        challenge: { maskedEmail: 'a***@example.com', expiresInMinutes: 10 },
+      });
+      const { challengeId } = step1.body.challenge;
       const code = /\b(\d{6})\b/.exec(mailer.lastTo('admin@example.com')!.subject)![1];
 
       const wrong = code === '000000' ? '111111' : '000000';
       const bad = await request(server)
         .post('/api/auth/login/admin/verify')
-        .send({ challengeId: step1.body.challengeId, code: wrong })
+        .send({ challengeId, code: wrong })
         .expect(401);
       expect(bad.body.code).toBe('INVALID_CODE');
 
       const ok = await request(server)
         .post('/api/auth/login/admin/verify')
-        .send({ challengeId: step1.body.challengeId, code })
+        .send({ challengeId, code })
         .expect(200);
       expect(ok.body.user.role).toBe('ADMIN');
 
       // A code works once.
       await request(server)
         .post('/api/auth/login/admin/verify')
-        .send({ challengeId: step1.body.challengeId, code })
+        .send({ challengeId, code })
         .expect(401);
 
       const [audit] = await db.query(`SELECT action FROM audit_logs`);
       expect(audit).toEqual({ action: 'auth.admin_login' });
+    });
+
+    it('signs in after the password alone while ADMIN_LOGIN_CODE=OFF', async () => {
+      const auth = ctx.app.get(AuthService);
+      jest.spyOn(auth, 'adminLoginCodeRequired', 'get').mockReturnValue(false);
+      try {
+        await createUser(db, Role.ADMIN, 'admin@example.com');
+        const res = await request(server)
+          .post('/api/auth/login/admin')
+          .send({ email: 'admin@example.com', password: PASSWORD })
+          .expect(200);
+        expect(res.body).toMatchObject({ step: 'SIGNED_IN', challenge: null });
+        expect(res.body.user.role).toBe('ADMIN');
+        expect(mailer.sent).toHaveLength(0);
+
+        const me = await request(server)
+          .get('/api/auth/me')
+          .set('Cookie', cookiesFrom(res.headers['set-cookie']))
+          .expect(200);
+        expect(me.body.user.role).toBe('ADMIN');
+
+        const [audit] = await db.query(`SELECT action, metadata FROM audit_logs`);
+        expect(audit).toEqual({ action: 'auth.admin_login', metadata: { withoutCode: true } });
+
+        // The password is still checked.
+        await request(server)
+          .post('/api/auth/login/admin')
+          .send({ email: 'admin@example.com', password: 'wrong-password-1' })
+          .expect(401);
+      } finally {
+        jest.restoreAllMocks();
+      }
     });
 
     it('does not send a code to non-admins', async () => {
