@@ -89,6 +89,7 @@ Uploads (payment screenshots, recommendation letters; later photos and CVs) are 
 - **Only the API can reach it.** The S3 API is the only port it listens on outside the container, and it accepts only the key pair the API holds. SeaweedFS's other servers, including its file browser, listen on the container's localhost. The service has no public domain. Staff will get files through the admin screens, which check that the user is an admin and record each download in the audit log.
 - **Its data is a Railway volume** mounted at `/data`: the files and SeaweedFS's index of them. Without the volume, every upload is lost on the next deploy.
 - **Railway settings:** root directory `docker/seaweedfs`, config-as-code path `/docker/seaweedfs/railway.json` (Dockerfile build, health check `/healthz`). The config path is needed even with the root directory set. Volume at `/data`, sized for a few GB to start; Railway can grow it later.
+- **Volume slots:** SeaweedFS keeps files in volume files of `VOLUME_SIZE_LIMIT_MB` (default 128), and each bucket needs its own. The disk holds about free space ÷ that size, so keep the default on a small Railway volume: 1024 MB gave a 5 GB volume only 4 slots, the default collection took them all, and every upload failed with `No writable volumes and no free volumes left for collection:up-skills-hub`. If you see that error, check this variable before anything else.
 
 ### Backups
 

@@ -14,6 +14,13 @@
 #   PORT             S3 port, default 8333
 #   INTERNAL_BIND    default 127.0.0.1
 #   ALLOW_DEV_KEYS   "true" accepts short keys (development only)
+#   VOLUME_SIZE_LIMIT_MB  size of one volume file, default 128. SeaweedFS
+#                    stores files in volumes and gives each collection (one
+#                    per bucket) several of them; the disk holds about
+#                    free space / this size. With 1024 a 5 GB Railway volume
+#                    had only 4 slots, all taken by the default collection,
+#                    so the bucket had none and every upload failed.
+#   VOLUME_MAX       volume slots, default 0 (worked out from free space)
 set -eu
 
 fail() {
@@ -26,6 +33,8 @@ secret="${S3_SECRET_ACCESS_KEY:-}"
 bucket="${S3_BUCKET:-up-skills-hub}"
 port="${PORT:-8333}"
 internal_bind="${INTERNAL_BIND:-127.0.0.1}"
+volume_size_mb="${VOLUME_SIZE_LIMIT_MB:-128}"
+volume_max="${VOLUME_MAX:-0}"
 
 [ -n "$key_id" ] || fail "S3_ACCESS_KEY_ID is not set."
 [ -n "$secret" ] || fail "S3_SECRET_ACCESS_KEY is not set."
@@ -80,8 +89,8 @@ exec /entrypoint.sh server \
   -dir=/data \
   -ip=127.0.0.1 \
   -ip.bind="$internal_bind" \
-  -master.volumeSizeLimitMB=1024 \
-  -volume.max=0 \
+  -master.volumeSizeLimitMB="$volume_size_mb" \
+  -volume.max="$volume_max" \
   -s3 \
   -s3.port="$port" \
   -s3.ip.bind=:: \
