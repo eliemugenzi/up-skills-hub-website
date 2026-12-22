@@ -1,4 +1,5 @@
 import 'server-only';
+import { unstable_rethrow } from 'next/navigation';
 import { connection } from 'next/server';
 import { cache } from 'react';
 import {
@@ -71,6 +72,8 @@ export async function listProgramsIfAvailable(): Promise<Program[] | null> {
   try {
     return await listPrograms();
   } catch (error) {
+    // Next.js signals (e.g. "render this page per request") must pass through.
+    unstable_rethrow(error);
     console.error('Programs are unavailable; showing the page without them.', error);
     return null;
   }

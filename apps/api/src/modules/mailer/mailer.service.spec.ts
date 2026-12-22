@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { type Env, validateEnv } from '../../config/env';
+import { email } from './email-layout';
 import { MailerService, RESEND_ENDPOINT } from './mailer.service';
 
 const base = {
@@ -14,7 +15,7 @@ function mailer(raw: Record<string, string>): MailerService {
   return new MailerService(new ConfigService<Env, true>(env));
 }
 
-const message = { subject: 'Hello', text: 'Plain', html: '<p>Html</p>' };
+const message = email('Hello', 'Preview line', [{ type: 'paragraph', text: 'Plain' }]);
 
 describe('MailerService', () => {
   const fetchMock = jest.fn();
@@ -37,13 +38,16 @@ describe('MailerService', () => {
       expect(url).toBe(RESEND_ENDPOINT);
       expect(init.method).toBe('POST');
       expect((init.headers as Record<string, string>).Authorization).toBe('Bearer re_test_key');
-      expect(JSON.parse(init.body as string)).toEqual({
+      const body = JSON.parse(init.body as string) as Record<string, unknown>;
+      expect(body).toMatchObject({
         from: 'Up Skills Hub <no-reply@upskillshub.rw>',
         to: ['someone@example.com'],
         subject: 'Hello',
-        text: 'Plain',
-        html: '<p>Html</p>',
+        text: message.text,
       });
+      // The branded frame, with the logo from the website.
+      expect(body.html).toContain('Plain');
+      expect(body.html).toContain('http://localhost:3000/brand/up-skills-hub-emblem-192.png');
     });
 
     it("throws with Resend's reason, without the key, when it refuses", async () => {
