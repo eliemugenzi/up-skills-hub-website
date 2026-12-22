@@ -2,10 +2,16 @@ import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createTransport } from 'nodemailer';
 import { type Env, MailTransport } from '../../config/env';
-import { type EmailMessage } from './templates';
+import { type EmailBrand, type EmailMessage, renderHtml } from './email-layout';
 
 /** One way of handing an email to the outside world. */
-type Deliver = (mail: { from: string; to: string } & EmailMessage) => Promise<void>;
+type Deliver = (mail: {
+  from: string;
+  to: string;
+  subject: string;
+  text: string;
+  html: string;
+}) => Promise<void>;
 
 export const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const RESEND_TIMEOUT_MS = 10_000;
@@ -64,6 +70,7 @@ export class MailerService {
   private readonly logger = new Logger(MailerService.name);
   private readonly deliver: Deliver;
   private readonly from: string;
+  private readonly brand: EmailBrand;
 
   constructor(config: ConfigService<Env, true>) {
     const transport = config.get('MAIL_TRANSPORT', { infer: true });
@@ -72,12 +79,19 @@ export class MailerService {
         ? resend(config.get('RESEND_API_KEY', { infer: true }) ?? '')
         : smtp(config);
     this.from = config.get('MAIL_FROM', { infer: true });
+    this.brand = { webOrigin: config.get('WEB_ORIGIN', { infer: true }) };
     this.logger.log(`Sending email through ${transport}`);
   }
 
   async send(to: string, message: EmailMessage): Promise<void> {
     try {
-      await this.deliver({ from: this.from, to, ...message });
+      await this.deliver({
+        from: this.from,
+        to,
+        subject: message.subject,
+        text: message.text,
+        html: renderHtml(message, this.brand),
+      });
       this.logger.log(`Sent "${message.subject}"`);
     } catch (error) {
       this.logger.error(`Could not send "${message.subject}"`, (error as Error).stack);

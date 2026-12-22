@@ -1,0 +1,102 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { ConfigService } from '@nestjs/config';
+import { MemberKind } from '@up-skills-hub/shared';
+import { type Env, validateEnv } from '../../config/env';
+import { type ChoiceLine, type EmailMessage, renderHtml } from './email-layout';
+import { MailerService } from './mailer.service';
+import {
+  adminAccountEmail,
+  adminCodeEmail,
+  employerRequestReceivedEmail,
+  newRegistrationEmail,
+  passwordResetEmail,
+  programsAddedEmail,
+  registrationReceivedEmail,
+  traineeAccountEmail,
+} from './templates';
+
+/**
+ * Every email with sample data, to review the design:
+ *
+ *   pnpm --filter api email:preview              sends them all to Mailpit (http://localhost:8025)
+ *   pnpm --filter api email:preview --out <dir>  also writes one HTML file per email
+ *
+ * Always sends over SMTP to the local Mailpit, never through Resend.
+ */
+const envFile = resolve(__dirname, '..', '..', '..', '.env');
+try {
+  process.loadEnvFile(envFile);
+} catch {
+  // No .env: the defaults below are enough for Mailpit.
+}
+
+function samples(web: string): Record<string, EmailMessage> {
+  const programs: ChoiceLine[] = [
+    { name: 'Frontend Development', mode: 'ONSITE', fee: 70000, paymentFrequency: 'MONTHLY' },
+    { name: 'AI for Business', mode: 'ONLINE', fee: 60000, paymentFrequency: 'MONTHLY' },
+    { name: 'English Exam Preparation', mode: 'ONLINE', fee: 70000, paymentFrequency: 'ONCE' },
+  ];
+  return {
+    'password-reset': passwordResetEmail('Aline Uwase', `${web}/reset-password?token=sample`),
+    'admin-account': adminAccountEmail('Kq7-mX2p-9Lw', `${web}/admin/login`),
+    'admin-code': adminCodeEmail('482913'),
+    'employer-request': employerRequestReceivedEmail('Eric Mugisha', 'Kigali Digital Ltd'),
+    'registration-received': registrationReceivedEmail('Aline Uwase', programs),
+    'new-registration': newRegistrationEmail(
+      {
+        fullName: 'Aline Uwase',
+        email: 'aline@example.com',
+        phone: '+250 788 000 123',
+        academicInternship: false,
+      },
+      programs,
+      `${web}/admin`,
+    ),
+    'trainee-account': traineeAccountEmail(
+      {
+        fullName: 'Aline Uwase',
+        memberId: 'USH-2026-0042',
+        kind: MemberKind.TRAINEE,
+        password: 'Tq4-nB8r-2Zs',
+      },
+      programs.slice(0, 2),
+      `${web}/login`,
+    ),
+    'programs-added': programsAddedEmail('Aline Uwase', programs.slice(2), `${web}/login`),
+  };
+}
+
+async function main(): Promise<void> {
+  const env = validateEnv({
+    WEB_ORIGIN: 'http://localhost:3000',
+    DATABASE_URL: 'postgres://unused@localhost/unused',
+    JWT_ACCESS_SECRET: 'preview-only-secret-that-is-at-least-32-characters',
+    ...process.env,
+    NODE_ENV: 'development',
+    MAIL_TRANSPORT: 'SMTP',
+  });
+  const mailer = new MailerService(new ConfigService<Env, true>(env));
+  const outIndex = process.argv.indexOf('--out');
+  const outDir = outIndex > -1 ? process.argv[outIndex + 1] : undefined;
+  if (outDir) mkdirSync(outDir, { recursive: true });
+
+  for (const [name, message] of Object.entries(samples(env.WEB_ORIGIN))) {
+    await mailer.send('preview@example.com', message);
+    if (outDir) {
+      writeFileSync(
+        join(outDir, `${name}.html`),
+        renderHtml(message, { webOrigin: env.WEB_ORIGIN }),
+      );
+    }
+  }
+  console.warn(
+    `Sent ${Object.keys(samples(env.WEB_ORIGIN)).length} emails to Mailpit (http://localhost:8025)` +
+      (outDir ? ` and wrote them to ${outDir}.` : '.'),
+  );
+}
+
+main().catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exit(1);
+});
