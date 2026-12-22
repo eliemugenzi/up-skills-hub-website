@@ -1,11 +1,12 @@
 import type { Partner } from '@up-skills-hub/shared';
 
 /**
- * Up Skills Hub's partners. Logos cropped from the client's screenshot of
+ * Up Skills Hub's partners. Logos cropped from the client's screenshots of
  * their current site (December 2026); replace them with the original files
- * when the partners send them (the screenshot copies are about 340px wide,
+ * when the partners send them (the screenshot copies are 240-340px wide,
  * and APAER's is cut off at the bottom).
- * TODO: the names of `partner-r` and `partner-sc` are not known yet.
+ * TODO: the names of `partner-r` and `partner-ac` are not known yet, and
+ * `partner-sc` (a green bag) may be SHOPACLA's icon rather than its own partner.
  */
 export const samplePartners: Partner[] = [
   {
@@ -40,10 +41,13 @@ export const samplePartners: Partner[] = [
     logoUrl: '/partners/auca.png',
     websiteUrl: null,
   },
+  { id: 'cl-net', name: 'CL NET', logoUrl: '/partners/cl-net.png', websiteUrl: null },
+  { id: 'shopacla', name: 'SHOPACLA', logoUrl: '/partners/shopacla.png', websiteUrl: null },
   {
     id: 'apaer-rusororo',
     name: 'APAER Rusororo Institute',
     logoUrl: '/partners/apaer-rusororo.png',
     websiteUrl: null,
   },
+  { id: 'partner-ac', name: 'Partner AC', logoUrl: '/partners/partner-ac.png', websiteUrl: null },
 ];
