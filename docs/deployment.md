@@ -1,0 +1,133 @@
+# Deploying to Railway
+
+Up Skills Hub runs on Railway as three services built from this repository (web, api and file storage), plus Railway's PostgreSQL and an outside email provider (NFR-10).
+
+| Service | What it runs | Reachable from |
+|---|---|---|
+| **web** | Next.js (`apps/web`), config in `apps/web/railway.json` | The internet: your domain, e.g. `upskillshub.rw` |
+| **api** | NestJS (`apps/api`), config in `apps/api/railway.json` | Only the web service, over Railway's private network |
+| **Postgres** | Railway's PostgreSQL | Only the api service |
+| **storage** | SeaweedFS with its S3 API (`docker/seaweedfs`), files on a Railway volume | Only the api service; files are private |
+| **Email** | An email provider (Resend, Postmark, Brevo, Amazon SES…) | n/a |
+
+Browsers only talk to the web service. It forwards `/api/*` to the api service, so login cookies stay first-party and no CORS is needed. The api service needs its own public domain only later, when payment providers have to call its webhooks.
+
+## What happens on each deploy
+
+Railway rebuilds a service when files under its `watchPatterns` change (a change in `packages/` rebuilds both).
+
+**api:**
+1. Build: `pnpm turbo run build --filter=api`.
+2. Before traffic moves to the new version, `pnpm --filter api release` runs (`preDeployCommand`):
+   1. applies pending migrations,
+   2. adds any program from `apps/api/src/database/seed-data/programs.json` that is not in the database yet. Programs already there are never changed, because admins edit them.
+   3. creates the first admin if `BOOTSTRAP_ADMIN_EMAIL` is set and that admin does not exist yet (see below).
+
+   If any step fails, the deploy stops and the previous version keeps running.
+3. Start: `pnpm --filter api start`. Railway switches traffic once `/api/health` answers 200, which needs the database to be reachable.
+
+**web:**
+1. Build: `pnpm turbo run build --filter=web`. **`API_URL` must already be set**: Next.js writes the `/api/*` forwarding rule into the build, and the build fails without it.
+2. Start: `next start`. Health check: `/`.
+
+## First-time setup
+
+1. **Create the project** in Railway and add a PostgreSQL database.
+2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `apps/api/railway.json`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
+3. **Add the web service** from the same repo, with config path `apps/web/railway.json`. Generate a domain, or add your own (`upskillshub.rw`) and set the DNS records Railway shows.
+4. **Add the storage service** from the same repo (see "File storage" below): root directory `docker/seaweedfs`, name it `storage`, attach a volume at `/data`, set its variables. Don't generate a public domain.
+5. **Set up email:** verify your domain with the provider (SPF and DKIM DNS records), so mail does not land in spam. Check whether your Railway plan allows outgoing SMTP. If it does not, the mailer has to switch to the provider's HTTPS API (a small change in `apps/api/src/modules/mailer`).
+6. **Set the variables** below, then deploy both services.
+7. **Log in as the first admin:** the email from `BOOTSTRAP_ADMIN_EMAIL` receives a temporary password. Log in at `/admin/login`, enter the 6-digit code that is emailed next, and choose a new password. You can then clear `BOOTSTRAP_ADMIN_EMAIL`. Leaving it set is harmless; later deploys see that the admin exists and change nothing.
+
+## Variables
+
+The API checks every variable when it starts (`apps/api/src/config/env.ts`) and refuses to start in production with development values: `http://` site address, insecure cookies, `localhost` email or storage, or the `dev` storage keys.
+
+**api service**
+
+| Variable | Value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `PORT` | `4000` (fixed, so the web service's `API_URL` stays valid) |
+| `WEB_ORIGIN` | The public site address, e.g. `https://upskillshub.rw` |
+| `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (Railway reference to the database) |
+| `JWT_ACCESS_SECRET` | A new random value: `openssl rand -base64 48` |
+| `COOKIE_SECURE` | `true` |
+| `TRUST_PROXY` | `1` (the web service is the one hop in front of the API) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASSWORD` | From your email provider |
+| `MAIL_FROM` | e.g. `Up Skills Hub <no-reply@upskillshub.rw>`, on the domain you verified |
+| `S3_ENDPOINT` | `http://storage.railway.internal:8333` |
+| `S3_BUCKET` | `${{storage.S3_BUCKET}}` |
+| `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | `${{storage.S3_ACCESS_KEY_ID}}`, `${{storage.S3_SECRET_ACCESS_KEY}}` (the same pair as the storage service) |
+| `S3_REGION`, `S3_FORCE_PATH_STYLE` | Leave the defaults (`us-east-1`, `true`) |
+| `BOOTSTRAP_ADMIN_EMAIL` | The first admin's email (only needed until that admin exists) |
+
+Don't set `SEED_PASSWORD` or `SEED_ADMIN_EMAIL`: the development seed refuses to run in production. The storage service creates the bucket itself on first start.
+
+**storage service**
+
+| Variable | Value |
+|---|---|
+| `PORT` | `8333` (the S3 port; Railway's health check uses it too) |
+| `S3_BUCKET` | `up-skills-hub` |
+| `S3_ACCESS_KEY_ID` | A new random value of at least 16 characters: `openssl rand -hex 12` |
+| `S3_SECRET_ACCESS_KEY` | A new random value of at least 32 characters: `openssl rand -hex 24` |
+
+The storage service refuses to start with shorter keys or without them.
+
+**web service**
+
+| Variable | Value |
+|---|---|
+| `API_URL` | `http://api.railway.internal:4000` (needed at build time and at runtime) |
+
+## File storage
+
+Uploads (payment screenshots, recommendation letters; later photos and CVs) are kept by the **storage** service: SeaweedFS, built from `docker/seaweedfs`. Development runs the same image through `docker-compose.yml`.
+
+- **Only the API can reach it.** The S3 API is the only port it listens on outside the container, and it accepts only the key pair the API holds. SeaweedFS's other servers, including its file browser, listen on the container's localhost. The service has no public domain. Staff will get files through the admin screens, which check that the user is an admin and record each download in the audit log.
+- **Its data is a Railway volume** mounted at `/data`: the files and SeaweedFS's index of them. Without the volume, every upload is lost on the next deploy.
+- **Railway settings:** root directory `docker/seaweedfs` (Railway then reads `railway.json` there: Dockerfile build, health check `/healthz`). Volume at `/data`, sized for a few GB to start; Railway can grow it later.
+
+### Backups
+
+All files sit on one volume, so backups are your safety net:
+
+1. **Turn on Railway's volume backups** for the storage service (in the volume's settings) and check how often they run and how long they are kept on your plan.
+2. **Back up the database at the same time.** Registrations point to files by name; restoring one without the other leaves broken links.
+3. **Optionally, keep an off-site copy** now and then, e.g. by syncing the bucket to another provider with `rclone`. Not set up yet.
+
+### Upgrading SeaweedFS
+
+The image is pinned (`FROM chrislusf/seaweedfs:4.52` in `docker/seaweedfs/Dockerfile`):
+
+1. Read the release notes of the new version.
+2. Change the version, then run `docker compose up -d --build storage` locally and the registration Playwright tests (they upload a file), and check old files are still there.
+3. Take a volume backup in Railway, then deploy.
+
+Uploads fail for a moment while the storage service redeploys, because Railway moves the volume from the old container to the new one. Do it at a quiet time.
+
+### Looking at files
+
+- **Development:** the file browser at http://localhost:8888/buckets/up-skills-hub/ lists, opens and deletes files (this machine only).
+- **Production:** through the admin screens (to build). For an emergency, `railway ssh` into the storage service and use `weed shell` (e.g. `echo "fs.ls /buckets/up-skills-hub/registrations" | weed shell -master=127.0.0.1:9333`).
+
+## More admins and other one-off commands
+
+Run a command inside the api service with `railway ssh` (Railway CLI, linked to the project and the api service):
+
+```bash
+pnpm --filter api exec node dist/database/create-admin.js new.admin@upskillshub.rw
+```
+
+The new admin gets a temporary password by email, the same way as the first one. Once the admin screens exist, admins will add other admins from the dashboard.
+
+Locally, the same command is `pnpm --filter api db:create-admin <email>` (it builds first).
+
+## Not covered yet
+
+- **Database backups:** turn on Railway's Postgres backups and decide how long to keep them (and storage backups; see "File storage").
+- **Retention of uploads:** how long to keep payment screenshots and letters is a decision for you or your Data Protection Office (Law N° 058/2021); the cleanup job comes after.
+- **Payment webhooks** (later phase): the api service will need a public domain for MTN MoMo, Airtel Money and the card aggregator.
+- **Preview environments:** Railway can create a temporary environment for each pull request. Give them their own database and bucket, and Mailpit as the SMTP server so no real emails go out.
