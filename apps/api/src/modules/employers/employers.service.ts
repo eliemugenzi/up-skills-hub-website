@@ -1,5 +1,11 @@
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
-import { type EmployerRegistration, ErrorCode, Role, UserStatus } from '@up-skills-hub/shared';
+import {
+  type EmployerHome,
+  type EmployerRegistration,
+  ErrorCode,
+  Role,
+  UserStatus,
+} from '@up-skills-hub/shared';
 import { DataSource } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
 import { MailerService } from '../mailer/mailer.service';
@@ -70,5 +76,24 @@ export class EmployersService {
       ErrorCode.EMAIL_TAKEN,
       'An account with this email already exists. Log in, or reset your password.',
     );
+  }
+
+  /** AD5: the employer's own company details. */
+  async home(userId: string): Promise<EmployerHome> {
+    const profile = await this.dataSource
+      .getRepository(EmployerProfile)
+      .findOne({ where: { userId }, relations: { user: true } });
+    if (!profile) {
+      throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, 'No employer profile.');
+    }
+    return {
+      name: profile.name,
+      type: profile.type,
+      contactPerson: profile.contactPerson,
+      email: profile.user?.email ?? null,
+      phone: profile.user?.phone ?? null,
+      website: profile.website,
+      approvedAt: profile.approvedAt?.toISOString() ?? null,
+    };
   }
 }

@@ -215,6 +215,26 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       return row.id as string;
     }
 
+    const payment = {
+      amount: 5000,
+      method: 'MTN_MOMO',
+      reference: 'MP261216.0812.K39104',
+      paidOn: '2026-12-16',
+    };
+
+    /** Records the registration fee and confirms, so the account can be created. */
+    async function ready(id: string, admin: string): Promise<void> {
+      await request(server)
+        .post(`/api/admin/registrations/${id}/payment`)
+        .set('Cookie', admin)
+        .send(payment)
+        .expect(200);
+      await request(server)
+        .post(`/api/admin/registrations/${id}/confirm`)
+        .set('Cookie', admin)
+        .expect(200);
+    }
+
     it('is for admins only', async () => {
       const id = await registrationId();
       await request(server).get('/api/admin/registrations').expect(401);
@@ -225,10 +245,21 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .expect(200);
       const trainee = cookiesFrom(login.headers['set-cookie']);
       await request(server).get('/api/admin/registrations').set('Cookie', trainee).expect(403);
-      await request(server)
-        .post(`/api/admin/registrations/${id}/trainee`)
-        .set('Cookie', trainee)
-        .expect(403);
+      const calls = [
+        request(server).get('/api/admin/registrations/counts'),
+        request(server).get('/api/admin/registrations/export'),
+        request(server).get(`/api/admin/registrations/${id}`),
+        request(server).get(`/api/admin/registrations/${id}/files/paymentProof`),
+        request(server).post(`/api/admin/registrations/${id}/payment`).send(payment),
+        request(server).post(`/api/admin/registrations/${id}/confirm`),
+        request(server).post(`/api/admin/registrations/${id}/cancel`).send({}),
+        request(server).put(`/api/admin/registrations/${id}/notes`).send({ notes: 'x' }),
+        request(server).post(`/api/admin/registrations/${id}/trainee`),
+      ];
+      for (const call of calls) await call.set('Cookie', trainee).expect(403);
+      await request(server).post(`/api/admin/registrations/${id}/confirm`).expect(401);
+      const [row] = await ctx.db.query(`SELECT status FROM registrations`);
+      expect(row.status).toBe('NEW');
     });
 
     it('lists and shows registrations with their choices', async () => {
@@ -244,6 +275,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         status: 'NEW',
         track: 'TRAINEE',
         memberId: null,
+        hasPaymentProof: false,
       });
       expect(list.body.registrations[0].choices[2]).toEqual({
         programSlug: 'english-french-a1-a2',
@@ -254,11 +286,22 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         fee: 60000,
         paymentFrequency: 'MONTHLY',
       });
-      const closed = await request(server)
-        .get('/api/admin/registrations?status=CLOSED')
+      expect(list.body.counts).toEqual({
+        NEW: 1,
+        PAYMENT_RECEIVED: 0,
+        CONFIRMED: 0,
+        ACCOUNT_CREATED: 0,
+        CANCELLED: 0,
+      });
+      const cancelled = await request(server)
+        .get('/api/admin/registrations?status=CANCELLED')
         .set('Cookie', admin)
         .expect(200);
-      expect(closed.body.registrations).toEqual([]);
+      expect(cancelled.body.registrations).toEqual([]);
+      await request(server)
+        .get('/api/admin/registrations?status=CLOSED')
+        .set('Cookie', admin)
+        .expect(400);
 
       const detail = await request(server)
         .get(`/api/admin/registrations/${id}`)
@@ -266,7 +309,9 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .expect(200);
       expect(detail.body.registration).toMatchObject({
         institution: 'University of Rwanda',
-        files: { paymentProof: false, recommendationLetter: false },
+        files: { paymentProof: null, recommendationLetter: null },
+        payment: null,
+        internalNotes: null,
       });
       await request(server)
         .get('/api/admin/registrations/not-a-uuid')
@@ -278,6 +323,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       const id = await registrationId();
       const admin = await loginAsAdmin(server, ctx.mailer);
       const year = new Date().getFullYear();
+      await ready(id, admin);
 
       const res = await request(server)
         .post(`/api/admin/registrations/${id}/trainee`)
@@ -297,11 +343,15 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         { slug: 'english-french-a1-a2', option: 'english-a1', mode: 'ONLINE', status: 'ACTIVE' },
       ]);
       const [registration] = await ctx.db.query(`SELECT status FROM registrations`);
-      expect(registration.status).toBe('CLOSED');
-      const [audit] = await ctx.db.query(
-        `SELECT action, entity_id FROM audit_logs WHERE action LIKE 'registration.%'`,
+      expect(registration.status).toBe('ACCOUNT_CREATED');
+      const audit = await ctx.db.query(
+        `SELECT action, entity_id FROM audit_logs WHERE action LIKE 'registration.%' ORDER BY created_at`,
       );
-      expect(audit).toEqual({ action: 'registration.create_account', entity_id: id });
+      expect(audit).toEqual([
+        { action: 'registration.record_payment', entity_id: id },
+        { action: 'registration.confirm', entity_id: id },
+        { action: 'registration.create_account', entity_id: id },
+      ]);
 
       // The emailed temporary password works, and must be changed first (FR-AUTH-03).
       const welcome = ctx.mailer.lastTo('aline.uwase@example.com');
@@ -330,6 +380,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       await submit({ ...valid, academicInternship: true }).expect(201);
       const [row] = await ctx.db.query(`SELECT id FROM registrations`);
       const admin = await loginAsAdmin(server, ctx.mailer);
+      await ready(row.id, admin);
       const res = await request(server)
         .post(`/api/admin/registrations/${row.id}/trainee`)
         .set('Cookie', admin)
@@ -342,6 +393,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       await createTrainee(ctx.db, { email: 'aline.uwase@example.com', memberId: 'USH-2025-0042' });
       const first = await registrationId();
       const admin = await loginAsAdmin(server, ctx.mailer);
+      await ready(first, admin);
       const res = await request(server)
         .post(`/api/admin/registrations/${first}/trainee`)
         .set('Cookie', admin)
@@ -353,6 +405,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
 
       await submit(valid).expect(201);
       const [second] = await ctx.db.query(`SELECT id FROM registrations WHERE status = 'NEW'`);
+      await ready(second.id, admin);
       const repeat = await request(server)
         .post(`/api/admin/registrations/${second.id}/trainee`)
         .set('Cookie', admin)
@@ -364,12 +417,213 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       await createUser(ctx.db, Role.EMPLOYER, 'aline.uwase@example.com');
       const id = await registrationId();
       const admin = await loginAsAdmin(server, ctx.mailer);
+      await ready(id, admin);
       const res = await request(server)
         .post(`/api/admin/registrations/${id}/trainee`)
         .set('Cookie', admin)
         .expect(409);
       expect(res.body.code).toBe('EMAIL_TAKEN');
       expect(await ctx.db.query(`SELECT 1 FROM enrolments`)).toEqual([]);
+    });
+
+    it('creates an account only after the fee is recorded and the registration confirmed', async () => {
+      const id = await registrationId();
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const early = await request(server)
+        .post(`/api/admin/registrations/${id}/trainee`)
+        .set('Cookie', admin)
+        .expect(409);
+      expect(early.body).toMatchObject({
+        code: 'INVALID_STATUS',
+        message: 'Record the registration fee payment first.',
+      });
+      await request(server)
+        .post(`/api/admin/registrations/${id}/confirm`)
+        .set('Cookie', admin)
+        .expect(409);
+
+      const recorded = await request(server)
+        .post(`/api/admin/registrations/${id}/payment`)
+        .set('Cookie', admin)
+        .send(payment)
+        .expect(200);
+      expect(recorded.body.registration).toMatchObject({
+        status: 'PAYMENT_RECEIVED',
+        payment: { ...payment, recordedBy: 'admin' },
+      });
+      await request(server)
+        .post(`/api/admin/registrations/${id}/payment`)
+        .set('Cookie', admin)
+        .send(payment)
+        .expect(409);
+      const notYet = await request(server)
+        .post(`/api/admin/registrations/${id}/trainee`)
+        .set('Cookie', admin)
+        .expect(409);
+      expect(notYet.body.message).toBe('Confirm the registration first.');
+
+      const confirmed = await request(server)
+        .post(`/api/admin/registrations/${id}/confirm`)
+        .set('Cookie', admin)
+        .expect(200);
+      expect(confirmed.body.registration.status).toBe('CONFIRMED');
+      await request(server)
+        .post(`/api/admin/registrations/${id}/trainee`)
+        .set('Cookie', admin)
+        .expect(201);
+      const late = await request(server)
+        .post(`/api/admin/registrations/${id}/cancel`)
+        .set('Cookie', admin)
+        .send({})
+        .expect(409);
+      expect(late.body.code).toBe('INVALID_STATUS');
+    });
+
+    it('checks the payment details', async () => {
+      const id = await registrationId();
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const post = (body: object) =>
+        request(server)
+          .post(`/api/admin/registrations/${id}/payment`)
+          .set('Cookie', admin)
+          .send(body);
+      await post({ ...payment, reference: '' }).expect(400);
+      await post({ ...payment, amount: 0 }).expect(400);
+      await post({ ...payment, amount: 5000.5 }).expect(400);
+      await post({ ...payment, method: 'CARD' }).expect(400);
+      await post({ ...payment, paidOn: '2999-01-01' }).expect(400);
+      await post({ ...payment, paidOn: '16/12/2026' }).expect(400);
+      // Cash needs no reference.
+      const cash = await post({ amount: 5000, method: 'CASH', paidOn: '2026-12-16' }).expect(200);
+      expect(cash.body.registration.payment).toMatchObject({ method: 'CASH', reference: null });
+    });
+
+    it('cancels with a reason kept in the audit log', async () => {
+      const id = await registrationId();
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const res = await request(server)
+        .post(`/api/admin/registrations/${id}/cancel`)
+        .set('Cookie', admin)
+        .send({ reason: 'Registered twice.' })
+        .expect(200);
+      expect(res.body.registration.status).toBe('CANCELLED');
+      const [audit] = await ctx.db.query(
+        `SELECT metadata FROM audit_logs WHERE action = 'registration.cancel'`,
+      );
+      expect(audit.metadata).toEqual({ reason: 'Registered twice.' });
+      await request(server)
+        .post(`/api/admin/registrations/${id}/payment`)
+        .set('Cookie', admin)
+        .send(payment)
+        .expect(409);
+    });
+
+    it('saves staff notes without copying them to the audit log', async () => {
+      const id = await registrationId();
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const res = await request(server)
+        .put(`/api/admin/registrations/${id}/notes`)
+        .set('Cookie', admin)
+        .send({ notes: '  Morning cohort, call on Monday.  ' })
+        .expect(200);
+      expect(res.body.registration.internalNotes).toBe('Morning cohort, call on Monday.');
+      const [audit] = await ctx.db.query(
+        `SELECT metadata FROM audit_logs WHERE action = 'registration.update_notes'`,
+      );
+      expect(audit.metadata).toBeNull();
+      const cleared = await request(server)
+        .put(`/api/admin/registrations/${id}/notes`)
+        .set('Cookie', admin)
+        .send({ notes: '' })
+        .expect(200);
+      expect(cleared.body.registration.internalNotes).toBeNull();
+      await request(server)
+        .put(`/api/admin/registrations/${id}/notes`)
+        .set('Cookie', admin)
+        .send({ notes: 'x'.repeat(2001) })
+        .expect(400);
+    });
+
+    it('filters by track and search', async () => {
+      await submit(valid).expect(201);
+      await submit({
+        ...valid,
+        fullName: 'Patrick Habimana',
+        email: 'patrick@example.com',
+        academicInternship: true,
+      }).expect(201);
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const names = async (query: string) => {
+        const res = await request(server)
+          .get(`/api/admin/registrations${query}`)
+          .set('Cookie', admin)
+          .expect(200);
+        return (res.body.registrations as { fullName: string }[]).map((row) => row.fullName);
+      };
+      expect(await names('?track=INTERN')).toEqual(['Patrick Habimana']);
+      expect(await names('?track=TRAINEE')).toEqual(['Aline Uwase']);
+      expect(await names('?q=habim')).toEqual(['Patrick Habimana']);
+      expect(await names('?q=ALINE.UWASE@')).toEqual(['Aline Uwase']);
+      expect((await names('?q=excel')).toSorted()).toEqual(['Aline Uwase', 'Patrick Habimana']);
+      expect(await names('?q=%25')).toEqual([]);
+    });
+
+    it('shows the uploaded proof to admins, with its stored type', async () => {
+      await submit(valid).attach('paymentProof', PNG, 'receipt.png').expect(201);
+      const [row] = await ctx.db.query(`SELECT id FROM registrations`);
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const detail = await request(server)
+        .get(`/api/admin/registrations/${row.id}`)
+        .set('Cookie', admin)
+        .expect(200);
+      expect(detail.body.registration.files).toEqual({
+        paymentProof: { contentType: 'image/png' },
+        recommendationLetter: null,
+      });
+      const file = await request(server)
+        .get(`/api/admin/registrations/${row.id}/files/paymentProof`)
+        .set('Cookie', admin)
+        .buffer(true)
+        .parse((res, done) => {
+          const chunks: Buffer[] = [];
+          res.on('data', (chunk: Buffer) => chunks.push(chunk));
+          res.on('end', () => done(null, Buffer.concat(chunks)));
+        })
+        .expect(200);
+      expect(file.headers['content-type']).toBe('image/png');
+      expect(file.headers['cache-control']).toBe('private, no-store');
+      expect(Buffer.compare(file.body as Buffer, PNG)).toBe(0);
+      await request(server)
+        .get(`/api/admin/registrations/${row.id}/files/recommendationLetter`)
+        .set('Cookie', admin)
+        .expect(404);
+      await request(server)
+        .get(`/api/admin/registrations/${row.id}/files/passport`)
+        .set('Cookie', admin)
+        .expect(404);
+    });
+
+    it('exports the registrations as CSV with the payment', async () => {
+      const id = await registrationId();
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      await ready(id, admin);
+      const res = await request(server)
+        .get('/api/admin/registrations/export?status=CONFIRMED')
+        .set('Cookie', admin)
+        .expect(200);
+      expect(res.headers['content-type']).toBe('text/csv; charset=utf-8');
+      expect(res.headers['content-disposition']).toBe('attachment; filename="registrations.csv"');
+      const [header, row] = (res.text as string).replace('\uFEFF', '').split('\r\n');
+      expect(header).toBe(
+        'Submitted,Status,Track,Full name,Email,Phone,Programs,Member ID,Fee paid (RWF),Payment method,Payment reference,Paid on',
+      );
+      expect(row).toContain(',CONFIRMED,TRAINEE,Aline Uwase,aline.uwase@example.com,');
+      expect(row).toContain(',5000,MTN_MOMO,MP261216.0812.K39104,2026-12-16');
+      const none = await request(server)
+        .get('/api/admin/registrations/export?status=CANCELLED')
+        .set('Cookie', admin)
+        .expect(200);
+      expect((none.text as string).trim().split('\r\n')).toHaveLength(1);
     });
   });
 });

@@ -4,18 +4,27 @@ import { Role, type SessionUser } from '@up-skills-hub/shared';
 import { Repository } from 'typeorm';
 import { User } from './user.entity';
 
+/**
+ * The name shown for a user: a trainee's full name, an employer's contact
+ * person, else the first part of the email (staff accounts have no name yet).
+ * Needs traineeProfile and employerProfile loaded to use the names.
+ */
+export function displayNameOf(user: User): string {
+  return (
+    user.traineeProfile?.fullName ??
+    user.employerProfile?.contactPerson ??
+    user.email?.split('@')[0] ??
+    'Up Skills Hub'
+  );
+}
+
 /** The public shape of a signed-in user (never the password hash). */
 export function toSessionUser(user: User): SessionUser {
   const trainee = user.traineeProfile ?? null;
-  const employer = user.employerProfile ?? null;
-  const displayName =
-    trainee?.fullName ??
-    employer?.contactPerson ??
-    (user.email ? user.email.split('@')[0] : 'Up Skills Hub');
   return {
     id: user.id,
     role: user.role,
-    displayName: displayName ?? '',
+    displayName: displayNameOf(user),
     email: user.email,
     mustChangePassword: user.mustChangePassword,
     memberId: trainee?.memberId ?? null,

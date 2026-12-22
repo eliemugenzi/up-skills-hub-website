@@ -1,11 +1,15 @@
 import { randomUUID } from 'node:crypto';
+import { type Readable } from 'node:stream';
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  type CancelRegistrationInput,
   type EnrolFromRegistrationResponse,
   ErrorCode,
   MemberKind,
+  type RecordRegistrationPaymentInput,
+  type RegistrationCounts,
   type RegistrationDetail,
   type RegistrationFileField,
   type RegistrationInput,
@@ -22,34 +26,43 @@ import { AuditService } from '../audit/audit.service';
 import { generatePassword, hashPassword } from '../auth/crypto';
 import { MailerService } from '../mailer/mailer.service';
 import {
-  type ChoiceLine,
   newRegistrationEmail,
   programsAddedEmail,
   registrationReceivedEmail,
   traineeAccountEmail,
 } from '../mailer/templates';
-import { ProgramsService, type ResolvedChoice } from '../programs/programs.service';
+import { choiceLine, ProgramsService } from '../programs/programs.service';
 import { StorageService } from '../storage/storage.service';
-import { Enrolment } from '../trainees/enrolment.entity';
-import { MemberIdService } from '../trainees/member-id.service';
-import { TraineeProfile } from '../trainees/trainee-profile.entity';
+import { TraineeAccountsService } from '../trainees/trainee-accounts.service';
 import { User } from '../users/user.entity';
 import { checkRegistrationFiles, type UploadedFile } from './registration-files';
-import { Registration, RegistrationChoice } from './registration.entity';
+import { assertRegistrationMove } from './registration-status';
+import { Registration, RegistrationChoice, RegistrationPayment } from './registration.entity';
 import {
   choiceName,
+  storedFileType,
   toChoiceView,
   toRegistrationDetail,
   toRegistrationSummary,
 } from './registration.views';
+import { registrationsCsv } from './registrations-csv';
 
 const WITH_CHOICES = {
   choices: { program: true, programOption: true },
   traineeProfile: true,
 } as const;
 
+const WITH_DETAIL = { ...WITH_CHOICES, payment: { recordedBy: true } } as const;
+
 /** The inbox shows the latest registrations first; older ones come with paging later. */
 const INBOX_LIMIT = 200;
+/** The export holds every matching registration, up to this many. */
+const EXPORT_LIMIT = 5000;
+
+/** `%`, `_` and `\` match literally in a search. */
+function likePattern(text: string): string {
+  return `%${text.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
+}
 
 /**
  * Registrations from the public form (FR-CRD-05, FR-INT-03) and turning one
@@ -65,7 +78,7 @@ export class RegistrationsService {
     private readonly programs: ProgramsService,
     private readonly storage: StorageService,
     private readonly mailer: MailerService,
-    private readonly memberIds: MemberIdService,
+    private readonly accounts: TraineeAccountsService,
     private readonly audit: AuditService,
     private readonly config: ConfigService<Env, true>,
   ) {}
@@ -140,7 +153,7 @@ export class RegistrationsService {
       );
     });
 
-    const lines = resolved.map(lineFromResolved);
+    const lines = resolved.map(choiceLine);
     await this.trySend(input.email, registrationReceivedEmail(input.fullName, lines));
     const inbox = new URL('/admin', this.config.get('WEB_ORIGIN', { infer: true })).toString();
     const admins = await this.dataSource
@@ -153,18 +166,124 @@ export class RegistrationsService {
     }
   }
 
+  /** FR-ADM-07: the inbox, newest first, filtered by status, track and a search. */
   async list(query: RegistrationListQuery): Promise<RegistrationSummary[]> {
-    const registrations = await this.registrations.find({
-      where: query.status ? { status: query.status } : {},
-      relations: WITH_CHOICES,
-      order: { createdAt: 'DESC' },
-      take: INBOX_LIMIT,
-    });
+    const registrations = await this.search(query, INBOX_LIMIT, false);
     return registrations.map(toRegistrationSummary);
+  }
+
+  /** How many registrations are in each status (whatever the filters). */
+  async counts(): Promise<RegistrationCounts> {
+    const rows = await this.registrations
+      .createQueryBuilder('r')
+      .select('r.status', 'status')
+      .addSelect('COUNT(*)::int', 'count')
+      .groupBy('r.status')
+      .getRawMany<{ status: RegistrationStatus; count: number }>();
+    const counts = Object.fromEntries(
+      Object.values(RegistrationStatus).map((status) => [status, 0]),
+    ) as RegistrationCounts;
+    for (const row of rows) counts[row.status] = row.count;
+    return counts;
   }
 
   async get(id: string): Promise<RegistrationDetail> {
     return toRegistrationDetail(await this.load(this.dataSource.manager, id));
+  }
+
+  /** The matching registrations as CSV, with the payment columns. */
+  async exportCsv(query: RegistrationListQuery): Promise<string> {
+    const registrations = await this.search(query, EXPORT_LIMIT, true);
+    return registrationsCsv(registrations.map(toRegistrationDetail));
+  }
+
+  /** A stored upload, for an Admin to view; 404 when there is none. */
+  async file(
+    id: string,
+    field: RegistrationFileField,
+  ): Promise<{ body: Readable; contentType: string; size?: number }> {
+    const registration = await this.registrations.findOneBy({ id });
+    const key =
+      field === 'paymentProof'
+        ? registration?.paymentProofKey
+        : registration?.recommendationLetterKey;
+    const file = key ? await this.storage.get(key) : null;
+    if (!key || !file) {
+      throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, 'File not found.');
+    }
+    // Trust the type the API chose when storing it, not the bucket's metadata.
+    return { ...file, contentType: storedFileType(key) ?? 'application/octet-stream' };
+  }
+
+  /**
+   * Records the registration fee after the Admin checked the proof, and
+   * moves the registration from New to Payment received.
+   */
+  async recordPayment(
+    id: string,
+    input: RecordRegistrationPaymentInput,
+    adminId: string,
+  ): Promise<RegistrationDetail> {
+    await this.dataSource.transaction(async (manager) => {
+      const registration = await this.load(manager, id, { lock: true });
+      assertRegistrationMove(registration.status, RegistrationStatus.PAYMENT_RECEIVED);
+      await manager.getRepository(RegistrationPayment).insert({
+        registrationId: id,
+        amount: input.amount,
+        method: input.method,
+        reference: input.reference?.trim() || null,
+        paidOn: input.paidOn,
+        recordedById: adminId,
+      });
+      await manager
+        .getRepository(Registration)
+        .update(id, { status: RegistrationStatus.PAYMENT_RECEIVED });
+      await this.audit.record(
+        {
+          actorId: adminId,
+          action: 'registration.record_payment',
+          entity: 'registration',
+          entityId: id,
+          metadata: { amount: input.amount, method: input.method },
+        },
+        manager,
+      );
+    });
+    return this.get(id);
+  }
+
+  /** Payment received → Confirmed: the Admin accepts the registration. */
+  async confirm(id: string, adminId: string): Promise<RegistrationDetail> {
+    return this.move(id, RegistrationStatus.CONFIRMED, adminId, 'registration.confirm');
+  }
+
+  /** Cancels a registration that has no account yet; the reason goes to the audit log. */
+  async cancel(
+    id: string,
+    input: CancelRegistrationInput,
+    adminId: string,
+  ): Promise<RegistrationDetail> {
+    return this.move(id, RegistrationStatus.CANCELLED, adminId, 'registration.cancel', {
+      reason: input.reason?.trim() || null,
+    });
+  }
+
+  /** Replaces the staff notes (an empty text clears them). The text is not copied to the audit log. */
+  async updateNotes(id: string, notes: string, adminId: string): Promise<RegistrationDetail> {
+    await this.dataSource.transaction(async (manager) => {
+      await this.load(manager, id, { lock: true });
+      await manager.getRepository(Registration).update(id, { internalNotes: notes.trim() || null });
+      await this.audit.record(
+        {
+          actorId: adminId,
+          action: 'registration.update_notes',
+          entity: 'registration',
+          entityId: id,
+        },
+        manager,
+      );
+    });
+    return this.get(id);
   }
 
   /**
@@ -187,36 +306,40 @@ export class RegistrationsService {
           'An account was already created from this registration.',
         );
       }
+      assertRegistrationMove(registration.status, RegistrationStatus.ACCOUNT_CREATED);
 
-      let profile = await this.existingTrainee(manager, registration.email);
+      let profile = await this.accounts.findByEmail(manager, registration.email);
       const created = profile === null;
+      const choices = (registration.choices ?? []).toSorted((a, b) => a.sortOrder - b.sortOrder);
       if (!profile) {
         password = generatePassword();
-        profile = await this.createTrainee(manager, registration, await hashPassword(password));
+        const first = choices[0];
+        profile = await this.accounts.create(
+          manager,
+          {
+            fullName: registration.fullName,
+            email: registration.email,
+            phone: registration.phone,
+            kind: registration.academicInternship ? MemberKind.INTERN : MemberKind.TRAINEE,
+            program: first ? choiceName(toChoiceView(first)) : null,
+          },
+          await hashPassword(password),
+        );
       }
-
-      const enrolments = manager.getRepository(Enrolment);
-      let added = 0;
-      for (const choice of registration.choices ?? []) {
-        const already = await enrolments.existsBy({
-          traineeProfileId: profile.id,
-          programId: choice.programId,
-          ...(choice.programOptionId ? { programOptionId: choice.programOptionId } : {}),
-        });
-        if (already) continue;
-        await enrolments.insert({
-          traineeProfileId: profile.id,
+      const added = await this.accounts.enrol(
+        manager,
+        profile.id,
+        choices.map((choice) => ({
           programId: choice.programId,
           programOptionId: choice.programOptionId,
           mode: choice.mode,
-          registrationId: registration.id,
-        });
-        added += 1;
-      }
+        })),
+        registration.id,
+      );
 
       await manager.getRepository(Registration).update(registration.id, {
         traineeProfileId: profile.id,
-        status: RegistrationStatus.CLOSED,
+        status: RegistrationStatus.ACCOUNT_CREATED,
       });
       await this.audit.record(
         {
@@ -257,6 +380,60 @@ export class RegistrationsService {
     return { memberId: profile.memberId, created, enrolments: added };
   }
 
+  private async move(
+    id: string,
+    to: RegistrationStatus,
+    adminId: string,
+    action: string,
+    metadata?: Record<string, unknown>,
+  ): Promise<RegistrationDetail> {
+    await this.dataSource.transaction(async (manager) => {
+      const registration = await this.load(manager, id, { lock: true });
+      assertRegistrationMove(registration.status, to);
+      await manager.getRepository(Registration).update(id, { status: to });
+      await this.audit.record(
+        { actorId: adminId, action, entity: 'registration', entityId: id, metadata },
+        manager,
+      );
+    });
+    return this.get(id);
+  }
+
+  private search(query: RegistrationListQuery, limit: number, withPayment: boolean) {
+    const builder = this.registrations
+      .createQueryBuilder('r')
+      .leftJoinAndSelect('r.choices', 'choice')
+      .leftJoinAndSelect('choice.program', 'program')
+      .leftJoinAndSelect('choice.programOption', 'option')
+      .leftJoinAndSelect('r.traineeProfile', 'profile')
+      .orderBy('r.createdAt', 'DESC')
+      .addOrderBy('choice.sortOrder', 'ASC')
+      .take(limit);
+    if (withPayment) {
+      builder
+        .leftJoinAndSelect('r.payment', 'payment')
+        .leftJoinAndSelect('payment.recordedBy', 'recorder');
+    }
+    if (query.status) builder.andWhere('r.status = :status', { status: query.status });
+    if (query.track) {
+      builder.andWhere('r.academicInternship = :intern', {
+        intern: query.track === MemberKind.INTERN,
+      });
+    }
+    if (query.q) {
+      builder.andWhere(
+        `(r.fullName ILIKE :q OR r.email ILIKE :q OR r.phone ILIKE :q OR EXISTS (
+          SELECT 1 FROM registration_choices c
+          JOIN programs p ON p.id = c.program_id
+          LEFT JOIN program_options o ON o.id = c.program_option_id
+          WHERE c.registration_id = r.id AND (p.name ILIKE :q OR o.label ILIKE :q)
+        ))`,
+        { q: likePattern(query.q) },
+      );
+    }
+    return builder.getMany();
+  }
+
   private async load(
     manager: EntityManager,
     id: string,
@@ -265,7 +442,7 @@ export class RegistrationsService {
     const repo = manager.getRepository(Registration);
     // Lock the row first (Postgres cannot lock the outer-joined relations), then load it whole.
     if (lock) await repo.findOne({ where: { id }, lock: { mode: 'pessimistic_write' } });
-    const registration = await repo.findOne({ where: { id }, relations: WITH_CHOICES });
+    const registration = await repo.findOne({ where: { id }, relations: WITH_DETAIL });
     if (!registration) {
       throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, 'Registration not found.');
     }
@@ -273,53 +450,6 @@ export class RegistrationsService {
   }
 
   /** The trainee profile of an existing account with this email; another role's account is a conflict. */
-  private async existingTrainee(
-    manager: EntityManager,
-    email: string,
-  ): Promise<TraineeProfile | null> {
-    const user = await manager
-      .getRepository(User)
-      .findOne({ where: { email }, relations: { traineeProfile: true } });
-    if (!user) return null;
-    if (user.role !== Role.TRAINEE || !user.traineeProfile) {
-      throw new ApiException(
-        HttpStatus.CONFLICT,
-        ErrorCode.EMAIL_TAKEN,
-        'This email belongs to an employer or staff account.',
-      );
-    }
-    return user.traineeProfile;
-  }
-
-  private async createTrainee(
-    manager: EntityManager,
-    registration: Registration,
-    passwordHash: string,
-  ): Promise<TraineeProfile> {
-    const kind = registration.academicInternship ? MemberKind.INTERN : MemberKind.TRAINEE;
-    const user = await manager.getRepository(User).save(
-      manager.getRepository(User).create({
-        role: Role.TRAINEE,
-        email: registration.email,
-        phone: registration.phone,
-        passwordHash,
-        status: UserStatus.ACTIVE,
-        mustChangePassword: true,
-      }),
-    );
-    const first = (registration.choices ?? []).toSorted((a, b) => a.sortOrder - b.sortOrder)[0];
-    const profiles = manager.getRepository(TraineeProfile);
-    return profiles.save(
-      profiles.create({
-        userId: user.id,
-        memberId: await this.memberIds.next(kind, new Date(), manager),
-        kind,
-        fullName: registration.fullName,
-        program: first ? choiceName(toChoiceView(first)).slice(0, 120) : null,
-      }),
-    );
-  }
-
   private async trySend(to: string, message: Parameters<MailerService['send']>[1]) {
     try {
       await this.mailer.send(to, message);
@@ -327,13 +457,4 @@ export class RegistrationsService {
       this.logger.warn(`Email "${message.subject}" was not sent; the data is saved.`);
     }
   }
-}
-
-function lineFromResolved(choice: ResolvedChoice): ChoiceLine {
-  return {
-    name: choice.option?.label ?? choice.program.name,
-    mode: choice.mode,
-    fee: choice.program.fee,
-    paymentFrequency: choice.program.paymentFrequency,
-  };
 }

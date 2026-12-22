@@ -13,6 +13,7 @@ import { HealthModule } from './modules/health/health.module';
 import { MailerModule } from './modules/mailer/mailer.module';
 import { ProgramsModule } from './modules/programs/programs.module';
 import { RegistrationsModule } from './modules/registrations/registrations.module';
+import { ReportsModule } from './modules/reports/reports.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { TraineesModule } from './modules/trainees/trainees.module';
 import { UsersModule } from './modules/users/users.module';
@@ -40,6 +41,7 @@ import { UsersModule } from './modules/users/users.module';
     AuthModule,
     ProgramsModule,
     RegistrationsModule,
+    ReportsModule,
   ],
   providers: [
     // Validate every body, query and param against its Zod DTO.

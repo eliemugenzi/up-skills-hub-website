@@ -14,6 +14,7 @@ import {
   programsAddedEmail,
   registrationReceivedEmail,
   traineeAccountEmail,
+  traineeNewPasswordEmail,
 } from './templates';
 
 /**
@@ -64,6 +65,15 @@ function samples(web: string): Record<string, EmailMessage> {
       `${web}/login`,
     ),
     'programs-added': programsAddedEmail('Aline Uwase', programs.slice(2), `${web}/login`),
+    'trainee-new-password': traineeNewPasswordEmail(
+      {
+        fullName: 'Aline Uwase',
+        memberId: 'USH-2026-0042',
+        kind: MemberKind.TRAINEE,
+        password: 'Hx7-pW3k-9Lm',
+      },
+      `${web}/login`,
+    ),
   };
 }
 
