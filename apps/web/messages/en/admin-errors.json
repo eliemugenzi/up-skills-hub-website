@@ -1,0 +1,7 @@
+{
+  "AdminErrors": {
+    "generic": "That did not work. Please try again.",
+    "expired": "Your session has ended. Log in again.",
+    "notFound": "That record no longer exists. Reload the page."
+  }
+}

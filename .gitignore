@@ -19,6 +19,8 @@ next-env.d.ts
 coverage/
 playwright-report/
 test-results/
+# Playwright session saved by e2e/admin.setup.ts (holds login cookies)
+.auth/
 blob-report/
 
 # OS / editor

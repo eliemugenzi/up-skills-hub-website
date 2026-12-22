@@ -73,3 +73,12 @@ export function Field({
 /** Shared look of text inputs, selects and textareas. */
 export const controlClasses =
   'w-full rounded-md border border-outline bg-surface px-lg text-body-md text-on-surface placeholder:text-on-surface-variant transition-colors duration-120 ease-out hover:border-outline-strong focus-visible:border-primary focus-ring aria-invalid:border-error disabled:cursor-not-allowed disabled:bg-surface-alt';
+
+/** An error under a control that is not wrapped in Field (e.g. a segmented control). */
+export function FieldError({ id, message }: { id: string; message?: string }) {
+  return message ? (
+    <p id={id} className="text-caption text-error">
+      {message}
+    </p>
+  ) : null;
+}

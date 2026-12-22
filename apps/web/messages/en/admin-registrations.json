@@ -1,0 +1,141 @@
+{
+  "AdminRegistrations": {
+    "metaTitle": "Registrations",
+    "title": "Registrations",
+    "exportCsv": "Export CSV",
+    "tabsLabel": "Registration status",
+    "statuses": {
+      "NEW": "New",
+      "PAYMENT_RECEIVED": "Payment received",
+      "CONFIRMED": "Confirmed",
+      "ACCOUNT_CREATED": "Account created",
+      "CANCELLED": "Cancelled"
+    },
+    "trackLabel": "Track",
+    "tracks": {
+      "ALL": "All",
+      "TRAINEE": "Training",
+      "INTERN": "Internship"
+    },
+    "searchLabel": "Filter registrations",
+    "searchPlaceholder": "Filter by name, phone, program…",
+    "listLabel": "Registrations in this view",
+    "proof": "Proof",
+    "proofLabel": "Payment proof uploaded",
+    "modes": {
+      "ONSITE": "Onsite",
+      "ONLINE": "Online"
+    },
+    "internshipTrack": "Academic Internship",
+    "today": "Today, {time}",
+    "yesterday": "Yesterday, {time}",
+    "emptyTitle": "Nothing here yet",
+    "emptyText": "Registrations from the website appear here with the status {status}.",
+    "emptySearch": "No registration matches “{q}”. Try a name, phone number or program.",
+    "clearSearch": "Clear the filter",
+    "selectPrompt": "Select a registration to see its details.",
+    "backToList": "All registrations",
+    "notFound": "This registration no longer exists, or the link is wrong.",
+    "loadError": "The registrations could not be loaded. Check that the API is running, then try again.",
+    "submitted": "Submitted {date} at {time}",
+    "payment": {
+      "title": "Payment",
+      "fee": "Registration fee: {fee}",
+      "pending": "Pending verification",
+      "unverified": "Unverified",
+      "verified": "Verified",
+      "recorded": "{amount} · {method}",
+      "reference": "Ref {reference}",
+      "paidOn": "Paid {date}",
+      "recordedBy": "Recorded by {name} on {date}",
+      "noProof": "No payment proof was uploaded. Ask the applicant for the receipt before recording the payment.",
+      "openProof": "View payment proof",
+      "proofImage": "Payment proof sent by {name}",
+      "proofPdf": "Payment proof (PDF)",
+      "uploaded": "Uploaded with the registration.",
+      "letter": "Recommendation letter",
+      "openLetter": "View recommendation letter",
+      "noLetter": "No recommendation letter was uploaded.",
+      "proofTitle": "Payment proof · {name}",
+      "letterTitle": "Recommendation letter · {name}"
+    },
+    "about": "About",
+    "email": "Email",
+    "phone": "Phone",
+    "gender": "Gender",
+    "country": "Country",
+    "homeAddress": "Home address",
+    "education": "Education",
+    "school": "School",
+    "fieldOfStudy": "Field of study",
+    "level": "Level",
+    "laptop": "Personal laptop",
+    "yes": "Yes",
+    "no": "No",
+    "whatToLearn": "What to learn",
+    "heardFrom": "How they heard about us",
+    "notSaid": "Not given",
+    "agreement": "Agreement accepted",
+    "acceptedOn": "Accepted on {date}",
+    "questions": "Questions or comments",
+    "notes": {
+      "label": "Internal notes",
+      "helper": "Only staff see these notes.",
+      "placeholder": "Add a note for staff (e.g. cohort placement, follow-up call)…",
+      "save": "Save notes",
+      "saving": "Saving…",
+      "saved": "Notes saved."
+    },
+    "actions": {
+      "recordPayment": "Record {fee} payment",
+      "confirm": "Confirm registration",
+      "confirming": "Confirming…",
+      "createTrainee": "Create trainee account",
+      "createIntern": "Create intern account",
+      "creating": "Creating account…",
+      "unlockPayment": "Record the {fee} payment first to unlock",
+      "unlockConfirm": "Confirm the registration to unlock",
+      "cancel": "Cancel registration",
+      "accountCreated": "Account created. {kind} ID {memberId} was emailed to {email}.",
+      "programsAdded": "{memberId} already had an account: the programs were added to it and {email} was told.",
+      "accountExists": "Account: {memberId}",
+      "cancelled": "This registration was cancelled."
+    },
+    "kinds": {
+      "TRAINEE": "Trainee",
+      "INTERN": "Intern"
+    },
+    "cancelDialog": {
+      "title": "Cancel this registration?",
+      "text": "{name} will not get an account from it. This cannot be undone; a new registration would be needed.",
+      "reason": "Reason (optional)",
+      "reasonHelp": "Kept in the activity log, e.g. \"Registered twice\".",
+      "confirm": "Cancel registration",
+      "keep": "Keep it",
+      "working": "Cancelling…"
+    },
+    "paymentDialog": {
+      "title": "Record registration payment",
+      "for": "{name} · {programs}",
+      "amount": "Amount",
+      "method": "Payment method",
+      "methods": {
+        "MTN_MOMO": "MTN MoMo",
+        "AIRTEL_MONEY": "Airtel Money",
+        "CASH": "Cash",
+        "BANK": "Bank"
+      },
+      "reference": "Reference",
+      "referenceHelp": "The MoMo, Airtel Money or bank transaction reference.",
+      "paidOn": "Date paid",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel"
+    },
+    "close": "Close",
+    "errors": {
+      "generic": "That did not work. Please try again.",
+      "expired": "Your session has ended. Log in again."
+    }
+  }
+}
