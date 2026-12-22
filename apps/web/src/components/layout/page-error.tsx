@@ -14,9 +14,12 @@ import { Button, ButtonLink } from '@/components/ui/button';
 export function PageError({
   error,
   reset,
+  as: Tag = 'main',
 }: {
   error: Error & { digest?: string };
   reset: () => void;
+  /** Inside the dashboard frame (which has the <main>), use a div. */
+  as?: 'main' | 'div';
 }) {
   const t = useTranslations('Errors');
   const router = useRouter();
@@ -28,7 +31,7 @@ export function PageError({
   }, [error]);
 
   return (
-    <main className="mx-auto flex max-w-prose flex-col items-start gap-lg px-lg py-4xl sm:px-xl">
+    <Tag className="mx-auto flex max-w-prose flex-col items-start gap-lg px-lg py-4xl sm:px-xl">
       <h1 className="text-h1-mobile lg:text-h1">{t('title')}</h1>
       <p className="text-body-lg text-on-surface-variant" role="alert">
         {t('body')}
@@ -51,6 +54,6 @@ export function PageError({
           {t('home')}
         </ButtonLink>
       </div>
-    </main>
+    </Tag>
   );
 }

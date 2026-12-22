@@ -1,3 +1,4 @@
+import { type ChoiceLine } from '../mailer/templates';
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
@@ -126,6 +127,26 @@ export class ProgramsService {
     return resolved;
   }
 
+  /**
+   * Programs a CSV import row can name (FR-ADM-01): published training
+   * programs other than language levels, which need a level and are added
+   * one by one. The internship comes from the row's kind instead.
+   */
+  async importablePrograms(): Promise<{ programs: Program[]; internship: Program | null }> {
+    const published = await this.programs.find({
+      where: { isPublished: true },
+      order: { sortOrder: 'ASC' },
+    });
+    return {
+      programs: published.filter(
+        (program) =>
+          program.kind === 'TRAINING' &&
+          !(program.category === LANGUAGES && program.optionsKind === 'LEVELS'),
+      ),
+      internship: published.find((program) => program.kind === 'INTERNSHIP') ?? null,
+    };
+  }
+
   /** A language level (by option slug) or an exam preparation program (by its own slug). */
   private async resolveLanguage(
     slug: string,
@@ -147,4 +168,14 @@ export class ProgramsService {
       program.optionsKind !== 'LEVELS';
     return wholeCourse ? { program, option: null } : null;
   }
+}
+
+/** How a resolved choice appears in emails ("Microsoft Excel for Business · Onsite · 70,000 RWF"). */
+export function choiceLine(choice: ResolvedChoice): ChoiceLine {
+  return {
+    name: choice.option?.label ?? choice.program.name,
+    mode: choice.mode,
+    fee: choice.program.fee,
+    paymentFrequency: choice.program.paymentFrequency,
+  };
 }

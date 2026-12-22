@@ -1,0 +1,68 @@
+{
+  "AdminOverview": {
+    "metaTitle": "Overview",
+    "queueLabel": "Waiting for you",
+    "queue": {
+      "newRegistrations": {
+        "title": "New registrations",
+        "text": "Waiting for the 5,000 RWF registration fee",
+        "action": "Review"
+      },
+      "paymentsToConfirm": {
+        "title": "Payments to confirm",
+        "text": "Fee recorded; check and confirm the registration",
+        "action": "Confirm"
+      },
+      "readyForAccount": {
+        "title": "Ready for an account",
+        "text": "Confirmed; create the Trainee or Intern ID",
+        "action": "Create accounts"
+      },
+      "employersToApprove": {
+        "title": "Employers to approve",
+        "text": "Sign-up requests for the Talent Marketplace",
+        "action": "Review",
+        "soon": "Soon"
+      }
+    },
+    "monthLabel": "This month",
+    "kpis": {
+      "registrations": "Registrations ({month})",
+      "vsLastMonth": "{change, select, up {+{percent}% vs last month} down {−{percent}% vs last month} other {Same as last month}}",
+      "noLastMonth": "None last month",
+      "accountsCreated": "Accounts created",
+      "accountsHelp": "Trainee and Intern IDs issued",
+      "fees": "Registration fees recorded",
+      "feesHelp": "{count, plural, =0 {No payments yet} one {# payment} other {# payments}}",
+      "active": "Active trainees and interns",
+      "activeHelp": "{trainees, plural, one {# trainee} other {# trainees}} · {interns, plural, one {# intern} other {# interns}}"
+    },
+    "weekly": {
+      "title": "Registrations per week",
+      "period": "Last 12 weeks",
+      "total": "{count} total",
+      "chartLabel": "Registrations per week over the last 12 weeks, {count} in total",
+      "week": "Week of",
+      "count": "Registrations"
+    },
+    "programs": {
+      "title": "Top programs by registrations",
+      "period": "This quarter, since {date}",
+      "empty": "No registrations this quarter yet.",
+      "count": "{count, plural, one {# registration} other {# registrations}}"
+    },
+    "activity": {
+      "title": "Recent activity",
+      "empty": "No admin actions yet. Recording a payment or creating an account shows up here.",
+      "columns": {
+        "time": "Time",
+        "admin": "Admin",
+        "action": "Action",
+        "item": "Item"
+      },
+      "today": "{time}",
+      "yesterday": "Yesterday, {time}",
+      "system": "System"
+    }
+  }
+}

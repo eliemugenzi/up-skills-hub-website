@@ -18,11 +18,18 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    // Signs the admin in once; see e2e/admin.setup.ts.
+    { name: 'admin-setup', testMatch: /admin\.setup\.ts/ },
+    {
+      name: 'desktop',
+      use: { ...devices['Desktop Chrome'] },
+      dependencies: ['admin-setup'],
+    },
     // DESIGN.md / NFR-02: everything must work from 360px wide.
     {
       name: 'mobile-360',
       use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 } },
+      dependencies: ['admin-setup'],
     },
   ],
   webServer: {

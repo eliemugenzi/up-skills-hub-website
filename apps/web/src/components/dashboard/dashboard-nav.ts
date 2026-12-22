@@ -1,0 +1,157 @@
+import {
+  Award,
+  BarChart2,
+  BookOpen,
+  Briefcase,
+  Building2,
+  CheckSquare,
+  ClipboardList,
+  CreditCard,
+  FileText,
+  GraduationCap,
+  Inbox,
+  Layers,
+  LayoutDashboard,
+  type LucideIcon,
+  Mail,
+  MessageSquare,
+  Quote,
+  Settings,
+  ShieldAlert,
+  Star,
+  User,
+  UserCheck,
+  Users,
+} from 'lucide-react';
+
+/** Which sidebar to show: trainees and interns share a dashboard with one different link. */
+export type DashboardNavKind = 'ADMIN' | 'TRAINEE' | 'INTERN' | 'EMPLOYER';
+
+export type DashboardNavItem = {
+  /** Key in the DashboardShell.items messages. */
+  key: string;
+  icon: LucideIcon;
+  /** Pages not built yet have no href and show a "Soon" tag. */
+  href?: string;
+  /** Shows a count badge, e.g. new registrations. */
+  count?: 'newRegistrations';
+};
+
+export type DashboardNavGroup = { key?: string; items: DashboardNavItem[] };
+
+/**
+ * The sidebars from the dashboard designs (AD1, AD3–AD5). Every link the
+ * design shows is listed; the ones without a page yet show "Soon".
+ */
+export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
+  ADMIN: [
+    { items: [{ key: 'overview', icon: LayoutDashboard, href: '/admin' }] },
+    {
+      key: 'people',
+      items: [
+        {
+          key: 'registrations',
+          icon: ClipboardList,
+          href: '/admin/registrations',
+          count: 'newRegistrations',
+        },
+        { key: 'trainees', icon: Users, href: '/admin/trainees' },
+        { key: 'employers', icon: Building2 },
+      ],
+    },
+    {
+      key: 'learning',
+      items: [
+        { key: 'programs', icon: BookOpen },
+        { key: 'internship', icon: GraduationCap },
+      ],
+    },
+    {
+      key: 'content',
+      items: [
+        { key: 'siteContent', icon: FileText },
+        { key: 'stories', icon: Award },
+        { key: 'services', icon: Briefcase },
+        { key: 'team', icon: UserCheck },
+      ],
+    },
+    {
+      key: 'inbox',
+      items: [
+        { key: 'contactMessages', icon: Mail },
+        { key: 'serviceRequests', icon: Inbox },
+      ],
+    },
+    {
+      key: 'marketplace',
+      items: [
+        { key: 'tasks', icon: CheckSquare },
+        { key: 'payments', icon: CreditCard },
+        { key: 'disputes', icon: ShieldAlert },
+      ],
+    },
+    {
+      items: [
+        { key: 'reports', icon: BarChart2 },
+        { key: 'settings', icon: Settings },
+      ],
+    },
+  ],
+  TRAINEE: learnerNav('myProgram', BookOpen),
+  INTERN: learnerNav('myInternship', GraduationCap),
+  EMPLOYER: [
+    {
+      items: [
+        { key: 'overview', icon: LayoutDashboard, href: '/employer' },
+        { key: 'companyProfile', icon: Building2 },
+        { key: 'settings', icon: Settings },
+      ],
+    },
+    {
+      key: 'hiring',
+      items: [
+        { key: 'myJobs', icon: Briefcase },
+        { key: 'applicants', icon: Users },
+        { key: 'messages', icon: MessageSquare },
+        { key: 'payments', icon: CreditCard },
+        { key: 'ratings', icon: Star },
+      ],
+    },
+  ],
+};
+
+function learnerNav(programKey: string, programIcon: LucideIcon): DashboardNavGroup[] {
+  return [
+    {
+      items: [
+        { key: 'overview', icon: LayoutDashboard, href: '/trainee' },
+        { key: programKey, icon: programIcon },
+        { key: 'myProfile', icon: User },
+        { key: 'skills', icon: Layers },
+        { key: 'settings', icon: Settings },
+      ],
+    },
+    {
+      key: 'comingSoon',
+      items: [
+        { key: 'jobs', icon: Briefcase },
+        { key: 'messages', icon: MessageSquare },
+        { key: 'ratings', icon: Star },
+        { key: 'testimonials', icon: Quote },
+      ],
+    },
+  ];
+}
+
+/** The nav item for a path: an exact match, else the longest section prefix (e.g. /admin/registrations/…). */
+export function activeNavItem(kind: DashboardNavKind, pathname: string): DashboardNavItem | null {
+  let best: DashboardNavItem | null = null;
+  for (const group of DASHBOARD_NAV[kind]) {
+    for (const item of group.items) {
+      if (!item.href) continue;
+      const matches = pathname === item.href || pathname.startsWith(`${item.href}/`);
+      if (matches && (!best?.href || item.href.length > best.href.length)) best = item;
+    }
+  }
+  return best;
+}

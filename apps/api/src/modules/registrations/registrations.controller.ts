@@ -2,20 +2,25 @@ import {
   Body,
   Controller,
   Get,
+  Header,
+  HttpCode,
   HttpStatus,
   Param,
   ParseUUIDPipe,
   Post,
+  Put,
   Query,
+  StreamableFile,
   UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
-import { ApiBody, ApiConsumes, ApiTags } from '@nestjs/swagger';
+import { ApiBody, ApiConsumes, ApiOkResponse, ApiProduces, ApiTags } from '@nestjs/swagger';
 import {
   ErrorCode,
   PAYMENT_PROOF_UPLOAD,
   type RegistrationFileField,
+  registrationFileFieldSchema,
   registrationSchema,
   Role,
 } from '@up-skills-hub/shared';
@@ -26,11 +31,15 @@ import { ApiException } from '../../common/exceptions/api.exception';
 import { OkResponseDto } from '../auth/auth.dto';
 import { type UploadedFile } from './registration-files';
 import {
+  CancelRegistrationDto,
   EnrolFromRegistrationResponseDto,
+  RecordRegistrationPaymentDto,
+  RegistrationCountsResponseDto,
   RegistrationDetailResponseDto,
   RegistrationFormDto,
   RegistrationListQueryDto,
   RegistrationListResponseDto,
+  RegistrationNotesDto,
 } from './registrations.dto';
 import { RegistrationsService } from './registrations.service';
 
@@ -102,10 +111,33 @@ export class RegistrationsController {
 export class AdminRegistrationsController {
   constructor(private readonly registrations: RegistrationsService) {}
 
+  /** The inbox (newest first, up to 200) and the count in each status. */
   @Get()
   @ZodResponse({ status: 200, type: RegistrationListResponseDto })
   async list(@Query() query: RegistrationListQueryDto) {
-    return { registrations: await this.registrations.list(query) };
+    const [registrations, counts] = await Promise.all([
+      this.registrations.list(query),
+      this.registrations.counts(),
+    ]);
+    return { registrations, counts };
+  }
+
+  /** The count in each status, for the dashboard sidebar. */
+  @Get('counts')
+  @ZodResponse({ status: 200, type: RegistrationCountsResponseDto })
+  async counts() {
+    return { counts: await this.registrations.counts() };
+  }
+
+  /** Every matching registration as a CSV file (same filters as the inbox). */
+  @Get('export')
+  @Header('Content-Type', 'text/csv; charset=utf-8')
+  @Header('Content-Disposition', 'attachment; filename="registrations.csv"')
+  @Header('Cache-Control', 'no-store')
+  @ApiProduces('text/csv')
+  @ApiOkResponse({ description: 'CSV file', schema: { type: 'string' } })
+  async export(@Query() query: RegistrationListQueryDto) {
+    return this.registrations.exportCsv(query);
   }
 
   @Get(':id')
@@ -114,7 +146,72 @@ export class AdminRegistrationsController {
     return { registration: await this.registrations.get(id) };
   }
 
-  /** Creates the trainee or intern account (or adds the programs to an existing one). */
+  /** The payment proof or recommendation letter, shown in the browser (never cached). */
+  @Get(':id/files/:field')
+  @Header('Cache-Control', 'private, no-store')
+  @Header('X-Content-Type-Options', 'nosniff')
+  @ApiProduces('image/png', 'image/jpeg', 'application/pdf')
+  @ApiOkResponse({ description: 'The file', schema: { type: 'string', format: 'binary' } })
+  async file(@Param('id', ParseUUIDPipe) id: string, @Param('field') field: string) {
+    const parsed = registrationFileFieldSchema.safeParse(field);
+    if (!parsed.success) {
+      throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, 'File not found.');
+    }
+    const file = await this.registrations.file(id, parsed.data);
+    return new StreamableFile(file.body, {
+      type: file.contentType,
+      length: file.size,
+      disposition: 'inline',
+    });
+  }
+
+  /** Records the registration fee: New → Payment received. */
+  @Post(':id/payment')
+  @HttpCode(HttpStatus.OK)
+  @ZodResponse({ status: 200, type: RegistrationDetailResponseDto })
+  async recordPayment(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: RecordRegistrationPaymentDto,
+    @CurrentUser() admin: AuthUser,
+  ) {
+    return { registration: await this.registrations.recordPayment(id, body, admin.id) };
+  }
+
+  /** Payment received → Confirmed. */
+  @Post(':id/confirm')
+  @HttpCode(HttpStatus.OK)
+  @ZodResponse({ status: 200, type: RegistrationDetailResponseDto })
+  async confirm(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() admin: AuthUser) {
+    return { registration: await this.registrations.confirm(id, admin.id) };
+  }
+
+  /** Cancels a registration that has no account yet. */
+  @Post(':id/cancel')
+  @HttpCode(HttpStatus.OK)
+  @ZodResponse({ status: 200, type: RegistrationDetailResponseDto })
+  async cancel(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: CancelRegistrationDto,
+    @CurrentUser() admin: AuthUser,
+  ) {
+    return { registration: await this.registrations.cancel(id, body, admin.id) };
+  }
+
+  /** Replaces the staff notes. */
+  @Put(':id/notes')
+  @ZodResponse({ status: 200, type: RegistrationDetailResponseDto })
+  async notes(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: RegistrationNotesDto,
+    @CurrentUser() admin: AuthUser,
+  ) {
+    return { registration: await this.registrations.updateNotes(id, body.notes, admin.id) };
+  }
+
+  /**
+   * Confirmed → Account created: creates the trainee or intern account (or
+   * adds the programs to an existing one) and emails the login details.
+   */
   @Post(':id/trainee')
   @ZodResponse({ status: 201, type: EnrolFromRegistrationResponseDto })
   async enrol(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() admin: AuthUser) {

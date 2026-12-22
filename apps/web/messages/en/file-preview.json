@@ -1,0 +1,9 @@
+{
+  "FilePreview": {
+    "loading": "Loading the document…",
+    "page": "Page {page} of {pages}",
+    "failed": "This file could not be shown here. You can still download it.",
+    "download": "Download",
+    "close": "Close"
+  }
+}

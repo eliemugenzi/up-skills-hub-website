@@ -24,7 +24,7 @@ import { Button, ButtonLink } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ChoiceChip } from '@/components/ui/choice-chip';
 import { Combobox, type ComboboxOption } from '@/components/ui/combobox';
-import { Field, describedBy } from '@/components/ui/field';
+import { describedBy, Field, FieldError } from '@/components/ui/field';
 import { FileUpload } from '@/components/ui/file-upload';
 import { Honeypot } from '@/components/ui/honeypot';
 import { Input, Textarea } from '@/components/ui/input';
@@ -736,14 +736,6 @@ function Legend({ required = false, children }: { required?: boolean; children: 
       ) : null}
     </legend>
   );
-}
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  return message ? (
-    <p id={id} className="text-caption text-error">
-      {message}
-    </p>
-  ) : null;
 }
 
 /** Registration fee and the Mobile Money code, with a copy button. */

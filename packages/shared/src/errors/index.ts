@@ -22,6 +22,8 @@ export const ErrorCode = {
   EMAIL_TAKEN: 'EMAIL_TAKEN',
   // Registrations and enrolments (FR-ADM-01, FR-ADM-07).
   ALREADY_ENROLLED: 'ALREADY_ENROLLED',
+  /** The action does not fit the registration's status (e.g. confirming before payment). */
+  INVALID_STATUS: 'INVALID_STATUS',
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 

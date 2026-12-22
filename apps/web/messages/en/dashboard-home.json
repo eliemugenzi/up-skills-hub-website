@@ -1,0 +1,87 @@
+{
+  "DashboardHome": {
+    "greeting": {
+      "morning": "Good morning, {name}",
+      "afternoon": "Good afternoon, {name}",
+      "evening": "Good evening, {name}"
+    },
+    "metaTrainee": "My dashboard",
+    "metaEmployer": "My dashboard",
+    "trainee": {
+      "myProgram": "My program",
+      "myInternship": "My internship",
+      "modes": {
+        "ONSITE": "Onsite · {campus}",
+        "ONLINE": "Online"
+      },
+      "progress": "Progress",
+      "progressValue": "{unit, select, WEEKS {Week} other {Month}} {current} of {total}",
+      "completedBadge": "Completed {date}",
+      "completedLabel": "Program completed",
+      "fee": "Program fee",
+      "feeValue": "{amount}{frequency, select, MONTHLY { / month} ONCE { once} other {}}",
+      "feeUnknown": "Ask the office",
+      "started": "Started",
+      "viewProgram": "View program",
+      "viewInternship": "View internship",
+      "letter": "Recommendation letter",
+      "letterReceived": "Received",
+      "letterMissing": "Not received yet; bring or email it to the office",
+      "stagesTitle": "Internship progress",
+      "stageOf": "Stage {current} of {total}",
+      "stageNotStarted": "Your mentor will set your first stage soon.",
+      "stageDone": "Done",
+      "stageCurrent": "Current stage",
+      "noPrograms": "No program on your account yet. The office will add it; contact us if this looks wrong.",
+      "account": "Your account",
+      "idLabel": "{kind, select, INTERN {Intern ID} other {Trainee ID}}",
+      "idHelp": "Use this ID and your password to log in.",
+      "email": "Email",
+      "soonTitle": "Coming soon: your talent profile and paid tasks",
+      "soonBadge": "Soon",
+      "soonText": "You will be able to add a photo, bio, skills and portfolio projects, turn on a public profile, and apply for real paid tasks from employers."
+    },
+    "employer": {
+      "approved": "Account approved",
+      "welcome": "Welcome, {name}. Your account is approved.",
+      "intro": "These are the company details trainees and interns will see when tasks launch. Contact us to change them.",
+      "details": "Company details",
+      "type": "Type",
+      "types": {
+        "COMPANY": "Company",
+        "INDIVIDUAL": "Individual"
+      },
+      "contactPerson": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website",
+      "approvedOn": "Approved on",
+      "none": "—",
+      "hireTitle": "Hire trained talent soon",
+      "soonBadge": "Coming soon",
+      "hireText": "Soon you'll be able to post scoped tasks and short projects directly to verified Up Skills Hub trainees and interns.",
+      "feeNote": "Posting a task has a small fee, a percentage of its budget. You'll see the exact amount before you pay.",
+      "steps": [
+        {
+          "title": "Post a task",
+          "text": "Describe the deliverable, timeline and budget in RWF."
+        },
+        {
+          "title": "Trainees apply",
+          "text": "Review profiles from trained and mentored candidates."
+        },
+        {
+          "title": "Work is completed",
+          "text": "Approve the final deliverable."
+        },
+        {
+          "title": "You pay",
+          "text": "Pay the trainee directly; only the posting fee goes through the platform."
+        }
+      ],
+      "step": "Step {number}",
+      "questions": "Questions? {phone} · {email}",
+      "contactUs": "Contact Up Skills Hub"
+    }
+  }
+}

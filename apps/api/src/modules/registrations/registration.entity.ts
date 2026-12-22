@@ -4,14 +4,17 @@ import {
   EDUCATION_LEVELS,
   GENDERS,
   PAYMENT_FREQUENCIES,
+  PAYMENT_METHODS,
   type PaymentFrequency,
+  type PaymentMethod,
   REFERRAL_SOURCES,
   RegistrationStatus,
 } from '@up-skills-hub/shared';
-import { Column, Entity, Index, JoinColumn, ManyToOne, OneToMany } from 'typeorm';
+import { Column, Entity, Index, JoinColumn, ManyToOne, OneToMany, OneToOne } from 'typeorm';
 import { BaseEntity } from '../../database/base.entity';
 import { Program, ProgramOption } from '../programs/program.entity';
 import { TraineeProfile } from '../trainees/trainee-profile.entity';
+import { User } from '../users/user.entity';
 
 /**
  * A registration from the public form (FR-CRD-05, FR-INT-03, revised): one
@@ -98,6 +101,10 @@ export class Registration extends BaseEntity {
   @Column({ name: 'recommendation_letter_key', type: 'varchar', length: 300, nullable: true })
   recommendationLetterKey: string | null;
 
+  /** Staff-only notes; never shown to the applicant. */
+  @Column({ name: 'internal_notes', type: 'text', nullable: true })
+  internalNotes: string | null;
+
   /** Set when the Admin creates (or links) the account; the registration is then closed. */
   @Column({ name: 'trainee_profile_id', type: 'uuid', nullable: true })
   traineeProfileId: string | null;
@@ -108,6 +115,45 @@ export class Registration extends BaseEntity {
 
   @OneToMany(() => RegistrationChoice, (choice) => choice.registration, { cascade: true })
   choices?: RegistrationChoice[];
+
+  @OneToOne(() => RegistrationPayment, (payment) => payment.registration)
+  payment?: RegistrationPayment | null;
+}
+
+/**
+ * The registration fee as an Admin recorded it after checking the proof
+ * (MoMo receipt, cash…). One per registration. The amount is integer RWF;
+ * no card or wallet data is stored, only the reference the payer was given.
+ */
+@Entity('registration_payments')
+export class RegistrationPayment extends BaseEntity {
+  /** Unique: the one-to-one link adds the constraint. */
+  @Column({ name: 'registration_id', type: 'uuid' })
+  registrationId: string;
+
+  @OneToOne(() => Registration, (registration) => registration.payment, { onDelete: 'CASCADE' })
+  @JoinColumn({ name: 'registration_id' })
+  registration?: Registration;
+
+  @Column({ type: 'int' })
+  amount: number;
+
+  @Column({ type: 'enum', enum: PAYMENT_METHODS, enumName: 'payment_method' })
+  method: PaymentMethod;
+
+  @Column({ type: 'varchar', length: 60, nullable: true })
+  reference: string | null;
+
+  /** The day it was paid (YYYY-MM-DD), as the Admin entered it. */
+  @Column({ name: 'paid_on', type: 'date' })
+  paidOn: string;
+
+  @Column({ name: 'recorded_by_id', type: 'uuid', nullable: true })
+  recordedById: string | null;
+
+  @ManyToOne(() => User, { onDelete: 'SET NULL' })
+  @JoinColumn({ name: 'recorded_by_id' })
+  recordedBy?: User | null;
 }
 
 /**

@@ -1,3 +1,4 @@
+import { Readable } from 'node:stream';
 import { Controller, Get, type INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import {
@@ -44,6 +45,16 @@ export class FakeStorage {
   put(key: string, body: Buffer, contentType: string): Promise<{ key: string }> {
     this.files.set(key, { body, contentType });
     return Promise.resolve({ key });
+  }
+
+  get(key: string) {
+    const file = this.files.get(key);
+    if (!file) return Promise.resolve(null);
+    return Promise.resolve({
+      body: Readable.from([file.body]),
+      contentType: file.contentType,
+      size: file.body.length,
+    });
   }
 }
 
@@ -92,6 +103,7 @@ export async function createTestApp(): Promise<TestApp> {
 
 const TABLES = [
   'enrolments',
+  'registration_payments',
   'registration_choices',
   'registrations',
   'audit_logs',

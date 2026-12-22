@@ -25,7 +25,7 @@ const twMerge = extendTailwindMerge({
       ],
       spacing: ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'],
       radius: ['sm', 'md', 'lg', 'xl'],
-      container: ['content', 'prose', 'form', 'form-wide', 'auth'],
+      container: ['content', 'prose', 'form', 'form-wide', 'auth', 'sidebar', 'search', 'document'],
       shadow: ['card-hover', 'overlay'],
     },
   },

@@ -10,6 +10,12 @@ const variants = {
     'm-auto w-[calc(100%-2*var(--spacing-lg))] max-w-prose max-h-[calc(100dvh-2*var(--spacing-lg))] rounded-xl',
   /** Panel sliding in from the right (e.g. Apply for Task). */
   side: 'my-0 mr-0 ml-auto h-dvh max-h-dvh w-full max-w-form rounded-none sm:rounded-l-xl',
+  /**
+   * A file viewer floating over the page: 768px wide, the screen around it
+   * still visible behind a light backdrop, so it feels part of the page.
+   */
+  viewer:
+    'm-auto h-[calc(100dvh-2*var(--spacing-4xl))] max-h-none w-[calc(100%-2*var(--spacing-lg))] max-w-document rounded-xl backdrop:bg-surface-inverse/25',
   /** Full-screen sheet (e.g. the mobile menu). */
   full: 'm-0 h-dvh max-h-dvh w-full max-w-none rounded-none',
 } as const;

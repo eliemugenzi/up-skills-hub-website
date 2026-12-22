@@ -1,0 +1,271 @@
+{
+  "AdminTrainees": {
+    "metaTitle": "Trainees & Interns",
+    "title": "Trainees & Interns",
+    "activeCount": "{count, plural, one {# active} other {# active}}",
+    "importCsv": "Import CSV",
+    "createAccount": "Create account",
+    "kindLabel": "Kind",
+    "kinds": {
+      "ALL": "All",
+      "TRAINEE": "Trainees",
+      "INTERN": "Interns"
+    },
+    "kind": {
+      "TRAINEE": "Trainee",
+      "INTERN": "Intern"
+    },
+    "programFilter": "Program",
+    "allPrograms": "All programs",
+    "internship": "Academic Internship",
+    "statusFilter": "Status",
+    "allStatuses": "All statuses",
+    "statuses": {
+      "ACTIVE": "Active",
+      "MUST_CHANGE_PASSWORD": "Must change password",
+      "DEACTIVATED": "Deactivated"
+    },
+    "searchLabel": "Search trainees and interns",
+    "searchPlaceholder": "Search name, ID, email or phone",
+    "columns": {
+      "select": "Select",
+      "person": "Person",
+      "id": "ID and kind",
+      "kind": "Kind",
+      "programs": "Program / Internship",
+      "status": "Status",
+      "created": "Created",
+      "lastLogin": "Last login"
+    },
+    "selectAll": "Select everyone on this page",
+    "selectPerson": "Select {name}",
+    "never": "Never",
+    "today": "Today, {time}",
+    "yesterday": "Yesterday, {time}",
+    "noPrograms": "No program yet",
+    "morePrograms": "+{count} more",
+    "emptyTitle": "Nobody here yet",
+    "emptyText": "Create an account, or import a CSV file of trainees and interns.",
+    "emptySearch": "Nobody matches these filters. Try another name, ID or program.",
+    "clearFilters": "Clear the filters",
+    "pagination": {
+      "nav": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    },
+    "showing": "{from}–{to} of {total}",
+    "bulk": {
+      "selected": "{count, plural, one {# selected} other {# selected}}",
+      "resend": "Resend login details",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "clear": "Clear selection",
+      "working": "Working…",
+      "confirmTitle": "{action} for {count, plural, one {# person} other {# people}}?",
+      "confirmResend": "Each person gets a new temporary password by email. Their current password stops working and they are signed out.",
+      "confirmDeactivate": "They are signed out and cannot log in until an admin reactivates them.",
+      "confirmReactivate": "They can log in again with their current password.",
+      "confirm": "Yes, continue",
+      "cancel": "Cancel",
+      "result": "{done, plural, one {# account updated} other {# accounts updated}}{skipped, plural, =0 {.} one {, # skipped (already done or deactivated).} other {, # skipped (already done or deactivated).}}"
+    },
+    "create": {
+      "title": "Create account",
+      "intro": "Generate an Up Skills Hub ID and login details. The ID and a temporary password are emailed straight away.",
+      "sourceLabel": "Where the details come from",
+      "fromRegistration": "From a registration",
+      "manual": "Manual",
+      "registration": "Confirmed registration",
+      "registrationPlaceholder": "Search confirmed registrations",
+      "noRegistrations": "No confirmed registration is waiting for an account. Confirm one on the Registrations screen first.",
+      "noMatch": "No confirmed registration matches.",
+      "goToRegistrations": "Open Registrations",
+      "fullName": "Full name",
+      "email": "Email",
+      "phone": "Phone",
+      "phoneHelp": "Rwandan mobile number, or an international number starting with +.",
+      "kindLegend": "Kind",
+      "kindTrainee": "Trainee",
+      "kindTraineeHelp": "Gets a Trainee ID (USH-YYYY-NNNN).",
+      "kindIntern": "Intern",
+      "kindInternHelp": "Joins the Academic Internship and gets an Intern ID (USH-INT-YYYY-NNNN).",
+      "programsOptional": "Programs to add (optional for interns)",
+      "language": "Language course",
+      "languageNone": "No language course",
+      "languageMode": "Mode for {language}",
+      "idNote": "The ID is generated when you create the account.",
+      "cancel": "Cancel",
+      "submit": "Create account",
+      "creating": "Creating…",
+      "created": "Account created. {memberId} and a temporary password were emailed to {email}.",
+      "createdFromRegistration": "Account created. {memberId} was emailed to the applicant.",
+      "programsAdded": "This person already had an account ({memberId}); the programs were added to it.",
+      "viewAccount": "View the account",
+      "createAnother": "Create another",
+      "modeMissing": "Choose onsite or online."
+    },
+    "import": {
+      "title": "Import trainees and interns",
+      "intro": "One person per row. The first line names the columns: full_name, email, phone, kind (TRAINEE or INTERN), programs (names separated by ;) and mode (ONSITE or ONLINE). Up to 300 rows.",
+      "template": "Download a template",
+      "file": "CSV file",
+      "fileHelp": "Saved from Excel or Google Sheets as CSV.",
+      "browse": "browse",
+      "choose": "Choose file",
+      "remove": "Remove {name}",
+      "fileType": "Choose a .csv file of 500 KB or less.",
+      "check": "Check the file",
+      "checking": "Checking…",
+      "ready": "{count, plural, one {# person is ready to import.} other {# people are ready to import.}} Nothing is created until you confirm.",
+      "needsFixing": "{count, plural, one {# row needs fixing} other {# rows need fixing}}. Correct the file and check it again; nothing was created.",
+      "columns": {
+        "line": "Line",
+        "person": "Person",
+        "kind": "Kind",
+        "programs": "Programs",
+        "result": "Result"
+      },
+      "ok": "Ready",
+      "createdId": "Created {memberId}",
+      "submit": "{count, plural, one {Create # account} other {Create # accounts}}",
+      "importing": "Creating accounts…",
+      "done": "{count, plural, one {# account created.} other {# accounts created.}} Each person was emailed their ID and a temporary password.",
+      "close": "Close",
+      "startOver": "Import another file",
+      "drop": "Drag the CSV file here, or"
+    },
+    "detail": {
+      "breadcrumb": "Breadcrumb",
+      "back": "Trainees & Interns",
+      "metaTitle": "{name} · Trainees & Interns",
+      "edit": "Edit",
+      "resetPassword": "Reset password",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "tabsLabel": "Account sections",
+      "tabs": {
+        "profile": "Profile",
+        "registrations": "Registrations",
+        "payments": "Payments"
+      },
+      "contact": "Contact",
+      "email": "Email",
+      "phone": "Phone",
+      "created": "Account created",
+      "lastLogin": "Last login",
+      "programs": "Programs and badges",
+      "programsHelp": "Mark a program completed when the trainee finishes it. The completion badge will show on their public talent profile. For the internship, set the stage the intern has reached.",
+      "noEnrolments": "No program on this account yet.",
+      "mode": {
+        "ONSITE": "Onsite",
+        "ONLINE": "Online"
+      },
+      "enrolmentStatus": {
+        "ACTIVE": "In progress",
+        "COMPLETED": "Completed",
+        "WITHDRAWN": "Withdrawn"
+      },
+      "completedOn": "Completed {date}",
+      "markCompleted": "Mark completed",
+      "removeBadge": "Remove badge",
+      "badgeDialog": {
+        "title": "Mark {program} completed",
+        "text": "{name} gets the completion badge for this program.",
+        "date": "Completion date",
+        "save": "Give the badge",
+        "saving": "Saving…",
+        "cancel": "Cancel"
+      },
+      "registrations": "Registrations",
+      "noRegistrations": "This account was not created from a website registration.",
+      "openRegistration": "Open in Registrations",
+      "submitted": "Submitted {date}",
+      "registrationStatuses": {
+        "NEW": "New",
+        "PAYMENT_RECEIVED": "Payment received",
+        "CONFIRMED": "Confirmed",
+        "ACCOUNT_CREATED": "Account created",
+        "CANCELLED": "Cancelled"
+      },
+      "payments": "Payments",
+      "paymentsHelp": "Registration fees recorded for this person. Program fee tracking comes later.",
+      "noPayments": "No payment recorded yet.",
+      "paymentColumns": {
+        "fee": "Fee",
+        "amount": "Amount",
+        "method": "Method & ref",
+        "date": "Date paid",
+        "recorded": "Recorded by"
+      },
+      "registrationFee": "Registration fee",
+      "methods": {
+        "MTN_MOMO": "MTN MoMo",
+        "AIRTEL_MONEY": "Airtel Money",
+        "CASH": "Cash",
+        "BANK": "Bank"
+      },
+      "activity": "Activity log",
+      "noActivity": "Nothing recorded yet.",
+      "by": "By {name}",
+      "actions": {
+        "trainee": {
+          "create": "Account created",
+          "update": "Contact details edited",
+          "reset_password": "Password reset by staff",
+          "resend_login": "Login details sent again",
+          "deactivate": "Account deactivated",
+          "reactivate": "Account reactivated",
+          "award_badge": "Program completed (badge)",
+          "remove_badge": "Badge removed",
+          "set_stage": "Internship stage changed"
+        },
+        "registration": {
+          "create_account": "Account created from registration",
+          "add_programs": "Programs added from registration",
+          "record_payment": "Registration fee recorded",
+          "confirm": "Registration confirmed",
+          "cancel": "Registration cancelled",
+          "update_notes": "Registration notes edited"
+        },
+        "auth": {
+          "last_login": "Last signed in"
+        },
+        "other": "{action}"
+      },
+      "editDialog": {
+        "title": "Edit contact details",
+        "save": "Save",
+        "saving": "Saving…",
+        "cancel": "Cancel",
+        "emailNote": "Changing the email does not change the ID. The person logs in with their ID."
+      },
+      "resetDialog": {
+        "title": "Reset the password?",
+        "text": "{name} gets a new temporary password at {email}. Their current password stops working and they are signed out everywhere.",
+        "confirm": "Reset password",
+        "working": "Resetting…",
+        "cancel": "Cancel",
+        "done": "A new temporary password was emailed to {email}."
+      },
+      "deactivateDialog": {
+        "title": "Deactivate {name}?",
+        "text": "They are signed out and cannot log in until an admin reactivates the account. Nothing is deleted.",
+        "confirm": "Deactivate",
+        "working": "Deactivating…",
+        "cancel": "Cancel"
+      },
+      "reactivated": "The account is active again.",
+      "deactivated": "The account is deactivated.",
+      "stage": {
+        "label": "Internship stage",
+        "notSet": "Not started yet",
+        "option": "{number}. {name}",
+        "unnamed": "Stage",
+        "saved": "Stage saved. The intern sees it on their dashboard."
+      }
+    },
+    "close": "Close"
+  }
+}

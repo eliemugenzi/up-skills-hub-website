@@ -22,3 +22,8 @@ export function countryOptions(): { value: string; label: string }[] {
     .sort((a, b) => a.label.localeCompare(b.label, 'en'));
   return [...first, ...rest];
 }
+
+/** A country's English name from its ISO code ("RW" → "Rwanda"); the code if unknown. */
+export function countryName(code: string): string {
+  return countries.getName(code, 'en') ?? code;
+}

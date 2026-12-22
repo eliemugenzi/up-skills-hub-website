@@ -128,6 +128,9 @@
   --container-form: 45rem; /* 720px single-card forms */
   --container-form-wide: 47.5rem; /* 760px multi-step forms */
   --container-auth: 26.25rem; /* 420px login and password forms */
+  --container-sidebar: 15.5rem; /* 248px dashboard sidebar (DESIGN.md §5) */
+  --container-search: 22.5rem; /* 360px search box in dashboard toolbars */
+  --container-document: 48rem; /* 768px file viewer (Dialog variant="viewer") */
 }
 
 @theme inline {

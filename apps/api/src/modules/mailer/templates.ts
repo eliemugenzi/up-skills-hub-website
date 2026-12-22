@@ -184,6 +184,42 @@ export function traineeAccountEmail(
   );
 }
 
+/**
+ * FR-ADM-01: a new temporary password set by the Admin (reset password, or
+ * resend login details). Old sessions are signed out; the trainee chooses a
+ * new password at the next login (FR-AUTH-03).
+ */
+export function traineeNewPasswordEmail(
+  account: { fullName: string; memberId: string; kind: MemberKind; password: string },
+  loginUrl: string,
+): EmailMessage {
+  const role = account.kind === MemberKind.INTERN ? 'Intern' : 'Trainee';
+  return email(
+    'Your new Up Skills Hub login details',
+    `A new temporary password for ${account.memberId}.`,
+    [
+      { type: 'heading', overline: 'Login details', text: 'Your new temporary password' },
+      { type: 'paragraph', text: `Hello ${account.fullName},` },
+      {
+        type: 'paragraph',
+        text: 'Up Skills Hub staff set a new temporary password for your account. Your old password no longer works.',
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: `Your ${role} ID`, value: account.memberId, mono: true },
+          { label: 'Temporary password', value: account.password, mono: true },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Log in with your ID and this password, then choose your own password. If you did not ask for this, contact Up Skills Hub.',
+      },
+      { type: 'button', label: 'Log in', url: loginUrl },
+    ],
+  );
+}
+
 /** FR-ADM-01: tells an existing trainee about programs added from a new registration. */
 export function programsAddedEmail(
   fullName: string,

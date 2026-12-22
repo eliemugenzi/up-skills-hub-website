@@ -1,6 +1,9 @@
+import { Readable } from 'node:stream';
 import {
   CreateBucketCommand,
+  GetObjectCommand,
   HeadBucketCommand,
+  NoSuchKey,
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
@@ -48,6 +51,27 @@ export class StorageService {
     );
     this.logger.log(`Stored ${key} (${body.length} bytes)`);
     return { key };
+  }
+
+  /**
+   * Reads a stored file back as a stream, or null when it is not there.
+   * Callers check that the user may see it first: nothing here is public.
+   */
+  async get(key: string): Promise<{ body: Readable; contentType: string; size?: number } | null> {
+    try {
+      const object = await this.client.send(
+        new GetObjectCommand({ Bucket: this.bucket, Key: key }),
+      );
+      if (!(object.Body instanceof Readable)) return null;
+      return {
+        body: object.Body,
+        contentType: object.ContentType ?? 'application/octet-stream',
+        size: object.ContentLength,
+      };
+    } catch (error) {
+      if (error instanceof NoSuchKey) return null;
+      throw error;
+    }
   }
 
   private ensureBucket(): Promise<void> {

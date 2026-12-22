@@ -1,0 +1,57 @@
+{
+  "DashboardShell": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuTitle": "Menu",
+    "navLabel": "Dashboard",
+    "staff": "Staff",
+    "soon": "Soon",
+    "logout": "Log out",
+    "roles": {
+      "ADMIN": "Admin",
+      "TRAINEE": "Trainee",
+      "INTERN": "Intern",
+      "EMPLOYER": "Employer"
+    },
+    "groups": {
+      "people": "People",
+      "learning": "Learning",
+      "content": "Content",
+      "inbox": "Inbox",
+      "marketplace": "Marketplace",
+      "comingSoon": "Coming soon",
+      "hiring": "Hiring"
+    },
+    "items": {
+      "overview": "Overview",
+      "registrations": "Registrations",
+      "trainees": "Trainees & Interns",
+      "employers": "Employers",
+      "programs": "Programs",
+      "internship": "Academic Internship",
+      "siteContent": "Site content",
+      "stories": "Success stories",
+      "services": "Services",
+      "team": "Team",
+      "contactMessages": "Contact messages",
+      "serviceRequests": "Service requests",
+      "tasks": "Tasks",
+      "payments": "Payments",
+      "disputes": "Disputes",
+      "reports": "Reports",
+      "settings": "Settings",
+      "myProgram": "My Program",
+      "myInternship": "My Internship",
+      "myProfile": "My Profile",
+      "skills": "Skills & Portfolio",
+      "jobs": "Jobs",
+      "messages": "Messages",
+      "ratings": "Ratings",
+      "testimonials": "My Testimonials",
+      "companyProfile": "Company profile",
+      "myJobs": "My Jobs",
+      "applicants": "Applicants"
+    },
+    "countLabel": "{count, plural, one {# new} other {# new}}"
+  }
+}

@@ -30,6 +30,509 @@
         "tags": ["health"]
       }
     },
+    "/api/admin/trainees": {
+      "get": {
+        "operationId": "AdminTraineesController_list",
+        "parameters": [
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["TRAINEE", "INTERN"]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["ACTIVE", "MUST_CHANGE_PASSWORD", "DEACTIVATED"]
+            }
+          },
+          {
+            "name": "program",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "pattern": "^[a-z0-9-]+$",
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "post": {
+        "operationId": "AdminTraineesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTraineeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateTraineeResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/bulk": {
+      "post": {
+        "operationId": "AdminTraineesController_bulk",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TraineeBulkDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeBulkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/import": {
+      "post": {
+        "operationId": "AdminTraineesController_import",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "dryRun": {
+                    "type": "string",
+                    "enum": ["true", "false"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeImportResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}": {
+      "get": {
+        "operationId": "AdminTraineesController_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "patch": {
+        "operationId": "AdminTraineesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateTraineeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/reset-password": {
+      "post": {
+        "operationId": "AdminTraineesController_resetPassword",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/deactivate": {
+      "post": {
+        "operationId": "AdminTraineesController_deactivate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/reactivate": {
+      "post": {
+        "operationId": "AdminTraineesController_reactivate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/complete": {
+      "post": {
+        "operationId": "AdminTraineesController_complete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteEnrolmentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminTraineesController_uncomplete",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/stage": {
+      "put": {
+        "operationId": "AdminTraineesController_setStage",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetInternshipStageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/trainee/home": {
+      "get": {
+        "operationId": "TraineeHomeController_getHome",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TraineeHomeResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/programs": {
+      "get": {
+        "operationId": "ProgramsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["programs"]
+      }
+    },
+    "/api/programs/{slug}": {
+      "get": {
+        "operationId": "ProgramsController_get",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["programs"]
+      }
+    },
     "/api/employers/register": {
       "post": {
         "operationId": "EmployersController_register",
@@ -57,6 +560,25 @@
           }
         },
         "tags": ["employers"]
+      }
+    },
+    "/api/employer/home": {
+      "get": {
+        "operationId": "EmployerHomeController_getHome",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployerHomeResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["employer"]
       }
     },
     "/api/auth/login/trainee": {
@@ -348,53 +870,6 @@
         "tags": ["auth"]
       }
     },
-    "/api/programs": {
-      "get": {
-        "operationId": "ProgramsController_list",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProgramListResponseDto_Output"
-                }
-              }
-            }
-          }
-        },
-        "tags": ["programs"]
-      }
-    },
-    "/api/programs/{slug}": {
-      "get": {
-        "operationId": "ProgramsController_get",
-        "parameters": [
-          {
-            "name": "slug",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProgramResponseDto_Output"
-                }
-              }
-            }
-          }
-        },
-        "tags": ["programs"]
-      }
-    },
     "/api/registrations": {
       "post": {
         "operationId": "RegistrationsController_submit",
@@ -449,7 +924,25 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "enum": ["NEW", "IN_PROGRESS", "CLOSED"]
+              "enum": ["NEW", "PAYMENT_RECEIVED", "CONFIRMED", "ACCOUNT_CREATED", "CANCELLED"]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["TRAINEE", "INTERN"]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
             }
           }
         ],
@@ -460,6 +953,72 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/RegistrationListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/counts": {
+      "get": {
+        "operationId": "AdminRegistrationsController_counts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationCountsResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/export": {
+      "get": {
+        "operationId": "AdminRegistrationsController_export",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["NEW", "PAYMENT_RECEIVED", "CONFIRMED", "ACCOUNT_CREATED", "CANCELLED"]
+            }
+          },
+          {
+            "name": "track",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["TRAINEE", "INTERN"]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "CSV file",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string"
                 }
               }
             }
@@ -496,6 +1055,197 @@
         "tags": ["admin"]
       }
     },
+    "/api/admin/registrations/{id}/files/{field}": {
+      "get": {
+        "operationId": "AdminRegistrationsController_file",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "field",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/{id}/payment": {
+      "post": {
+        "operationId": "AdminRegistrationsController_recordPayment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordRegistrationPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/{id}/confirm": {
+      "post": {
+        "operationId": "AdminRegistrationsController_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/{id}/cancel": {
+      "post": {
+        "operationId": "AdminRegistrationsController_cancel",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelRegistrationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/{id}/notes": {
+      "put": {
+        "operationId": "AdminRegistrationsController_notes",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegistrationNotesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
     "/api/admin/registrations/{id}/trainee": {
       "post": {
         "operationId": "AdminRegistrationsController_enrol",
@@ -516,6 +1266,25 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/EnrolFromRegistrationResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/overview": {
+      "get": {
+        "operationId": "ReportsController_getOverview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOverviewResponseDto_Output"
                 }
               }
             }
@@ -574,90 +1343,274 @@
         },
         "required": ["status", "database", "uptimeSeconds"]
       },
-      "EmployerRegistrationDto": {
+      "TraineeListResponseDto_Output": {
         "type": "object",
         "properties": {
-          "accountType": {
-            "type": "string",
-            "enum": ["COMPANY", "INDIVIDUAL"]
+          "trainees": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "memberId": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["TRAINEE", "INTERN"]
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "phone": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["ACTIVE", "MUST_CHANGE_PASSWORD", "DEACTIVATED"]
+                },
+                "programs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "lastLoginAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "memberId",
+                "kind",
+                "fullName",
+                "email",
+                "phone",
+                "status",
+                "programs",
+                "createdAt",
+                "lastLoginAt"
+              ],
+              "additionalProperties": false
+            }
           },
-          "name": {
-            "type": "string",
-            "minLength": 2,
-            "maxLength": 160
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
           },
-          "contactPerson": {
+          "page": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "activeCount": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["trainees", "total", "page", "pageSize", "activeCount"],
+        "additionalProperties": false
+      },
+      "CreateTraineeDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
             "type": "string",
-            "minLength": 2,
+            "minLength": 1,
             "maxLength": 120
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
           },
           "phone": {
-            "type": "string"
-          },
-          "tin": {
             "type": "string",
-            "maxLength": 9
+            "maxLength": 30
           },
-          "companyWebsite": {
+          "programs": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": ["ONLINE", "ONSITE"]
+                }
+              },
+              "required": ["slug", "mode"]
+            }
+          },
+          "languageSlug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ]
+          },
+          "languageMode": {
             "type": "string",
-            "maxLength": 200
+            "enum": ["ONLINE", "ONSITE"]
           },
-          "description": {
-            "type": "string",
-            "minLength": 20,
-            "maxLength": 1000
-          },
-          "consent": {
-            "type": "boolean",
-            "enum": [true]
-          }
-        },
-        "required": [
-          "accountType",
-          "name",
-          "contactPerson",
-          "email",
-          "phone",
-          "description",
-          "consent"
-        ]
-      },
-      "OkResponseDto_Output": {
-        "type": "object",
-        "properties": {
-          "ok": {
-            "type": "boolean",
-            "enum": [true]
-          }
-        },
-        "required": ["ok"],
-        "additionalProperties": false
-      },
-      "TraineeLoginDto": {
-        "type": "object",
-        "properties": {
-          "memberId": {
-            "type": "string"
-          },
-          "password": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128
-          },
-          "remember": {
-            "default": false,
+          "academicInternship": {
             "type": "boolean"
           }
         },
-        "required": ["memberId", "password"]
+        "required": ["fullName", "email", "phone", "programs", "academicInternship"]
       },
-      "SessionResponseDto_Output": {
+      "CreateTraineeResponseDto_Output": {
         "type": "object",
         "properties": {
-          "user": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "memberId": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "memberId"],
+        "additionalProperties": false
+      },
+      "TraineeBulkDto": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": ["DEACTIVATE", "REACTIVATE", "RESEND_LOGIN"]
+          },
+          "ids": {
+            "minItems": 1,
+            "maxItems": 100,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        },
+        "required": ["action", "ids"]
+      },
+      "TraineeBulkResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "done": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "skipped": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["done", "skipped"],
+        "additionalProperties": false
+      },
+      "TraineeImportResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["TRAINEE", "INTERN", null],
+                  "nullable": true
+                },
+                "programs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "memberId": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": ["line", "fullName", "email", "kind", "programs", "errors", "memberId"],
+              "additionalProperties": false
+            }
+          },
+          "fileErrors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "created": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["dryRun", "rows", "fileErrors", "created"],
+        "additionalProperties": false
+      },
+      "TraineeDetailResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "trainee": {
             "type": "object",
             "properties": {
               "id": {
@@ -665,176 +1618,390 @@
                 "format": "uuid",
                 "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
-              "role": {
-                "type": "string",
-                "enum": ["TRAINEE", "EMPLOYER", "ADMIN"]
+              "memberId": {
+                "type": "string"
               },
-              "displayName": {
+              "kind": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN"]
+              },
+              "fullName": {
                 "type": "string"
               },
               "email": {
                 "type": "string",
                 "nullable": true
               },
-              "mustChangePassword": {
-                "type": "boolean"
-              },
-              "memberId": {
+              "phone": {
                 "type": "string",
                 "nullable": true
               },
-              "memberKind": {
+              "status": {
                 "type": "string",
-                "enum": ["TRAINEE", "INTERN", null],
+                "enum": ["ACTIVE", "MUST_CHANGE_PASSWORD", "DEACTIVATED"]
+              },
+              "programs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "lastLoginAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
                 "nullable": true
               },
-              "program": {
-                "type": "string",
-                "nullable": true
+              "enrolments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "programSlug": {
+                      "type": "string"
+                    },
+                    "programName": {
+                      "type": "string"
+                    },
+                    "optionLabel": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": ["ONLINE", "ONSITE", null],
+                      "nullable": true
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["ACTIVE", "COMPLETED", "WITHDRAWN"]
+                    },
+                    "completedOn": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                      "nullable": true
+                    },
+                    "internship": {
+                      "type": "boolean"
+                    },
+                    "stage": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "nullable": true
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "programSlug",
+                    "programName",
+                    "optionLabel",
+                    "mode",
+                    "status",
+                    "completedOn",
+                    "internship",
+                    "stage",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "registrations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "NEW",
+                        "PAYMENT_RECEIVED",
+                        "CONFIRMED",
+                        "ACCOUNT_CREATED",
+                        "CANCELLED"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "payment": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "method": {
+                          "type": "string",
+                          "enum": ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "BANK"]
+                        },
+                        "reference": {
+                          "type": "string",
+                          "nullable": true
+                        },
+                        "paidOn": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "recordedAt": {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        "recordedBy": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "amount",
+                        "method",
+                        "reference",
+                        "paidOn",
+                        "recordedAt",
+                        "recordedBy"
+                      ],
+                      "additionalProperties": false,
+                      "nullable": true
+                    }
+                  },
+                  "required": ["id", "status", "createdAt", "choices", "payment"],
+                  "additionalProperties": false
+                }
+              },
+              "activity": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    },
+                    "actor": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "detail": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["id", "action", "at", "actor", "detail"],
+                  "additionalProperties": false
+                }
               }
             },
             "required": [
               "id",
-              "role",
-              "displayName",
-              "email",
-              "mustChangePassword",
               "memberId",
-              "memberKind",
-              "program"
+              "kind",
+              "fullName",
+              "email",
+              "phone",
+              "status",
+              "programs",
+              "createdAt",
+              "lastLoginAt",
+              "enrolments",
+              "registrations",
+              "activity"
             ],
             "additionalProperties": false
           }
         },
-        "required": ["user"],
+        "required": ["trainee"],
         "additionalProperties": false
       },
-      "EmployerLoginDto": {
+      "UpdateTraineeDto": {
         "type": "object",
         "properties": {
-          "email": {
-            "type": "string"
-          },
-          "password": {
+          "fullName": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 128
+            "maxLength": 120
           },
-          "remember": {
-            "default": false,
+          "email": {
+            "type": "string",
+            "format": "email",
+            "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+          },
+          "phone": {
+            "type": "string",
+            "maxLength": 30
+          }
+        },
+        "required": ["fullName", "email", "phone"]
+      },
+      "CompleteEnrolmentDto": {
+        "type": "object",
+        "properties": {
+          "completedOn": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": ["completedOn"]
+      },
+      "SetInternshipStageDto": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12,
+            "nullable": true
+          }
+        },
+        "required": ["stage"]
+      },
+      "TraineeHomeResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["TRAINEE", "INTERN"]
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "programs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enrolmentId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "internship": {
+                  "type": "boolean"
+                },
+                "mode": {
+                  "type": "string",
+                  "enum": ["ONLINE", "ONSITE", null],
+                  "nullable": true
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["ACTIVE", "COMPLETED", "WITHDRAWN"]
+                },
+                "completedOn": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                  "nullable": true
+                },
+                "startedOn": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                },
+                "durationValue": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "nullable": true
+                },
+                "durationUnit": {
+                  "type": "string",
+                  "enum": ["WEEKS", "MONTHS", null],
+                  "nullable": true
+                },
+                "fee": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "nullable": true
+                },
+                "paymentFrequency": {
+                  "type": "string",
+                  "enum": ["MONTHLY", "ONCE", null],
+                  "nullable": true
+                },
+                "stage": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991,
+                  "nullable": true
+                }
+              },
+              "required": [
+                "enrolmentId",
+                "slug",
+                "name",
+                "internship",
+                "mode",
+                "status",
+                "completedOn",
+                "startedOn",
+                "durationValue",
+                "durationUnit",
+                "fee",
+                "paymentFrequency",
+                "stage"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "recommendationLetter": {
             "type": "boolean"
           }
         },
-        "required": ["email", "password"]
-      },
-      "AdminLoginDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          },
-          "password": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128
-          }
-        },
-        "required": ["email", "password"]
-      },
-      "AdminChallengeResponseDto_Output": {
-        "type": "object",
-        "properties": {
-          "challengeId": {
-            "type": "string",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-          },
-          "maskedEmail": {
-            "type": "string"
-          },
-          "expiresInMinutes": {
-            "type": "integer",
-            "minimum": -9007199254740991,
-            "maximum": 9007199254740991
-          }
-        },
-        "required": ["challengeId", "maskedEmail", "expiresInMinutes"],
+        "required": ["memberId", "kind", "fullName", "email", "programs", "recommendationLetter"],
         "additionalProperties": false
-      },
-      "AdminVerifyDto": {
-        "type": "object",
-        "properties": {
-          "challengeId": {
-            "type": "string",
-            "format": "uuid",
-            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
-          },
-          "code": {
-            "type": "string",
-            "pattern": "^\\d{6}$"
-          }
-        },
-        "required": ["challengeId", "code"]
-      },
-      "SetPasswordDto": {
-        "type": "object",
-        "properties": {
-          "newPassword": {
-            "type": "string",
-            "maxLength": 128
-          }
-        },
-        "required": ["newPassword"]
-      },
-      "ForgotPasswordDto": {
-        "type": "object",
-        "properties": {
-          "as": {
-            "type": "string",
-            "enum": ["TRAINEE", "EMPLOYER"]
-          },
-          "identifier": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 254
-          }
-        },
-        "required": ["as", "identifier"]
-      },
-      "CheckResetTokenDto": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{43}$"
-          }
-        },
-        "required": ["token"]
-      },
-      "ResetTokenStatusDto_Output": {
-        "type": "object",
-        "properties": {
-          "status": {
-            "type": "string",
-            "enum": ["VALID", "EXPIRED", "INVALID"]
-          }
-        },
-        "required": ["status"],
-        "additionalProperties": false
-      },
-      "ResetPasswordDto": {
-        "type": "object",
-        "properties": {
-          "token": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_-]{43}$"
-          },
-          "newPassword": {
-            "type": "string",
-            "maxLength": 128
-          }
-        },
-        "required": ["token", "newPassword"]
       },
       "ProgramListResponseDto_Output": {
         "type": "object",
@@ -1603,6 +2770,303 @@
         "required": ["program"],
         "additionalProperties": false
       },
+      "EmployerRegistrationDto": {
+        "type": "object",
+        "properties": {
+          "accountType": {
+            "type": "string",
+            "enum": ["COMPANY", "INDIVIDUAL"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "contactPerson": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "tin": {
+            "type": "string",
+            "maxLength": 9
+          },
+          "companyWebsite": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 1000
+          },
+          "consent": {
+            "type": "boolean",
+            "enum": [true]
+          }
+        },
+        "required": [
+          "accountType",
+          "name",
+          "contactPerson",
+          "email",
+          "phone",
+          "description",
+          "consent"
+        ]
+      },
+      "OkResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "enum": [true]
+          }
+        },
+        "required": ["ok"],
+        "additionalProperties": false
+      },
+      "EmployerHomeResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["COMPANY", "INDIVIDUAL"]
+          },
+          "contactPerson": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "website": {
+            "type": "string",
+            "nullable": true
+          },
+          "approvedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+            "nullable": true
+          }
+        },
+        "required": ["name", "type", "contactPerson", "email", "phone", "website", "approvedAt"],
+        "additionalProperties": false
+      },
+      "TraineeLoginDto": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "remember": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": ["memberId", "password"]
+      },
+      "SessionResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "role": {
+                "type": "string",
+                "enum": ["TRAINEE", "EMPLOYER", "ADMIN"]
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "nullable": true
+              },
+              "mustChangePassword": {
+                "type": "boolean"
+              },
+              "memberId": {
+                "type": "string",
+                "nullable": true
+              },
+              "memberKind": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN", null],
+                "nullable": true
+              },
+              "program": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "displayName",
+              "email",
+              "mustChangePassword",
+              "memberId",
+              "memberKind",
+              "program"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["user"],
+        "additionalProperties": false
+      },
+      "EmployerLoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "remember": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": ["email", "password"]
+      },
+      "AdminLoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": ["email", "password"]
+      },
+      "AdminChallengeResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "challengeId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "maskedEmail": {
+            "type": "string"
+          },
+          "expiresInMinutes": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["challengeId", "maskedEmail", "expiresInMinutes"],
+        "additionalProperties": false
+      },
+      "AdminVerifyDto": {
+        "type": "object",
+        "properties": {
+          "challengeId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^\\d{6}$"
+          }
+        },
+        "required": ["challengeId", "code"]
+      },
+      "SetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "newPassword": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": ["newPassword"]
+      },
+      "ForgotPasswordDto": {
+        "type": "object",
+        "properties": {
+          "as": {
+            "type": "string",
+            "enum": ["TRAINEE", "EMPLOYER"]
+          },
+          "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          }
+        },
+        "required": ["as", "identifier"]
+      },
+      "CheckResetTokenDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          }
+        },
+        "required": ["token"]
+      },
+      "ResetTokenStatusDto_Output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["VALID", "EXPIRED", "INVALID"]
+          }
+        },
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "newPassword": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": ["token", "newPassword"]
+      },
       "RegistrationListResponseDto_Output": {
         "type": "object",
         "properties": {
@@ -1618,7 +3082,7 @@
                 },
                 "status": {
                   "type": "string",
-                  "enum": ["NEW", "IN_PROGRESS", "CLOSED"]
+                  "enum": ["NEW", "PAYMENT_RECEIVED", "CONFIRMED", "ACCOUNT_CREATED", "CANCELLED"]
                 },
                 "createdAt": {
                   "type": "string",
@@ -1689,6 +3153,9 @@
                 "memberId": {
                   "type": "string",
                   "nullable": true
+                },
+                "hasPaymentProof": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -1700,13 +3167,85 @@
                 "phone",
                 "track",
                 "choices",
-                "memberId"
+                "memberId",
+                "hasPaymentProof"
               ],
               "additionalProperties": false
             }
+          },
+          "counts": {
+            "type": "object",
+            "properties": {
+              "NEW": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "PAYMENT_RECEIVED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "CONFIRMED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "ACCOUNT_CREATED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "CANCELLED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["NEW", "PAYMENT_RECEIVED", "CONFIRMED", "ACCOUNT_CREATED", "CANCELLED"],
+            "additionalProperties": false
           }
         },
-        "required": ["registrations"],
+        "required": ["registrations", "counts"],
+        "additionalProperties": false
+      },
+      "RegistrationCountsResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "counts": {
+            "type": "object",
+            "properties": {
+              "NEW": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "PAYMENT_RECEIVED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "CONFIRMED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "ACCOUNT_CREATED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "CANCELLED": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["NEW", "PAYMENT_RECEIVED", "CONFIRMED", "ACCOUNT_CREATED", "CANCELLED"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["counts"],
         "additionalProperties": false
       },
       "RegistrationDetailResponseDto_Output": {
@@ -1722,7 +3261,7 @@
               },
               "status": {
                 "type": "string",
-                "enum": ["NEW", "IN_PROGRESS", "CLOSED"]
+                "enum": ["NEW", "PAYMENT_RECEIVED", "CONFIRMED", "ACCOUNT_CREATED", "CANCELLED"]
               },
               "createdAt": {
                 "type": "string",
@@ -1794,6 +3333,9 @@
                 "type": "string",
                 "nullable": true
               },
+              "hasPaymentProof": {
+                "type": "boolean"
+              },
               "gender": {
                 "type": "string",
                 "enum": ["FEMALE", "MALE"]
@@ -1835,14 +3377,70 @@
                 "type": "object",
                 "properties": {
                   "paymentProof": {
-                    "type": "boolean"
+                    "type": "object",
+                    "properties": {
+                      "contentType": {
+                        "type": "string",
+                        "enum": ["image/png", "image/jpeg", "application/pdf"]
+                      }
+                    },
+                    "required": ["contentType"],
+                    "additionalProperties": false,
+                    "nullable": true
                   },
                   "recommendationLetter": {
-                    "type": "boolean"
+                    "type": "object",
+                    "properties": {
+                      "contentType": {
+                        "type": "string",
+                        "enum": ["image/png", "image/jpeg", "application/pdf"]
+                      }
+                    },
+                    "required": ["contentType"],
+                    "additionalProperties": false,
+                    "nullable": true
                   }
                 },
                 "required": ["paymentProof", "recommendationLetter"],
                 "additionalProperties": false
+              },
+              "payment": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  "method": {
+                    "type": "string",
+                    "enum": ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "BANK"]
+                  },
+                  "reference": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "paidOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  },
+                  "recordedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "recordedBy": {
+                    "type": "string"
+                  }
+                },
+                "required": ["amount", "method", "reference", "paidOn", "recordedAt", "recordedBy"],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "internalNotes": {
+                "type": "string",
+                "nullable": true
               }
             },
             "required": [
@@ -1855,6 +3453,7 @@
               "track",
               "choices",
               "memberId",
+              "hasPaymentProof",
               "gender",
               "country",
               "homeAddress",
@@ -1865,13 +3464,60 @@
               "referralSource",
               "message",
               "consentAt",
-              "files"
+              "files",
+              "payment",
+              "internalNotes"
             ],
             "additionalProperties": false
           }
         },
         "required": ["registration"],
         "additionalProperties": false
+      },
+      "RecordRegistrationPaymentDto": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "method": {
+            "type": "string",
+            "enum": ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "BANK"]
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 60,
+            "nullable": true
+          },
+          "paidOn": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": ["amount", "method", "paidOn"]
+      },
+      "CancelRegistrationDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          }
+        }
+      },
+      "RegistrationNotesDto": {
+        "type": "object",
+        "properties": {
+          "notes": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": ["notes"]
       },
       "EnrolFromRegistrationResponseDto_Output": {
         "type": "object",
@@ -1889,6 +3535,169 @@
           }
         },
         "required": ["memberId", "created", "enrolments"],
+        "additionalProperties": false
+      },
+      "AdminOverviewResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "queue": {
+            "type": "object",
+            "properties": {
+              "newRegistrations": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "paymentsToConfirm": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "readyForAccount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "employersToApprove": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "newRegistrations",
+              "paymentsToConfirm",
+              "readyForAccount",
+              "employersToApprove"
+            ],
+            "additionalProperties": false
+          },
+          "month": {
+            "type": "object",
+            "properties": {
+              "month": {
+                "type": "string"
+              },
+              "registrations": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "registrationsLastMonth": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "accountsCreated": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "feesRecorded": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "feesCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "activeTrainees": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "activeInterns": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "month",
+              "registrations",
+              "registrationsLastMonth",
+              "accountsCreated",
+              "feesRecorded",
+              "feesCount",
+              "activeTrainees",
+              "activeInterns"
+            ],
+            "additionalProperties": false
+          },
+          "weekly": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "weekStart": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["weekStart", "count"],
+              "additionalProperties": false
+            }
+          },
+          "topPrograms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["name", "count"],
+              "additionalProperties": false
+            }
+          },
+          "quarter": {
+            "type": "string"
+          },
+          "activity": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "string"
+                },
+                "actor": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "action": {
+                  "type": "string"
+                },
+                "subject": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "detail": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": ["id", "at", "actor", "action", "subject", "detail"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["queue", "month", "weekly", "topPrograms", "quarter", "activity"],
         "additionalProperties": false
       }
     }

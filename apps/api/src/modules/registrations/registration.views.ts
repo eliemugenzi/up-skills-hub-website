@@ -2,9 +2,41 @@ import {
   MemberKind,
   type RegistrationChoice as RegistrationChoiceView,
   type RegistrationDetail,
+  type RegistrationPayment as RegistrationPaymentView,
   type RegistrationSummary,
 } from '@up-skills-hub/shared';
-import { type Registration, type RegistrationChoice } from './registration.entity';
+import { displayNameOf } from '../users/users.service';
+import {
+  type Registration,
+  type RegistrationChoice,
+  type RegistrationPayment,
+} from './registration.entity';
+
+const CONTENT_TYPES = { png: 'image/png', jpg: 'image/jpeg', pdf: 'application/pdf' } as const;
+
+/** The stored file's type, from the extension the API gave its key when saving it. */
+export function storedFileType(key: string | null) {
+  if (!key) return null;
+  const extension = key.slice(key.lastIndexOf('.') + 1) as keyof typeof CONTENT_TYPES;
+  return CONTENT_TYPES[extension] ?? null;
+}
+
+function fileView(key: string | null) {
+  const contentType = storedFileType(key);
+  return contentType ? { contentType } : null;
+}
+
+/** Needs the payment loaded with recordedBy. */
+export function toPaymentView(payment: RegistrationPayment): RegistrationPaymentView {
+  return {
+    amount: payment.amount,
+    method: payment.method,
+    reference: payment.reference,
+    paidOn: payment.paidOn,
+    recordedAt: payment.createdAt.toISOString(),
+    recordedBy: payment.recordedBy ? displayNameOf(payment.recordedBy) : 'Up Skills Hub',
+  };
+}
 
 /** Needs the choice loaded with its program and option. */
 export function toChoiceView(choice: RegistrationChoice): RegistrationChoiceView {
@@ -19,7 +51,7 @@ export function toChoiceView(choice: RegistrationChoice): RegistrationChoiceView
   };
 }
 
-/** Needs the registration loaded with choices (and their program and option) and trainee profile. */
+/** Needs the registration loaded with choices (and their program and option), trainee profile and payment. */
 export function toRegistrationSummary(registration: Registration): RegistrationSummary {
   return {
     id: registration.id,
@@ -33,6 +65,7 @@ export function toRegistrationSummary(registration: Registration): RegistrationS
       .toSorted((a, b) => a.sortOrder - b.sortOrder)
       .map(toChoiceView),
     memberId: registration.traineeProfile?.memberId ?? null,
+    hasPaymentProof: registration.paymentProofKey !== null,
   };
 }
 
@@ -50,9 +83,11 @@ export function toRegistrationDetail(registration: Registration): RegistrationDe
     message: registration.message,
     consentAt: registration.consentAt.toISOString(),
     files: {
-      paymentProof: registration.paymentProofKey !== null,
-      recommendationLetter: registration.recommendationLetterKey !== null,
+      paymentProof: fileView(registration.paymentProofKey),
+      recommendationLetter: fileView(registration.recommendationLetterKey),
     },
+    payment: registration.payment ? toPaymentView(registration.payment) : null,
+    internalNotes: registration.internalNotes,
   };
 }
 

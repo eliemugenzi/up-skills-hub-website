@@ -1,5 +1,9 @@
 import {
+  cancelRegistrationSchema,
   enrolFromRegistrationResponseSchema,
+  recordRegistrationPaymentSchema,
+  registrationCountsResponseSchema,
+  registrationNotesSchema,
   registrationDetailResponseSchema,
   registrationListQuerySchema,
   registrationListResponseSchema,
@@ -19,3 +23,7 @@ export class RegistrationDetailResponseDto extends createZodDto(registrationDeta
 export class EnrolFromRegistrationResponseDto extends createZodDto(
   enrolFromRegistrationResponseSchema,
 ) {}
+export class RegistrationCountsResponseDto extends createZodDto(registrationCountsResponseSchema) {}
+export class RecordRegistrationPaymentDto extends createZodDto(recordRegistrationPaymentSchema) {}
+export class CancelRegistrationDto extends createZodDto(cancelRegistrationSchema) {}
+export class RegistrationNotesDto extends createZodDto(registrationNotesSchema) {}

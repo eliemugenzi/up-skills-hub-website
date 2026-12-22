@@ -56,6 +56,14 @@ export class Enrolment extends BaseEntity {
   })
   status: EnrolmentStatus;
 
+  /** FR-ADM-01 badge: the day the trainee completed the program (Kigali date). */
+  @Column({ name: 'completed_on', type: 'date', nullable: true })
+  completedOn: string | null;
+
+  /** Academic Internship only: the current step of the internship journey (1 = first). */
+  @Column({ type: 'smallint', nullable: true })
+  stage: number | null;
+
   /** The registration it came from, if any. */
   @Column({ name: 'registration_id', type: 'uuid', nullable: true })
   registrationId: string | null;
