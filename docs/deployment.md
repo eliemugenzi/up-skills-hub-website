@@ -18,13 +18,13 @@ Railway rebuilds a service when files under its `watchPatterns` change (a change
 
 **api:**
 1. Build: `pnpm turbo run build --filter=api`.
-2. Before traffic moves to the new version, `pnpm --filter api release` runs (`preDeployCommand`):
-   1. applies pending migrations,
+2. Start: `pnpm --filter api start`. Before it listens, the API prepares the database (`apps/api/src/database/prepare-database.ts`, on by default in production; `PREPARE_DATABASE_ON_START=false` turns it off):
+   1. applies pending migrations. If one fails, the API exits, its health check never passes, and the previous version keeps running.
    2. adds any program from `apps/api/src/database/seed-data/programs.json` that is not in the database yet. Programs already there are never changed, because admins edit them.
-   3. creates the first admin if `BOOTSTRAP_ADMIN_EMAIL` is set and that admin does not exist yet (see below).
+   3. creates the first admin if `BOOTSTRAP_ADMIN_EMAIL` is set and that admin does not exist yet (see below). If its email cannot be sent, the API logs `Admin: NOT created, because …` and starts anyway; the next start tries again.
 
-   If any step fails, the deploy stops and the previous version keeps running.
-3. Start: `pnpm --filter api start`. Railway switches traffic once `/api/health` answers 200, which needs the database to be reachable.
+   The deploy logs show each step as `[PrepareDatabase] …` lines before `API listening`. This happens inside the API rather than as a Railway pre-deploy step, so it does not depend on Railway reading `railway.json`, and a Postgres lock keeps two instances from migrating at once.
+3. Railway switches traffic once `/api/health` answers 200.
 
 **web:**
 1. Build: `pnpm turbo run build --filter=web`. **`API_URL` must already be set**: Next.js writes the `/api/*` forwarding rule into the build, and the build fails without it.
@@ -33,7 +33,7 @@ Railway rebuilds a service when files under its `watchPatterns` change (a change
 ## First-time setup
 
 1. **Create the project** in Railway and add a PostgreSQL database.
-2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `/apps/api/railway.json` (with the leading `/`: Railway does not look for config files inside a service's folders, so without this path it guesses its own commands, skips the `release` step and fails to build because `packages/shared` is never built). The build log should then show `pnpm turbo run build --filter=api`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
+2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `/apps/api/railway.json` (with the leading `/`: Railway does not look for config files inside a service's folders, so without this path it guesses its own commands and fails to build because `packages/shared` is never built). The build log should then show `pnpm turbo run build --filter=api`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
 3. **Add the web service** from the same repo, with config path `/apps/web/railway.json`. Generate a domain, or add your own (`upskillshub.rw`) and set the DNS records Railway shows.
 4. **Add the storage service** from the same repo (see "File storage" below): root directory `docker/seaweedfs`, config path `/docker/seaweedfs/railway.json`, name it `storage`, attach a volume at `/data`, set its variables. Don't generate a public domain.
 5. **Set up email in Resend:** add and verify your domain (Resend → Domains; add the DNS records it shows), so `MAIL_FROM` can use it and mail does not land in spam. Create an API key with "Sending access" for the api service. Until the domain is verified, Resend refuses to send from it and the API logs `Resend refused the email (403)`.
@@ -124,6 +124,8 @@ pnpm --filter api exec node dist/database/create-admin.js new.admin@upskillshub.
 The new admin gets a temporary password by email, the same way as the first one. Once the admin screens exist, admins will add other admins from the dashboard.
 
 Locally, the same command is `pnpm --filter api db:create-admin <email>` (it builds first).
+
+To prepare a database without starting the API (migrations, missing programs, the bootstrap admin), run `pnpm --filter api exec node dist/database/release.js` there, or `pnpm --filter api release` locally.
 
 ## Not covered yet
 

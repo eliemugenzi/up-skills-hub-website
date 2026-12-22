@@ -5,7 +5,7 @@ import { Logo } from '@/components/brand/logo';
 import { SocialIcon, socialNetworkNames } from '@/components/brand/social-icon';
 import { Container } from '@/components/ui/section';
 import { mapEmbedUrl, telHref } from '@/lib/contact';
-import { getSiteContent, listCourses } from '@/lib/data/content';
+import { getSiteContent, listProgramsIfAvailable } from '@/lib/data/content';
 
 /** The footer links to the first programs of the guide. */
 const FOOTER_PROGRAM_COUNT = 5;
@@ -18,12 +18,14 @@ const linkClasses =
  * courses, contact details, social icons, an embedded map and copyright.
  */
 export async function SiteFooter() {
-  const [t, nav, content, courses] = await Promise.all([
+  const [t, nav, content, programs] = await Promise.all([
     getTranslations('Layout'),
     getTranslations('Layout.nav'),
     getSiteContent(),
-    listCourses(),
+    listProgramsIfAvailable(),
   ]);
+  // Without the API the column still links to the Programs page.
+  const courses = (programs ?? []).filter((program) => program.kind === 'TRAINING');
   const { contact, social } = content;
   const quickLinks = [
     { href: '/', label: nav('home') },
@@ -65,6 +67,13 @@ export async function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {courses.length === 0 && (
+              <li>
+                <Link href="/courses" className={linkClasses}>
+                  {t('footer.allPrograms')}
+                </Link>
+              </li>
+            )}
           </FooterColumn>
 
           <FooterColumn title={t('footer.contact')}>

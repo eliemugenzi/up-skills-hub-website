@@ -80,7 +80,14 @@ export const envSchema = z
     S3_ACCESS_KEY_ID: z.string().min(1).default('dev'),
     S3_SECRET_ACCESS_KEY: z.string().min(1).default('dev'),
     /**
-     * Optional. On deploy (`pnpm --filter api release`) an admin account is
+     * Apply migrations, add missing programs and create the bootstrap admin
+     * when the API starts (src/database/prepare-database.ts). Defaults to
+     * true in production, so a deploy never runs against an old schema, and
+     * false elsewhere, where `pnpm --filter api db:migrate` does it.
+     */
+    PREPARE_DATABASE_ON_START: z.enum(['true', 'false']).optional(),
+    /**
+     * Optional. When the API starts in production (or `pnpm --filter api release`) an admin account is
      * created for this email if none exists yet, and its temporary password is
      * emailed there. Leave empty once the first admin can log in.
      */
@@ -125,6 +132,10 @@ export const envSchema = z
   .transform((env) => ({
     ...env,
     MAIL_TRANSPORT: env.MAIL_TRANSPORT ?? defaultMailTransport(env.NODE_ENV),
+    PREPARE_DATABASE_ON_START:
+      env.PREPARE_DATABASE_ON_START === undefined
+        ? env.NODE_ENV === 'production'
+        : env.PREPARE_DATABASE_ON_START === 'true',
   }));
 
 export type Env = z.infer<typeof envSchema>;
