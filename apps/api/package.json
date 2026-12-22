@@ -20,7 +20,7 @@
     "db:seed": "nest build && node dist/database/seed.js",
     "db:seed:programs": "nest build && node dist/database/seed-programs.js",
     "db:create-admin": "nest build && node dist/database/create-admin.js",
-    "release": "typeorm -d dist/database/data-source.js migration:run && node dist/database/seed-programs.js && node dist/database/create-admin.js",
+    "release": "nest build && node dist/database/release.js",
     "openapi:export": "nest build && node dist/openapi-export.js"
   },
   "dependencies": {

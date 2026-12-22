@@ -117,7 +117,7 @@ Two project skills wrap the commands below: `run-project` (`.claude/skills/run-p
 - `pnpm --filter api openapi:export` then `pnpm --filter web api:generate` regenerates the typed client after an API contract change.
 - `pnpm --filter web exec playwright install chromium` once before the first Playwright run.
 
-- Deployment: Railway, described in `docs/deployment.md`. On every api deploy `pnpm --filter api release` runs migrations, adds missing programs and creates the first admin from `BOOTSTRAP_ADMIN_EMAIL`.
+- Deployment: Railway, described in `docs/deployment.md`. When the api starts in production it prepares the database first (`src/database/prepare-database.ts`): migrations, missing programs, and the first admin from `BOOTSTRAP_ADMIN_EMAIL`. `pnpm --filter api release` does the same as a command.
 
 Keep this section accurate when scripts change.
 

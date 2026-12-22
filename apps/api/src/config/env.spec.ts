@@ -31,6 +31,13 @@ describe('validateEnv', () => {
     expect(validateEnv({ ...valid, RESEND_API_KEY: 're_key' }).MAIL_TRANSPORT).toBe('SMTP');
   });
 
+  it('prepares the database on start only in production, unless told otherwise', () => {
+    expect(validateEnv(valid).PREPARE_DATABASE_ON_START).toBe(false);
+    expect(
+      validateEnv({ ...valid, PREPARE_DATABASE_ON_START: 'true' }).PREPARE_DATABASE_ON_START,
+    ).toBe(true);
+  });
+
   it('needs a Resend key when MAIL_TRANSPORT=RESEND is chosen', () => {
     expect(() => validateEnv({ ...valid, MAIL_TRANSPORT: 'RESEND' })).toThrow(/RESEND_API_KEY/);
   });
@@ -53,6 +60,7 @@ describe('validateEnv', () => {
         NODE_ENV: 'production',
         COOKIE_SECURE: true,
         MAIL_TRANSPORT: 'RESEND',
+        PREPARE_DATABASE_ON_START: true,
       });
     });
 
