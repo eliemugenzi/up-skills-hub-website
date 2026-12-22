@@ -1,0 +1,175 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff login — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'brand-panel': '#143D29',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-alt text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] bg-surface-alt flex items-center justify-center p-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-[440px] bg-surface border border-outline rounded-xl p-2xl flex flex-col gap-xl">
+
+      <!-- Logo (only link to public site) + Heading -->
+      <div class="flex flex-col gap-md">
+        <a href="../home/Home.html" class="inline-flex items-center gap-sm w-fit rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPdxJh4_MJxdKYbP4LND2CTFjkBY3tx4oLRHTWZS-CJB9O6oA5kmfJkThIbEp_1Us10rYEzFcA85tk0038AxExHxNSKa7z4KO4y_u7smejtwlBsfR2mGOU7yK0fQJlMhbdFQJqIzFA3ek4YIgAJ6H6qDL1nPYqN2y0r6gtP8ZvqoVrJHX3NFCCmU4ABOoErBMVOSD5oJDjbMn4ZwvbY1mVzZzLPdk8BMPOFCA7xAUG95AZ2sIZ8b1o59I" alt="Up Skills Hub" class="h-12 w-12 rounded-full object-contain shrink-0">
+          <span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Up Skills Hub</span>
+        </a>
+
+        <h3 data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Staff login</h3>
+      </div>
+
+      <!-- Staff Login Form -->
+      <form class="flex flex-col gap-lg" novalidate>
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label" class="font-label text-label text-on-surface">Email</span>
+          <input type="email" name="email" required placeholder="staff@upskillshub.rw" inputmode="email" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <div class="flex flex-col gap-xs w-full">
+          <label for="staff-password" data-design-text-token="label" class="font-label text-label text-on-surface">Password</label>
+          <div class="relative">
+            <input id="staff-password" type="password" name="password" required placeholder="Enter your password" class="w-full h-12 pl-lg pr-3xl rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <button type="button" aria-label="Show password" data-toggle-password="staff-password" class="absolute right-md top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-primary">
+              <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+          <span data-design-text-token="label" class="font-label text-label text-on-surface">6-digit verification code</span>
+          <input type="text" name="otp" inputmode="numeric" maxlength="6" required placeholder="000000" class="h-12 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change tabular-nums tracking-widest">
+        </label>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label">Log in</span>
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const input = document.getElementById(btn.getAttribute('data-toggle-password'));
+        if (!input) return;
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        btn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+      });
+    });
+  </script>
+
+
+</body></html>

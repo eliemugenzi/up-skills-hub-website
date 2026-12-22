@@ -1,0 +1,267 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register as an Employer — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'brand-panel': '#143D29',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Half: Dark Green Panel (#143D29) -->
+    <aside class="bg-brand-panel text-surface-alt p-2xl lg:p-4xl flex flex-col justify-between gap-2xl">
+      <div class="flex flex-col gap-xl max-w-[540px] mx-auto w-full my-auto">
+        <a href="../home/Home.html" class="w-fit rounded-full focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-accent-on-dark focus-visible:outline-offset-4">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPdxJh4_MJxdKYbP4LND2CTFjkBY3tx4oLRHTWZS-CJB9O6oA5kmfJkThIbEp_1Us10rYEzFcA85tk0038AxExHxNSKa7z4KO4y_u7smejtwlBsfR2mGOU7yK0fQJlMhbdFQJqIzFA3ek4YIgAJ6H6qDL1nPYqN2y0r6gtP8ZvqoVrJHX3NFCCmU4ABOoErBMVOSD5oJDjbMn4ZwvbY1mVzZzLPdk8BMPOFCA7xAUG95AZ2sIZ8b1o59I" alt="Up Skills Hub" class="h-[120px] w-[120px] rounded-full bg-surface p-xs object-contain shrink-0">
+        </a>
+
+        <p data-design-text-token="h2" class="font-h2 text-h2 text-surface-alt text-balance">
+          Hire trained Up Skills Hub talent for real tasks.
+        </p>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD44ayk0flyBLIk2vg8wHQWIhDconWLQXmgk16TQQkTfOndebzGV9iSi8Bl7lbtUPFmcKx8y1c6CiZtFVe9r_vmNbfqBSjJICceZbWtmLFxtdmAZFhrqbirVVFNLf2Ual4gTV2tJ8E0m7SV4UrSETZjSrqh6wgRs0gIwEaTZvS8BDYJagFqBU2cN4Mj3EHLqRf2HvNaNKJX1GsxxTHosJZbmbTmZXMmroP_KnkBILyzPk0FYfG4oA" alt="Rwandan trainees collaborating on laptops at Up Skills Hub" class="w-full aspect-[16/10] object-cover rounded-xl border border-surface-alt/20">
+
+        <div class="flex items-center gap-md pt-sm">
+          <div class="w-10 h-10 rounded-lg bg-surface-alt/10 text-accent-on-dark flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <span data-design-text-token="h3" class="font-h3 text-h3 text-surface-alt tabular-nums">610+ trainees and interns</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Half: White Background with Employer Registration Form -->
+    <main class="bg-surface p-2xl lg:p-3xl flex items-center justify-center">
+      <div class="w-full max-w-[500px] flex flex-col gap-xl">
+
+        <!-- Brand + Heading -->
+        <div class="flex flex-col gap-sm">
+          <a href="../home/Home.html" class="inline-flex items-center gap-sm w-fit rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPdxJh4_MJxdKYbP4LND2CTFjkBY3tx4oLRHTWZS-CJB9O6oA5kmfJkThIbEp_1Us10rYEzFcA85tk0038AxExHxNSKa7z4KO4y_u7smejtwlBsfR2mGOU7yK0fQJlMhbdFQJqIzFA3ek4YIgAJ6H6qDL1nPYqN2y0r6gtP8ZvqoVrJHX3NFCCmU4ABOoErBMVOSD5oJDjbMn4ZwvbY1mVzZzLPdk8BMPOFCA7xAUG95AZ2sIZ8b1o59I" alt="Up Skills Hub" class="h-12 w-12 rounded-full object-contain shrink-0">
+            <span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Up Skills Hub</span>
+          </a>
+
+          <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Hire trained talent</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">
+            We review every employer within 1 working day.
+          </p>
+        </div>
+
+        <form id="employer-register-form" class="flex flex-col gap-lg" novalidate>
+          <!-- Account type as two radio cards -->
+          <fieldset class="flex flex-col gap-xs">
+            <legend data-design-text-token="label" class="font-label text-label text-on-surface pb-xs">Account type</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+              <label class="cursor-pointer">
+                <input type="radio" name="account_type" value="company" checked class="sr-only peer">
+                <div class="border border-outline rounded-lg p-md flex items-center gap-md peer-checked:border-primary peer-checked:bg-primary-container/30 hover:border-outline-strong transition-colors duration-state-change ease-state-change">
+                  <div class="w-9 h-9 rounded-md bg-primary-container text-primary flex items-center justify-center shrink-0">
+                    <i data-lucide="building-2" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label" class="font-label text-label text-on-surface">Company</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Business or NGO</span>
+                  </div>
+                </div>
+              </label>
+
+              <label class="cursor-pointer">
+                <input type="radio" name="account_type" value="individual" class="sr-only peer">
+                <div class="border border-outline rounded-lg p-md flex items-center gap-md peer-checked:border-primary peer-checked:bg-primary-container/30 hover:border-outline-strong transition-colors duration-state-change ease-state-change">
+                  <div class="w-9 h-9 rounded-md bg-accent-container text-on-accent-container flex items-center justify-center shrink-0">
+                    <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+                  </div>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label" class="font-label text-label text-on-surface">Individual</span>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Solo founder or client</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Company or full name & Contact person -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Company or full name</span>
+              <input type="text" name="company_name" required placeholder="e.g. Imena Digital Ltd" class="h-11 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Contact person</span>
+              <input type="text" name="contact_person" required placeholder="e.g. Jean Paul Nzabonimpa" class="h-11 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+
+          <!-- Work email & Phone (+250) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Work email</span>
+              <input type="email" name="work_email" required placeholder="info@imena.rw" inputmode="email" class="h-11 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Phone</span>
+              <div class="flex h-11 rounded-md border border-outline bg-surface overflow-hidden focus-within:border-primary focus-within:outline focus-within:outline-[3px] focus-within:outline-primary focus-within:outline-offset-2">
+                <span data-design-text-token="body-sm" class="px-md flex items-center bg-surface-alt border-r border-outline font-body text-body-sm text-on-surface-variant tabular-nums shrink-0">+250</span>
+                <input type="tel" name="phone" required placeholder="788 123 456" inputmode="tel" class="flex-1 min-w-0 px-md bg-surface border-0 text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:ring-0 tabular-nums">
+              </div>
+            </label>
+          </div>
+
+          <!-- TIN (optional) & Website (optional) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">TIN <span class="font-body text-body-sm text-on-surface-variant font-normal">(optional)</span></span>
+              <input type="text" name="tin" placeholder="100000000" inputmode="numeric" class="h-11 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change tabular-nums">
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label" class="font-label text-label text-on-surface">Website <span class="font-body text-body-sm text-on-surface-variant font-normal">(optional)</span></span>
+              <input type="url" name="website" placeholder="https://imena.rw" class="h-11 px-lg rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            </label>
+          </div>
+
+          <!-- Short description of your business -->
+          <label class="flex flex-col gap-xs w-full">
+            <span data-design-text-token="label" class="font-label text-label text-on-surface">Short description of your business</span>
+            <textarea name="description" rows="3" required placeholder="Tell us what your organisation does and the kind of tasks or roles you are hiring for..." class="p-md rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change resize-y"></textarea>
+          </label>
+
+          <!-- Consent checkbox -->
+          <label class="flex items-start gap-sm cursor-pointer">
+            <input type="checkbox" name="consent" required class="mt-0.5 w-4 h-4 rounded-sm border-outline-strong text-primary focus:ring-primary shrink-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              I confirm the details above are accurate and agree to Up Skills Hub&#39;s employer review guidelines.
+            </span>
+          </label>
+
+          <!-- Primary CTA -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label">Submit for approval</span>
+          </button>
+        </form>
+
+        <div class="pt-md border-t border-outline text-center">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Already approved? <a href="../login/Login.html" class="font-label text-primary hover:text-primary-hover hover:underline">Log in</a>
+          </p>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>
