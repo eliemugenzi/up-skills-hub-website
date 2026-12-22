@@ -18,46 +18,46 @@ const programs = [
     number: 2,
     slug: 'frontend',
     name: 'Frontend Development',
-    category: 'software-development',
+    category: 'SOFTWARE_DEVELOPMENT',
     shortDescription: 'Build websites with React for desktop and mobile.',
-    monthlyFee: 70000,
+    fee: 70000,
   }),
   makeCourse({
     number: 9,
     slug: 'mobile',
     name: 'Mobile App Development',
-    category: 'software-development',
+    category: 'SOFTWARE_DEVELOPMENT',
     shortDescription: 'Flutter apps.',
-    monthlyFee: 80000,
+    fee: 80000,
   }),
   makeCourse({
     number: 21,
     slug: 'excel',
     name: 'Microsoft Excel for Business',
-    category: 'office-professional',
+    category: 'OFFICE_PROFESSIONAL',
     shortDescription: 'Budgets and reports.',
     tools: ['Power Query'],
-    monthlyFee: 60000,
+    fee: 60000,
   }),
   makeCourse({
     number: 37,
     slug: 'cpa',
     name: 'CPA Examination Preparation',
-    category: 'accounting-finance',
+    category: 'ACCOUNTING_FINANCE',
     shortDescription: 'Exam revision.',
-    monthlyFee: null,
+    fee: null,
     duration: null,
   }),
   makeCourse({
     number: 40,
     slug: 'english-exams',
     name: 'English Exam Preparation',
-    category: 'languages-exams',
+    category: 'LANGUAGES_EXAMS',
     shortDescription: 'Mock exams.',
-    monthlyFee: 70000,
-    duration: { value: 6, unit: 'weeks' },
+    fee: 70000,
+    duration: { value: 6, unit: 'WEEKS' },
     options: {
-      kind: 'exams',
+      kind: 'EXAMS',
       items: [{ slug: 'ielts', label: 'IELTS Academic & General Training' }],
     },
   }),
@@ -67,9 +67,9 @@ const run = (filters: Partial<ReturnType<typeof parseCourseFilters>>) =>
   slugs(filterPrograms(programs, { ...parseCourseFilters({}), ...filters }, label));
 
 describe('parseCourseFilters', () => {
-  it('reads valid values and trims the search', () => {
+  it('reads valid values from the URL and trims the search', () => {
     expect(parseCourseFilters({ category: 'ai-data', q: '  react ', sort: 'price-asc' })).toEqual({
-      category: 'ai-data',
+      category: 'AI_DATA',
       q: 'react',
       sort: 'price-asc',
       page: 1,
@@ -78,7 +78,7 @@ describe('parseCourseFilters', () => {
 
   it('accepts the Academic Internship tab', () => {
     expect(parseCourseFilters({ category: 'academic-internship' }).category).toBe(
-      'academic-internship',
+      'ACADEMIC_INTERNSHIP',
     );
   });
 
@@ -117,8 +117,8 @@ describe('filterPrograms (FR-CRS-02)', () => {
   });
 
   it('filters by category, including the internship', () => {
-    expect(run({ category: 'software-development' })).toEqual(['frontend', 'mobile']);
-    expect(run({ category: 'academic-internship' })).toEqual(['academic-internship']);
+    expect(run({ category: 'SOFTWARE_DEVELOPMENT' })).toEqual(['frontend', 'mobile']);
+    expect(run({ category: 'ACADEMIC_INTERNSHIP' })).toEqual(['academic-internship']);
   });
 
   it('searches names, descriptions, categories, tools and exams', () => {
@@ -187,15 +187,15 @@ describe('categoryCounts', () => {
   it('counts the programs each tab would show with the current search', () => {
     const all = categoryCounts(programs, parseCourseFilters({}), label);
     expect(all.all).toBe(programs.length);
-    expect(all['academic-internship']).toBe(1);
+    expect(all.ACADEMIC_INTERNSHIP).toBe(1);
     const searched = categoryCounts(
       programs,
       parseCourseFilters({ q: 'frontend', category: 'ai-data' }),
       label,
     );
     expect(searched.all).toBe(1);
-    expect(searched['software-development']).toBe(1);
-    expect(searched['ai-data']).toBe(0);
+    expect(searched.SOFTWARE_DEVELOPMENT).toBe(1);
+    expect(searched.AI_DATA).toBe(0);
   });
 });
 

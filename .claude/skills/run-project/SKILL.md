@@ -10,12 +10,13 @@ The stack is three Docker services plus two apps that Turborepo starts together:
 | Piece | Where | Notes |
 |---|---|---|
 | Postgres 17 | `localhost:5434` | databases `up_skills_hub` and `up_skills_hub_test` |
-| SeaweedFS (S3 API) | `localhost:9100` | file storage |
+| SeaweedFS (S3 API) | `localhost:9100` | file storage, built from `docker/seaweedfs` (the same image as on Railway); keys `dev`/`dev` |
+| SeaweedFS file browser | `http://localhost:8888/buckets/up-skills-hub/` | browse, download and delete uploads (this machine only, no login) |
 | Mailpit | SMTP `1025`, inbox `http://localhost:8025` | every email the API sends lands here |
 | API (NestJS) | `http://localhost:4000` | health `/api/health`, Swagger `/docs` |
 | Web (Next.js) | `http://localhost:3000` | forwards `/api/*` to the API |
 
-Host ports for the Docker services can be changed with `POSTGRES_HOST_PORT`, `S3_HOST_PORT`, `MAILPIT_SMTP_HOST_PORT` and `MAILPIT_UI_HOST_PORT` (see `docker-compose.yml`); if you change the Postgres port, update `DATABASE_URL` and `TEST_DATABASE_URL` in `apps/api/.env` too.
+Host ports for the Docker services can be changed with `POSTGRES_HOST_PORT`, `S3_HOST_PORT`, `MAILPIT_SMTP_HOST_PORT`, `MAILPIT_UI_HOST_PORT` and `STORAGE_UI_HOST_PORT` (see `docker-compose.yml`); if you change the Postgres port, update `DATABASE_URL` and `TEST_DATABASE_URL` in `apps/api/.env` too.
 
 All scripts live in `.claude/skills/run-project/scripts/` and run from any folder. They find pnpm on their own: the machine may not have pnpm installed globally, and Turborepo calls `pnpm` by name, so `corepack pnpm dev` fails with "Unable to find package manager binary". The scripts work around that with a temporary corepack shim; to fix it for good the user can run `corepack enable pnpm` (a global change, so suggest it rather than running it).
 

@@ -10,7 +10,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ContentIcon } from '@/components/ui/content-icon';
 import { IconCircle } from '@/components/ui/icon-circle';
-import { formatDuration, formatMonthlyFee } from './program-format';
+import { formatDuration, formatFee } from './program-format';
 import { StartAnytimeBadge } from './start-anytime-badge';
 
 /**
@@ -60,7 +60,7 @@ export async function CourseCard({
           {formatDuration(t, course.duration)}
         </span>
         <span className="text-h4 text-on-surface tabular-nums">
-          {formatMonthlyFee(t, course.monthlyFee)}
+          {formatFee(t, course.fee, course.paymentFrequency)}
         </span>
       </div>
       {action === 'enroll' ? (
@@ -165,7 +165,7 @@ export async function ProgramCard({
   headingLevel?: 2 | 3;
   showCategory?: boolean;
 }) {
-  return program.kind === 'internship' ? (
+  return program.kind === 'INTERNSHIP' ? (
     <InternshipProgramCard
       program={program}
       headingLevel={headingLevel}

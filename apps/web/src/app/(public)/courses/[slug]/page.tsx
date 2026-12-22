@@ -22,10 +22,8 @@ import {
 
 type Props = { params: Promise<{ slug: string }> };
 
-/** One page per training program (1–41). The internship's page is /internship. */
-export async function generateStaticParams() {
-  return (await listCourses()).map((course) => ({ slug: course.slug }));
-}
+// One page per published training program, rendered on request from the API
+// (FR-ADM-03: programs change without a rebuild). The internship's page is /internship.
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const course = await getCourse((await params).slug);
@@ -50,7 +48,8 @@ export default async function CourseDetailsPage({ params }: Props) {
 
   const summary: CourseSummaryData = {
     slug: course.slug,
-    monthlyFee: course.monthlyFee,
+    fee: course.fee,
+    paymentFrequency: course.paymentFrequency,
     duration: course.duration,
     startAnytime: course.startAnytime,
     outlinePdfUrl: course.outlinePdfUrl,

@@ -1,11 +1,15 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+// The results count. Matched by its text because the Next.js dev indicator
+// adds its own role="status" ("Rendering...") while a page compiles.
+const resultCount = (page: Page) => page.getByRole('status').filter({ hasText: /programs/ });
 
 test.describe('Programs page (FR-CRS-01–03)', () => {
   test('lists programs and filters them through the URL', async ({ page }) => {
     await page.goto('/courses');
     await expect(page.getByRole('heading', { level: 1, name: 'Our Programs' })).toBeVisible();
     const cards = page.getByRole('link', { name: /^View program: / });
-    await expect(page.getByRole('status')).toHaveText('Showing 1–12 of 42 programs');
+    await expect(resultCount(page)).toHaveText('Showing 1–12 of 42 programs');
     await expect(cards).toHaveCount(12);
     await expect(page.getByText(/Registration fee: 5,000 RWF/)).toBeVisible();
 
@@ -13,7 +17,7 @@ test.describe('Programs page (FR-CRS-01–03)', () => {
     await tab.click();
     await expect(page).toHaveURL(/category=software-development/);
     await expect(tab).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('status')).not.toHaveText(/of 42 programs/);
+    await expect(resultCount(page)).not.toHaveText(/of 42 programs/);
 
     await page.getByRole('searchbox', { name: 'Search programs' }).fill('frontend');
     await expect(page).toHaveURL(/q=frontend/);
@@ -29,17 +33,17 @@ test.describe('Programs page (FR-CRS-01–03)', () => {
 
     await pages.getByRole('link', { name: 'Next' }).click();
     await expect(page).toHaveURL(/\/courses\?page=2#programs$/);
-    await expect(page.getByRole('status')).toHaveText('Showing 13–24 of 42 programs');
+    await expect(resultCount(page)).toHaveText('Showing 13–24 of 42 programs');
     await expect(cards).toHaveCount(12);
 
     await page.goto('/courses?page=4');
-    await expect(page.getByRole('status')).toHaveText('Showing 37–42 of 42 programs');
+    await expect(resultCount(page)).toHaveText('Showing 37–42 of 42 programs');
     await expect(cards).toHaveCount(6);
     await expect(pages.getByText('Next')).toHaveAttribute('aria-disabled', 'true');
 
     // A page past the end shows the last page; choosing a category goes back to page 1.
     await page.goto('/courses?page=99');
-    await expect(page.getByRole('status')).toHaveText('Showing 37–42 of 42 programs');
+    await expect(resultCount(page)).toHaveText('Showing 37–42 of 42 programs');
     await page.getByRole('button', { name: 'AI & Data' }).click();
     await expect(page).not.toHaveURL(/page=/);
   });

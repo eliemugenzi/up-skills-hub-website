@@ -6,7 +6,10 @@
     "photoComing": "Photo coming soon",
     "breadcrumb": "Breadcrumb",
     "startAnytime": "Start Anytime",
-    "modes": { "online": "Online", "onsite": "Onsite" },
+    "modes": {
+      "ONLINE": "Online",
+      "ONSITE": "Onsite"
+    },
     "formError": "Something went wrong. Please check your connection and try again.",
     "sending": "Sending…"
   }

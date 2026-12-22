@@ -21,11 +21,11 @@ export function renderWithIntl(ui: ReactElement) {
 /** A complete course for tests; override only what the test is about. */
 export function makeCourse(overrides: Partial<Course> = {}): Course {
   return {
-    kind: 'training',
+    kind: 'TRAINING',
     number: 1,
     slug: 'test-course',
     name: 'Test Course',
-    category: 'software-development',
+    category: 'SOFTWARE_DEVELOPMENT',
     icon: 'layout',
     shortDescription: 'A short description.',
     overview: 'An overview.',
@@ -33,11 +33,12 @@ export function makeCourse(overrides: Partial<Course> = {}): Course {
     jobs: ['Job A'],
     tools: ['Tool A'],
     businessIdeas: ['Idea A'],
-    duration: { value: 3, unit: 'months' },
+    duration: { value: 3, unit: 'MONTHS' },
     options: null,
     level: 'Beginner friendly',
-    modes: ['online', 'onsite'],
-    monthlyFee: 70000,
+    modes: ['ONLINE', 'ONSITE'],
+    fee: 70000,
+    paymentFrequency: 'MONTHLY',
     schedule: [],
     requirements: [],
     faqs: [],
@@ -53,11 +54,11 @@ export function makeInternshipProgram(
   overrides: Partial<InternshipProgram> = {},
 ): InternshipProgram {
   return {
-    kind: 'internship',
+    kind: 'INTERNSHIP',
     number: 42,
     slug: 'academic-internship',
     name: 'Academic Internship & Mentorship Program',
-    category: 'academic-internship',
+    category: 'ACADEMIC_INTERNSHIP',
     icon: 'graduation-cap',
     shortDescription: 'Real-world experience with mentorship.',
     durationNote: 'Based on recommendation letter',

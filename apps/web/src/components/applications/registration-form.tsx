@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
+  type CourseMode,
   EDUCATION_LEVELS,
   type EnrolmentInfo,
   GENDERS,
@@ -20,13 +21,14 @@ import { Controller, type FieldErrors, useForm, useWatch } from 'react-hook-form
 import { type z } from 'zod';
 import { Alert } from '@/components/ui/alert';
 import { Button, ButtonLink } from '@/components/ui/button';
-import { Checkbox, RadioCard } from '@/components/ui/checkbox';
+import { Checkbox } from '@/components/ui/checkbox';
 import { ChoiceChip } from '@/components/ui/choice-chip';
 import { Combobox, type ComboboxOption } from '@/components/ui/combobox';
 import { Field, describedBy } from '@/components/ui/field';
 import { FileUpload } from '@/components/ui/file-upload';
 import { Honeypot } from '@/components/ui/honeypot';
 import { Input, Textarea } from '@/components/ui/input';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Select } from '@/components/ui/select';
 import { Stepper } from '@/components/ui/stepper';
 import { cn } from '@/lib/cn';
@@ -36,7 +38,13 @@ import { ConsentField } from './consent-field';
 import { readHoneypot } from './honeypot-value';
 import { checkPaymentProof } from './payment-proof';
 import { type UploadProblem, checkPdfUpload } from './pdf-upload';
-import { type PickerProgram, ProgramPicker } from './program-picker';
+import {
+  newChoice,
+  orderedModes,
+  type PickerChoice,
+  type PickerProgram,
+  ProgramPicker,
+} from './program-picker';
 
 type FormInput = z.input<typeof registrationSchema>;
 type FormOutput = z.output<typeof registrationSchema>;
@@ -46,14 +54,16 @@ const STEPS = ['learn', 'about', 'education', 'payment'] as const;
 
 /** Fields checked before leaving each step (the last step submits the whole form). */
 const STEP_FIELDS: FieldName[][] = [
-  ['programSlugs', 'languageSlug', 'academicInternship', 'mode'],
+  ['programs', 'languageSlug', 'languageMode', 'academicInternship'],
   ['fullName', 'email', 'phone', 'gender', 'country', 'homeAddress'],
   ['institution', 'fieldOfStudy', 'educationLevel', 'hasLaptop'],
   ['referralSource', 'message', 'feeTerms', 'consent'],
 ];
 
-/** Mode cards in the order of the export: onsite first. */
-const MODES = ['onsite', 'online'] as const;
+/** The mode of a course offered in only one way (so there is nothing to choose), else none. */
+function soleMode(course: { modes: CourseMode[] } | undefined): CourseMode | undefined {
+  return course?.modes.length === 1 ? course.modes[0] : undefined;
+}
 
 /** "+250" for Rwanda, "+254" for Kenya…; nothing for places without a dialling code. */
 function callingCode(country: string): string | null {
@@ -63,7 +73,8 @@ function callingCode(country: string): string | null {
 /**
  * P4 registration (FR-CRD-05, FR-INT-03, revised): one form for trainees and
  * interns, in four steps — what to learn, about you, education, payment and
- * confirm. Going back keeps what was typed. The program (or the internship)
+ * confirm. Each chosen program (and the language course) gets its own
+ * onsite / online choice. Going back keeps what was typed. The program (or the internship)
  * from the link starts selected. The country is a searchable list of every
  * country, and the phone number is checked for that country. Files are
  * optional and checked here and again by the server action: the payment
@@ -84,8 +95,8 @@ export function RegistrationForm({
 }: {
   /** Programs to choose from (every published program except language courses). */
   programs: PickerProgram[];
-  /** Language and exam preparation courses for the optional dropdown. */
-  languages: { slug: string; name: string }[];
+  /** Language and exam preparation courses for the optional dropdown, with their modes. */
+  languages: { slug: string; name: string; modes: CourseMode[] }[];
   /** Every country (Rwanda first), for the searchable country field. */
   countries: ComboboxOption[];
   defaultCountry: string;
@@ -121,8 +132,12 @@ export function RegistrationForm({
   } = useForm<FormInput, unknown, FormOutput>({
     resolver: zodResolver(registrationSchema),
     defaultValues: {
-      programSlugs: initialPrograms,
+      programs: initialPrograms.flatMap((slug) => {
+        const program = programs.find((p) => p.slug === slug);
+        return program ? [newChoice(program)] : [];
+      }) as FormInput['programs'],
       languageSlug: initialLanguage,
+      languageMode: soleMode(languages.find((l) => l.slug === initialLanguage)),
       academicInternship: initialInternship,
       fullName: '',
       email: '',
@@ -136,7 +151,9 @@ export function RegistrationForm({
     },
   });
 
-  const selectedPrograms = useWatch({ control, name: 'programSlugs' });
+  const selectedPrograms = useWatch({ control, name: 'programs' }) as PickerChoice[];
+  const languageSlug = useWatch({ control, name: 'languageSlug' });
+  const language = languages.find((l) => l.slug === languageSlug);
   const academicInternship = useWatch({ control, name: 'academicInternship' });
   const country = useWatch({ control, name: 'country' });
   const phonePrefix = callingCode(country);
@@ -152,10 +169,11 @@ export function RegistrationForm({
   }
 
   /** "Something to learn" is a rule across fields, so it is checked here, not per field. */
-  function checkSomethingToLearn(values: Pick<FormInput, 'programSlugs' | 'languageSlug'>) {
-    const ok = values.programSlugs.length > 0 || Boolean(values.languageSlug) || academicInternship;
-    if (ok) clearErrors('programSlugs');
-    else setError('programSlugs', { message: t('programs.required') });
+  function checkSomethingToLearn(values: { programs: unknown[]; languageSlug?: string }) {
+    const ok = values.programs.length > 0 || Boolean(values.languageSlug) || academicInternship;
+    // Kept on `root.programs` so the per-program mode errors stay untouched.
+    if (ok) clearErrors('root.programs');
+    else setError('root.programs', { message: t('programs.required') });
     return ok;
   }
 
@@ -164,10 +182,16 @@ export function RegistrationForm({
     const learnOk =
       step !== 0 ||
       checkSomethingToLearn({
-        programSlugs: selectedPrograms,
+        programs: selectedPrograms,
         languageSlug: getValues('languageSlug'),
       });
     if (!learnOk) document.getElementById('program-search')?.focus();
+    else if (!valid && step === 0) {
+      // Mode choices are custom radio groups: focus the first one still unanswered.
+      document
+        .querySelector<HTMLElement>('[role="radiogroup"][aria-invalid="true"] [tabindex="0"]')
+        ?.focus();
+    }
     if (valid && learnOk) goTo(step + 1);
   }
 
@@ -188,7 +212,7 @@ export function RegistrationForm({
     setStatus('idle');
     const formData = new FormData();
     for (const [key, value] of Object.entries(values)) {
-      if (Array.isArray(value)) value.forEach((item) => formData.append(key, item));
+      if (key === 'programs') formData.set(key, JSON.stringify(value));
       else if (value !== undefined && value !== null) formData.set(key, String(value));
     }
     if (proof) formData.set('paymentProof', proof);
@@ -296,11 +320,18 @@ export function RegistrationForm({
           <ProgramPicker
             programs={programs}
             selected={selectedPrograms}
-            onChange={(slugs) => {
-              setValue('programSlugs', slugs);
-              if (slugs.length) clearErrors('programSlugs');
+            onChange={(choices) => {
+              // Re-validate only once errors are showing, so a new pick is not flagged at once.
+              setValue('programs', choices as FormInput['programs'], {
+                shouldValidate: Boolean(errors.programs),
+              });
+              if (choices.length) clearErrors('root.programs');
             }}
-            error={error('programSlugs')}
+            error={errors.root?.programs?.message ?? errors.programs?.message}
+            modeErrors={selectedPrograms.map((_, index) =>
+              errors.programs?.[index]?.mode ? t('fields.modeError') : undefined,
+            )}
+            campus={enrolment.campus}
           />
 
           {languages.length ? (
@@ -309,7 +340,19 @@ export function RegistrationForm({
               label={t('fields.language')}
               optionalLabel={common('optional')}
             >
-              <Select id="languageSlug" {...register('languageSlug')}>
+              <Select
+                id="languageSlug"
+                {...register('languageSlug', {
+                  onChange: (event: { target: { value: string } }) => {
+                    const next = languages.find((l) => l.slug === event.target.value);
+                    const current = getValues('languageMode');
+                    if (!next || !current || !next.modes.includes(current)) {
+                      setValue('languageMode', soleMode(next));
+                    }
+                    clearErrors('languageMode');
+                  },
+                })}
+              >
                 <option value="">{t('fields.languageNone')}</option>
                 {languages.map((language) => (
                   <option key={language.slug} value={language.slug}>
@@ -318,6 +361,43 @@ export function RegistrationForm({
                 ))}
               </Select>
             </Field>
+          ) : null}
+
+          {language ? (
+            <div className="flex flex-col gap-xs">
+              <p className="text-label text-on-surface" id="language-mode-label">
+                {t('fields.mode')}
+                <span className="text-error" aria-hidden>
+                  {' '}
+                  *
+                </span>
+              </p>
+              <Controller
+                control={control}
+                name="languageMode"
+                render={({ field }) => (
+                  <SegmentedControl
+                    label={t('programs.modeLabel', { program: language.name })}
+                    options={orderedModes(language.modes).map((value) => ({
+                      value,
+                      label: common(`modes.${value}`),
+                    }))}
+                    value={field.value ?? null}
+                    onChange={(value) => {
+                      field.onChange(value);
+                      clearErrors('languageMode');
+                    }}
+                    invalid={Boolean(errors.languageMode)}
+                    describedBy={errors.languageMode ? 'languageMode-error' : undefined}
+                    className="sm:w-72"
+                  />
+                )}
+              />
+              <FieldError
+                id="languageMode-error"
+                message={errors.languageMode ? t('fields.modeError') : undefined}
+              />
+            </div>
           ) : null}
 
           <div
@@ -340,7 +420,7 @@ export function RegistrationForm({
                 className="mt-0.5 size-5 shrink-0 accent-primary"
                 {...register('academicInternship', {
                   onChange: (event: { target: { checked: boolean } }) => {
-                    if (event.target.checked) clearErrors('programSlugs');
+                    if (event.target.checked) clearErrors('root.programs');
                   },
                 })}
               />
@@ -354,28 +434,6 @@ export function RegistrationForm({
               </span>
             </label>
           </div>
-
-          <fieldset
-            className="flex flex-col gap-xs"
-            aria-describedby={errors.mode ? 'mode-error' : undefined}
-          >
-            <Legend required>{t('fields.mode')}</Legend>
-            <div className="grid grid-cols-1 gap-md sm:grid-cols-2">
-              {MODES.map((mode) => (
-                <RadioCard
-                  key={mode}
-                  id={`mode-${mode}`}
-                  value={mode}
-                  label={t(`modes.${mode}.label`, { campus: enrolment.campus })}
-                  description={t(`modes.${mode}.text`)}
-                  className="rounded-lg"
-                  aria-invalid={errors.mode ? true : undefined}
-                  {...register('mode')}
-                />
-              ))}
-            </div>
-            <FieldError id="mode-error" message={errors.mode ? t('fields.modeError') : undefined} />
-          </fieldset>
         </StepPanel>
 
         {/* Step 2: about you */}

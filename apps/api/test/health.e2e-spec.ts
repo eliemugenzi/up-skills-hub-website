@@ -21,7 +21,7 @@ describe('GET /api/health (e2e)', () => {
 
   it('is public and reports the database as up', async () => {
     const response = await request(app.getHttpServer()).get('/api/health').expect(200);
-    expect(response.body).toMatchObject({ status: 'ok', database: 'up' });
+    expect(response.body).toMatchObject({ status: 'OK', database: 'UP' });
     expect(response.body.uptimeSeconds).toEqual(expect.any(Number));
   });
 

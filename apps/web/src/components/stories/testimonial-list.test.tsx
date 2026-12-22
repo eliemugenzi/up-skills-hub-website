@@ -9,7 +9,7 @@ import { TestimonialList, testimonialShape } from './testimonial-list';
 function make(i: number): Testimonial {
   return {
     id: `t-${i}`,
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: `Trainee ${i}`,
     course: `Course ${i}`,
     currentRole: null,

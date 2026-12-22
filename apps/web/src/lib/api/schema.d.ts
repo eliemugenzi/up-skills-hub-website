@@ -20,23 +20,755 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/employers/register': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployersController_register'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/trainee': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_loginTrainee'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/employer': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_loginEmployer'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/admin': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_loginAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/admin/verify': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_verifyAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/refresh': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_refresh'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/logout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_logout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AuthController_me'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_setPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/forgot-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_forgotPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/reset-password/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_checkResetToken'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/reset-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_resetPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ProgramsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ProgramsController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/registrations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RegistrationsController_submit'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/trainee': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRegistrationsController_enrol'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
     HealthResponseDto_Output: {
       /** @enum {string} */
-      status: 'ok' | 'error';
+      status: 'OK' | 'ERROR';
       /** @enum {string} */
-      database: 'up' | 'down';
+      database: 'UP' | 'DOWN';
       uptimeSeconds: number;
     };
     HealthResponseDto: {
       /** @enum {string} */
-      status: 'ok' | 'error';
+      status: 'OK' | 'ERROR';
       /** @enum {string} */
-      database: 'up' | 'down';
+      database: 'UP' | 'DOWN';
       uptimeSeconds: number;
+    };
+    EmployerRegistrationDto: {
+      /** @enum {string} */
+      accountType: 'COMPANY' | 'INDIVIDUAL';
+      name: string;
+      contactPerson: string;
+      email: string;
+      phone: string;
+      tin?: string;
+      companyWebsite?: string;
+      description: string;
+      /** @enum {boolean} */
+      consent: true;
+    };
+    OkResponseDto_Output: {
+      /** @enum {boolean} */
+      ok: true;
+    };
+    TraineeLoginDto: {
+      memberId: string;
+      password: string;
+      /** @default false */
+      remember: boolean;
+    };
+    SessionResponseDto_Output: {
+      user: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        role: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
+        displayName: string;
+        email: string | null;
+        mustChangePassword: boolean;
+        memberId: string | null;
+        /** @enum {string|null} */
+        memberKind: 'TRAINEE' | 'INTERN' | null;
+        program: string | null;
+      };
+    };
+    EmployerLoginDto: {
+      email: string;
+      password: string;
+      /** @default false */
+      remember: boolean;
+    };
+    AdminLoginDto: {
+      email: string;
+      password: string;
+    };
+    AdminChallengeResponseDto_Output: {
+      /** Format: uuid */
+      challengeId: string;
+      maskedEmail: string;
+      expiresInMinutes: number;
+    };
+    AdminVerifyDto: {
+      /** Format: uuid */
+      challengeId: string;
+      code: string;
+    };
+    SetPasswordDto: {
+      newPassword: string;
+    };
+    ForgotPasswordDto: {
+      /** @enum {string} */
+      as: 'TRAINEE' | 'EMPLOYER';
+      identifier: string;
+    };
+    CheckResetTokenDto: {
+      token: string;
+    };
+    ResetTokenStatusDto_Output: {
+      /** @enum {string} */
+      status: 'VALID' | 'EXPIRED' | 'INVALID';
+    };
+    ResetPasswordDto: {
+      token: string;
+      newPassword: string;
+    };
+    ProgramListResponseDto_Output: {
+      programs: (
+        | {
+            /** @enum {string} */
+            kind: 'TRAINING';
+            number: number;
+            slug: string;
+            name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            shortDescription: string;
+            overview: string;
+            skillsLearned: string[];
+            jobs: string[];
+            tools: string[];
+            businessIdeas: string[];
+            duration: {
+              value: number;
+              /** @enum {string} */
+              unit: 'MONTHS' | 'WEEKS';
+            } | null;
+            fee: number | null;
+            /** @enum {string} */
+            paymentFrequency: 'MONTHLY' | 'ONCE';
+            options: {
+              /** @enum {string} */
+              kind: 'LEVELS' | 'EXAMS';
+              items: {
+                slug: string;
+                label: string;
+              }[];
+            } | null;
+            level: string;
+            modes: ('ONLINE' | 'ONSITE')[];
+            schedule: {
+              /** @enum {string} */
+              mode: 'ONLINE' | 'ONSITE';
+              days: string;
+              time: string;
+              location: string | null;
+            }[];
+            requirements: string[];
+            faqs: {
+              question: string;
+              answer: string;
+            }[];
+            outlinePdfUrl: string | null;
+            imageUrl: string | null;
+            startAnytime: boolean;
+          }
+        | {
+            /** @enum {string} */
+            kind: 'INTERNSHIP';
+            number: number;
+            slug: string;
+            name: string;
+            /** @enum {string} */
+            category: 'ACADEMIC_INTERNSHIP';
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            shortDescription: string;
+            durationNote: string;
+            levels: {
+              level: string;
+              duration: string;
+              programFee: number;
+              mentorshipFee: number;
+              requirements: string;
+            }[];
+          }
+      )[];
+    };
+    ProgramResponseDto_Output: {
+      program:
+        | {
+            /** @enum {string} */
+            kind: 'TRAINING';
+            number: number;
+            slug: string;
+            name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            shortDescription: string;
+            overview: string;
+            skillsLearned: string[];
+            jobs: string[];
+            tools: string[];
+            businessIdeas: string[];
+            duration: {
+              value: number;
+              /** @enum {string} */
+              unit: 'MONTHS' | 'WEEKS';
+            } | null;
+            fee: number | null;
+            /** @enum {string} */
+            paymentFrequency: 'MONTHLY' | 'ONCE';
+            options: {
+              /** @enum {string} */
+              kind: 'LEVELS' | 'EXAMS';
+              items: {
+                slug: string;
+                label: string;
+              }[];
+            } | null;
+            level: string;
+            modes: ('ONLINE' | 'ONSITE')[];
+            schedule: {
+              /** @enum {string} */
+              mode: 'ONLINE' | 'ONSITE';
+              days: string;
+              time: string;
+              location: string | null;
+            }[];
+            requirements: string[];
+            faqs: {
+              question: string;
+              answer: string;
+            }[];
+            outlinePdfUrl: string | null;
+            imageUrl: string | null;
+            startAnytime: boolean;
+          }
+        | {
+            /** @enum {string} */
+            kind: 'INTERNSHIP';
+            number: number;
+            slug: string;
+            name: string;
+            /** @enum {string} */
+            category: 'ACADEMIC_INTERNSHIP';
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            shortDescription: string;
+            durationNote: string;
+            levels: {
+              level: string;
+              duration: string;
+              programFee: number;
+              mentorshipFee: number;
+              requirements: string;
+            }[];
+          };
+    };
+    RegistrationListResponseDto_Output: {
+      registrations: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        /** Format: date-time */
+        createdAt: string;
+        fullName: string;
+        email: string;
+        phone: string;
+        /** @enum {string} */
+        track: 'TRAINEE' | 'INTERN';
+        choices: {
+          programSlug: string;
+          programName: string;
+          optionSlug: string | null;
+          optionLabel: string | null;
+          /** @enum {string|null} */
+          mode: 'ONLINE' | 'ONSITE' | null;
+          fee: number | null;
+          /** @enum {string|null} */
+          paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        }[];
+        memberId: string | null;
+      }[];
+    };
+    RegistrationDetailResponseDto_Output: {
+      registration: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        /** Format: date-time */
+        createdAt: string;
+        fullName: string;
+        email: string;
+        phone: string;
+        /** @enum {string} */
+        track: 'TRAINEE' | 'INTERN';
+        choices: {
+          programSlug: string;
+          programName: string;
+          optionSlug: string | null;
+          optionLabel: string | null;
+          /** @enum {string|null} */
+          mode: 'ONLINE' | 'ONSITE' | null;
+          fee: number | null;
+          /** @enum {string|null} */
+          paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        }[];
+        memberId: string | null;
+        /** @enum {string} */
+        gender: 'FEMALE' | 'MALE';
+        country: string;
+        homeAddress: string;
+        institution: string;
+        fieldOfStudy: string;
+        /** @enum {string} */
+        educationLevel: 'SECONDARY' | 'UNIVERSITY' | 'GRADUATE' | 'OTHER';
+        hasLaptop: boolean;
+        /** @enum {string|null} */
+        referralSource: 'WHATSAPP' | 'SOCIAL' | 'FLYER' | 'WEBSITE' | 'ADS' | null;
+        message: string | null;
+        /** Format: date-time */
+        consentAt: string;
+        files: {
+          paymentProof: boolean;
+          recommendationLetter: boolean;
+        };
+      };
+    };
+    EnrolFromRegistrationResponseDto_Output: {
+      memberId: string;
+      created: boolean;
+      enrolments: number;
     };
   };
   responses: never;
@@ -71,6 +803,403 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['HealthResponseDto'];
+        };
+      };
+    };
+  };
+  EmployersController_register: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EmployerRegistrationDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_loginTrainee: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TraineeLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_loginEmployer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EmployerLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_loginAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdminLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminChallengeResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_verifyAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdminVerifyDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_refresh: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_logout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_me: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_setPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SetPasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_forgotPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ForgotPasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_checkResetToken: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CheckResetTokenDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ResetTokenStatusDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_resetPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResetPasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ProgramsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ProgramsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  RegistrationsController_submit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The registration as JSON (registrationSchema). */
+          data: string;
+          /** Format: binary */
+          paymentProof?: string;
+          /** Format: binary */
+          recommendationLetter?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_list: {
+    parameters: {
+      query?: {
+        status?: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_enrol: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EnrolFromRegistrationResponseDto_Output'];
         };
       };
     };

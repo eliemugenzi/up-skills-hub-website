@@ -1,6 +1,16 @@
+import { z } from 'zod';
+import { Role } from '../enums/index.js';
+import { consentSchema, rwandaPhoneSchema } from '../leads/index.js';
+
 /**
- * Cookie names set by the API. The web app only checks that the access
- * cookie exists (to redirect logged-out users); the API verifies it.
+ * Authentication and account schemas (SRD §5, FR-AUTH-01..11). The same
+ * schemas validate the forms in the browser and the requests in the API.
+ */
+
+/**
+ * Cookie names set by the API. The web app only checks that they exist (to
+ * redirect logged-out users, or to refresh an expired access token); the API
+ * verifies them.
  */
 export const AUTH_COOKIES = {
   ACCESS_TOKEN: 'ush_access',
@@ -9,3 +19,251 @@ export const AUTH_COOKIES = {
 
 /** FR-AUTH-01: Trainee ID format USH-YYYY-NNNN, e.g. USH-2027-0042. */
 export const TRAINEE_ID_PATTERN = /^USH-\d{4}-\d{4}$/;
+/** Interns get their own series, USH-INT-YYYY-NNNN (revised A1 design). */
+export const INTERN_ID_PATTERN = /^USH-INT-\d{4}-\d{4}$/;
+
+/** Who a trainee account belongs to: a course trainee or an intern. */
+export const MemberKind = {
+  TRAINEE: 'TRAINEE',
+  INTERN: 'INTERN',
+} as const;
+export type MemberKind = (typeof MemberKind)[keyof typeof MemberKind];
+
+/** FR-AUTH-05: an employer registers as a company (or NGO) or as an individual. */
+export const EmployerType = {
+  COMPANY: 'COMPANY',
+  INDIVIDUAL: 'INDIVIDUAL',
+} as const;
+export type EmployerType = (typeof EmployerType)[keyof typeof EmployerType];
+
+/** FR-AUTH-07: failed attempts allowed before the lock, and the lock length. */
+export const LOGIN_MAX_ATTEMPTS = 5;
+export const LOGIN_LOCK_MINUTES = 15;
+/** FR-AUTH-06: password reset links expire after 60 minutes. */
+export const PASSWORD_RESET_MINUTES = 60;
+/** FR-AUTH-09: the emailed admin sign-in code is valid for 10 minutes. */
+export const ADMIN_CODE_MINUTES = 10;
+export const ADMIN_CODE_LENGTH = 6;
+
+/** Trims and upper-cases a typed ID, so "ush-2026-0042 " is accepted. */
+export const memberIdSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .refine(
+    (value) => TRAINEE_ID_PATTERN.test(value) || INTERN_ID_PATTERN.test(value),
+    'Enter your ID as it appears in your email, e.g. USH-2026-0042.',
+  );
+
+export function memberKindOf(memberId: string): MemberKind {
+  return INTERN_ID_PATTERN.test(memberId) ? MemberKind.INTERN : MemberKind.TRAINEE;
+}
+
+const emailSchema = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address.'));
+
+/**
+ * FR-AUTH-03: at least 8 characters with a letter and a number. The checklist
+ * under password fields is built from the same rules.
+ */
+export const PASSWORD_RULES = [
+  { key: 'length', test: (value: string) => value.length >= 8 },
+  { key: 'letter', test: (value: string) => /\p{L}/u.test(value) },
+  { key: 'number', test: (value: string) => /\d/.test(value) },
+] as const;
+export type PasswordRuleKey = (typeof PASSWORD_RULES)[number]['key'];
+
+/** 0–4 strength score for the bar under a new password (rules met, plus a bonus for 12+ mixed characters). */
+export function passwordStrength(value: string): number {
+  if (!value) return 0;
+  const met = PASSWORD_RULES.filter((rule) => rule.test(value)).length;
+  const strongExtra = value.length >= 12 && /[^\p{L}\d]|\p{Lu}/u.test(value) ? 1 : 0;
+  return Math.min(4, met + strongExtra);
+}
+
+export const newPasswordSchema = z
+  .string()
+  .max(128, 'Use at most 128 characters.')
+  .refine((value) => PASSWORD_RULES.every((rule) => rule.test(value)), {
+    message: 'Use at least 8 characters with a letter and a number.',
+  });
+
+const passwordInput = z.string().min(1, 'Enter your password.').max(128);
+
+// ---------------------------------------------------------------- Requests
+
+/** FR-AUTH-01: trainee and intern login. */
+export const traineeLoginSchema = z.object({
+  memberId: memberIdSchema,
+  password: passwordInput,
+  remember: z.boolean().default(false),
+});
+export type TraineeLoginInput = z.infer<typeof traineeLoginSchema>;
+
+/** FR-AUTH-04: employer login. */
+export const employerLoginSchema = z.object({
+  email: emailSchema,
+  password: passwordInput,
+  remember: z.boolean().default(false),
+});
+export type EmployerLoginInput = z.infer<typeof employerLoginSchema>;
+
+/** FR-AUTH-09, step 1: staff email and password; the API emails a code. */
+export const adminLoginSchema = z.object({
+  email: emailSchema,
+  password: passwordInput,
+});
+export type AdminLoginInput = z.infer<typeof adminLoginSchema>;
+
+/** FR-AUTH-09, step 2: the emailed 6-digit code. */
+export const adminVerifySchema = z.object({
+  challengeId: z.uuid(),
+  code: z
+    .string()
+    .trim()
+    .regex(/^\d{6}$/, 'Enter the 6-digit code from your email.'),
+});
+export type AdminVerifyInput = z.infer<typeof adminVerifySchema>;
+
+/** FR-AUTH-03: the API only needs the new password; the form also asks to confirm it. */
+export const setPasswordSchema = z.object({ newPassword: newPasswordSchema });
+export type SetPasswordInput = z.infer<typeof setPasswordSchema>;
+
+/** The new-password form (first login and reset): both fields must match. */
+export const newPasswordFormSchema = z
+  .object({
+    newPassword: newPasswordSchema,
+    confirmPassword: z.string().min(1, 'Re-enter your new password.'),
+  })
+  .refine((value) => value.newPassword === value.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'The passwords do not match.',
+  });
+export type NewPasswordFormInput = z.infer<typeof newPasswordFormSchema>;
+
+/**
+ * FR-AUTH-06: trainees and interns give their ID, employers their email, in
+ * the same `identifier` field. The output is normalised (upper-case ID,
+ * lower-case email).
+ */
+export const forgotPasswordSchema = z
+  .object({
+    as: z.enum([Role.TRAINEE, Role.EMPLOYER]),
+    identifier: z.string().trim().min(1, 'Enter your ID or email.').max(254),
+  })
+  .transform((value, ctx) => {
+    const result =
+      value.as === Role.TRAINEE
+        ? memberIdSchema.safeParse(value.identifier)
+        : emailSchema.safeParse(value.identifier);
+    if (!result.success) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['identifier'],
+        message: result.error.issues[0]?.message ?? 'Check this field.',
+      });
+      return z.NEVER;
+    }
+    return { as: value.as, identifier: result.data };
+  });
+export type ForgotPasswordInput = z.output<typeof forgotPasswordSchema>;
+
+/** Reset tokens are 32 random bytes, base64url-encoded (43 characters). */
+export const resetTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{43}$/, 'This link is invalid.');
+
+export const resetPasswordSchema = z.object({
+  token: resetTokenSchema,
+  newPassword: newPasswordSchema,
+});
+export type ResetPasswordInput = z.infer<typeof resetPasswordSchema>;
+
+export const checkResetTokenSchema = z.object({ token: resetTokenSchema });
+
+const optionalText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .optional()
+    .transform((value) => (value ? value : undefined));
+
+/** FR-AUTH-05: the public "Register as an Employer" form. */
+export const employerRegistrationSchema = z.object({
+  accountType: z.enum([EmployerType.COMPANY, EmployerType.INDIVIDUAL], {
+    error: 'Choose an account type.',
+  }),
+  name: z.string().trim().min(2, 'Enter the company or your full name.').max(160),
+  contactPerson: z.string().trim().min(2, 'Enter the contact person.').max(120),
+  email: emailSchema,
+  phone: rwandaPhoneSchema,
+  tin: optionalText(9).pipe(
+    z
+      .string()
+      .regex(/^\d{9}$/, 'A TIN has 9 digits.')
+      .optional(),
+  ),
+  companyWebsite: optionalText(200).pipe(
+    z
+      .url({ protocol: /^https?$/, error: 'Enter a full address, e.g. https://imena.rw' })
+      .optional(),
+  ),
+  description: z
+    .string()
+    .trim()
+    .min(20, 'Tell us a little more (at least 20 characters).')
+    .max(1000, 'Use at most 1,000 characters.'),
+  consent: consentSchema,
+});
+export type EmployerRegistrationInput = z.input<typeof employerRegistrationSchema>;
+export type EmployerRegistration = z.output<typeof employerRegistrationSchema>;
+
+// --------------------------------------------------------------- Responses
+
+/** The signed-in user, as returned by GET /api/auth/me and every login. */
+export const sessionUserSchema = z.object({
+  id: z.uuid(),
+  role: z.enum([Role.TRAINEE, Role.EMPLOYER, Role.ADMIN]),
+  displayName: z.string(),
+  email: z.string().nullable(),
+  mustChangePassword: z.boolean(),
+  /** Trainees and interns only. */
+  memberId: z.string().nullable(),
+  memberKind: z.enum([MemberKind.TRAINEE, MemberKind.INTERN]).nullable(),
+  program: z.string().nullable(),
+});
+export type SessionUser = z.infer<typeof sessionUserSchema>;
+
+export const sessionResponseSchema = z.object({ user: sessionUserSchema });
+export type SessionResponse = z.infer<typeof sessionResponseSchema>;
+
+/** Step 1 of the admin login: the code was emailed to this (masked) address. */
+export const adminChallengeResponseSchema = z.object({
+  challengeId: z.uuid(),
+  maskedEmail: z.string(),
+  expiresInMinutes: z.number().int(),
+});
+export type AdminChallengeResponse = z.infer<typeof adminChallengeResponseSchema>;
+
+export const resetTokenStatusSchema = z.object({
+  status: z.enum(['VALID', 'EXPIRED', 'INVALID']),
+});
+export type ResetTokenStatus = z.infer<typeof resetTokenStatusSchema>;
+
+export const okResponseSchema = z.object({ ok: z.literal(true) });
+
+/** `details` of an INVALID_CREDENTIALS error, so the form can say how many tries remain. */
+export const invalidCredentialsDetailsSchema = z.object({ attemptsLeft: z.number().int() });
+/** `details` of an ACCOUNT_LOCKED error. */
+export const accountLockedDetailsSchema = z.object({ retryAfterMinutes: z.number().int() });
+
+/** Where each role lands after login (FR-AUTH-08). */
+export const DASHBOARD_PATHS = {
+  TRAINEE: '/trainee',
+  EMPLOYER: '/employer',
+  ADMIN: '/admin',
+} as const satisfies Record<SessionUser['role'], string>;
+
+/** Masks an email for display: "info@imena.rw" → "i***@imena.rw". */
+export function maskEmail(email: string): string {
+  const [local = '', domain = ''] = email.split('@');
+  return `${local.slice(0, 1)}***@${domain}`;
+}

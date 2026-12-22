@@ -10,32 +10,43 @@ const programs: PickerProgram[] = [
   {
     slug: 'frontend-development',
     name: 'Frontend Development',
-    category: 'software-development',
-    duration: { value: 3, unit: 'months' },
-    monthlyFee: 70000,
+    category: 'SOFTWARE_DEVELOPMENT',
+    duration: { value: 3, unit: 'MONTHS' },
+    fee: 70000,
+    paymentFrequency: 'MONTHLY',
+    modes: ['ONSITE', 'ONLINE'],
     keywords: normalizeSearchText('Frontend Development Software Development React'),
   },
   {
     slug: 'machine-learning',
     name: 'Machine Learning',
-    category: 'ai-data',
-    duration: { value: 3, unit: 'months' },
-    monthlyFee: 80000,
+    category: 'AI_DATA',
+    duration: { value: 3, unit: 'MONTHS' },
+    fee: 80000,
+    paymentFrequency: 'MONTHLY',
+    // Offered online only: nothing to choose.
+    modes: ['ONLINE'],
     keywords: normalizeSearchText('Machine Learning AI & Data Python'),
   },
   {
     slug: 'cpa-examination-preparation',
     name: 'CPA Examination Preparation',
-    category: 'accounting-finance',
+    category: 'ACCOUNTING_FINANCE',
     duration: null,
-    monthlyFee: null,
+    fee: null,
+    paymentFrequency: 'ONCE',
+    modes: ['ONSITE', 'ONLINE'],
     keywords: normalizeSearchText('CPA Examination Preparation Accounting & Finance'),
   },
 ];
 const languages = [
-  { slug: 'french-a1', name: 'French A1' },
-  { slug: 'english-exam-preparation', name: 'English Exam Preparation' },
-];
+  { slug: 'french-a1', name: 'French A1', modes: ['ONSITE', 'ONLINE'] },
+  {
+    slug: 'english-exam-preparation',
+    name: 'English Exam Preparation',
+    modes: ['ONSITE', 'ONLINE'],
+  },
+] satisfies { slug: string; name: string; modes: ('ONSITE' | 'ONLINE')[] }[];
 const enrolment: EnrolmentInfo = {
   registrationFee: 5000,
   mobileMoney: { code: '1329338', name: 'UP SKILLS HUB' },
@@ -66,8 +77,14 @@ function renderForm(
   return action;
 }
 
+/** Picks onsite or online for one chosen program. */
+function chooseMode(program: string, mode: 'Onsite' | 'Online') {
+  const group = screen.getByRole('radiogroup', { name: `How you will follow ${program}` });
+  fireEvent.click(within(group).getByRole('radio', { name: mode }));
+}
+
 async function goToAboutYou() {
-  fireEvent.click(screen.getByLabelText(/Onsite – Remera/));
+  chooseMode('Frontend Development', 'Onsite');
   fireEvent.click(continueButton());
   await screen.findByRole('heading', { level: 2, name: 'About you' });
 }
@@ -89,7 +106,9 @@ function chooseCountry(search: string, name: string) {
 const continueButton = () => screen.getByRole('button', { name: 'Continue' });
 
 async function completeSteps() {
-  fireEvent.click(screen.getByLabelText(/Onsite – Remera/));
+  if (screen.queryByRole('radiogroup', { name: 'How you will follow Frontend Development' })) {
+    chooseMode('Frontend Development', 'Onsite');
+  }
   fireEvent.click(continueButton());
   await screen.findByRole('heading', { level: 2, name: 'About you' });
   fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: 'Test Applicant' } });
@@ -122,6 +141,13 @@ describe('RegistrationForm (P4 registration)', () => {
     expect(screen.getByRole('checkbox', { name: 'Frontend Development' })).toBeChecked();
     expect(screen.getByText('3 months · 80,000 RWF / month')).toBeInTheDocument();
     expect(screen.getByText('Duration to be confirmed · Fee to be confirmed')).toBeInTheDocument();
+    // No mode is chosen for the applicant.
+    const group = screen.getByRole('radiogroup', {
+      name: 'How you will follow Frontend Development',
+    });
+    for (const radio of within(group).getAllByRole('radio')) {
+      expect(radio).toHaveAttribute('aria-checked', 'false');
+    }
   });
 
   it('searches programs by name, category or tool and keeps choices', () => {
@@ -138,7 +164,7 @@ describe('RegistrationForm (P4 registration)', () => {
     expect(screen.getByRole('button', { name: 'Remove Frontend Development' })).toBeInTheDocument();
   });
 
-  it('does not continue without something to learn and a mode', async () => {
+  it('does not continue without something to learn', async () => {
     renderForm(vi.fn(), []);
     fireEvent.click(continueButton());
     expect(
@@ -146,14 +172,54 @@ describe('RegistrationForm (P4 registration)', () => {
         'Choose at least one program, a language course or the internship track.',
       ),
     ).toBeInTheDocument();
-    expect(screen.getByText('Choose onsite or online.')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'About you' })).not.toBeInTheDocument();
   });
 
-  it('accepts the internship track instead of a program', async () => {
+  it('asks for onsite or online for each program before continuing', async () => {
+    renderForm();
+    fireEvent.click(continueButton());
+    const group = screen.getByRole('radiogroup', {
+      name: 'How you will follow Frontend Development',
+    });
+    await waitFor(() => expect(group).toHaveAttribute('aria-invalid', 'true'));
+    expect(screen.getByText('Choose onsite or online.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { level: 2, name: 'About you' })).not.toBeInTheDocument();
+    chooseMode('Frontend Development', 'Online');
+    await waitFor(() => expect(screen.queryByText('Choose onsite or online.')).toBeNull());
+    fireEvent.click(continueButton());
+    await screen.findByRole('heading', { level: 2, name: 'About you' });
+  });
+
+  it('chooses the mode itself for a program offered one way only', () => {
+    renderForm(vi.fn(), ['machine-learning']);
+    const group = screen.getByRole('radiogroup', { name: 'How you will follow Machine Learning' });
+    expect(within(group).getByRole('radio', { name: 'Online' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+  });
+
+  it('asks how to follow the language course once one is chosen', async () => {
+    const action = renderForm(vi.fn().mockResolvedValue({ ok: true }), []);
+    expect(screen.queryByRole('radiogroup', { name: /French A1/ })).toBeNull();
+    fireEvent.change(screen.getByLabelText(/Language or exam preparation/), {
+      target: { value: 'french-a1' },
+    });
+    fireEvent.click(continueButton());
+    expect(await screen.findByText('Choose onsite or online.')).toBeInTheDocument();
+    chooseMode('French A1', 'Online');
+    await completeSteps();
+    fireEvent.click(screen.getByRole('button', { name: 'Submit registration' }));
+    await screen.findByRole('heading', { name: 'Registration received!' });
+    const formData = action.mock.calls[0]![0] as FormData;
+    expect(formData.get('languageSlug')).toBe('french-a1');
+    expect(formData.get('languageMode')).toBe('ONLINE');
+    expect(JSON.parse(formData.get('programs') as string)).toEqual([]);
+  });
+
+  it('accepts the internship track instead of a program, with no mode to choose', async () => {
     renderForm(vi.fn(), []);
     fireEvent.click(screen.getByLabelText(/Academic Internship/));
-    fireEvent.click(screen.getByLabelText(/Online – self-coaching/));
     fireEvent.click(continueButton());
     const heading = await screen.findByRole('heading', { level: 2, name: 'About you' });
     await waitFor(() => expect(heading).toHaveFocus());
@@ -167,10 +233,11 @@ describe('RegistrationForm (P4 registration)', () => {
     const heading = await screen.findByRole('heading', { name: 'Registration received!' });
     expect(heading).toHaveFocus();
     const formData = action.mock.calls[0]![0] as FormData;
-    expect(formData.getAll('programSlugs')).toEqual(['frontend-development']);
-    expect(formData.get('mode')).toBe('onsite');
-    expect(formData.get('gender')).toBe('female');
-    expect(formData.get('educationLevel')).toBe('university');
+    expect(JSON.parse(formData.get('programs') as string)).toEqual([
+      { slug: 'frontend-development', mode: 'ONSITE' },
+    ]);
+    expect(formData.get('gender')).toBe('FEMALE');
+    expect(formData.get('educationLevel')).toBe('UNIVERSITY');
     expect(formData.get('consent')).toBe('true');
     expect(formData.get('feeTerms')).toBe('true');
     expect(formData.get('website')).toBe('');
@@ -205,7 +272,7 @@ describe('RegistrationForm (P4 registration)', () => {
     await completeSteps();
     const input = document.getElementById('paymentProof') as HTMLInputElement;
     fireEvent.change(input, {
-      target: { files: [new File(['x'], 'notes.txt', { type: 'text/plain' })] },
+      target: { files: [new File(['X'], 'notes.txt', { type: 'text/plain' })] },
     });
     expect(await screen.findByText('Upload a PNG, JPG or PDF file.')).toBeInTheDocument();
   });
@@ -221,7 +288,7 @@ describe('RegistrationForm (P4 registration)', () => {
     await screen.findByRole('heading', { level: 2, name: 'Education' });
     const letterInput = document.getElementById('recommendationLetter') as HTMLInputElement;
     fireEvent.change(letterInput, {
-      target: { files: [new File(['x'], 'letter.docx', { type: 'application/msword' })] },
+      target: { files: [new File(['X'], 'letter.docx', { type: 'application/msword' })] },
     });
     expect(await screen.findByText('Upload a PDF file.')).toBeInTheDocument();
     const pdf = new File(['%PDF-1.4'], 'letter.pdf', { type: 'application/pdf' });

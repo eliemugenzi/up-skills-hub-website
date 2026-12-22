@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Login — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'brand-panel': '#143D29',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-alt text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] bg-surface-alt flex flex-col items-center justify-center p-xl gap-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Badge above card -->
+    <a href="../home/Home.html" class="inline-flex items-center gap-sm rounded-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPdxJh4_MJxdKYbP4LND2CTFjkBY3tx4oLRHTWZS-CJB9O6oA5kmfJkThIbEp_1Us10rYEzFcA85tk0038AxExHxNSKa7z4KO4y_u7smejtwlBsfR2mGOU7yK0fQJlMhbdFQJqIzFA3ek4YIgAJ6H6qDL1nPYqN2y0r6gtP8ZvqoVrJHX3NFCCmU4ABOoErBMVOSD5oJDjbMn4ZwvbY1mVzZzLPdk8BMPOFCA7xAUG95AZ2sIZ8b1o59I" alt="Up Skills Hub" class="h-14 w-14 rounded-full bg-surface p-xs border border-outline object-contain shrink-0">
+      <span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Up Skills Hub</span>
+    </a>
+
+    <!-- Centred 480px Card -->
+    <section class="w-full max-w-[480px] bg-surface border border-outline rounded-xl p-2xl flex flex-col gap-xl">
+      <div class="flex flex-col gap-sm">
+        <h2 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface text-balance">Welcome to Up Skills Hub, Aline!</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          For your security, choose a new password before you continue.
+        </p>
+      </div>
+
+      <!-- Read-only Chips -->
+      <div class="flex flex-wrap items-center gap-sm">
+        <span data-design-text-token="caption" class="inline-flex items-center px-md py-xs rounded-full bg-surface-alt border border-outline font-caption text-caption text-on-surface tabular-nums">
+          Trainee ID: USH-2026-0042
+        </span>
+        <span data-design-text-token="caption" class="inline-flex items-center px-md py-xs rounded-full bg-primary-container font-caption text-caption text-on-primary-container">
+          Frontend Development
+        </span>
+      </div>
+
+      <!-- Password Form -->
+      <form id="first-login-form" class="flex flex-col gap-lg" novalidate>
+        <!-- New password -->
+        <div class="flex flex-col gap-sm w-full">
+          <label for="new-password" data-design-text-token="label" class="font-label text-label text-on-surface">New password</label>
+          <div class="relative">
+            <input id="new-password" type="password" name="new_password" value="Kigali2026" required placeholder="Create a strong password" class="w-full h-12 pl-lg pr-3xl rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <button type="button" aria-label="Show password" data-toggle-password="new-password" class="absolute right-md top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-primary">
+              <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Strength Bar -->
+          <div class="flex flex-col gap-xs pt-xs">
+            <div class="grid grid-cols-4 gap-xs" aria-label="Password strength">
+              <div id="bar-1" class="h-1.5 rounded-full bg-success"></div>
+              <div id="bar-2" class="h-1.5 rounded-full bg-success"></div>
+              <div id="bar-3" class="h-1.5 rounded-full bg-success"></div>
+              <div id="bar-4" class="h-1.5 rounded-full bg-outline"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">Password strength</span>
+              <span id="strength-label" data-design-text-token="caption" class="font-caption text-caption text-success">Strong</span>
+            </div>
+          </div>
+
+          <!-- Live Checklist -->
+          <ul class="flex flex-col gap-xs pt-xs">
+            <li id="rule-length" class="flex items-center gap-sm text-success">
+              <span class="w-4 h-4 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3" aria-hidden="true"></i>
+              </span>
+              <span data-design-text-token="caption" class="font-caption text-caption tabular-nums">At least 8 characters</span>
+            </li>
+            <li id="rule-letter" class="flex items-center gap-sm text-success">
+              <span class="w-4 h-4 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3" aria-hidden="true"></i>
+              </span>
+              <span data-design-text-token="caption" class="font-caption text-caption">A letter</span>
+            </li>
+            <li id="rule-number" class="flex items-center gap-sm text-success">
+              <span class="w-4 h-4 rounded-full bg-success-container text-success flex items-center justify-center shrink-0">
+                <i data-lucide="check" class="w-3 h-3" aria-hidden="true"></i>
+              </span>
+              <span data-design-text-token="caption" class="font-caption text-caption">A number</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Confirm password -->
+        <div class="flex flex-col gap-xs w-full">
+          <label for="confirm-password" data-design-text-token="label" class="font-label text-label text-on-surface">Confirm password</label>
+          <div class="relative">
+            <input id="confirm-password" type="password" name="confirm_password" value="Kigali2026" required placeholder="Re-enter your new password" class="w-full h-12 pl-lg pr-3xl rounded-md bg-surface border border-outline text-on-surface font-body text-body-md placeholder:text-on-surface-variant hover:border-outline-strong focus:border-primary focus:ring-0 focus:outline focus:outline-[3px] focus:outline-primary focus:outline-offset-2 transition-colors duration-state-change ease-state-change">
+            <button type="button" aria-label="Show password" data-toggle-password="confirm-password" class="absolute right-md top-1/2 -translate-y-1/2 w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface flex items-center justify-center focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-primary">
+              <i data-lucide="eye" class="w-4 h-4" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Primary CTA -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center h-12 px-xl rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover active:bg-primary-pressed focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label">Continue to my dashboard</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- 3-Step Hint Row Below Card -->
+    <nav aria-label="Onboarding steps" class="w-full max-w-[480px] flex items-center justify-between gap-sm px-xs">
+      <div class="flex items-center gap-xs">
+        <span class="w-6 h-6 rounded-full bg-primary text-on-primary font-caption text-caption tabular-nums flex items-center justify-center shrink-0">1</span>
+        <span data-design-text-token="label" class="font-label text-label text-primary whitespace-nowrap">Set password</span>
+      </div>
+      <div class="h-px flex-1 bg-outline"></div>
+      <div class="flex items-center gap-xs">
+        <span class="w-6 h-6 rounded-full bg-surface border border-outline text-on-surface-variant font-caption text-caption tabular-nums flex items-center justify-center shrink-0">2</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant whitespace-nowrap">Complete your profile</span>
+      </div>
+      <div class="h-px flex-1 bg-outline"></div>
+      <div class="flex items-center gap-xs">
+        <span class="w-6 h-6 rounded-full bg-surface border border-outline text-on-surface-variant font-caption text-caption tabular-nums flex items-center justify-center shrink-0">3</span>
+        <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant whitespace-nowrap">Start learning</span>
+      </div>
+    </nav>
+
+  </main>
+
+  <script>
+    (function () {
+      const pwd = document.getElementById('new-password');
+      const ruleLen = document.getElementById('rule-length');
+      const ruleLet = document.getElementById('rule-letter');
+      const ruleNum = document.getElementById('rule-number');
+      const bars = [
+        document.getElementById('bar-1'),
+        document.getElementById('bar-2'),
+        document.getElementById('bar-3'),
+        document.getElementById('bar-4'),
+      ];
+      const strengthLabel = document.getElementById('strength-label');
+
+      function setRule(el, ok) {
+        el.classList.toggle('text-success', ok);
+        el.classList.toggle('text-on-surface-variant', !ok);
+        const badge = el.querySelector('span');
+        badge.classList.toggle('bg-success-container', ok);
+        badge.classList.toggle('text-success', ok);
+        badge.classList.toggle('bg-surface-alt', !ok);
+        badge.classList.toggle('text-on-surface-variant', !ok);
+      }
+
+      function evaluate() {
+        const v = pwd.value || '';
+        const hasLen = v.length >= 8;
+        const hasLet = /[A-Za-z]/.test(v);
+        const hasNum = /[0-9]/.test(v);
+        const hasExtra = v.length >= 12 && /[^A-Za-z0-9]/.test(v);
+
+        setRule(ruleLen, hasLen);
+        setRule(ruleLet, hasLet);
+        setRule(ruleNum, hasNum);
+
+        const score = (hasLen ? 1 : 0) + (hasLet ? 1 : 0) + (hasNum ? 1 : 0) + (hasExtra ? 1 : 0);
+        bars.forEach((b, idx) => {
+          b.className = 'h-1.5 rounded-full ' + (idx < score ? (score >= 3 ? 'bg-success' : 'bg-warning') : 'bg-outline');
+        });
+        strengthLabel.textContent = score >= 4 ? 'Very strong' : score === 3 ? 'Strong' : score === 2 ? 'Fair' : 'Weak';
+        strengthLabel.className = 'font-caption text-caption ' + (score >= 3 ? 'text-success' : 'text-warning');
+      }
+
+      pwd.addEventListener('input', evaluate);
+
+      document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const input = document.getElementById(btn.getAttribute('data-toggle-password'));
+          if (!input) return;
+          const isPwd = input.type === 'password';
+          input.type = isPwd ? 'text' : 'password';
+          btn.setAttribute('aria-label', isPwd ? 'Hide password' : 'Show password');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

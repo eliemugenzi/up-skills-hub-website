@@ -13,7 +13,7 @@
     ]
   },
   "deploy": {
-    "preDeployCommand": ["pnpm --filter api typeorm migration:run"],
+    "preDeployCommand": ["pnpm --filter api release"],
     "startCommand": "pnpm --filter api start",
     "healthcheckPath": "/api/health",
     "healthcheckTimeout": 120,

@@ -1,0 +1,58 @@
+import 'server-only';
+import { DASHBOARD_PATHS, Role, type SessionUser } from '@up-skills-hub/shared';
+import { headers } from 'next/headers';
+import { redirect } from 'next/navigation';
+import { cache } from 'react';
+import { serverApi } from '@/lib/api/server';
+import { toUrlValue } from '@/lib/url-enum';
+
+/**
+ * The signed-in user, or null. Cached for one request, so layouts and pages
+ * can both call it. The API decides: a forged or expired cookie gets null.
+ * If the API cannot be reached the visitor counts as signed out, so the login
+ * page still renders (and its form reports the failure) instead of crashing;
+ * dashboards then send them to login, never in.
+ */
+export const getSession = cache(async (): Promise<SessionUser | null> => {
+  const api = await serverApi();
+  try {
+    const { data } = await api.GET('/api/auth/me');
+    return data?.user ?? null;
+  } catch (cause) {
+    console.error('Session check failed: the API did not answer.', cause);
+    return null;
+  }
+});
+
+/** The dashboard a user lands on after login (FR-AUTH-08). */
+export function homeFor(user: SessionUser): string {
+  return user.mustChangePassword ? '/first-login' : DASHBOARD_PATHS[user.role];
+}
+
+/**
+ * Only same-site paths inside the user's own area are followed after login,
+ * so `?next=` cannot send anyone to another site or another role's pages.
+ */
+export function safeNext(next: unknown, user: SessionUser): string {
+  const home = DASHBOARD_PATHS[user.role];
+  if (user.mustChangePassword) return '/first-login';
+  if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//')) return home;
+  return next === home || next.startsWith(`${home}/`) ? next : home;
+}
+
+/**
+ * FR-AUTH-08: lets the page render only for `role`. Visitors go to the right
+ * login, users who must change their password go to /first-login, and other
+ * roles go to their own dashboard.
+ */
+export async function requireRole(role: SessionUser['role']): Promise<SessionUser> {
+  const user = await getSession();
+  if (!user) {
+    const path = (await headers()).get('x-pathname') ?? DASHBOARD_PATHS[role];
+    const login = role === Role.ADMIN ? '/admin/login' : `/login?as=${toUrlValue(role)}`;
+    redirect(`${login}${login.includes('?') ? '&' : '?'}next=${encodeURIComponent(path)}`);
+  }
+  if (user.mustChangePassword) redirect('/first-login');
+  if (user.role !== role) redirect(DASHBOARD_PATHS[user.role]);
+  return user;
+}

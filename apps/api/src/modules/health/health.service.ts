@@ -13,8 +13,8 @@ export class HealthService {
       .catch(() => false);
 
     return {
-      status: databaseUp ? 'ok' : 'error',
-      database: databaseUp ? 'up' : 'down',
+      status: databaseUp ? 'OK' : 'ERROR',
+      database: databaseUp ? 'UP' : 'DOWN',
       uptimeSeconds: Math.floor(process.uptime()),
     };
   }

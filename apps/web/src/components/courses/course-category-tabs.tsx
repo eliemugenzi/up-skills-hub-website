@@ -3,6 +3,7 @@
 import { COURSE_CATEGORIES, type CourseCategory } from '@up-skills-hub/shared';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/cn';
+import { fromUrlValue, toUrlValue } from '@/lib/url-enum';
 import { useCourseParams } from './use-course-params';
 
 /**
@@ -20,8 +21,8 @@ export function CourseCategoryTabs({
   const t = useTranslations('Courses.filters');
   const categories = useTranslations('CourseCard.categories');
   const { get, setParam } = useCourseParams();
-  const selected = get('category');
-  const known = (COURSE_CATEGORIES as readonly string[]).includes(selected ?? '');
+  const selected = fromUrlValue(COURSE_CATEGORIES, get('category'));
+  const known = selected !== null;
   const tabs = [
     { value: null, label: t('all'), count: counts?.all },
     ...COURSE_CATEGORIES.map((value) => ({
@@ -44,7 +45,7 @@ export function CourseCategoryTabs({
             key={tab.value ?? 'all'}
             type="button"
             aria-pressed={pressed}
-            onClick={() => setParam('category', tab.value)}
+            onClick={() => setParam('category', tab.value && toUrlValue(tab.value))}
             className={cn(
               '-mb-px inline-flex min-h-11 items-center border-b-3 py-md text-label whitespace-nowrap transition-colors duration-120 ease-out focus-ring',
               pressed

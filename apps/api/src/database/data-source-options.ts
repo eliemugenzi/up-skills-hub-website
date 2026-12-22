@@ -13,6 +13,8 @@ export function buildDataSourceOptions(
   return {
     type: 'postgres',
     url: env.DATABASE_URL,
+    // gen_random_uuid() is built into PostgreSQL 13+, so no extension is needed.
+    uuidExtension: 'pgcrypto',
     entities: [join(__dirname, '..', '**', '*.entity.{ts,js}')],
     migrations: [join(__dirname, 'migrations', '*.{ts,js}')],
     migrationsTableName: 'migrations',

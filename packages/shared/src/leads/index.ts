@@ -1,7 +1,7 @@
 import countries from 'i18n-iso-countries';
 import { isSupportedCountry, isValidPhoneNumber } from 'libphonenumber-js';
 import { z } from 'zod';
-import { courseModeSchema } from '../content/index.js';
+import { COURSE_MODES } from '../content/index.js';
 
 /**
  * Public lead forms (FR-CRD-05, FR-INT-03, FR-SRV-02, FR-CNT-02). The same
@@ -29,8 +29,8 @@ const emailSchema = z.email('Enter a valid email address.');
 /** A calendar date from an <input type="date">: YYYY-MM-DD. */
 export const isoDateSchema = z.iso.date('Choose a date.');
 
-export const EDUCATION_LEVELS = ['secondary', 'university', 'graduate', 'other'] as const;
-export const GENDERS = ['female', 'male'] as const;
+export const EDUCATION_LEVELS = ['SECONDARY', 'UNIVERSITY', 'GRADUATE', 'OTHER'] as const;
+export const GENDERS = ['FEMALE', 'MALE'] as const;
 /**
  * Every country, as ISO 3166-1 alpha-2 codes (RW, KE…), from the
  * i18n-iso-countries package rather than a hand-kept list.
@@ -51,26 +51,40 @@ export function isValidApplicantPhone(phone: string, country: string): boolean {
     ? isValidPhoneNumber(phone, country)
     : isValidPhoneNumber(phone);
 }
-export const REFERRAL_SOURCES = ['whatsapp', 'social', 'flyer', 'website', 'ads'] as const;
+export const REFERRAL_SOURCES = ['WHATSAPP', 'SOCIAL', 'FLYER', 'WEBSITE', 'ADS'] as const;
 
 const slugSchema = z.string().regex(/^[a-z0-9-]+$/);
+const MODE_MESSAGE = 'Choose onsite or online.';
+const learningModeSchema = z.enum(COURSE_MODES, MODE_MESSAGE);
+
+/** A chosen program with the applicant's preferred way to follow it (onsite or online). */
+export const programChoiceSchema = z.object({ slug: slugSchema, mode: learningModeSchema });
+export type ProgramChoice = z.infer<typeof programChoiceSchema>;
 
 /**
  * P4 registration (FR-CRD-05, FR-INT-03, revised by the client): one form for
  * trainees and interns, in four steps (what to learn, about you, education,
  * payment and confirm). Applicants pick one or more programs, an optional
- * language level or exam course, and/or the Academic Internship. Files are
+ * language level or exam course, and/or the Academic Internship, choosing
+ * onsite or online for each program and for the language course. Files are
  * checked separately: the optional payment screenshot (PAYMENT_PROOF_UPLOAD)
  * and, for interns, the optional recommendation letter (RECOMMENDATION_LETTER_UPLOAD).
  */
 export const registrationSchema = z
   .object({
     // Step 1: what to learn
-    programSlugs: z.array(slugSchema).max(10),
+    programs: z
+      .array(programChoiceSchema)
+      .max(10)
+      .refine(
+        (choices) => new Set(choices.map((c) => c.slug)).size === choices.length,
+        'Each program can be chosen once.',
+      ),
     /** Optional language level or exam preparation course; empty when none. */
     languageSlug: z.union([slugSchema, z.literal('')]).optional(),
+    /** Onsite or online for the language course; needed only when one is chosen. */
+    languageMode: learningModeSchema.optional(),
     academicInternship: z.boolean(),
-    mode: courseModeSchema,
     // Step 2: about you
     fullName: requiredText(120, 'Enter your full name.'),
     email: emailSchema,
@@ -103,8 +117,15 @@ export const registrationSchema = z
     when: ({ issues }) =>
       !issues.some((issue) => issue.path?.[0] === 'phone' || issue.path?.[0] === 'country'),
   })
-  .refine((v) => v.programSlugs.length > 0 || Boolean(v.languageSlug) || v.academicInternship, {
-    path: ['programSlugs'],
+  .refine((v) => !v.languageSlug || v.languageMode !== undefined, {
+    path: ['languageMode'],
+    message: MODE_MESSAGE,
+    // Checked as soon as the language fields are valid, even while later steps are empty.
+    when: ({ issues }) =>
+      !issues.some((issue) => ['languageSlug', 'languageMode'].includes(String(issue.path?.[0]))),
+  })
+  .refine((v) => v.programs.length > 0 || Boolean(v.languageSlug) || v.academicInternship, {
+    path: ['programs'],
     message: 'Choose at least one program, a language course or the internship track.',
   });
 export type RegistrationInput = z.infer<typeof registrationSchema>;
@@ -114,6 +135,21 @@ export const PAYMENT_PROOF_UPLOAD = {
   mimeTypes: ['image/png', 'image/jpeg', 'application/pdf'],
   maxBytes: 5 * 1024 * 1024,
 } as const;
+
+/**
+ * The real type of an uploaded file from its first bytes, whatever name or
+ * type the browser declared: PNG, JPEG or PDF, else null. Servers check every
+ * upload with this (8 bytes are enough).
+ */
+export function detectUploadType(
+  head: Uint8Array,
+): 'image/png' | 'image/jpeg' | 'application/pdf' | null {
+  const starts = (bytes: number[]) => bytes.every((byte, index) => head[index] === byte);
+  if (starts([0x89, 0x50, 0x4e, 0x47])) return 'image/png';
+  if (starts([0xff, 0xd8, 0xff])) return 'image/jpeg';
+  if (starts([0x25, 0x50, 0x44, 0x46, 0x2d])) return 'application/pdf'; // %PDF-
+  return null;
+}
 
 /** FR-INT-03: an intern's recommendation letter is a PDF of at most 5 MB. */
 export const RECOMMENDATION_LETTER_UPLOAD = {

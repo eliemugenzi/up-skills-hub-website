@@ -29,6 +29,500 @@
         },
         "tags": ["health"]
       }
+    },
+    "/api/employers/register": {
+      "post": {
+        "operationId": "EmployersController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployerRegistrationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["employers"]
+      }
+    },
+    "/api/auth/login/trainee": {
+      "post": {
+        "operationId": "AuthController_loginTrainee",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TraineeLoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/login/employer": {
+      "post": {
+        "operationId": "AuthController_loginEmployer",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployerLoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/login/admin": {
+      "post": {
+        "operationId": "AuthController_loginAdmin",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminLoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminChallengeResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/login/admin/verify": {
+      "post": {
+        "operationId": "AuthController_verifyAdmin",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminVerifyDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/password": {
+      "post": {
+        "operationId": "AuthController_setPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/forgot-password": {
+      "post": {
+        "operationId": "AuthController_forgotPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForgotPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/reset-password/check": {
+      "post": {
+        "operationId": "AuthController_checkResetToken",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckResetTokenDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetTokenStatusDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "operationId": "AuthController_resetPassword",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResetPasswordDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["auth"]
+      }
+    },
+    "/api/programs": {
+      "get": {
+        "operationId": "ProgramsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["programs"]
+      }
+    },
+    "/api/programs/{slug}": {
+      "get": {
+        "operationId": "ProgramsController_get",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgramResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["programs"]
+      }
+    },
+    "/api/registrations": {
+      "post": {
+        "operationId": "RegistrationsController_submit",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The registration as JSON (registrationSchema)."
+                  },
+                  "paymentProof": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "recommendationLetter": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["registrations"]
+      }
+    },
+    "/api/admin/registrations": {
+      "get": {
+        "operationId": "AdminRegistrationsController_list",
+        "parameters": [
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["NEW", "IN_PROGRESS", "CLOSED"]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/{id}": {
+      "get": {
+        "operationId": "AdminRegistrationsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegistrationDetailResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/registrations/{id}/trainee": {
+      "post": {
+        "operationId": "AdminRegistrationsController_enrol",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrolFromRegistrationResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
     }
   },
   "info": {
@@ -46,11 +540,11 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["ok", "error"]
+            "enum": ["OK", "ERROR"]
           },
           "database": {
             "type": "string",
-            "enum": ["up", "down"]
+            "enum": ["UP", "DOWN"]
           },
           "uptimeSeconds": {
             "type": "integer",
@@ -66,11 +560,11 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["ok", "error"]
+            "enum": ["OK", "ERROR"]
           },
           "database": {
             "type": "string",
-            "enum": ["up", "down"]
+            "enum": ["UP", "DOWN"]
           },
           "uptimeSeconds": {
             "type": "integer",
@@ -79,6 +573,1323 @@
           }
         },
         "required": ["status", "database", "uptimeSeconds"]
+      },
+      "EmployerRegistrationDto": {
+        "type": "object",
+        "properties": {
+          "accountType": {
+            "type": "string",
+            "enum": ["COMPANY", "INDIVIDUAL"]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "contactPerson": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "tin": {
+            "type": "string",
+            "maxLength": 9
+          },
+          "companyWebsite": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 20,
+            "maxLength": 1000
+          },
+          "consent": {
+            "type": "boolean",
+            "enum": [true]
+          }
+        },
+        "required": [
+          "accountType",
+          "name",
+          "contactPerson",
+          "email",
+          "phone",
+          "description",
+          "consent"
+        ]
+      },
+      "OkResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "enum": [true]
+          }
+        },
+        "required": ["ok"],
+        "additionalProperties": false
+      },
+      "TraineeLoginDto": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "remember": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": ["memberId", "password"]
+      },
+      "SessionResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "user": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "role": {
+                "type": "string",
+                "enum": ["TRAINEE", "EMPLOYER", "ADMIN"]
+              },
+              "displayName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string",
+                "nullable": true
+              },
+              "mustChangePassword": {
+                "type": "boolean"
+              },
+              "memberId": {
+                "type": "string",
+                "nullable": true
+              },
+              "memberKind": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN", null],
+                "nullable": true
+              },
+              "program": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "role",
+              "displayName",
+              "email",
+              "mustChangePassword",
+              "memberId",
+              "memberKind",
+              "program"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["user"],
+        "additionalProperties": false
+      },
+      "EmployerLoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "remember": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": ["email", "password"]
+      },
+      "AdminLoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "required": ["email", "password"]
+      },
+      "AdminChallengeResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "challengeId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "maskedEmail": {
+            "type": "string"
+          },
+          "expiresInMinutes": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["challengeId", "maskedEmail", "expiresInMinutes"],
+        "additionalProperties": false
+      },
+      "AdminVerifyDto": {
+        "type": "object",
+        "properties": {
+          "challengeId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^\\d{6}$"
+          }
+        },
+        "required": ["challengeId", "code"]
+      },
+      "SetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "newPassword": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": ["newPassword"]
+      },
+      "ForgotPasswordDto": {
+        "type": "object",
+        "properties": {
+          "as": {
+            "type": "string",
+            "enum": ["TRAINEE", "EMPLOYER"]
+          },
+          "identifier": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 254
+          }
+        },
+        "required": ["as", "identifier"]
+      },
+      "CheckResetTokenDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          }
+        },
+        "required": ["token"]
+      },
+      "ResetTokenStatusDto_Output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["VALID", "EXPIRED", "INVALID"]
+          }
+        },
+        "required": ["status"],
+        "additionalProperties": false
+      },
+      "ResetPasswordDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "newPassword": {
+            "type": "string",
+            "maxLength": 128
+          }
+        },
+        "required": ["token", "newPassword"]
+      },
+      "ProgramListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "programs": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": ["TRAINING"]
+                    },
+                    "number": {
+                      "type": "integer",
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991,
+                      "minimum": 0
+                    },
+                    "slug": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "SOFTWARE_DEVELOPMENT",
+                        "CLOUD_DEVOPS",
+                        "CYBERSECURITY",
+                        "AI_DATA",
+                        "BUSINESS_MARKETING",
+                        "DESIGN_MEDIA",
+                        "OFFICE_PROFESSIONAL",
+                        "ACCOUNTING_FINANCE",
+                        "LANGUAGES_EXAMS"
+                      ]
+                    },
+                    "icon": {
+                      "type": "string",
+                      "enum": [
+                        "award",
+                        "bar-chart",
+                        "briefcase",
+                        "building",
+                        "calculator",
+                        "cloud",
+                        "code",
+                        "compass",
+                        "cpu",
+                        "file-spreadsheet",
+                        "folder-check",
+                        "folder-kanban",
+                        "globe",
+                        "graduation-cap",
+                        "handshake",
+                        "languages",
+                        "laptop",
+                        "layers",
+                        "layout",
+                        "lightbulb",
+                        "megaphone",
+                        "palette",
+                        "pen-tool",
+                        "rocket",
+                        "server",
+                        "shield-check",
+                        "smartphone",
+                        "target",
+                        "trending-up",
+                        "users",
+                        "wrench"
+                      ]
+                    },
+                    "shortDescription": {
+                      "type": "string"
+                    },
+                    "overview": {
+                      "type": "string"
+                    },
+                    "skillsLearned": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "jobs": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "tools": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "businessIdeas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "duration": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "integer",
+                          "exclusiveMinimum": true,
+                          "maximum": 9007199254740991,
+                          "minimum": 0
+                        },
+                        "unit": {
+                          "type": "string",
+                          "enum": ["MONTHS", "WEEKS"]
+                        }
+                      },
+                      "required": ["value", "unit"],
+                      "additionalProperties": false,
+                      "nullable": true
+                    },
+                    "fee": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "nullable": true
+                    },
+                    "paymentFrequency": {
+                      "type": "string",
+                      "enum": ["MONTHLY", "ONCE"]
+                    },
+                    "options": {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "enum": ["LEVELS", "EXAMS"]
+                        },
+                        "items": {
+                          "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "slug": {
+                                "type": "string",
+                                "pattern": "^[a-z0-9-]+$"
+                              },
+                              "label": {
+                                "type": "string"
+                              }
+                            },
+                            "required": ["slug", "label"],
+                            "additionalProperties": false
+                          }
+                        }
+                      },
+                      "required": ["kind", "items"],
+                      "additionalProperties": false,
+                      "nullable": true
+                    },
+                    "level": {
+                      "type": "string"
+                    },
+                    "modes": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": ["ONLINE", "ONSITE"]
+                      }
+                    },
+                    "schedule": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string",
+                            "enum": ["ONLINE", "ONSITE"]
+                          },
+                          "days": {
+                            "type": "string"
+                          },
+                          "time": {
+                            "type": "string"
+                          },
+                          "location": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": ["mode", "days", "time", "location"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "requirements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "faqs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "question": {
+                            "type": "string"
+                          },
+                          "answer": {
+                            "type": "string"
+                          }
+                        },
+                        "required": ["question", "answer"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "outlinePdfUrl": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "imageUrl": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "startAnytime": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "number",
+                    "slug",
+                    "name",
+                    "category",
+                    "icon",
+                    "shortDescription",
+                    "overview",
+                    "skillsLearned",
+                    "jobs",
+                    "tools",
+                    "businessIdeas",
+                    "duration",
+                    "fee",
+                    "paymentFrequency",
+                    "options",
+                    "level",
+                    "modes",
+                    "schedule",
+                    "requirements",
+                    "faqs",
+                    "outlinePdfUrl",
+                    "imageUrl",
+                    "startAnytime"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": ["INTERNSHIP"]
+                    },
+                    "number": {
+                      "type": "integer",
+                      "exclusiveMinimum": true,
+                      "maximum": 9007199254740991,
+                      "minimum": 0
+                    },
+                    "slug": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": ["ACADEMIC_INTERNSHIP"]
+                    },
+                    "icon": {
+                      "type": "string",
+                      "enum": [
+                        "award",
+                        "bar-chart",
+                        "briefcase",
+                        "building",
+                        "calculator",
+                        "cloud",
+                        "code",
+                        "compass",
+                        "cpu",
+                        "file-spreadsheet",
+                        "folder-check",
+                        "folder-kanban",
+                        "globe",
+                        "graduation-cap",
+                        "handshake",
+                        "languages",
+                        "laptop",
+                        "layers",
+                        "layout",
+                        "lightbulb",
+                        "megaphone",
+                        "palette",
+                        "pen-tool",
+                        "rocket",
+                        "server",
+                        "shield-check",
+                        "smartphone",
+                        "target",
+                        "trending-up",
+                        "users",
+                        "wrench"
+                      ]
+                    },
+                    "shortDescription": {
+                      "type": "string"
+                    },
+                    "durationNote": {
+                      "type": "string"
+                    },
+                    "levels": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "level": {
+                            "type": "string"
+                          },
+                          "duration": {
+                            "type": "string"
+                          },
+                          "programFee": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "mentorshipFee": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "requirements": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "level",
+                          "duration",
+                          "programFee",
+                          "mentorshipFee",
+                          "requirements"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "number",
+                    "slug",
+                    "name",
+                    "category",
+                    "icon",
+                    "shortDescription",
+                    "durationNote",
+                    "levels"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": ["programs"],
+        "additionalProperties": false
+      },
+      "ProgramResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "program": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["TRAINING"]
+                  },
+                  "number": {
+                    "type": "integer",
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991,
+                    "minimum": 0
+                  },
+                  "slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SOFTWARE_DEVELOPMENT",
+                      "CLOUD_DEVOPS",
+                      "CYBERSECURITY",
+                      "AI_DATA",
+                      "BUSINESS_MARKETING",
+                      "DESIGN_MEDIA",
+                      "OFFICE_PROFESSIONAL",
+                      "ACCOUNTING_FINANCE",
+                      "LANGUAGES_EXAMS"
+                    ]
+                  },
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "award",
+                      "bar-chart",
+                      "briefcase",
+                      "building",
+                      "calculator",
+                      "cloud",
+                      "code",
+                      "compass",
+                      "cpu",
+                      "file-spreadsheet",
+                      "folder-check",
+                      "folder-kanban",
+                      "globe",
+                      "graduation-cap",
+                      "handshake",
+                      "languages",
+                      "laptop",
+                      "layers",
+                      "layout",
+                      "lightbulb",
+                      "megaphone",
+                      "palette",
+                      "pen-tool",
+                      "rocket",
+                      "server",
+                      "shield-check",
+                      "smartphone",
+                      "target",
+                      "trending-up",
+                      "users",
+                      "wrench"
+                    ]
+                  },
+                  "shortDescription": {
+                    "type": "string"
+                  },
+                  "overview": {
+                    "type": "string"
+                  },
+                  "skillsLearned": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "jobs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "tools": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "businessIdeas": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "duration": {
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "type": "integer",
+                        "exclusiveMinimum": true,
+                        "maximum": 9007199254740991,
+                        "minimum": 0
+                      },
+                      "unit": {
+                        "type": "string",
+                        "enum": ["MONTHS", "WEEKS"]
+                      }
+                    },
+                    "required": ["value", "unit"],
+                    "additionalProperties": false,
+                    "nullable": true
+                  },
+                  "fee": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991,
+                    "nullable": true
+                  },
+                  "paymentFrequency": {
+                    "type": "string",
+                    "enum": ["MONTHLY", "ONCE"]
+                  },
+                  "options": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": ["LEVELS", "EXAMS"]
+                      },
+                      "items": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "slug": {
+                              "type": "string",
+                              "pattern": "^[a-z0-9-]+$"
+                            },
+                            "label": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["slug", "label"],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": ["kind", "items"],
+                    "additionalProperties": false,
+                    "nullable": true
+                  },
+                  "level": {
+                    "type": "string"
+                  },
+                  "modes": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": ["ONLINE", "ONSITE"]
+                    }
+                  },
+                  "schedule": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mode": {
+                          "type": "string",
+                          "enum": ["ONLINE", "ONSITE"]
+                        },
+                        "days": {
+                          "type": "string"
+                        },
+                        "time": {
+                          "type": "string"
+                        },
+                        "location": {
+                          "type": "string",
+                          "nullable": true
+                        }
+                      },
+                      "required": ["mode", "days", "time", "location"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "requirements": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "faqs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "question": {
+                          "type": "string"
+                        },
+                        "answer": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["question", "answer"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "outlinePdfUrl": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "startAnytime": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "number",
+                  "slug",
+                  "name",
+                  "category",
+                  "icon",
+                  "shortDescription",
+                  "overview",
+                  "skillsLearned",
+                  "jobs",
+                  "tools",
+                  "businessIdeas",
+                  "duration",
+                  "fee",
+                  "paymentFrequency",
+                  "options",
+                  "level",
+                  "modes",
+                  "schedule",
+                  "requirements",
+                  "faqs",
+                  "outlinePdfUrl",
+                  "imageUrl",
+                  "startAnytime"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": ["INTERNSHIP"]
+                  },
+                  "number": {
+                    "type": "integer",
+                    "exclusiveMinimum": true,
+                    "maximum": 9007199254740991,
+                    "minimum": 0
+                  },
+                  "slug": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": ["ACADEMIC_INTERNSHIP"]
+                  },
+                  "icon": {
+                    "type": "string",
+                    "enum": [
+                      "award",
+                      "bar-chart",
+                      "briefcase",
+                      "building",
+                      "calculator",
+                      "cloud",
+                      "code",
+                      "compass",
+                      "cpu",
+                      "file-spreadsheet",
+                      "folder-check",
+                      "folder-kanban",
+                      "globe",
+                      "graduation-cap",
+                      "handshake",
+                      "languages",
+                      "laptop",
+                      "layers",
+                      "layout",
+                      "lightbulb",
+                      "megaphone",
+                      "palette",
+                      "pen-tool",
+                      "rocket",
+                      "server",
+                      "shield-check",
+                      "smartphone",
+                      "target",
+                      "trending-up",
+                      "users",
+                      "wrench"
+                    ]
+                  },
+                  "shortDescription": {
+                    "type": "string"
+                  },
+                  "durationNote": {
+                    "type": "string"
+                  },
+                  "levels": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "level": {
+                          "type": "string"
+                        },
+                        "duration": {
+                          "type": "string"
+                        },
+                        "programFee": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "mentorshipFee": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        },
+                        "requirements": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "level",
+                        "duration",
+                        "programFee",
+                        "mentorshipFee",
+                        "requirements"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "kind",
+                  "number",
+                  "slug",
+                  "name",
+                  "category",
+                  "icon",
+                  "shortDescription",
+                  "durationNote",
+                  "levels"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": ["program"],
+        "additionalProperties": false
+      },
+      "RegistrationListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "registrations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": ["NEW", "IN_PROGRESS", "CLOSED"]
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "email": {
+                  "type": "string"
+                },
+                "phone": {
+                  "type": "string"
+                },
+                "track": {
+                  "type": "string",
+                  "enum": ["TRAINEE", "INTERN"]
+                },
+                "choices": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "programSlug": {
+                        "type": "string"
+                      },
+                      "programName": {
+                        "type": "string"
+                      },
+                      "optionSlug": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "optionLabel": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "mode": {
+                        "type": "string",
+                        "enum": ["ONLINE", "ONSITE", null],
+                        "nullable": true
+                      },
+                      "fee": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991,
+                        "nullable": true
+                      },
+                      "paymentFrequency": {
+                        "type": "string",
+                        "enum": ["MONTHLY", "ONCE", null],
+                        "nullable": true
+                      }
+                    },
+                    "required": [
+                      "programSlug",
+                      "programName",
+                      "optionSlug",
+                      "optionLabel",
+                      "mode",
+                      "fee",
+                      "paymentFrequency"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "memberId": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "status",
+                "createdAt",
+                "fullName",
+                "email",
+                "phone",
+                "track",
+                "choices",
+                "memberId"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["registrations"],
+        "additionalProperties": false
+      },
+      "RegistrationDetailResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "registration": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["NEW", "IN_PROGRESS", "CLOSED"]
+              },
+              "createdAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "fullName": {
+                "type": "string"
+              },
+              "email": {
+                "type": "string"
+              },
+              "phone": {
+                "type": "string"
+              },
+              "track": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN"]
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "programSlug": {
+                      "type": "string"
+                    },
+                    "programName": {
+                      "type": "string"
+                    },
+                    "optionSlug": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "optionLabel": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "mode": {
+                      "type": "string",
+                      "enum": ["ONLINE", "ONSITE", null],
+                      "nullable": true
+                    },
+                    "fee": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "nullable": true
+                    },
+                    "paymentFrequency": {
+                      "type": "string",
+                      "enum": ["MONTHLY", "ONCE", null],
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "programSlug",
+                    "programName",
+                    "optionSlug",
+                    "optionLabel",
+                    "mode",
+                    "fee",
+                    "paymentFrequency"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "memberId": {
+                "type": "string",
+                "nullable": true
+              },
+              "gender": {
+                "type": "string",
+                "enum": ["FEMALE", "MALE"]
+              },
+              "country": {
+                "type": "string"
+              },
+              "homeAddress": {
+                "type": "string"
+              },
+              "institution": {
+                "type": "string"
+              },
+              "fieldOfStudy": {
+                "type": "string"
+              },
+              "educationLevel": {
+                "type": "string",
+                "enum": ["SECONDARY", "UNIVERSITY", "GRADUATE", "OTHER"]
+              },
+              "hasLaptop": {
+                "type": "boolean"
+              },
+              "referralSource": {
+                "type": "string",
+                "enum": ["WHATSAPP", "SOCIAL", "FLYER", "WEBSITE", "ADS", null],
+                "nullable": true
+              },
+              "message": {
+                "type": "string",
+                "nullable": true
+              },
+              "consentAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              },
+              "files": {
+                "type": "object",
+                "properties": {
+                  "paymentProof": {
+                    "type": "boolean"
+                  },
+                  "recommendationLetter": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["paymentProof", "recommendationLetter"],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "createdAt",
+              "fullName",
+              "email",
+              "phone",
+              "track",
+              "choices",
+              "memberId",
+              "gender",
+              "country",
+              "homeAddress",
+              "institution",
+              "fieldOfStudy",
+              "educationLevel",
+              "hasLaptop",
+              "referralSource",
+              "message",
+              "consentAt",
+              "files"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["registration"],
+        "additionalProperties": false
+      },
+      "EnrolFromRegistrationResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "memberId": {
+            "type": "string"
+          },
+          "created": {
+            "type": "boolean"
+          },
+          "enrolments": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["memberId", "created", "enrolments"],
+        "additionalProperties": false
       }
     }
   }

@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Dashboard — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'brand-panel': '#143D29',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <style>
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface-alt text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-alt" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (248px, white) -->
+    <aside class="w-[248px] shrink-0 bg-surface border-r border-outline flex flex-col justify-between">
+      <div class="flex flex-col">
+        <!-- Brand Header -->
+        <div class="h-16 px-lg border-b border-outline flex items-center gap-sm">
+          <a href="../home/Home.html" class="flex items-center gap-sm min-w-0 rounded-sm focus-visible:outline focus-visible:outline-[2px] focus-visible:outline-primary">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCjk8voiz6q3Y5Nipf8yh6lxRf9vEv39FNyqZfTterCjXe7jqXUtBIakgrLv_yv9u3Rg6Q9h2oE1rrDxKAE_ssVgREn9nF6B10v55ePmTlNfifetwzsEcQnbUZw46cIh4iX5edY9vK6T-NM_s1aAQ0rc188oGyHASX3Fb3KgP6ElfelaGXjtxSp1j_3mMKExIvGDg9nhVZp6dC2hrIy19zxBe3qT0M6FxvVj5aANJHviCejv67b58P30M" alt="Up Skills Hub" class="h-10 w-10 rounded-full object-contain shrink-0">
+            <span data-design-text-token="label" class="font-label text-label text-on-surface truncate">Up Skills Hub</span>
+          </a>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Intern navigation" class="px-md py-lg flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs">
+            <a href="#top" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Overview</span>
+            </a>
+            <a href="#my-program" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm transition-colors">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>My Program</span>
+            </a>
+            <a href="#my-profile" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm transition-colors">
+              <i data-lucide="user" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>My Profile</span>
+            </a>
+            <a href="#skills-portfolio" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm transition-colors">
+              <i data-lucide="layers" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Skills &amp; Portfolio</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm transition-colors">
+              <i data-lucide="settings" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Settings</span>
+            </a>
+          </div>
+
+          <!-- Coming Soon -->
+          <div class="flex flex-col gap-xs pt-sm border-t border-outline">
+            <span data-design-text-token="overline" class="px-md font-overline text-overline uppercase text-on-surface-variant">Coming soon</span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="briefcase" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Jobs</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="message-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Messages</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="star" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Ratings</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="quote" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>My Testimonials</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Bottom User -->
+      <div class="p-md border-t border-outline flex items-center gap-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ-zpVdpuTvjGu-4cyRk80PKy7CNNOBEwBr4WQXpSPSr-pxr1kaKHY6iBZf7giA0PG1ROt_g8tUv2Iw4EebQzIra9YtNr99i7D0bcifQSWjEMz-RPeQLzqC1r_SthLgOK0OHgINYHZdyigX43laj996L411rReELtDgzjZ8VNXKNe9t62ZoEIKRxF5LwQGmpmYOXgs09HO4kbzcjXgt4Wum1ck-nlglOqOze7DoiTn3Fs9DQ" alt="Patrick Habimana" class="w-9 h-9 rounded-full object-cover shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label" class="font-label text-label text-on-surface truncate">Patrick Habimana</span>
+          <span class="font-mono text-[12px] text-on-surface-variant truncate tabular-nums">USH-INT-2026-0007</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar (64px) -->
+      <header class="h-16 bg-surface border-b border-outline px-xl flex items-center justify-between gap-lg shrink-0">
+        <span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Overview</span>
+
+        <div class="flex items-center gap-md">
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-md border border-outline bg-surface text-on-surface hover:bg-surface-alt flex items-center justify-center shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="w-2 h-2 rounded-full bg-error absolute top-2 right-2"></span>
+          </button>
+
+          <a href="#public-profile" class="inline-flex items-center gap-xs h-10 px-md rounded-md border border-outline bg-surface text-primary hover:bg-surface-alt font-label text-label transition-colors">
+            <span>View public profile</span>
+            <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Content on Cream -->
+      <main id="top" class="flex-1 bg-surface-alt p-xl lg:p-2xl flex flex-col gap-xl">
+
+        <!-- 1. Greeting -->
+        <div class="flex flex-col gap-xs">
+          <h1 data-design-text-token="h2" class="font-h2 text-h2 text-on-surface">Good morning, Patrick</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Wednesday, 16 December 2026</p>
+        </div>
+
+        <!-- 2 & 3. Academic Internship Card + Profile Completion -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-stretch">
+
+          <!-- 2. Academic Internship Card (7-Stage Progress) -->
+          <section class="lg:col-span-7 bg-surface border border-outline rounded-lg p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex flex-wrap items-start justify-between gap-md">
+                <div class="flex flex-col gap-xs">
+                  <span data-design-text-token="overline" class="font-overline text-overline uppercase text-on-surface-variant">My internship</span>
+                  <h2 data-design-text-token="h3" class="font-h3 text-h3 text-on-surface">Academic Internship · University</h2>
+                </div>
+                <span data-design-text-token="caption" class="font-caption text-caption bg-secondary-container text-on-secondary-container px-md py-1 rounded-full inline-flex items-center gap-xs">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5" aria-hidden="true"></i>
+                  <span>Onsite · Remera</span>
+                </span>
+              </div>
+
+              <!-- Mentor & Recommendation Letter -->
+              <div class="flex flex-wrap items-center gap-md">
+                <div class="inline-flex items-center gap-xs bg-surface-alt border border-outline rounded-md px-md py-xs">
+                  <i data-lucide="user-check" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Mentor: Samuel Ndayambaje</span>
+                </div>
+                <div class="inline-flex items-center gap-xs bg-success-container text-success rounded-md px-md py-xs">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="label" class="font-label text-label">Recommendation letter: received</span>
+                </div>
+              </div>
+
+              <!-- 7-Stage Progress -->
+              <div class="flex flex-col gap-sm pt-xs">
+                <div class="flex items-center justify-between">
+                  <span data-design-text-token="label" class="font-label text-label text-on-surface">7-stage internship progress</span>
+                  <span data-design-text-token="caption" class="font-caption text-caption text-primary tabular-nums">Stage 3 of 7</span>
+                </div>
+
+                <ol class="grid grid-cols-2 sm:grid-cols-4 gap-sm">
+                  <li class="bg-success-container/60 border border-success/30 rounded-md p-sm flex items-center gap-xs">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">1. Registration</span>
+                  </li>
+                  <li class="bg-success-container/60 border border-success/30 rounded-md p-sm flex items-center gap-xs">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface">2. Orientation</span>
+                  </li>
+                  <li class="bg-primary-container border border-primary rounded-md p-sm flex items-center gap-xs">
+                    <i data-lucide="clock" class="w-4 h-4 text-primary shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-primary-container">3. Project Assignment</span>
+                  </li>
+                  <li class="bg-surface-alt border border-outline rounded-md p-sm flex items-center gap-xs">
+                    <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">4. Mid-term Review</span>
+                  </li>
+                  <li class="bg-surface-alt border border-outline rounded-md p-sm flex items-center gap-xs">
+                    <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">5. Final Demo</span>
+                  </li>
+                  <li class="bg-surface-alt border border-outline rounded-md p-sm flex items-center gap-xs">
+                    <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">6. Evaluation</span>
+                  </li>
+                  <li class="bg-surface-alt border border-outline rounded-md p-sm flex items-center gap-xs sm:col-span-2">
+                    <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                    <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">7. Certificate &amp; Sign-off</span>
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div class="pt-sm border-t border-outline flex items-center justify-between gap-md">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Next check-in: Thu 14:00</span>
+              <a href="../internship-program/InternshipProgram.html" class="inline-flex items-center justify-center gap-xs h-10 px-lg rounded-md bg-primary text-on-primary font-label text-label hover:bg-primary-hover transition-colors whitespace-nowrap">
+                <span>View internship</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </section>
+
+          <!-- 3. Profile Completion Card -->
+          <section class="lg:col-span-5 bg-surface border border-outline rounded-lg p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+              <div class="flex items-center justify-between gap-md">
+                <h2 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Profile completion</h2>
+                <span data-design-text-token="label" class="font-label text-label text-primary tabular-nums">60%</span>
+              </div>
+
+              <div class="w-full h-2.5 rounded-full bg-surface-alt overflow-hidden border border-outline">
+                <div class="h-full bg-accent rounded-full w-[60%]"></div>
+              </div>
+
+              <ul class="flex flex-col gap-sm pt-xs">
+                <li class="flex items-center gap-sm">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through text-on-surface-variant">Add photo</span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-success shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm line-through text-on-surface-variant">Write bio</span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Add 3 skills</span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Add a portfolio project</span>
+                </li>
+                <li class="flex items-center gap-sm">
+                  <i data-lucide="circle" class="w-4 h-4 text-outline-strong shrink-0" aria-hidden="true"></i>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Turn on public profile</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="w-full inline-flex items-center justify-center h-10 px-lg rounded-md bg-surface border border-outline text-on-surface font-label text-label hover:bg-surface-alt transition-colors">
+              Complete profile
+            </button>
+          </section>
+
+        </div>
+
+        <!-- 4. Coming soon: paid tasks (Soft Green) -->
+        <section class="bg-secondary-container border border-secondary/20 rounded-lg p-xl flex flex-wrap items-center justify-between gap-lg">
+          <div class="flex items-start gap-md max-w-[720px]">
+            <div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            </div>
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center gap-sm">
+                <h2 data-design-text-token="h4" class="font-h4 text-h4 text-on-secondary-container">Coming soon: paid tasks</h2>
+                <span data-design-text-token="caption" class="font-caption text-caption bg-surface text-secondary px-sm py-0.5 rounded-full">Soon</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary-container">
+                Once your profile is complete, you&#39;ll be able to apply for real paid tasks from employers.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Announcements from Up Skills Hub -->
+        <section class="bg-surface border border-outline rounded-lg p-xl flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <h2 data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Announcements</h2>
+            <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant">From Up Skills Hub</span>
+          </div>
+
+          <div class="divide-y divide-outline">
+            <article class="py-md first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="label" class="font-label text-label text-on-surface">University internship logbook check-in</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Submit your weekly project logbook to your mentor by Friday at 16:00 for university supervisor sign-off.</p>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-md py-1 rounded-full shrink-0 tabular-nums">15 Dec 2026</span>
+            </article>
+
+            <article class="py-md last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-sm">
+              <div class="flex flex-col gap-xs">
+                <h3 data-design-text-token="label" class="font-label text-label text-on-surface">Holiday lab hours &amp; mentor office hours</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Remera study rooms remain open Monday to Friday (08:30–17:00) for project work and portfolio reviews.</p>
+              </div>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-md py-1 rounded-full shrink-0 tabular-nums">10 Dec 2026</span>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

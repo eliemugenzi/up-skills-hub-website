@@ -6,7 +6,16 @@ import { ZodSerializerInterceptor, ZodValidationPipe } from 'nestjs-zod';
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
 import { type Env, validateEnv } from './config/env';
 import { DatabaseModule } from './database/database.module';
+import { AuditModule } from './modules/audit/audit.module';
+import { AuthModule } from './modules/auth/auth.module';
+import { EmployersModule } from './modules/employers/employers.module';
 import { HealthModule } from './modules/health/health.module';
+import { MailerModule } from './modules/mailer/mailer.module';
+import { ProgramsModule } from './modules/programs/programs.module';
+import { RegistrationsModule } from './modules/registrations/registrations.module';
+import { StorageModule } from './modules/storage/storage.module';
+import { TraineesModule } from './modules/trainees/trainees.module';
+import { UsersModule } from './modules/users/users.module';
 
 @Module({
   imports: [
@@ -21,7 +30,16 @@ import { HealthModule } from './modules/health/health.module';
       ],
     }),
     DatabaseModule,
+    MailerModule,
+    StorageModule,
+    AuditModule,
     HealthModule,
+    UsersModule,
+    TraineesModule,
+    EmployersModule,
+    AuthModule,
+    ProgramsModule,
+    RegistrationsModule,
   ],
   providers: [
     // Validate every body, query and param against its Zod DTO.

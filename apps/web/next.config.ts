@@ -1,7 +1,16 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
+// Read when the app is BUILT: rewrites() below is written into the build, so
+// on Railway API_URL must be a service variable before the build runs.
+// A production build without it would quietly send every /api call to
+// localhost, so it fails instead.
 const apiUrl = process.env.API_URL ?? 'http://localhost:4000';
+if (!process.env.API_URL && process.env.NODE_ENV === 'production') {
+  throw new Error(
+    'API_URL is not set. Set it before building, e.g. http://api.railway.internal:4000 on Railway.',
+  );
+}
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,

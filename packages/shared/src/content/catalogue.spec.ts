@@ -3,16 +3,17 @@ import {
   type Course,
   type InternshipProgram,
   estimatedTotal,
+  isExamPreparation,
   programCatalogueSchema,
 } from './index';
 
 function training(number: number, overrides: Partial<Course> = {}): Course {
   return {
-    kind: 'training',
+    kind: 'TRAINING',
     number,
     slug: `program-${number}`,
     name: `Program ${number}`,
-    category: 'software-development',
+    category: 'SOFTWARE_DEVELOPMENT',
     icon: 'code',
     shortDescription: '',
     overview: '',
@@ -20,11 +21,12 @@ function training(number: number, overrides: Partial<Course> = {}): Course {
     jobs: [],
     tools: [],
     businessIdeas: [],
-    duration: { value: 2, unit: 'months' },
-    monthlyFee: 70000,
+    duration: { value: 2, unit: 'MONTHS' },
+    fee: 70000,
+    paymentFrequency: 'MONTHLY',
     options: null,
     level: '',
-    modes: ['onsite'],
+    modes: ['ONSITE'],
     schedule: [],
     requirements: [],
     faqs: [],
@@ -36,11 +38,11 @@ function training(number: number, overrides: Partial<Course> = {}): Course {
 }
 
 const internship: InternshipProgram = {
-  kind: 'internship',
+  kind: 'INTERNSHIP',
   number: 42,
   slug: 'academic-internship',
   name: 'Academic Internship & Mentorship Program',
-  category: 'academic-internship',
+  category: 'ACADEMIC_INTERNSHIP',
   icon: 'graduation-cap',
   shortDescription: '',
   durationNote: 'Based on recommendation letter',
@@ -49,14 +51,21 @@ const internship: InternshipProgram = {
   ],
 };
 
+/** The unconfirmed CPA program: an exam preparation, so paid once. */
+const cpa = (overrides: Partial<Course> = {}) =>
+  training(37, {
+    slug: 'cpa-examination-preparation',
+    name: 'CPA Examination Preparation',
+    fee: null,
+    duration: null,
+    paymentFrequency: 'ONCE',
+    ...overrides,
+  });
+
 /** A valid catalogue: 41 programs (37 is the unconfirmed CPA) and the internship. */
 function catalogue() {
   return [
-    ...Array.from({ length: 41 }, (_, i) =>
-      i + 1 === 37
-        ? training(37, { slug: 'cpa-examination-preparation', monthlyFee: null, duration: null })
-        : training(i + 1),
-    ),
+    ...Array.from({ length: 41 }, (_, i) => (i + 1 === 37 ? cpa() : training(i + 1))),
     internship,
   ];
 }
@@ -74,7 +83,7 @@ describe('programCatalogueSchema', () => {
     expect(messages([...catalogue(), training(43)])).toContain(
       'Expected 41 training programs, found 42',
     );
-    expect(messages(catalogue().filter((p) => p.kind !== 'internship'))).toContain(
+    expect(messages(catalogue().filter((p) => p.kind !== 'INTERNSHIP'))).toContain(
       'Expected 1 internship program, found 0',
     );
   });
@@ -90,38 +99,68 @@ describe('programCatalogueSchema', () => {
 
     const optionClash = catalogue();
     optionClash[0] = training(1, {
-      options: { kind: 'levels', items: [{ slug: 'program-5', label: 'English A1' }] },
+      options: { kind: 'LEVELS', items: [{ slug: 'program-5', label: 'English A1' }] },
     });
     expect(messages(optionClash)).toContain('Slug "program-5" is used more than once');
   });
 
   it('rejects a missing fee or duration on a confirmed program', () => {
     const programs = catalogue();
-    programs[0] = training(1, { monthlyFee: null });
+    programs[0] = training(1, { fee: null });
     programs[1] = training(2, { duration: null });
     expect(messages(programs)).toEqual([
-      'Program 1: monthlyFee is missing',
+      'Program 1: fee is missing',
       'Program 2: duration is missing',
     ]);
   });
 
   it('requires the CPA fee and duration to stay empty until confirmed', () => {
     const programs = catalogue();
-    programs[36] = training(37, { slug: 'cpa-examination-preparation' });
+    programs[36] = cpa({ fee: 70000, duration: { value: 2, unit: 'MONTHS' } });
     expect(messages(programs)).toEqual([
-      'Program 37: monthlyFee must stay empty until the client confirms it',
-      'Program 37: duration must stay empty until the client confirms it',
+      'CPA Examination Preparation: fee must stay empty until the client confirms it',
+      'CPA Examination Preparation: duration must stay empty until the client confirms it',
+    ]);
+  });
+
+  it('requires exam preparation programs to be paid once and the rest monthly', () => {
+    const programs = catalogue();
+    programs[0] = training(1, { name: 'English Exam Preparation' });
+    programs[1] = training(2, { paymentFrequency: 'ONCE' });
+    expect(messages(programs)).toEqual([
+      'English Exam Preparation: must be paid once',
+      'Program 2: must be paid monthly',
     ]);
   });
 });
 
+describe('isExamPreparation', () => {
+  it('recognises exam preparation programs by name', () => {
+    expect(isExamPreparation({ name: 'English Exam Preparation' })).toBe(true);
+    expect(isExamPreparation({ name: 'CPA Examination Preparation' })).toBe(true);
+    expect(isExamPreparation({ name: 'English & French A1–A2' })).toBe(false);
+    expect(isExamPreparation({ name: 'Microsoft Excel for Business' })).toBe(false);
+  });
+});
+
 describe('estimatedTotal', () => {
-  it('multiplies the fee by the months, and has no total for weeks or unconfirmed fees', () => {
-    expect(estimatedTotal({ monthlyFee: 70000, duration: { value: 5, unit: 'months' } })).toBe(
-      350000,
+  const monthly = { paymentFrequency: 'MONTHLY' } as const;
+
+  it('multiplies a monthly fee by the months, and has no total for weeks or unconfirmed fees', () => {
+    const months = { value: 5, unit: 'MONTHS' } as const;
+    expect(estimatedTotal({ ...monthly, fee: 70000, duration: months })).toBe(350000);
+    expect(
+      estimatedTotal({ ...monthly, fee: 70000, duration: { value: 6, unit: 'WEEKS' } }),
+    ).toBeNull();
+    expect(estimatedTotal({ ...monthly, fee: null, duration: months })).toBeNull();
+    expect(estimatedTotal({ ...monthly, fee: 70000, duration: null })).toBeNull();
+  });
+
+  it('takes a one-time fee as the total, whatever the duration', () => {
+    const once = { paymentFrequency: 'ONCE' } as const;
+    expect(estimatedTotal({ ...once, fee: 70000, duration: { value: 6, unit: 'WEEKS' } })).toBe(
+      70000,
     );
-    expect(estimatedTotal({ monthlyFee: 70000, duration: { value: 6, unit: 'weeks' } })).toBeNull();
-    expect(estimatedTotal({ monthlyFee: null, duration: { value: 2, unit: 'months' } })).toBeNull();
-    expect(estimatedTotal({ monthlyFee: 70000, duration: null })).toBeNull();
+    expect(estimatedTotal({ ...once, fee: null, duration: null })).toBeNull();
   });
 });

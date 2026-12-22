@@ -2,21 +2,26 @@
  * Domain enums shared by the API (database columns, validation) and the web
  * app (labels, badges). Values are stored as-is in PostgreSQL enum columns,
  * so renaming a value needs a migration.
+ *
+ * Convention: every enum value is UPPER_SNAKE_CASE, in code, the API and the
+ * database. Where a value appears in a page URL (?as=employer,
+ * ?category=software-development) the web app shows it in lower kebab-case
+ * (see apps/web/src/lib/url-enum.ts).
  */
 
 /** SRD 2.2. Visitors are unauthenticated, so they have no stored role. */
 export const Role = {
-  TRAINEE: 'trainee',
-  EMPLOYER: 'employer',
-  ADMIN: 'admin',
+  TRAINEE: 'TRAINEE',
+  EMPLOYER: 'EMPLOYER',
+  ADMIN: 'ADMIN',
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
 
 /** SRD 9, User.status. */
 export const UserStatus = {
-  PENDING: 'pending',
-  ACTIVE: 'active',
-  DEACTIVATED: 'deactivated',
+  PENDING: 'PENDING',
+  ACTIVE: 'ACTIVE',
+  DEACTIVATED: 'DEACTIVATED',
 } as const;
 export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus];
 

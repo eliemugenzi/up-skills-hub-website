@@ -4,13 +4,11 @@ import { HONEYPOT_FIELD, registrationSchema } from '@up-skills-hub/shared';
 import { type ApplicationActionResult } from '@/components/applications/action-result';
 import { checkPaymentProof, looksLikePaymentProof } from '@/components/applications/payment-proof';
 import { checkPdfUpload, looksLikePdf } from '@/components/applications/pdf-upload';
-import { registrationChoices } from '@/components/applications/registration-choices';
-import { listCourses } from '@/lib/data/content';
 import { submitRegistration } from '@/lib/data/leads';
 
 const TEXT_FIELDS = [
   'languageSlug',
-  'mode',
+  'languageMode',
   'fullName',
   'email',
   'phone',
@@ -29,13 +27,23 @@ function asFile(value: FormDataEntryValue | null): File | null {
   return value instanceof File && value.size > 0 ? value : null;
 }
 
+/** The chosen programs and their modes arrive as one JSON field. */
+function readPrograms(value: FormDataEntryValue | null): unknown {
+  if (typeof value !== 'string' || value === '') return [];
+  try {
+    return JSON.parse(value);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * FR-CRD-05 and FR-INT-03 (one registration for trainees and interns):
- * validates the registration again on the server (never trusting the
- * browser), drops spam caught by the honeypot, checks that every chosen
- * program and language level or exam exists, that the optional payment
- * screenshot is a real PNG, JPG or PDF of at most 5 MB, and that an intern's
- * optional recommendation letter is a real PDF of at most 5 MB.
+ * drops spam caught by the honeypot, validates the registration again (never
+ * trusting the browser), checks that the optional payment screenshot is a
+ * real PNG, JPG or PDF and an intern's optional recommendation letter a real
+ * PDF, each at most 5 MB, then sends it to the API, which checks every
+ * program, language course and mode against the live catalogue and saves it.
  */
 export async function submitRegistrationAction(
   formData: FormData,
@@ -44,9 +52,7 @@ export async function submitRegistrationAction(
   // Bots fill the hidden field: pretend it worked and keep nothing.
   if (typeof honeypot === 'string' && honeypot.trim() !== '') return { ok: true };
 
-  const fields: Record<string, unknown> = {
-    programSlugs: formData.getAll('programSlugs').filter((v) => typeof v === 'string'),
-  };
+  const fields: Record<string, unknown> = { programs: readPrograms(formData.get('programs')) };
   for (const name of TEXT_FIELDS) {
     const value = formData.get(name);
     fields[name] = typeof value === 'string' && value !== '' ? value : undefined;
@@ -78,14 +84,5 @@ export async function submitRegistrationAction(
     };
   }
 
-  const { programs, languages } = registrationChoices(await listCourses());
-  const isProgram = (slug: string) => programs.some((program) => program.slug === slug);
-  const isLanguage = (slug: string) => languages.some((language) => language.slug === slug);
-  const { programSlugs, languageSlug } = parsed.data;
-  if (!programSlugs.every(isProgram) || (languageSlug && !isLanguage(languageSlug))) {
-    return { ok: false, reason: 'invalid' };
-  }
-
-  const result = await submitRegistration(parsed.data, { paymentProof, recommendationLetter });
-  return result.ok ? { ok: true } : { ok: false, reason: 'failed' };
+  return submitRegistration(parsed.data, { paymentProof, recommendationLetter });
 }

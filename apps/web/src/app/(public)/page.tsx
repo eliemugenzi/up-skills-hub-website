@@ -39,7 +39,7 @@ export default async function HomePage({
       getSiteContent(),
       listPrograms(),
       getInternshipProgram(),
-      listTestimonials({ type: 'testimonial', featured: true }),
+      listTestimonials({ type: 'TESTIMONIAL', featured: true }),
       listServices(),
       listPartners(),
     ]);

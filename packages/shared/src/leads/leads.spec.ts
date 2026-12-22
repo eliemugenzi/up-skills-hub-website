@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  detectUploadType,
   COUNTRY_CODES,
   isValidApplicantPhone,
   registrationSchema,
@@ -21,21 +22,20 @@ describe('rwandaPhoneSchema', () => {
 
 describe('registrationSchema', () => {
   const valid = {
-    programSlugs: ['frontend-development'],
+    programs: [{ slug: 'frontend-development', mode: 'ONSITE' }],
     languageSlug: '',
     academicInternship: false,
-    mode: 'onsite',
     fullName: 'Test Applicant',
     email: 'applicant@example.com',
     phone: '788 123 456',
-    gender: 'female',
+    gender: 'FEMALE',
     country: 'RW',
     homeAddress: 'Remera, Gasabo, Kigali',
     institution: 'University of Rwanda',
     fieldOfStudy: 'Computer Science',
-    educationLevel: 'university',
+    educationLevel: 'UNIVERSITY',
     hasLaptop: true,
-    referralSource: 'whatsapp',
+    referralSource: 'WHATSAPP',
     feeTerms: true,
     consent: true,
   };
@@ -45,20 +45,61 @@ describe('registrationSchema', () => {
   });
 
   it('accepts a language course or the internship track instead of a program', () => {
-    const base = { ...valid, programSlugs: [] };
-    expect(registrationSchema.safeParse({ ...base, languageSlug: 'french-a1' }).success).toBe(true);
+    const base = { ...valid, programs: [] };
+    expect(
+      registrationSchema.safeParse({ ...base, languageSlug: 'french-a1', languageMode: 'ONLINE' })
+        .success,
+    ).toBe(true);
     expect(registrationSchema.safeParse({ ...base, academicInternship: true }).success).toBe(true);
   });
 
   it('needs something to learn', () => {
-    const result = registrationSchema.safeParse({ ...valid, programSlugs: [] });
+    const result = registrationSchema.safeParse({ ...valid, programs: [] });
     expect(result.success).toBe(false);
-    expect(result.error?.issues[0]?.path).toEqual(['programSlugs']);
+    expect(result.error?.issues[0]?.path).toEqual(['programs']);
+  });
+
+  it('keeps a mode for each program, and needs one for each', () => {
+    const programs = [
+      { slug: 'microsoft-excel-for-business', mode: 'ONSITE' },
+      { slug: 'ai-for-business', mode: 'ONLINE' },
+    ];
+    expect(registrationSchema.parse({ ...valid, programs }).programs).toEqual(programs);
+    const missing = registrationSchema.safeParse({ ...valid, programs: [{ slug: 'web-design' }] });
+    expect(missing.error?.issues[0]).toMatchObject({
+      path: ['programs', 0, 'mode'],
+      message: 'Choose onsite or online.',
+    });
+  });
+
+  it('refuses the same program twice', () => {
+    const programs = [
+      { slug: 'web-design', mode: 'ONSITE' },
+      { slug: 'web-design', mode: 'ONLINE' },
+    ];
+    expect(registrationSchema.safeParse({ ...valid, programs }).error?.issues[0]?.message).toBe(
+      'Each program can be chosen once.',
+    );
+  });
+
+  it('needs a mode for the language course when one is chosen', () => {
+    const result = registrationSchema.safeParse({ ...valid, languageSlug: 'english-a1' });
+    expect(result.error?.issues[0]).toMatchObject({ path: ['languageMode'] });
   });
 
   it('requires the fee confirmation and consent (Rwanda Law N° 058/2021)', () => {
     expect(registrationSchema.safeParse({ ...valid, feeTerms: false }).success).toBe(false);
     expect(registrationSchema.safeParse({ ...valid, consent: false }).success).toBe(false);
+  });
+});
+
+describe('detectUploadType', () => {
+  it('tells PNG, JPEG and PDF files apart by their first bytes', () => {
+    expect(detectUploadType(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d]))).toBe('image/png');
+    expect(detectUploadType(new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))).toBe('image/jpeg');
+    expect(detectUploadType(new TextEncoder().encode('%PDF-1.7'))).toBe('application/pdf');
+    expect(detectUploadType(new TextEncoder().encode('<html>'))).toBeNull();
+    expect(detectUploadType(new Uint8Array())).toBeNull();
   });
 });
 
@@ -94,11 +135,11 @@ describe('countries and phone numbers', () => {
 
 describe('registrationSchema: country and phone', () => {
   const step2 = {
-    programSlugs: [],
+    programs: [],
     academicInternship: false,
     fullName: 'Test Applicant',
     email: 'applicant@example.com',
-    gender: 'female',
+    gender: 'FEMALE',
     homeAddress: 'Nairobi',
     // Later steps still empty, as while the applicant is on step 2.
     feeTerms: false,

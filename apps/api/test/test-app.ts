@@ -1,0 +1,211 @@
+import { Controller, Get, type INestApplication } from '@nestjs/common';
+import { Test } from '@nestjs/testing';
+import {
+  EmployerType,
+  MemberKind,
+  Role,
+  type UserStatus,
+  UserStatus as Status,
+} from '@up-skills-hub/shared';
+import request from 'supertest';
+import { type App } from 'supertest/types';
+import { DataSource } from 'typeorm';
+import { AppModule } from '../src/app.module';
+import { Roles } from '../src/common/decorators/auth.decorators';
+import { configureApp } from '../src/app.setup';
+import { loadCatalogue } from '../src/database/seed-data/catalogue';
+import { hashPassword } from '../src/modules/auth/crypto';
+import { EmployerProfile } from '../src/modules/employers/employer-profile.entity';
+import { MailerService } from '../src/modules/mailer/mailer.service';
+import { type EmailMessage } from '../src/modules/mailer/templates';
+import { importCatalogue } from '../src/modules/programs/catalogue-import';
+import { StorageService } from '../src/modules/storage/storage.service';
+import { TraineeProfile } from '../src/modules/trainees/trainee-profile.entity';
+import { User } from '../src/modules/users/user.entity';
+
+/** Records emails instead of sending them, so tests can read codes and links. */
+export class FakeMailer {
+  readonly sent: { to: string; message: EmailMessage }[] = [];
+
+  send(to: string, message: EmailMessage): Promise<void> {
+    this.sent.push({ to, message });
+    return Promise.resolve();
+  }
+
+  lastTo(to: string): EmailMessage | undefined {
+    return [...this.sent].reverse().find((mail) => mail.to === to)?.message;
+  }
+}
+
+/** Keeps stored files in memory instead of the bucket. */
+export class FakeStorage {
+  readonly files = new Map<string, { body: Buffer; contentType: string }>();
+
+  put(key: string, body: Buffer, contentType: string): Promise<{ key: string }> {
+    this.files.set(key, { body, contentType });
+    return Promise.resolve({ key });
+  }
+}
+
+/** Test-only endpoints to check the global guards (FR-AUTH-03, FR-AUTH-08). */
+@Controller('probe')
+class ProbeController {
+  @Get('any')
+  any() {
+    return { ok: true };
+  }
+
+  @Roles(Role.ADMIN)
+  @Get('admin')
+  admin() {
+    return { ok: true };
+  }
+}
+
+export interface TestApp {
+  app: INestApplication<App>;
+  db: DataSource;
+  mailer: FakeMailer;
+  storage: FakeStorage;
+}
+
+/** Boots the real app on the test database, migrated and empty. */
+export async function createTestApp(): Promise<TestApp> {
+  const mailer = new FakeMailer();
+  const storage = new FakeStorage();
+  const moduleRef = await Test.createTestingModule({
+    imports: [AppModule],
+    controllers: [ProbeController],
+  })
+    .overrideProvider(MailerService)
+    .useValue(mailer)
+    .overrideProvider(StorageService)
+    .useValue(storage)
+    .compile();
+  const app = moduleRef.createNestApplication<INestApplication<App>>();
+  configureApp(app);
+  await app.init();
+  const db = app.get(DataSource);
+  await db.runMigrations();
+  return { app, db, mailer, storage };
+}
+
+const TABLES = [
+  'enrolments',
+  'registration_choices',
+  'registrations',
+  'audit_logs',
+  'login_attempts',
+  'sessions',
+  'password_reset_tokens',
+  'admin_login_challenges',
+  'trainee_profiles',
+  'employer_profiles',
+  'users',
+];
+
+/** Empties every table except the program catalogue (see seedPrograms). */
+export async function resetDatabase(db: DataSource): Promise<void> {
+  await db.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(', ')} CASCADE`);
+}
+
+/** Loads (or restores) the real program catalogue, as the development seed does. */
+export async function seedPrograms(db: DataSource): Promise<void> {
+  await db.transaction((manager) =>
+    importCatalogue(manager, loadCatalogue(), { updateExisting: true }),
+  );
+  await db.query(`UPDATE programs SET is_published = true`);
+}
+
+/** Logs in an admin through both steps (password, then the emailed code); returns the cookies. */
+export async function loginAsAdmin(
+  server: App,
+  mailer: FakeMailer,
+  email = 'admin@example.com',
+): Promise<string> {
+  const step1 = await request(server)
+    .post('/api/auth/login/admin')
+    .send({ email, password: PASSWORD })
+    .expect(200);
+  const code = /\b(\d{6})\b/.exec(mailer.lastTo(email)?.subject ?? '')?.[1];
+  const step2 = await request(server)
+    .post('/api/auth/login/admin/verify')
+    .send({ challengeId: step1.body.challengeId, code })
+    .expect(200);
+  return cookiesFrom(step2.headers['set-cookie']);
+}
+
+export const PASSWORD = 'Kigali2026';
+let cachedHash: Promise<string> | null = null;
+const passwordHash = () => (cachedHash ??= hashPassword(PASSWORD));
+
+export async function createTrainee(
+  db: DataSource,
+  options: {
+    memberId?: string;
+    mustChangePassword?: boolean;
+    status?: UserStatus;
+    email?: string | null;
+  } = {},
+): Promise<User> {
+  const memberId = options.memberId ?? 'USH-2026-0001';
+  const user = await db.getRepository(User).save(
+    db.getRepository(User).create({
+      role: Role.TRAINEE,
+      email: options.email === undefined ? 'trainee@example.com' : options.email,
+      phone: null,
+      passwordHash: await passwordHash(),
+      status: options.status ?? Status.ACTIVE,
+      mustChangePassword: options.mustChangePassword ?? false,
+    }),
+  );
+  await db.getRepository(TraineeProfile).insert({
+    userId: user.id,
+    memberId,
+    kind: memberId.includes('-INT-') ? MemberKind.INTERN : MemberKind.TRAINEE,
+    fullName: 'Test Trainee',
+    program: 'Frontend Development',
+  });
+  return user;
+}
+
+export async function createUser(
+  db: DataSource,
+  role: typeof Role.EMPLOYER | typeof Role.ADMIN,
+  email: string,
+  status: UserStatus = Status.ACTIVE,
+): Promise<User> {
+  const user = await db.getRepository(User).save(
+    db.getRepository(User).create({
+      role,
+      email,
+      phone: null,
+      passwordHash: await passwordHash(),
+      status,
+      mustChangePassword: false,
+    }),
+  );
+  if (role === Role.EMPLOYER) {
+    await db.getRepository(EmployerProfile).insert({
+      userId: user.id,
+      type: EmployerType.COMPANY,
+      name: 'Test Employer Ltd',
+      contactPerson: 'Test Contact',
+      tin: null,
+      website: null,
+      description: 'Test employer',
+      approvedBy: null,
+      approvedAt: null,
+    });
+  }
+  return user;
+}
+
+/** Cookie header value ("a=1; b=2") from a response's Set-Cookie headers. */
+export function cookiesFrom(setCookie: string[] | string | undefined): string {
+  const list = Array.isArray(setCookie) ? setCookie : setCookie ? [setCookie] : [];
+  return list
+    .map((cookie) => cookie.split(';')[0] ?? '')
+    .filter((pair) => !pair.endsWith('='))
+    .join('; ');
+}

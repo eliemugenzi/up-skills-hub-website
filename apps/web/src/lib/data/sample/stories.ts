@@ -17,7 +17,7 @@ export const sampleLeadershipTestimonial: LeadershipTestimonial = {
 export const sampleTestimonials: Testimonial[] = [
   {
     id: 't-aline',
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: 'Aline Uwase',
     course: 'Frontend Development',
     currentRole: 'Frontend Developer at a Kigali startup',
@@ -29,7 +29,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 't-eric',
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: 'Eric Mugisha',
     course: 'Power BI & Data Analysis',
     currentRole: null,
@@ -43,7 +43,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 't-nadine',
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: 'Nadine Iradukunda',
     course: 'Graphic Design',
     currentRole: null,
@@ -57,7 +57,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 't-jean-claude',
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: 'Jean Claude Nshimiyimana',
     course: 'Cybersecurity & Ethical Hacking',
     currentRole: null,
@@ -69,7 +69,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 't-diane',
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: 'Diane Mukamana',
     course: 'Backend Development',
     currentRole: null,
@@ -82,7 +82,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 't-patrick',
-    type: 'testimonial',
+    type: 'TESTIMONIAL',
     name: 'Patrick Habimana',
     course: 'Academic Internship · Software Engineering',
     currentRole: null,
@@ -95,7 +95,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 'i-aline',
-    type: 'internship',
+    type: 'INTERNSHIP',
     name: 'Aline Uwase',
     course: 'Frontend Engineering Intern · Class of 2026',
     currentRole: null,
@@ -107,7 +107,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 'i-eric',
-    type: 'internship',
+    type: 'INTERNSHIP',
     name: 'Eric Mugisha',
     course: 'Data Analytics Intern · Class of 2026',
     currentRole: null,
@@ -119,7 +119,7 @@ export const sampleTestimonials: Testimonial[] = [
   },
   {
     id: 'i-patrick',
-    type: 'internship',
+    type: 'INTERNSHIP',
     name: 'Patrick Habimana',
     course: 'Mobile Development Intern · Class of 2026',
     currentRole: null,

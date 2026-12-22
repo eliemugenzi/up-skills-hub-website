@@ -9,15 +9,98 @@ const booleanString = z
  * Every environment variable the API reads. The app refuses to start when one
  * is missing or invalid. Keep `.env.example` in step with this schema.
  */
-export const envSchema = z.object({
-  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
-  PORT: z.coerce.number().int().positive().default(4000),
-  WEB_ORIGIN: z.url(),
-  DATABASE_URL: z.url(),
-  DATABASE_LOGGING: booleanString,
-  THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
-  THROTTLE_LIMIT: z.coerce.number().int().positive().default(120),
-});
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+
+function isLocalHost(host: string): boolean {
+  return LOCAL_HOSTS.has(host.toLowerCase());
+}
+
+export const envSchema = z
+  .object({
+    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    PORT: z.coerce.number().int().positive().default(4000),
+    WEB_ORIGIN: z.url(),
+    DATABASE_URL: z.url(),
+    DATABASE_LOGGING: booleanString,
+    THROTTLE_TTL_MS: z.coerce.number().int().positive().default(60_000),
+    THROTTLE_LIMIT: z.coerce.number().int().positive().default(120),
+    /**
+     * Express "trust proxy": which hops may set X-Forwarded-For. The web app
+     * calls the API from its server and forwards the visitor's address, so rate
+     * limits apply per visitor. "loopback" fits local development; in
+     * production use the proxy hop count or the web server's address range.
+     */
+    TRUST_PROXY: z.string().default('loopback'),
+    /** Stricter limit for login, password and sign-up endpoints, per IP per THROTTLE_TTL_MS. */
+    AUTH_THROTTLE_LIMIT: z.coerce.number().int().positive().default(10),
+
+    /** Signs the short-lived access token. Generate with `openssl rand -base64 48`. */
+    JWT_ACCESS_SECRET: z.string().min(32, 'Use at least 32 characters.'),
+    JWT_ACCESS_TTL_SECONDS: z.coerce.number().int().positive().default(900),
+    /** FR-AUTH-11: a session without "Remember me" ends after this much inactivity. */
+    SESSION_IDLE_MINUTES: z.coerce.number().int().positive().default(120),
+    /** "Remember me" keeps the session for this many days. */
+    SESSION_REMEMBER_DAYS: z.coerce.number().int().positive().default(30),
+    /** Cookies are Secure in production; plain http://localhost needs them off. */
+    COOKIE_SECURE: booleanString,
+
+    /** Outgoing email. In development this is Mailpit (docker-compose.yml). */
+    SMTP_HOST: z.string().min(1).default('localhost'),
+    SMTP_PORT: z.coerce.number().int().positive().default(1025),
+    SMTP_SECURE: booleanString,
+    SMTP_USER: z.string().optional(),
+    SMTP_PASSWORD: z.string().optional(),
+    MAIL_FROM: z.string().min(1).default('Up Skills Hub <no-reply@upskillshub.rw>'),
+
+    /**
+     * File storage on an S3-compatible bucket: the SeaweedFS image in
+     * docker/seaweedfs, run by docker-compose.yml in development (keys
+     * dev/dev) and as the storage service on Railway. Files are private; the
+     * API decides who may read them.
+     */
+    S3_ENDPOINT: z.url().default('http://localhost:9100'),
+    S3_REGION: z.string().min(1).default('us-east-1'),
+    S3_BUCKET: z.string().min(3).default('up-skills-hub'),
+    S3_ACCESS_KEY_ID: z.string().min(1).default('dev'),
+    S3_SECRET_ACCESS_KEY: z.string().min(1).default('dev'),
+    /**
+     * Optional. On deploy (`pnpm --filter api release`) an admin account is
+     * created for this email if none exists yet, and its temporary password is
+     * emailed there. Leave empty once the first admin can log in.
+     */
+    BOOTSTRAP_ADMIN_EMAIL: z
+      .string()
+      .trim()
+      .toLowerCase()
+      .pipe(z.union([z.literal(''), z.email()]))
+      .default(''),
+
+    /** Path-style URLs (http://host/bucket/key), needed by SeaweedFS and MinIO. */
+    S3_FORCE_PATH_STYLE: z
+      .enum(['true', 'false'])
+      .default('true')
+      .transform((value) => value === 'true'),
+  })
+  .superRefine((env, ctx) => {
+    // The development defaults (Mailpit, SeaweedFS, plain http) would let a
+    // production API start and then quietly lose every email and upload.
+    if (env.NODE_ENV !== 'production') return;
+    const problem = (path: string, message: string) =>
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    if (!env.WEB_ORIGIN.startsWith('https://')) {
+      problem('WEB_ORIGIN', 'Use the https:// address of the website in production.');
+    }
+    if (!env.COOKIE_SECURE) problem('COOKIE_SECURE', 'Must be true in production.');
+    if (isLocalHost(env.SMTP_HOST)) {
+      problem('SMTP_HOST', "Set your email provider's SMTP server; localhost is Mailpit.");
+    }
+    if (isLocalHost(new URL(env.S3_ENDPOINT).hostname)) {
+      problem('S3_ENDPOINT', "Set the production bucket's endpoint; localhost is SeaweedFS.");
+    }
+    if (env.S3_ACCESS_KEY_ID === 'dev' || env.S3_SECRET_ACCESS_KEY === 'dev') {
+      problem('S3_ACCESS_KEY_ID', "Set the production bucket's access keys.");
+    }
+  });
 
 export type Env = z.infer<typeof envSchema>;
 

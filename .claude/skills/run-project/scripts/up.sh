@@ -15,7 +15,7 @@ if [ ! -d node_modules ]; then
 fi
 
 echo "Starting Docker services…"
-docker compose up -d >/dev/null 2>&1
+docker compose up -d --build >/dev/null 2>&1
 for i in $(seq 1 60); do
   docker compose exec -T postgres pg_isready -U ush >/dev/null 2>&1 && break
   [ "$i" -eq 60 ] && { fail "Postgres did not become ready in 60s: docker compose logs postgres"; exit 1; }

@@ -11,7 +11,7 @@ import {
 
 const base: Testimonial = {
   id: 't-1',
-  type: 'testimonial',
+  type: 'TESTIMONIAL',
   name: 'Aline Uwase',
   course: 'Frontend Development',
   currentRole: null,
