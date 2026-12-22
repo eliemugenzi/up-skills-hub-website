@@ -68,7 +68,10 @@ test.describe('P4 registration', () => {
     await page.getByLabel(/I agree that Up Skills Hub may process my data/).check();
     await page.getByRole('button', { name: 'Submit registration' }).click();
 
-    const heading = page.getByRole('heading', { level: 1, name: 'Registration received!' });
+    const heading = page.getByRole('heading', {
+      level: 1,
+      name: 'Thank you for registering at Up Skills Hub!',
+    });
     await expect(heading).toBeVisible();
     await expect(heading).toBeFocused();
     await expect(page.getByRole('link', { name: 'Explore more programs' })).toHaveAttribute(
@@ -103,7 +106,7 @@ test.describe('P4 registration', () => {
     await page.getByLabel(/I agree that Up Skills Hub may process my data/).check();
     await page.getByRole('button', { name: 'Submit registration' }).click();
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Registration received!' }),
+      page.getByRole('heading', { level: 1, name: 'Thank you for registering at Up Skills Hub!' }),
     ).toBeVisible();
     expect(await latestEmail(page, email, since)).toContain(
       'English Exam Preparation · Onsite · 70,000 RWF paid once',
@@ -221,7 +224,7 @@ test.describe('P4 registration', () => {
     await page.getByLabel(/I agree that Up Skills Hub may process my data/).check();
     await page.getByRole('button', { name: 'Submit registration' }).click();
     await expect(
-      page.getByRole('heading', { level: 1, name: 'Registration received!' }),
+      page.getByRole('heading', { level: 1, name: 'Thank you for registering at Up Skills Hub!' }),
     ).toBeVisible();
   });
 });

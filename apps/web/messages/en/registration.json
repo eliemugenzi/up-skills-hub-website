@@ -109,8 +109,8 @@
     "submit": "Submit registration",
     "invalidError": "Some details were not accepted. Please check the form and try again.",
     "success": {
-      "title": "Registration received!",
-      "text": "We emailed you a copy of your answers. Once your {fee} payment is confirmed you will receive your Trainee ID or Intern ID.",
+      "title": "Thank you for registering at Up Skills Hub!",
+      "text": "Your registration has been received. The system will send your Trainee ID or Intern ID to your email shortly.",
       "nextTitle": "What happens next",
       "steps": {
         "call": {

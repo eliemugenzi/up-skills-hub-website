@@ -242,7 +242,7 @@ export function RegistrationForm({
     return (
       <ApplicationSuccess
         title={t('success.title')}
-        text={t('success.text', { fee: formatRwf(enrolment.registrationFee) })}
+        text={t('success.text')}
         nextTitle={t('success.nextTitle')}
         steps={(['call', 'payment', 'start'] as const).map((key) => ({
           title: t(`success.steps.${key}.title`),

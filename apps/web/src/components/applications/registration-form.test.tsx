@@ -210,7 +210,7 @@ describe('RegistrationForm (P4 registration)', () => {
     chooseMode('French A1', 'Online');
     await completeSteps();
     fireEvent.click(screen.getByRole('button', { name: 'Submit registration' }));
-    await screen.findByRole('heading', { name: 'Registration received!' });
+    await screen.findByRole('heading', { name: 'Thank you for registering at Up Skills Hub!' });
     const formData = action.mock.calls[0]![0] as FormData;
     expect(formData.get('languageSlug')).toBe('french-a1');
     expect(formData.get('languageMode')).toBe('ONLINE');
@@ -230,7 +230,9 @@ describe('RegistrationForm (P4 registration)', () => {
     await completeSteps();
     expect(screen.getByText('Mobile Money: 1329338 (Name: UP SKILLS HUB)')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Submit registration' }));
-    const heading = await screen.findByRole('heading', { name: 'Registration received!' });
+    const heading = await screen.findByRole('heading', {
+      name: 'Thank you for registering at Up Skills Hub!',
+    });
     expect(heading).toHaveFocus();
     const formData = action.mock.calls[0]![0] as FormData;
     expect(JSON.parse(formData.get('programs') as string)).toEqual([
@@ -297,7 +299,7 @@ describe('RegistrationForm (P4 registration)', () => {
     // The confirmations ticked by completeSteps() are kept.
     await screen.findByRole('heading', { level: 2, name: 'Payment & confirm' });
     fireEvent.click(screen.getByRole('button', { name: 'Submit registration' }));
-    await screen.findByRole('heading', { name: 'Registration received!' });
+    await screen.findByRole('heading', { name: 'Thank you for registering at Up Skills Hub!' });
     const formData = action.mock.calls[0]![0] as FormData;
     expect(formData.get('academicInternship')).toBe('true');
     expect((formData.get('recommendationLetter') as File).name).toBe('letter.pdf');
