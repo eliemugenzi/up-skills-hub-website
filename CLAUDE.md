@@ -39,7 +39,7 @@ The flow is browser → Next.js (server components and server actions call the A
 - OpenAPI via `@nestjs/swagger` at `/docs` (not served in production). `pnpm --filter api openapi:export` writes `apps/api/openapi.json` (no database needed), and the web app's typed client (`openapi-typescript` + `openapi-fetch`) is generated from that file. Declare every response with `@ZodResponse({ status, type })` so the client is typed.
 - Security: Helmet, CORS limited to the web origin, `@nestjs/throttler` on auth and public forms, login lockout after 5 failures.
 - Background jobs: `@nestjs/schedule` for expiring tasks past their deadline and rating-window reminders (BullMQ + Redis later if needed).
-- Email: `MailerService` with templates (dev transport logs or uses Mailpit). Storage: `StorageService` for S3-compatible buckets, served by our SeaweedFS image (`docker/seaweedfs`) in development and as a private service on Railway. Payments: `PaymentsService` with a provider adapter interface (MTN MoMo, Airtel Money, card aggregator) and a `FakeProvider` for dev and tests.
+- Email: `MailerService` with templates; SMTP to Mailpit in development and tests, Resend's HTTPS API in production (`MAIL_TRANSPORT`, `RESEND_API_KEY`). Storage: `StorageService` for S3-compatible buckets, served by our SeaweedFS image (`docker/seaweedfs`) in development and as a private service on Railway. Payments: `PaymentsService` with a provider adapter interface (MTN MoMo, Airtel Money, card aggregator) and a `FakeProvider` for dev and tests.
 
 **Frontend (`apps/web`)**
 

@@ -15,6 +15,15 @@ function isLocalHost(host: string): boolean {
   return LOCAL_HOSTS.has(host.toLowerCase());
 }
 
+/** How the API sends email. */
+export const MailTransport = { SMTP: 'SMTP', RESEND: 'RESEND' } as const;
+export type MailTransport = (typeof MailTransport)[keyof typeof MailTransport];
+
+/** Resend in production (Railway blocks outgoing SMTP), SMTP (Mailpit) elsewhere. */
+function defaultMailTransport(nodeEnv: string): MailTransport {
+  return nodeEnv === 'production' ? MailTransport.RESEND : MailTransport.SMTP;
+}
+
 export const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -44,7 +53,14 @@ export const envSchema = z
     /** Cookies are Secure in production; plain http://localhost needs them off. */
     COOKIE_SECURE: booleanString,
 
-    /** Outgoing email. In development this is Mailpit (docker-compose.yml). */
+    /**
+     * Outgoing email. Defaults to RESEND in production and SMTP elsewhere;
+     * set MAIL_TRANSPORT=RESEND locally to try real sending.
+     */
+    MAIL_TRANSPORT: z.enum([MailTransport.SMTP, MailTransport.RESEND]).optional(),
+    /** Resend API key (https://resend.com/api-keys); needed when sending through Resend. */
+    RESEND_API_KEY: z.string().trim().optional(),
+    /** SMTP server: Mailpit from docker-compose.yml in development. */
     SMTP_HOST: z.string().min(1).default('localhost'),
     SMTP_PORT: z.coerce.number().int().positive().default(1025),
     SMTP_SECURE: booleanString,
@@ -82,16 +98,21 @@ export const envSchema = z
       .transform((value) => value === 'true'),
   })
   .superRefine((env, ctx) => {
+    const problem = (path: string, message: string) =>
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    const transport = env.MAIL_TRANSPORT ?? defaultMailTransport(env.NODE_ENV);
+    if (transport === MailTransport.RESEND && !env.RESEND_API_KEY) {
+      problem('RESEND_API_KEY', 'Set the Resend API key, or MAIL_TRANSPORT=SMTP.');
+    }
+
     // The development defaults (Mailpit, SeaweedFS, plain http) would let a
     // production API start and then quietly lose every email and upload.
     if (env.NODE_ENV !== 'production') return;
-    const problem = (path: string, message: string) =>
-      ctx.addIssue({ code: 'custom', path: [path], message });
     if (!env.WEB_ORIGIN.startsWith('https://')) {
       problem('WEB_ORIGIN', 'Use the https:// address of the website in production.');
     }
     if (!env.COOKIE_SECURE) problem('COOKIE_SECURE', 'Must be true in production.');
-    if (isLocalHost(env.SMTP_HOST)) {
+    if (transport === MailTransport.SMTP && isLocalHost(env.SMTP_HOST)) {
       problem('SMTP_HOST', "Set your email provider's SMTP server; localhost is Mailpit.");
     }
     if (isLocalHost(new URL(env.S3_ENDPOINT).hostname)) {
@@ -100,7 +121,11 @@ export const envSchema = z
     if (env.S3_ACCESS_KEY_ID === 'dev' || env.S3_SECRET_ACCESS_KEY === 'dev') {
       problem('S3_ACCESS_KEY_ID', "Set the production bucket's access keys.");
     }
-  });
+  })
+  .transform((env) => ({
+    ...env,
+    MAIL_TRANSPORT: env.MAIL_TRANSPORT ?? defaultMailTransport(env.NODE_ENV),
+  }));
 
 export type Env = z.infer<typeof envSchema>;
 

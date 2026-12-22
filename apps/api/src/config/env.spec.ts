@@ -27,6 +27,14 @@ describe('validateEnv', () => {
     expect(() => validateEnv({ WEB_ORIGIN: valid.WEB_ORIGIN })).toThrow(/DATABASE_URL/);
   });
 
+  it('sends through SMTP (Mailpit) outside production, even with a Resend key', () => {
+    expect(validateEnv({ ...valid, RESEND_API_KEY: 're_key' }).MAIL_TRANSPORT).toBe('SMTP');
+  });
+
+  it('needs a Resend key when MAIL_TRANSPORT=RESEND is chosen', () => {
+    expect(() => validateEnv({ ...valid, MAIL_TRANSPORT: 'RESEND' })).toThrow(/RESEND_API_KEY/);
+  });
+
   describe('in production', () => {
     const production = {
       ...valid,
@@ -34,24 +42,35 @@ describe('validateEnv', () => {
       WEB_ORIGIN: 'https://upskillshub.rw',
       DATABASE_URL: 'postgres://app:secret@postgres.railway.internal:5432/railway',
       COOKIE_SECURE: 'true',
-      SMTP_HOST: 'smtp.example.com',
-      SMTP_PORT: '587',
+      RESEND_API_KEY: 're_production_key',
       S3_ENDPOINT: 'https://storage.example.com',
       S3_ACCESS_KEY_ID: 'key-id',
       S3_SECRET_ACCESS_KEY: 'key-secret',
     };
 
-    it('accepts real email, storage and https settings', () => {
+    it('accepts real email, storage and https settings, sending through Resend', () => {
       expect(validateEnv(production)).toMatchObject({
         NODE_ENV: 'production',
         COOKIE_SECURE: true,
+        MAIL_TRANSPORT: 'RESEND',
       });
+    });
+
+    it('accepts an outside SMTP server instead of Resend', () => {
+      const env = validateEnv({
+        ...production,
+        RESEND_API_KEY: undefined,
+        MAIL_TRANSPORT: 'SMTP',
+        SMTP_HOST: 'smtp.example.com',
+      });
+      expect(env.MAIL_TRANSPORT).toBe('SMTP');
     });
 
     it.each([
       ['WEB_ORIGIN', { WEB_ORIGIN: 'http://upskillshub.rw' }],
       ['COOKIE_SECURE', { COOKIE_SECURE: 'false' }],
-      ['SMTP_HOST', { SMTP_HOST: undefined }],
+      ['RESEND_API_KEY', { RESEND_API_KEY: undefined }],
+      ['SMTP_HOST', { MAIL_TRANSPORT: 'SMTP' }],
       ['S3_ENDPOINT', { S3_ENDPOINT: undefined }],
       ['S3_ACCESS_KEY_ID', { S3_ACCESS_KEY_ID: undefined }],
     ])('refuses the development default for %s', (name, change) => {
