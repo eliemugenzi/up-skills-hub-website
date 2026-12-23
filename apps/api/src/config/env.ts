@@ -22,7 +22,12 @@ function isLocalHost(host: string): boolean {
  * has Mailpit and does not need it. Anyone who can read the logs
  * can then read those emails, so switch back as soon as email works.
  */
-export const MailTransport = { SMTP: 'SMTP', RESEND: 'RESEND', LOG: 'LOG' } as const;
+export const MailTransport = {
+  SMTP: 'SMTP',
+  RESEND: 'RESEND',
+  BREVO: 'BREVO',
+  LOG: 'LOG',
+} as const;
 export type MailTransport = (typeof MailTransport)[keyof typeof MailTransport];
 
 /** Resend in production (Railway blocks outgoing SMTP), SMTP (Mailpit) elsewhere. */
@@ -61,10 +66,10 @@ export const envSchema = z
 
     /**
      * Outgoing email. Defaults to RESEND in production and SMTP elsewhere;
-     * set MAIL_TRANSPORT=RESEND locally to try real sending.
+     * set MAIL_TRANSPORT=RESEND or BREVO locally to try real sending.
      */
     MAIL_TRANSPORT: z
-      .enum([MailTransport.SMTP, MailTransport.RESEND, MailTransport.LOG])
+      .enum([MailTransport.SMTP, MailTransport.RESEND, MailTransport.BREVO, MailTransport.LOG])
       .optional(),
     /**
      * FR-AUTH-09: staff sign in with an emailed 6-digit code. OFF skips the
@@ -73,6 +78,8 @@ export const envSchema = z
     ADMIN_LOGIN_CODE: z.enum(['ON', 'OFF']).default('ON'),
     /** Resend API key (https://resend.com/api-keys); needed when sending through Resend. */
     RESEND_API_KEY: z.string().trim().optional(),
+    /** Brevo API key (not its SMTP key); needed when sending through Brevo. */
+    BREVO_API_KEY: z.string().trim().optional(),
     /** SMTP server: Mailpit from docker-compose.yml in development. */
     SMTP_HOST: z.string().min(1).default('localhost'),
     SMTP_PORT: z.coerce.number().int().positive().default(1025),
@@ -123,6 +130,9 @@ export const envSchema = z
     const transport = env.MAIL_TRANSPORT ?? defaultMailTransport(env.NODE_ENV);
     if (transport === MailTransport.RESEND && !env.RESEND_API_KEY) {
       problem('RESEND_API_KEY', 'Set the Resend API key, or MAIL_TRANSPORT=SMTP.');
+    }
+    if (transport === MailTransport.BREVO && !env.BREVO_API_KEY) {
+      problem('BREVO_API_KEY', 'Set the Brevo API key (not the SMTP key), or MAIL_TRANSPORT=SMTP.');
     }
 
     // The development defaults (Mailpit, SeaweedFS, plain http) would let a

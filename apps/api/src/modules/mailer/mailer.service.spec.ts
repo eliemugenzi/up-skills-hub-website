@@ -2,7 +2,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { type Env, validateEnv } from '../../config/env';
 import { email } from './email-layout';
-import { MailerService, RESEND_ENDPOINT } from './mailer.service';
+import { BREVO_ENDPOINT, MailerService, RESEND_ENDPOINT, parseMailbox } from './mailer.service';
 
 const base = {
   WEB_ORIGIN: 'http://localhost:3000',
@@ -65,6 +65,67 @@ describe('MailerService', () => {
       );
       await expect(sending).rejects.not.toThrow(/re_test_key/);
     });
+  });
+
+  describe('through Brevo', () => {
+    const service = () =>
+      mailer({
+        MAIL_TRANSPORT: 'BREVO',
+        BREVO_API_KEY: 'xkeysib-test',
+        MAIL_FROM: 'Up Skills Hub <sender@example.com>',
+      });
+
+    it('posts the message to the Brevo API with the key and a split sender', async () => {
+      fetchMock.mockResolvedValue(
+        new Response(JSON.stringify({ messageId: '<abc@brevo>' }), { status: 201 }),
+      );
+
+      await service().send('someone@example.com', message);
+
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
+      expect(url).toBe(BREVO_ENDPOINT);
+      expect(init.method).toBe('POST');
+      expect((init.headers as Record<string, string>)['api-key']).toBe('xkeysib-test');
+      const body = JSON.parse(init.body as string) as Record<string, unknown>;
+      expect(body).toMatchObject({
+        sender: { name: 'Up Skills Hub', email: 'sender@example.com' },
+        to: [{ email: 'someone@example.com' }],
+        subject: 'Hello',
+        textContent: message.text,
+      });
+      expect(body.htmlContent).toContain('Plain');
+    });
+
+    it("throws with Brevo's reason, without the key, when it refuses", async () => {
+      fetchMock.mockResolvedValue(
+        new Response(JSON.stringify({ code: 'unauthorized', message: 'Sender is not valid.' }), {
+          status: 400,
+        }),
+      );
+
+      const sending = service().send('someone@example.com', message);
+
+      await expect(sending).rejects.toThrow('Brevo refused the email (400): Sender is not valid.');
+      await expect(sending).rejects.not.toThrow(/xkeysib-test/);
+    });
+
+    it('refuses to start without BREVO_API_KEY', () => {
+      expect(() => validateEnv({ ...base, MAIL_TRANSPORT: 'BREVO' })).toThrow(/BREVO_API_KEY/);
+    });
+  });
+
+  it('splits a From value into a name and an address', () => {
+    expect(parseMailbox('Up Skills Hub <a@example.com>')).toEqual({
+      name: 'Up Skills Hub',
+      email: 'a@example.com',
+    });
+    expect(parseMailbox('"Up Skills Hub" <a@example.com>')).toEqual({
+      name: 'Up Skills Hub',
+      email: 'a@example.com',
+    });
+    expect(parseMailbox('<a@example.com>')).toEqual({ email: 'a@example.com' });
+    expect(parseMailbox(' a@example.com ')).toEqual({ email: 'a@example.com' });
   });
 
   it('writes the email to the log and sends nothing with MAIL_TRANSPORT=LOG', async () => {

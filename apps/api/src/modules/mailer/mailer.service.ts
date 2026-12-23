@@ -15,7 +15,7 @@ type Deliver = (mail: {
 }) => Promise<void>;
 
 export const RESEND_ENDPOINT = 'https://api.resend.com/emails';
-const RESEND_TIMEOUT_MS = 10_000;
+const PROVIDER_TIMEOUT_MS = 10_000;
 
 /**
  * Resend's HTTPS API. Used in production because Railway blocks outgoing SMTP
@@ -33,13 +33,57 @@ function resend(apiKey: string): Deliver {
         text: mail.text,
         html: mail.html,
       }),
-      signal: AbortSignal.timeout(RESEND_TIMEOUT_MS),
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
     });
     if (!response.ok) {
       // Resend answers { statusCode, name, message }; never include the key.
       const body = (await response.json().catch(() => ({}))) as { message?: string };
       throw new Error(
         `Resend refused the email (${response.status}): ${body.message ?? 'no reason given'}`,
+      );
+    }
+  };
+}
+
+export const BREVO_ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
+
+/** Splits `Up Skills Hub <hello@example.com>` into a name and an address. */
+export function parseMailbox(value: string): { name?: string; email: string } {
+  const match = /^\s*"?([^"<]*?)"?\s*<([^>]+)>\s*$/.exec(value);
+  if (!match) return { email: value.trim() };
+  const name = (match[1] ?? '').trim();
+  const email = (match[2] ?? '').trim();
+  return name ? { name, email } : { email };
+}
+
+/**
+ * Brevo's HTTPS API: delivers to any recipient on the free plan without a
+ * domain of our own (Brevo swaps a Gmail sender for one of its addresses).
+ * The sender address in MAIL_FROM must be a sender confirmed in Brevo.
+ */
+function brevo(apiKey: string): Deliver {
+  return async (mail) => {
+    const response = await fetch(BREVO_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'api-key': apiKey,
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: parseMailbox(mail.from),
+        to: [{ email: mail.to }],
+        subject: mail.subject,
+        textContent: mail.text,
+        htmlContent: mail.html,
+      }),
+      signal: AbortSignal.timeout(PROVIDER_TIMEOUT_MS),
+    });
+    if (!response.ok) {
+      // Brevo answers { code, message }; never include the key.
+      const body = (await response.json().catch(() => ({}))) as { message?: string };
+      throw new Error(
+        `Brevo refused the email (${response.status}): ${body.message ?? 'no reason given'}`,
       );
     }
   };
@@ -86,6 +130,8 @@ function deliveryFor(
   switch (transport) {
     case MailTransport.RESEND:
       return resend(config.get('RESEND_API_KEY', { infer: true }) ?? '');
+    case MailTransport.BREVO:
+      return brevo(config.get('BREVO_API_KEY', { infer: true }) ?? '');
     case MailTransport.LOG:
       return log(logger);
     default:
@@ -95,7 +141,8 @@ function deliveryFor(
 
 /**
  * Sends transactional email (NFR-11) through Resend in production and SMTP
- * (Mailpit) elsewhere; MAIL_TRANSPORT overrides the choice (LOG: see above). Every send is
+ * (Mailpit) elsewhere; MAIL_TRANSPORT overrides the choice (BREVO, or LOG:
+ * see above). Every send is
  * logged; a failed send is logged and re-thrown so the caller decides whether
  * it matters.
  */
@@ -116,7 +163,7 @@ export class MailerService {
     if (transport === MailTransport.LOG) {
       this.logger.warn(
         'MAIL_TRANSPORT=LOG: no email is sent; each one is written to this log instead, ' +
-          'passwords and links included. Switch to RESEND or SMTP as soon as email works.',
+          'passwords and links included. Switch to BREVO, RESEND or SMTP as soon as email works.',
       );
     } else {
       this.logger.log(`Sending email through ${transport}`);
