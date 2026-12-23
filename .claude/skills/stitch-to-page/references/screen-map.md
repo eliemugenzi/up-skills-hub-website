@@ -1,5 +1,7 @@
 # Screen map: Stitch ID → route, requirements, data
 
+> **Codes:** `docs/screen-registry.md` is the source of truth for screen codes, export folder names and what is built. Several folders in `design/` were exported under a wrong code (A1–A3, AD3–AD5, Ad7); the registry maps each to its canonical code. Read it before building a screen, and use the registry's code in plans, commits and PRs.
+
 Use the row for the screen you are building. Routes follow CLAUDE.md's project layout; routes marked *(proposed)* are not fixed by any doc, so mention them in your plan. Requirement IDs point to `docs/SRD.md`. The phase is from SRD §12.1: building a screen from a later phase is fine when the user asked for it, but say which earlier features it depends on (for example, a page that needs login when auth is not built yet).
 
 "Data" says where the content comes from. **API** means the content is managed in the Admin Dashboard (SRD §2.1: no code change is needed to update it), so it must come from the NestJS API, never from message files or hard-coded arrays.
@@ -45,26 +47,36 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 
 | ID | Route | Requirements | Phase |
 | --- | --- | --- | --- |
-| T1 | `/trainee`, `/trainee/profile` | FR-TRN-01 | 4 (empty shell in 1) |
+| T1 | `/trainee` (home) | FR-TRN-01 | built |
+| T6 | `/trainee/profile` | FR-TRN-01, FR-PRF-01 | 3 |
+| T7 | `/trainee/program` | FR-TRN-01 | 4 |
+| I1 | `/trainee` (intern home) | FR-INT-01 | built |
+| I2 | `/trainee/internship` | FR-INT-01 | 4 |
 | T2 | `/trainee/skills`, `/trainee/portfolio` | FR-TRN-02, 03 | 4 |
 | T3 | `/trainee/jobs` | FR-TRN-04, 05 | 4 |
 | T4 | `/trainee/messages` | FR-TRN-07, FR-HIR-02 | 4 |
 | T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
-| E1 | `/employer` | FR-EMP-01 | 4 (empty shell in 1) |
+| E1 | `/employer` (home) | FR-EMP-01 | built |
+| E7 | `/employer/profile` | FR-EMP-01 | 3 |
 | E2 | `/employer/jobs` | FR-EMP-02 | 4 |
 | E3 | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
 | E4 | `/employer/messages` | FR-EMP-05, FR-HIR-02 | 4 |
 | E5 | `/employer/jobs/[id]/complete` *(proposed)* | FR-HIR-04, 05 | 4 |
 | E6 | `/employer/payments` | FR-EMP-04 | 4 |
-| AD1 | `/admin` | — | 1 (shell) |
-| AD2 | `/admin/trainees` | FR-ADM-01 | 1 |
-| AD3 | `/admin/employers` | FR-ADM-02 | 1 |
+| AD1 | `/admin` | — | built |
+| AD2 | `/admin/trainees`, `/admin/trainees/[id]` | FR-ADM-01 | built |
+| AD3 | `/admin/employers`, `/admin/employers/[id]` | FR-ADM-02 | 1 |
 | AD4 | `/admin/tasks` | FR-ADM-04 | 3 |
-| AD5 | `/admin/courses` | FR-ADM-03 | 2 |
+| AD5 | `/admin/programs`, `/admin/programs/[slug]` | FR-ADM-03 | 2 |
 | AD6 | `/admin/payments` | FR-ADM-05 | 3 |
-| AD7 | `/admin/leads` | FR-ADM-07 | 2 |
+| AD7 | `/admin/registrations` | FR-ADM-07 | built |
 | AD8 | `/admin/reports` | FR-ADM-09 | 4 |
-| AD9 | `/admin/content` | FR-ADM-08, FR-ADM-10 | 2 |
+| AD9 | `/admin/content` | FR-ADM-08 | 2 |
+| AD10 | `/admin/inbox` (contact messages, service requests) | FR-ADM-07 | 2 |
+| AD11 | `/admin/settings` (admin users, fees, my account) | FR-ADM-10, FR-ADM-05 | 1 (users), 3 (fees) |
+| AD12 | `/admin/stories` | FR-ADM-08 | 2 |
+| AD13 | `/admin/services` (services, partners) | FR-ADM-08 | 2 |
+| AD14 | `/admin/disputes` | FR-ADM-06 | 4 |
 
 All dashboard data comes from the API behind the role's login. Tables follow DESIGN.md §6 (Tables) and every list needs empty, loading and error states.
 

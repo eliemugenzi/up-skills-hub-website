@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Admin Users — Up Skills Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0048A8',
+        'primary-hover': '#003A8A',
+        'primary-pressed': '#002F70',
+        'primary-container': '#E3ECF8',
+        'on-primary': '#FFFFFF',
+        'on-primary-container': '#00336F',
+        'secondary': '#1B4D33',
+        'secondary-hover': '#153D28',
+        'secondary-container': '#E4EFE8',
+        'on-secondary': '#FFFFFF',
+        'on-secondary-container': '#1B4D33',
+        'brand-panel': '#143D29',
+        'accent': '#1A7585',
+        'accent-container': '#E0F1F3',
+        'on-accent-container': '#0F5560',
+        'accent-on-dark': '#7FD4DF',
+        'star': '#E0A100',
+        'surface': '#FFFFFF',
+        'surface-alt': '#F7F5EC',
+        'surface-inverse': '#14202B',
+        'on-surface': '#14202B',
+        'on-surface-variant': '#4A5866',
+        'on-surface-inverse': '#FFFFFF',
+        'outline': '#DDE2E6',
+        'outline-strong': '#9AA6B0',
+        'success': '#17703D',
+        'success-container': '#E2F4E8',
+        'warning': '#9A5B00',
+        'warning-container': '#FFF1D6',
+        'error': '#C2362B',
+        'error-container': '#FCE5E2',
+        'info': '#0048A8',
+        'info-container': '#E3ECF8',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        '3xl': '48px',
+        '4xl': '64px',
+        '5xl': '96px',
+      },
+      fontFamily: {
+        'display': ['"Figtree"', 'sans-serif'],
+        'h1': ['"Figtree"', 'sans-serif'],
+        'h2': ['"Figtree"', 'sans-serif'],
+        'h3': ['"Figtree"', 'sans-serif'],
+        'h4': ['"Figtree"', 'sans-serif'],
+        'body': ['"Figtree"', 'sans-serif'],
+        'label': ['"Figtree"', 'sans-serif'],
+        'caption': ['"Figtree"', 'sans-serif'],
+        'overline': ['"Figtree"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'h1': ['40px', { lineHeight: '48px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h1-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.015em', fontWeight: '800' }],
+        'h2': ['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'h3': ['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'h4': ['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'caption': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'overline': ['12px', { lineHeight: '16px', letterSpacing: '0.08em', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-surface-alt text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface-alt" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Sidebar (248px, white) -->
+    <aside class="w-[248px] shrink-0 bg-surface border-r border-outline flex flex-col justify-between">
+      <div class="flex flex-col">
+        <div class="h-16 px-lg border-b border-outline flex items-center justify-between gap-xs">
+          <a href="../home/Home.html" class="flex items-center gap-sm min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAIcTGu9j-XvulBRvj-BjVm2TNU6SbB-fszfh4ZNSlEzBMByc0tPeGf2Jia4XAT_cerz6UoiJpGsiml63SCOgV_3vx0B7JpjGLIAx-7KeIahScqsgePMRTlhxMsgb7OuKVZcLEQaVbjXCW64eizMTGja8rvgL6HojeYOz2-BWemFd52Fwbq2cj-debicmb4mXNTY5wV1-vyAi3YWyWm92E5WTX3t0cWRvz2eDF_43huHuLbEng8roqhaoU" alt="Up Skills Hub" class="h-10 w-10 rounded-full object-contain shrink-0">
+            <span data-design-text-token="label" class="font-label text-label text-on-surface truncate">Up Skills Hub</span>
+          </a>
+          <span data-design-text-token="caption" class="font-caption text-caption bg-accent-container text-on-accent-container px-sm py-0.5 rounded-full shrink-0 whitespace-nowrap">Staff</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="px-md py-lg flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs">
+            <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Overview</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="overline" class="px-md font-overline text-overline uppercase text-on-surface-variant">People</span>
+            <a href="../admin-registrations/AdminRegistrations.html" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <span class="flex items-center gap-sm"><i data-lucide="clipboard-list" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i><span>Registrations</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-sm py-0.5 rounded-full tabular-nums">12</span>
+            </a>
+            <a href="../admin-trainees/AdminTrainees.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="users" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Trainees &amp; Interns</span>
+            </a>
+            <a href="../admin-employers/AdminEmployers.html" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <span class="flex items-center gap-sm"><i data-lucide="building-2" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i><span>Employers</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-warning-container text-warning px-sm py-0.5 rounded-full tabular-nums">2</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="overline" class="px-md font-overline text-overline uppercase text-on-surface-variant">Learning</span>
+            <a href="../admin-programs/AdminPrograms.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="book-open" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Programs</span>
+            </a>
+            <a href="../admin-programs-internship/AdminProgramsInternship.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Academic Internship</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="overline" class="px-md font-overline text-overline uppercase text-on-surface-variant">Content</span>
+            <a href="../admin-site-content/AdminSiteContent.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="file-text" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Site content</span>
+            </a>
+            <a href="../admin-success-stories/AdminSuccessStories.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="award" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Success stories</span>
+            </a>
+            <a href="../admin-services/AdminServices.html" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="briefcase" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Services &amp; partners</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="overline" class="px-md font-overline text-overline uppercase text-on-surface-variant">Inbox</span>
+            <a href="../admin-inbox/AdminInbox.html" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <span class="flex items-center gap-sm"><i data-lucide="inbox" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i><span>Inbox</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-sm py-0.5 rounded-full tabular-nums">9</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span data-design-text-token="overline" class="px-md font-overline text-overline uppercase text-on-surface-variant">Marketplace</span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="check-square" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Tasks</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="credit-card" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Payments</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+            <span aria-disabled="true" class="flex items-center justify-between gap-sm px-md py-sm rounded-md text-outline-strong font-body text-body-sm cursor-not-allowed">
+              <span class="flex items-center gap-sm"><i data-lucide="shield-alert" class="w-4 h-4 shrink-0" aria-hidden="true"></i><span>Disputes</span></span>
+              <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Soon</span>
+            </span>
+          </div>
+          <div class="flex flex-col gap-xs pt-sm border-t border-outline">
+            <a href="#reports" class="flex items-center gap-sm px-md py-sm rounded-md text-on-surface hover:bg-surface-alt font-body text-body-sm">
+              <i data-lucide="bar-chart-2" class="w-4 h-4 text-on-surface-variant shrink-0" aria-hidden="true"></i>
+              <span>Reports</span>
+            </a>
+            <a href="#top" aria-current="page" class="flex items-center gap-sm px-md py-sm rounded-md bg-primary-container text-on-primary-container font-label text-label">
+              <i data-lucide="settings" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+              <span>Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+      <div class="p-md border-t border-outline flex items-center gap-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrASMUxlqCPWvs7VRgXmn4UG3YsMAALCQsXZvI-N2P6Xqq46EfgjSee7TudsdNC9jvPv5pF9al0crxFcPLXOO2gGZUfLj6Oj5OEVkNgtgnHrCGaueKVft_Y8Kaq6GdZkVo3neUnelzUU5XVgYWM7Dlro5J3Rbum4uj8-wnpKspX2_6Kjl9Op848x7V8f6saAiq9zc8C7K2H8kP6r-dW1OkUH-0FTCGvqlnHyGHuHvOY_EbWOM5oNzA" alt="Diane Uwimana" class="w-9 h-9 rounded-full object-cover shrink-0">
+        <div class="flex flex-col min-w-0">
+          <span data-design-text-token="label" class="font-label text-label text-on-surface truncate">Diane Uwimana</span>
+          <span data-design-text-token="caption" class="font-caption text-caption text-on-surface-variant truncate">Owner</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-16 bg-surface border-b border-outline px-xl flex items-center justify-between gap-lg shrink-0">
+        <span data-design-text-token="h4" class="font-h4 text-h4 text-on-surface">Settings</span>
+        <div class="flex items-center gap-md flex-1 justify-end max-w-[520px]">
+          <div class="relative flex-1 max-w-[360px]">
+            <i data-lucide="search" class="w-4 h-4 text-on-surface-variant absolute left-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true"></i>
+            <input type="search" aria-label="Search people, IDs, registrations" placeholder="Search people, IDs, registrations" class="w-full h-10 pl-2xl pr-md rounded-md bg-surface-alt border border-outline text-on-surface font-body text-body-sm placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+          </div>
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-md border border-outline bg-surface text-on-surface hover:bg-surface-alt flex items-center justify-center shrink-0">
+            <i data-lucide="bell" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="w-2 h-2 rounded-full bg-error absolute top-2 right-2"></span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrASMUxlqCPWvs7VRgXmn4UG3YsMAALCQsXZvI-N2P6Xqq46EfgjSee7TudsdNC9jvPv5pF9al0crxFcPLXOO2gGZUfLj6Oj5OEVkNgtgnHrCGaueKVft_Y8Kaq6GdZkVo3neUnelzUU5XVgYWM7Dlro5J3Rbum4uj8-wnpKspX2_6Kjl9Op848x7V8f6saAiq9zc8C7K2H8kP6r-dW1OkUH-0FTCGvqlnHyGHuHvOY_EbWOM5oNzA" alt="Diane Uwimana" class="w-9 h-9 rounded-full object-cover border border-outline shrink-0">
+        </div>
+      </header>
+
+      <main class="flex-1 p-xl flex flex-col gap-lg">
+        <!-- Underline Tabs -->
+        <div class="border-b border-outline flex flex-wrap items-center gap-xl" role="tablist" aria-label="Settings sections">
+          <a href="#admin-users" role="tab" aria-selected="true" class="pb-md border-b-2 border-primary text-primary font-label text-label whitespace-nowrap">Admin users</a>
+          <a href="../admin-settings-security/AdminSettingsSecurity.html" role="tab" aria-selected="false" class="pb-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label whitespace-nowrap">Security</a>
+          <a href="../admin-settings-fees/AdminSettingsFees.html" role="tab" aria-selected="false" class="pb-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label inline-flex items-center gap-sm whitespace-nowrap">
+            <span>Fees &amp; payments</span>
+            <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full">Later</span>
+          </a>
+        </div>
+
+        <!-- Header -->
+        <div class="flex flex-wrap items-end justify-between gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h1 data-design-text-token="h1" class="font-h1 text-h1 text-on-surface">Admin users</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">Manage staff accounts, roles, and two-step verification status.</p>
+          </div>
+          <a href="../admin-settings-invite/AdminSettingsInvite.html" class="h-10 px-lg rounded-md bg-primary hover:bg-primary-hover text-on-primary font-label text-label inline-flex items-center gap-sm whitespace-nowrap">
+            <i data-lucide="user-plus" class="w-4 h-4 shrink-0" aria-hidden="true"></i>
+            <span>Invite admin</span>
+          </a>
+        </div>
+
+        <!-- Admin Users Table -->
+        <div class="bg-surface border border-outline rounded-lg overflow-visible">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-alt/60">
+                  <th scope="col" class="py-md px-lg font-label text-label text-on-surface-variant">Name</th>
+                  <th scope="col" class="py-md px-md font-label text-label text-on-surface-variant">Email</th>
+                  <th scope="col" class="py-md px-md font-label text-label text-on-surface-variant">Role</th>
+                  <th scope="col" class="py-md px-md font-label text-label text-on-surface-variant whitespace-nowrap">Two-step verification</th>
+                  <th scope="col" class="py-md px-md font-label text-label text-on-surface-variant whitespace-nowrap">Last active</th>
+                  <th scope="col" class="py-md px-md font-label text-label text-on-surface-variant">Status</th>
+                  <th scope="col" class="w-14 py-md pr-lg pl-xs text-right"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline text-body-sm">
+
+                <!-- Row 1: Diane Uwimana (Owner) -->
+                <tr class="hover:bg-surface-alt/40">
+                  <td class="py-md px-lg">
+                    <div class="flex items-center gap-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrASMUxlqCPWvs7VRgXmn4UG3YsMAALCQsXZvI-N2P6Xqq46EfgjSee7TudsdNC9jvPv5pF9al0crxFcPLXOO2gGZUfLj6Oj5OEVkNgtgnHrCGaueKVft_Y8Kaq6GdZkVo3neUnelzUU5XVgYWM7Dlro5J3Rbum4uj8-wnpKspX2_6Kjl9Op848x7V8f6saAiq9zc8C7K2H8kP6r-dW1OkUH-0FTCGvqlnHyGHuHvOY_EbWOM5oNzA" alt="Diane Uwimana" class="w-9 h-9 rounded-full object-cover shrink-0">
+                      <span class="font-label text-label text-on-surface whitespace-nowrap">Diane Uwimana</span>
+                    </div>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant">diane@upskillshub.rw</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-primary-container text-on-primary-container px-sm py-0.5 rounded-full whitespace-nowrap">Owner</span>
+                  </td>
+                  <td class="py-md px-md">
+                    <span class="inline-flex items-center gap-xs text-success font-label text-caption whitespace-nowrap">
+                      <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+                      <span>On</span>
+                    </span>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant tabular-nums whitespace-nowrap">Just now</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-success-container text-success px-sm py-0.5 rounded-full whitespace-nowrap">Active</span>
+                  </td>
+                  <td class="py-md pr-lg pl-xs text-right">
+                    <button type="button" aria-label="Actions for Diane Uwimana" class="w-8 h-8 rounded-md hover:bg-surface-alt inline-flex items-center justify-center text-on-surface-variant">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 2: Eric Nshimiyimana (Admin) with Open Menu -->
+                <tr class="bg-primary-container/15 hover:bg-primary-container/25">
+                  <td class="py-md px-lg">
+                    <div class="flex items-center gap-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD914-pGEi3JOGCQocoFfW5hb9Bk5vZV1NmkF8ZC-nfljMRQh2zf04WWzN-zzADXMPQaXoLkL7eRtbH4GclwNc4nFFLWAMQkiHhmQnwgMXKOBAlbqoYC2CVKE_FAbhPxXiPgkd7AhpMjdq8m3TmjHDubv921iQXloYzGWFOIZPt4lCGC6WZS95S-u52XlETskkajJMYjCb8exsRmnXSuslswB_-QW-6UrJpTfRhWt9QenLcGQ" alt="Eric Nshimiyimana" class="w-9 h-9 rounded-full object-cover shrink-0">
+                      <span class="font-label text-label text-on-surface whitespace-nowrap">Eric Nshimiyimana</span>
+                    </div>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant">eric@upskillshub.rw</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface px-sm py-0.5 rounded-full whitespace-nowrap">Admin</span>
+                  </td>
+                  <td class="py-md px-md">
+                    <span class="inline-flex items-center gap-xs text-success font-label text-caption whitespace-nowrap">
+                      <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+                      <span>On</span>
+                    </span>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant tabular-nums whitespace-nowrap">2 hours ago</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-success-container text-success px-sm py-0.5 rounded-full whitespace-nowrap">Active</span>
+                  </td>
+                  <td class="py-md pr-lg pl-xs text-right relative">
+                    <button type="button" aria-label="Actions for Eric Nshimiyimana" aria-expanded="true" class="w-8 h-8 rounded-md bg-surface border border-outline inline-flex items-center justify-center text-on-surface">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                    <div role="menu" class="absolute right-lg top-11 z-20 w-44 bg-surface border border-outline rounded-md shadow-lg py-xs text-left">
+                      <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-md py-sm text-body-sm text-on-surface hover:bg-surface-alt">
+                        <i data-lucide="shield" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                        <span>Change role</span>
+                      </button>
+                      <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-md py-sm text-body-sm text-on-surface hover:bg-surface-alt">
+                        <i data-lucide="mail" class="w-4 h-4 text-on-surface-variant" aria-hidden="true"></i>
+                        <span>Resend invitation</span>
+                      </button>
+                      <div class="my-xs border-t border-outline"></div>
+                      <button type="button" role="menuitem" class="w-full flex items-center gap-sm px-md py-sm text-body-sm text-error hover:bg-error-container/40">
+                        <i data-lucide="user-x" class="w-4 h-4" aria-hidden="true"></i>
+                        <span>Deactivate</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: Grace Mukamana (Invited) -->
+                <tr class="hover:bg-surface-alt/40">
+                  <td class="py-md px-lg">
+                    <div class="flex items-center gap-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1hTFgLDFy6ZHhtwSVjlkstrWTbypPqs8bK8mdwLsEPTCzfOxlRqIH3VnD-DOLE7imfCRXCP1FYgEEgW-EZh07USmLTGKY5Nkep5mdAPQROx6Yo5BHr_yDnlKla0CgpEka08XG3mpVWqhj7-FXgfFkSN7AT1TRXgXipBF8vT30VOrxTXR98dQw3avu2dO0i8m8uLOqeQRxuG_ma0HAutAMsLftE5xMkKbAHftlGJTsLrmR" alt="Grace Mukamana" class="w-9 h-9 rounded-full object-cover shrink-0">
+                      <span class="font-label text-label text-on-surface whitespace-nowrap">Grace Mukamana</span>
+                    </div>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant">grace@upskillshub.rw</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface px-sm py-0.5 rounded-full whitespace-nowrap">Admin</span>
+                  </td>
+                  <td class="py-md px-md">
+                    <span class="inline-flex items-center gap-xs text-on-surface-variant font-label text-caption whitespace-nowrap">
+                      <i data-lucide="shield-off" class="w-4 h-4" aria-hidden="true"></i>
+                      <span>Off</span>
+                    </span>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant tabular-nums whitespace-nowrap">—</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-warning-container text-warning px-sm py-0.5 rounded-full whitespace-nowrap">Invited</span>
+                  </td>
+                  <td class="py-md pr-lg pl-xs text-right">
+                    <button type="button" aria-label="Actions for Grace Mukamana" class="w-8 h-8 rounded-md hover:bg-surface-alt inline-flex items-center justify-center text-on-surface-variant">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- Row 4: Samuel Ndayisaba (Deactivated) -->
+                <tr class="hover:bg-surface-alt/40">
+                  <td class="py-md px-lg">
+                    <div class="flex items-center gap-sm">
+                      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgw0LXjEcfyqbOZ4WYr_BVTHFqOU8L9stT5EMITrahmNCpp5YTo0mYKSTU6vNbvMxDT8z5Q2shGK5ApSGLQA49IlIiXDQO3pPdQwfNUANGRevWMFtpDWvliMspBRiRAKlv85C0bofpWbL7C5_Dn2atSB-6aMB9iat-SIo-W64gmGFBvv722cjAY0CIo4qjAfi-O_LVmao50dV7BLvTeZ0GbIM0DUtEG_H_w21S1q_a_OxNYQ" alt="Samuel Ndayisaba" class="w-9 h-9 rounded-full object-cover shrink-0 opacity-60">
+                      <span class="font-label text-label text-on-surface-variant whitespace-nowrap">Samuel Ndayisaba</span>
+                    </div>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant">samuel@upskillshub.rw</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full whitespace-nowrap">Admin</span>
+                  </td>
+                  <td class="py-md px-md">
+                    <span class="inline-flex items-center gap-xs text-on-surface-variant font-label text-caption whitespace-nowrap">
+                      <i data-lucide="shield-check" class="w-4 h-4" aria-hidden="true"></i>
+                      <span>On</span>
+                    </span>
+                  </td>
+                  <td class="py-md px-md text-on-surface-variant tabular-nums whitespace-nowrap">14 Nov 2026</td>
+                  <td class="py-md px-md">
+                    <span data-design-text-token="caption" class="font-caption text-caption bg-surface-alt border border-outline text-on-surface-variant px-sm py-0.5 rounded-full whitespace-nowrap">Deactivated</span>
+                  </td>
+                  <td class="py-md pr-lg pl-xs text-right">
+                    <button type="button" aria-label="Actions for Samuel Ndayisaba" class="w-8 h-8 rounded-md hover:bg-surface-alt inline-flex items-center justify-center text-on-surface-variant">
+                      <i data-lucide="more-horizontal" class="w-4 h-4" aria-hidden="true"></i>
+                    </button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

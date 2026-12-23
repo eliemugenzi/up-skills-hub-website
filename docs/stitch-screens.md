@@ -2,6 +2,8 @@
 
 Dec 14, 2026 · @Elie Mugenzi
 
+> **Screen codes:** `docs/screen-registry.md` is the source of truth for screen codes and export folder names, and lists the next screens to design. Where a code below differs from it, the registry wins.
+
 Design 48 screens in Stitch, in the order below. Each prompt is ready to paste and assumes the Up Skills Hub DESIGN.md is already imported, so prompts describe structure, content and behaviour, not colours or fonts.
 
 ## How to work in Stitch
