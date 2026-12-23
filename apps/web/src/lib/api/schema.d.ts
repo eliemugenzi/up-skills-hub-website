@@ -20,6 +20,102 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/admin/users': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminUsersController_list'];
+    put?: never;
+    post: operations['AdminUsersController_invite'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users/{id}/resend-login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminUsersController_resendLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users/{id}/deactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminUsersController_deactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users/{id}/reactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminUsersController_reactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/account': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminUsersController_updateAccount'];
+    trace?: never;
+  };
+  '/api/admin/settings/security': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminUsersController_security'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/admin/trainees': {
     parameters: {
       query?: never;
@@ -468,6 +564,22 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/auth/password/change': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_changePassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/auth/password': {
     parameters: {
       query?: never;
@@ -741,6 +853,50 @@ export interface components {
       /** @enum {string} */
       database: 'UP' | 'DOWN';
       uptimeSeconds: number;
+    };
+    AdminUserListResponseDto_Output: {
+      users: {
+        /** Format: uuid */
+        id: string;
+        name: string | null;
+        email: string;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'INVITED' | 'DEACTIVATED';
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        /** Format: date-time */
+        createdAt: string;
+        isYou: boolean;
+      }[];
+    };
+    InviteAdminDto: {
+      name: string;
+      email: string;
+    };
+    AdminUserResponseDto_Output: {
+      user: {
+        /** Format: uuid */
+        id: string;
+        name: string | null;
+        email: string;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'INVITED' | 'DEACTIVATED';
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        /** Format: date-time */
+        createdAt: string;
+        isYou: boolean;
+      };
+    };
+    UpdateAdminAccountDto: {
+      name: string;
+    };
+    SecuritySettingsDto_Output: {
+      adminLoginCode: boolean;
+      idleMinutes: number;
+      rememberDays: number;
+      lockAfterAttempts: number;
+      lockMinutes: number;
     };
     TraineeListResponseDto_Output: {
       trainees: {
@@ -1366,6 +1522,10 @@ export interface components {
       challengeId: string;
       code: string;
     };
+    ChangePasswordDto: {
+      currentPassword: string;
+      newPassword: string;
+    };
     SetPasswordDto: {
       newPassword: string;
     };
@@ -1580,6 +1740,153 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['HealthResponseDto'];
+        };
+      };
+    };
+  };
+  AdminUsersController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_invite: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InviteAdminDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_resendLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_deactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_reactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_updateAccount: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateAdminAccountDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_security: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SecuritySettingsDto_Output'];
         };
       };
     };
@@ -2258,6 +2565,29 @@ export interface operations {
       cookie?: never;
     };
     requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_changePassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChangePasswordDto'];
+      };
+    };
     responses: {
       200: {
         headers: {

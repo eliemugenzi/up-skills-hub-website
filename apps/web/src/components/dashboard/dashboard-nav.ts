@@ -93,7 +93,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
     {
       items: [
         { key: 'reports', icon: BarChart2 },
-        { key: 'settings', icon: Settings },
+        { key: 'settings', icon: Settings, href: '/admin/settings' },
       ],
     },
   ],

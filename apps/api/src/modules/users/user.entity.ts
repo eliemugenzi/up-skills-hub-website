@@ -22,6 +22,10 @@ export class User extends BaseEntity {
   @Column({ type: 'varchar', length: 32, nullable: true })
   phone: string | null;
 
+  /** Staff only (AD11); trainees and employers keep their names on their profiles. */
+  @Column({ type: 'varchar', length: 120, nullable: true })
+  name: string | null;
+
   /** Argon2id. Null while an employer request is pending (no password issued yet). */
   @Column({ name: 'password_hash', type: 'varchar', length: 255, nullable: true })
   passwordHash: string | null;

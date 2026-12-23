@@ -1,0 +1,119 @@
+{
+  "AdminSettings": {
+    "metaTitle": "Settings",
+    "title": "Settings",
+    "tabsLabel": "Settings sections",
+    "tabs": {
+      "users": "Admin users",
+      "account": "My account",
+      "security": "Security",
+      "fees": "Fees & payments",
+      "later": "Later"
+    },
+    "close": "Close",
+    "cancel": "Cancel",
+    "working": "Working…",
+    "users": {
+      "title": "Admin users",
+      "intro": "Staff who can sign in to this dashboard. Everyone has the same access and signs in with a code sent to their email.",
+      "invite": "Invite admin",
+      "tableLabel": "Admin users",
+      "name": "Name",
+      "email": "Email",
+      "lastSignIn": "Last sign-in",
+      "status": "Status",
+      "actions": "Actions",
+      "never": "Never",
+      "noName": "No name yet",
+      "you": "You",
+      "statuses": {
+        "ACTIVE": "Active",
+        "INVITED": "Invited",
+        "DEACTIVATED": "Deactivated"
+      },
+      "resend": "Resend login details",
+      "resendFor": "Resend login details to {name}",
+      "deactivate": "Deactivate",
+      "deactivateFor": "Deactivate {name}",
+      "reactivate": "Reactivate",
+      "reactivateFor": "Reactivate {name}",
+      "yourself": "Change your own details in My account.",
+      "resent": "New login details were emailed to {email}.",
+      "deactivated": "{name} was deactivated and signed out everywhere.",
+      "reactivated": "{name} can sign in again.",
+      "resendDialog": {
+        "title": "Send new login details?",
+        "text": "{name} gets a new temporary password at {email}. Their current password stops working and they are signed out everywhere.",
+        "confirm": "Send new details"
+      },
+      "deactivateDialog": {
+        "title": "Deactivate {name}?",
+        "text": "They are signed out everywhere and can no longer sign in. You can reactivate them later.",
+        "confirm": "Deactivate"
+      },
+      "empty": {
+        "title": "No other admins yet",
+        "text": "Invite a colleague so someone else can manage registrations and content."
+      }
+    },
+    "invite": {
+      "title": "Invite admin",
+      "intro": "They get an email with a temporary password. When they sign in, we email them a 6-digit code and ask them to choose their own password.",
+      "name": "Full name",
+      "namePlaceholder": "e.g. Jean Paul Nshimiyimana",
+      "email": "Email",
+      "emailPlaceholder": "name@upskillshub.rw",
+      "access": "Admins can manage people, programs and site content, and invite other admins.",
+      "submit": "Send invitation",
+      "sending": "Sending…",
+      "sent": "Invitation sent to {email}."
+    },
+    "account": {
+      "title": "My account",
+      "intro": "Your name is shown to other staff and in the activity logs.",
+      "profile": "Profile",
+      "name": "Full name",
+      "email": "Email",
+      "emailHint": "Your email is your login. Ask another admin if it needs to change.",
+      "saveName": "Save name",
+      "saving": "Saving…",
+      "nameSaved": "Your name was saved.",
+      "password": "Password",
+      "passwordIntro": "Enter your current password to choose a new one. You stay signed in here and are signed out on every other device.",
+      "currentPassword": "Current password",
+      "currentPlaceholder": "Enter your current password",
+      "changePassword": "Change password",
+      "passwordChanged": "Your password was changed. Other devices were signed out."
+    },
+    "security": {
+      "title": "Security",
+      "intro": "How staff sign-in is protected. These are set on the server, not here.",
+      "listLabel": "Security settings",
+      "code": "Emailed sign-in code",
+      "codeText": "After their password, every admin enters a 6-digit code sent to their email.",
+      "codeOn": "On",
+      "codeOff": "Off",
+      "codeOffText": "Turned off on the server while emails cannot be delivered. Admins sign in with their password only.",
+      "idle": "Sign out after inactivity",
+      "idleText": "Sessions without “Remember me” end after {minutes} minutes without activity. “Remember me” keeps people signed in for {days} days.",
+      "idleValue": "{minutes} min",
+      "lock": "Lock account after {attempts} failed logins",
+      "lockText": "The account is locked for {minutes} minutes after {attempts} wrong passwords in a row.",
+      "alwaysOn": "Always on"
+    },
+    "fees": {
+      "title": "Fees & payments",
+      "intro": "Registration fee, Mobile Money pay code and the Talent Marketplace posting fee.",
+      "later": "Fee settings will be editable in a later release.",
+      "listLabel": "Fees",
+      "registrationFee": "Registration fee",
+      "momo": "MoMo pay code",
+      "momoValue": "{code} ({name})",
+      "postingFee": "Task posting fee",
+      "postingFeeValue": "{percent}% of the budget",
+      "minimumFee": "Minimum posting fee",
+      "minimumBudget": "Minimum task budget",
+      "example": "Example: a {budget} task pays a {fee} posting fee."
+    }
+  }
+}

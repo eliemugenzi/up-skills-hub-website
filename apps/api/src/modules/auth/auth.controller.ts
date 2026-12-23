@@ -37,6 +37,7 @@ import {
   ResetPasswordDto,
   ResetTokenStatusDto,
   SessionResponseDto,
+  ChangePasswordDto,
   SetPasswordDto,
   TraineeLoginDto,
 } from './auth.dto';
@@ -166,7 +167,25 @@ export class AuthController {
     return { user: await this.auth.me(user) };
   }
 
-  /** FR-AUTH-03: set a new password (required on first login). */
+  /**
+   * Change your password while signed in: needs the current one. Keeps this
+   * session and signs out every other one.
+   */
+  @AuthThrottle()
+  @Post('password/change')
+  @HttpCode(200)
+  @ZodResponse({ status: 200, type: SessionResponseDto })
+  async changePassword(
+    @CurrentUser() user: AuthUser,
+    @Body() body: ChangePasswordDto,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<SessionResponse> {
+    const result = await this.auth.changePassword(user, body);
+    setAccessCookie(res, result.accessToken, this.cookies);
+    return { user: result.user };
+  }
+
+  /** FR-AUTH-03: set a new password, only while a system-generated one must be changed. */
   @AllowPasswordChange()
   @AuthThrottle()
   @Post('password')

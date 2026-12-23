@@ -7,6 +7,7 @@ import { type ChoiceLine, type EmailMessage, renderHtml } from './email-layout';
 import { MailerService } from './mailer.service';
 import {
   adminAccountEmail,
+  adminNewPasswordEmail,
   adminCodeEmail,
   employerApprovedEmail,
   employerNewPasswordEmail,
@@ -43,7 +44,11 @@ function samples(web: string): Record<string, EmailMessage> {
   ];
   return {
     'password-reset': passwordResetEmail('Aline Uwase', `${web}/reset-password?token=sample`),
-    'admin-account': adminAccountEmail('Kq7-mX2p-9Lw', `${web}/admin/login`),
+    'admin-account': adminAccountEmail('Kq7-mX2p-9Lw', `${web}/admin/login`, 'Grace Mukamana'),
+    'admin-new-password': adminNewPasswordEmail(
+      { name: 'Grace Mukamana', email: 'grace@upskillshub.rw', password: 'Rt4-nB8q-2Zs' },
+      `${web}/admin/login`,
+    ),
     'admin-code': adminCodeEmail('482913'),
     'employer-request': employerRequestReceivedEmail('Eric Mugisha', 'Kigali Digital Ltd'),
     'employer-approved': employerApprovedEmail(
