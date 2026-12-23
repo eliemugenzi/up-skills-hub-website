@@ -17,7 +17,7 @@ setup('sign in as the admin', async ({ page }) => {
   const since = Date.now();
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
-  const code = /\b(\d{6})\b/.exec(await latestEmail(page, ADMIN_EMAIL, since))![1]!;
+  const code = /\b(\d{6})\b/.exec(await latestEmail(page, ADMIN_EMAIL, since, 'sign-in code'))![1]!;
   await page.getByLabel('6-digit verification code').fill(code);
   await expect(page).toHaveURL(/\/admin$/);
   await page.context().storageState({ path: ADMIN_STATE });

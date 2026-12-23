@@ -45,7 +45,7 @@ test('an admin invites a colleague, resends their details, then deactivates them
   const since = Date.now();
   await drawer.getByRole('button', { name: 'Send invitation' }).click();
   await expect(page.getByText(`Invitation sent to ${email}.`)).toBeVisible();
-  expect(await latestEmail(page, email, since)).toMatch(/Temporary password/);
+  expect(await latestEmail(page, email, since, 'admin account')).toMatch(/Temporary password/);
 
   const row = page.getByRole('row', { name: new RegExp(email) });
   await expect(row.getByText('Invited')).toBeVisible();
@@ -64,7 +64,9 @@ test('an admin invites a colleague, resends their details, then deactivates them
   const resendSince = Date.now();
   await page.getByRole('dialog').getByRole('button', { name: 'Send new details' }).click();
   await expect(page.getByText(`New login details were emailed to ${email}.`)).toBeVisible();
-  expect(await latestEmail(page, email, resendSince)).toMatch(/new temporary password/i);
+  expect(await latestEmail(page, email, resendSince, 'staff login details')).toMatch(
+    /new temporary password/i,
+  );
 
   // Deactivate, then reactivate.
   await row.getByRole('button', { name: `Deactivate ${name}` }).click();
