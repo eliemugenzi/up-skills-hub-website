@@ -53,8 +53,8 @@ Every export in this table has been built. Six folders were exported under a wro
 | A3 | Forgot and reset password | `/forgot-password`, `/reset-password` | `A2-forgot-reset-password` | **exported as A2** |
 | A4 | First sign-in: set a new password | `/first-login` | `A1-trainee-first-login` | **exported as A1** |
 | AD1 | Admin overview | `/admin` | `AD1-admin-overview` | |
-| AD2 | Trainees & Interns, account page | `/admin/trainees`, `/admin/trainees/[id]` | `AD2-admin-trainees-interns` | |
-| AD7 | Registrations | `/admin/registrations` | `AD7-admin-registrations` | AD7 was planned as a single "Leads inbox". It now means Registrations; contact messages and service requests moved to AD10. |
+| AD2 | Trainees & Interns, account page | `/admin/trainees`, `/admin/trainees/[id]` | `Ad2-admin-trainees-interns` | |
+| AD7 | Registrations | `/admin/registrations` | `Ad7-admin-registrations` | AD7 was planned as a single "Leads inbox". It now means Registrations; contact messages and service requests moved to AD10. |
 | T1 | Trainee home | `/trainee` | `AD3-trainee-dashboard` | **exported as AD3.** T1 no longer includes the profile; that is T6. |
 | I1 | Intern home | `/trainee` (intern account) | `AD4-intern-dashboard` | **exported as AD4** |
 | E1 | Employer home | `/employer` | `AD5-employer-dashboard` | **exported as AD5** |
