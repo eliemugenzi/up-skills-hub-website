@@ -1,0 +1,90 @@
+{
+  "AdminInbox": {
+    "metaTitle": "Inbox",
+    "title": "Inbox",
+    "exportCsv": "Export CSV",
+    "kindsLabel": "Inbox",
+    "kinds": {
+      "CONTACT": "Contact messages",
+      "SERVICE_REQUEST": "Service requests"
+    },
+    "newCount": "{count} new",
+    "statusFilterLabel": "Filter by status",
+    "statuses": {
+      "ALL": "All",
+      "NEW": "New",
+      "IN_PROGRESS": "In progress",
+      "CLOSED": "Closed"
+    },
+    "searchLabel": "Search the inbox",
+    "searchPlaceholder": {
+      "CONTACT": "Search sender, subject or message",
+      "SERVICE_REQUEST": "Search sender, organisation or service"
+    },
+    "listLabel": "Messages",
+    "today": "Today, {time}",
+    "yesterday": "Yesterday, {time}",
+    "noSubject": "No subject",
+    "emptyTitle": "You're all caught up",
+    "emptyText": {
+      "CONTACT": "There are no contact messages here right now.",
+      "SERVICE_REQUEST": "There are no service requests here right now."
+    },
+    "emptySearch": "Nothing matches \"{q}\".",
+    "clearSearch": "Clear search",
+    "selectPrompt": "Choose a message to read it.",
+    "notFound": "This message was not found. It may have been removed.",
+    "backToList": "Back to the inbox",
+    "pagination": {
+      "nav": "Inbox pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    },
+    "detail": {
+      "from": "From {name}",
+      "requestedBy": "Requested by {name}",
+      "received": "Received {when}",
+      "statusLabel": "Status",
+      "statusChanged": "Marked as {status}.",
+      "fullName": "Full name",
+      "organisation": "Organisation",
+      "email": "Email",
+      "phone": "Phone",
+      "budget": "Approximate budget",
+      "service": "Service",
+      "message": "Message",
+      "need": "What they need",
+      "replyByEmail": "Reply by email",
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "replySubject": "Re: {subject}",
+      "notes": "Internal notes",
+      "notesHelper": "Only staff can see notes. Adding the first note to a new message marks it In progress.",
+      "noNotes": "No notes yet.",
+      "notePlaceholder": "Add an internal note for staff…",
+      "noteLabel": "New note",
+      "saveNote": "Save note",
+      "savingNote": "Saving…",
+      "noteSaved": "Note saved.",
+      "unknownAuthor": "A former admin",
+      "activity": "Activity",
+      "by": "by {name}",
+      "actions": {
+        "inbox": {
+          "received": "Received from the website",
+          "status": "Status changed",
+          "note": "Note added"
+        },
+        "other": "{action}"
+      },
+      "notGiven": "Not given",
+      "moves": {
+        "markInProgress": "Mark in progress",
+        "close": "Close",
+        "reopen": "Reopen"
+      }
+    }
+  }
+}

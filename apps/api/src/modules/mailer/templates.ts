@@ -284,6 +284,47 @@ export function newRegistrationEmail(
 }
 
 /**
+ * AD10 (FR-SRV-02, FR-CNT-02): tells staff a contact message or service
+ * request arrived. Only the facts needed to triage; the full text is in the
+ * inbox. `subjectLine` is the contact subject or the service's name.
+ */
+export function newInboxMessageEmail(
+  item: {
+    kind: 'CONTACT' | 'SERVICE_REQUEST';
+    fullName: string;
+    email: string;
+    phone: string | null;
+    subjectLine: string;
+    organisation: string | null;
+  },
+  itemUrl: string,
+): EmailMessage {
+  const contact = item.kind === 'CONTACT';
+  const rows = [
+    { label: 'From', value: item.fullName },
+    ...(item.organisation ? [{ label: 'Organisation', value: item.organisation }] : []),
+    { label: 'Email', value: item.email },
+    ...(item.phone ? [{ label: 'Phone', value: item.phone }] : []),
+    { label: contact ? 'Subject' : 'Service', value: item.subjectLine },
+  ];
+  return email(
+    contact ? `New message: ${item.subjectLine}` : `New service request: ${item.subjectLine}`,
+    contact
+      ? `${item.fullName} sent a message through the website.`
+      : `${item.fullName} requested ${item.subjectLine}.`,
+    [
+      {
+        type: 'heading',
+        overline: 'Inbox',
+        text: contact ? 'New contact message' : 'New service request',
+      },
+      { type: 'details', rows },
+      { type: 'button', label: 'Open in the inbox', url: itemUrl },
+    ],
+  );
+}
+
+/**
  * FR-AUTH-01, FR-ADM-01: login details for a new trainee or intern. The
  * password is temporary: it must be changed at first login (FR-AUTH-03).
  */

@@ -102,6 +102,8 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'inbox_notes',
+  'inbox_messages',
   'enrolments',
   'registration_payments',
   'registration_choices',

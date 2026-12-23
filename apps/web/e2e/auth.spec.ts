@@ -100,7 +100,9 @@ test.describe('flows that change shared state', () => {
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(page.getByRole('heading', { name: 'Check your email' })).toBeFocused();
-    const code = /\b(\d{6})\b/.exec(await latestEmail(page, ADMIN_EMAIL, since))![1]!;
+    const code = /\b(\d{6})\b/.exec(
+      await latestEmail(page, ADMIN_EMAIL, since, 'sign-in code'),
+    )![1]!;
     // The last digit submits the form on its own.
     await page.getByLabel('6-digit verification code').fill(code);
     await expect(page).toHaveURL(/\/admin$/);

@@ -17,5 +17,11 @@ export async function requestService(input: Record<string, unknown>): Promise<Le
     const t = await getTranslations('ServiceRequest.errors');
     return { ok: false, message: t('invalid') };
   }
-  return submitServiceRequest(parsed.data);
+  try {
+    return await submitServiceRequest(parsed.data);
+  } catch (cause) {
+    console.error('Service request could not be sent.', cause);
+    const common = await getTranslations('Common');
+    return { ok: false, message: common('formError') };
+  }
 }

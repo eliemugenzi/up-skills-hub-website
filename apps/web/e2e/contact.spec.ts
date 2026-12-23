@@ -1,4 +1,8 @@
 import { expect, test } from '@playwright/test';
+import { removeInboxMessagesFrom } from './test-admin';
+
+// The form now really sends to the API (AD10 Inbox); remove what it stored.
+test.afterAll(removeInboxMessagesFrom('test@example.com'));
 
 test('contact page shows click-to-call, email and the map', async ({ page }) => {
   await page.goto('/contact');
