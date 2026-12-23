@@ -1185,7 +1185,7 @@ export interface components {
     };
     ForgotPasswordDto: {
       /** @enum {string} */
-      as: 'TRAINEE' | 'EMPLOYER';
+      as: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
       identifier: string;
     };
     CheckResetTokenDto: {

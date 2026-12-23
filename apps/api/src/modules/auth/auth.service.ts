@@ -260,7 +260,9 @@ export class AuthService implements OnModuleInit {
   }
 
   /**
-   * FR-AUTH-06: emails a 60-minute reset link when an active account matches.
+   * FR-AUTH-06: emails a 60-minute reset link when an active account matches
+   * (trainees by ID; employers and staff by email). Staff still need the
+   * emailed sign-in code after resetting (FR-AUTH-09).
    * Always resolves the same way, so the answer never reveals whether an
    * account exists.
    */
@@ -268,7 +270,7 @@ export class AuthService implements OnModuleInit {
     const user =
       input.as === Role.TRAINEE
         ? await this.users.findByMemberId(input.identifier)
-        : await this.users.findByEmail(Role.EMPLOYER, input.identifier);
+        : await this.users.findByEmail(input.as, input.identifier);
     if (!user?.email || user.status !== UserStatus.ACTIVE) return;
 
     const token = randomToken();
@@ -281,6 +283,8 @@ export class AuthService implements OnModuleInit {
     });
     const url = new URL('/reset-password', this.config.get('WEB_ORIGIN', { infer: true }));
     url.searchParams.set('token', token);
+    // Only tells the page where "Log in" leads afterwards; the token decides the account.
+    if (user.role === Role.ADMIN) url.searchParams.set('for', 'staff');
     const name = user.traineeProfile?.fullName ?? user.employerProfile?.contactPerson ?? 'there';
     try {
       await this.mailer.send(user.email, passwordResetEmail(name, url.toString()));
@@ -336,6 +340,15 @@ export class AuthService implements OnModuleInit {
     await this.users.setPassword(user.id, await hashPassword(newPassword), false);
     await this.sessions.revokeAllForUser(user.id);
     await this.attempts.clear(...this.identifiersOf(user));
+    // FR-ADM-10: a staff password change is an admin action.
+    if (user.role === Role.ADMIN) {
+      await this.audit.record({
+        actorId: user.id,
+        action: 'auth.admin_password_reset',
+        entity: 'user',
+        entityId: user.id,
+      });
+    }
   }
 
   // ------------------------------------------------------------ Helpers

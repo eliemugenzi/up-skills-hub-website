@@ -3,6 +3,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ADMIN_CODE_LENGTH, adminLoginSchema, adminVerifySchema } from '@up-skills-hub/shared';
 import { unstable_rethrow } from 'next/navigation';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
@@ -174,6 +175,12 @@ export function StaffLoginForm({
           {...credentials.register('password')}
         />
       </Field>
+      <Link
+        href="/forgot-password?as=staff"
+        className="-mt-sm inline-flex min-h-11 items-center self-end rounded-sm text-label text-primary hover:underline focus-ring"
+      >
+        {t('login.forgot')}
+      </Link>
       <Button type="submit" fullWidth disabled={isSubmitting}>
         {isSubmitting ? t('login.submitting') : t('staff.submit')}
       </Button>

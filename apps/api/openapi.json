@@ -3083,7 +3083,7 @@
         "properties": {
           "as": {
             "type": "string",
-            "enum": ["TRAINEE", "EMPLOYER"]
+            "enum": ["TRAINEE", "EMPLOYER", "ADMIN"]
           },
           "identifier": {
             "type": "string",

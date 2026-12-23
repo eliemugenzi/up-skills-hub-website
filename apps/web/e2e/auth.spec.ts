@@ -145,6 +145,29 @@ test('an unusable reset link shows the invalid state', async ({ page }) => {
   );
 });
 
+test('staff reach their own "Forgot password" from the staff login', async ({ page }) => {
+  await page.goto('/admin/login');
+  await page.getByRole('link', { name: 'Forgot password?' }).click();
+  await expect(page).toHaveURL(/\/forgot-password\?as=staff$/);
+  await expect(page.getByText(/staff email/)).toBeVisible();
+  // No trainee/employer tabs for staff.
+  await expect(page.getByRole('link', { name: 'Trainee / Intern' })).toHaveCount(0);
+  await page.getByLabel('Email').fill('nobody-staff@example.com');
+  await page.getByRole('button', { name: 'Send reset link' }).click();
+  await expect(page.getByText(/If an account exists, we sent a reset link/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to login' })).toHaveAttribute(
+    'href',
+    '/admin/login',
+  );
+
+  // A dead staff link asks for a new staff link.
+  await page.goto('/reset-password?token=not-a-real-token&for=staff');
+  await expect(page.getByRole('link', { name: 'Send a new link' })).toHaveAttribute(
+    'href',
+    '/forgot-password?as=staff',
+  );
+});
+
 test('the employer registration form validates and needs consent', async ({ page }) => {
   await page.goto('/register/employer');
   await expect(page.getByRole('heading', { level: 1, name: 'Hire trained talent' })).toBeVisible();

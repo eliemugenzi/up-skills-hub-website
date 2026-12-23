@@ -141,13 +141,13 @@ export const newPasswordFormSchema = z
 export type NewPasswordFormInput = z.infer<typeof newPasswordFormSchema>;
 
 /**
- * FR-AUTH-06: trainees and interns give their ID, employers their email, in
- * the same `identifier` field. The output is normalised (upper-case ID,
- * lower-case email).
+ * FR-AUTH-06: trainees and interns give their ID, employers and staff their
+ * email, in the same `identifier` field. The output is normalised (upper-case
+ * ID, lower-case email).
  */
 export const forgotPasswordSchema = z
   .object({
-    as: z.enum([Role.TRAINEE, Role.EMPLOYER]),
+    as: z.enum([Role.TRAINEE, Role.EMPLOYER, Role.ADMIN]),
     identifier: z.string().trim().min(1, 'Enter your ID or email.').max(254),
   })
   .transform((value, ctx) => {

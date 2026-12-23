@@ -1,9 +1,9 @@
-import { type ResetTokenStatus, resetTokenSchema } from '@up-skills-hub/shared';
+import { type ResetTokenStatus, resetTokenSchema, Role } from '@up-skills-hub/shared';
 import { ClockAlert, LinkIcon } from 'lucide-react';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { AuthCardLayout } from '@/components/auth/auth-card-layout';
-import { BackToLogin } from '@/components/auth/back-to-login';
+import { BackToLogin, loginHrefFor } from '@/components/auth/back-to-login';
 import { ResetPasswordPanel } from '@/components/auth/reset-password-panel';
 import { ButtonLink } from '@/components/ui/button';
 import { IconCircle } from '@/components/ui/icon-circle';
@@ -38,13 +38,20 @@ async function tokenStatus(token: string | undefined): Promise<ResetTokenStatus[
  * so nobody types a new password into a dead link.
  */
 export default async function ResetPasswordPage({ searchParams }: Props) {
-  const token = first((await searchParams).token);
+  const params = await searchParams;
+  const token = first(params.token);
+  // `for=staff` only picks the right login page; the token decides the account.
+  const staff = first(params.for) === 'staff';
   const [status, t] = await Promise.all([tokenStatus(token), getTranslations('Auth')]);
 
   if (status === 'VALID' && token) {
     return (
       <AuthCardLayout>
-        <ResetPasswordPanel token={token} action={resetPassword} />
+        <ResetPasswordPanel
+          token={token}
+          action={resetPassword}
+          loginHref={loginHrefFor(staff ? Role.ADMIN : undefined)}
+        />
       </AuthCardLayout>
     );
   }
@@ -66,10 +73,10 @@ export default async function ResetPasswordPage({ searchParams }: Props) {
         <p className="text-body-md text-on-surface-variant">
           {expired ? t('reset.expiredText') : t('reset.invalidText')}
         </p>
-        <ButtonLink href="/forgot-password" fullWidth>
+        <ButtonLink href={staff ? '/forgot-password?as=staff' : '/forgot-password'} fullWidth>
           {t('reset.requestNew')}
         </ButtonLink>
-        <BackToLogin label={t('backToLogin')} />
+        <BackToLogin as={staff ? Role.ADMIN : undefined} label={t('backToLogin')} />
       </div>
     </AuthCardLayout>
   );

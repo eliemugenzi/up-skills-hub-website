@@ -315,6 +315,41 @@ describe('Auth (e2e)', () => {
       expect(reused.body.code).toBe('TOKEN_INVALID');
     });
 
+    it('lets staff reset by email; the next sign-in still needs the emailed code', async () => {
+      await createUser(db, Role.ADMIN, 'staff@example.com');
+      await request(server)
+        .post('/api/auth/forgot-password')
+        .send({ as: 'ADMIN', identifier: 'Staff@Example.com' })
+        .expect(200, { ok: true });
+      const text = mailer.lastTo('staff@example.com')!.text;
+      // The link sends staff back to the staff sign-in page afterwards.
+      expect(text).toMatch(/reset-password\?token=[A-Za-z0-9_-]{43}&for=staff/);
+      const token = resetTokenFrom('staff@example.com');
+      await request(server)
+        .post('/api/auth/reset-password')
+        .send({ token, newPassword: 'StaffReset2026' })
+        .expect(200);
+
+      const login = await request(server)
+        .post('/api/auth/login/admin')
+        .send({ email: 'staff@example.com', password: 'StaffReset2026' })
+        .expect(200);
+      expect(login.body).toMatchObject({ step: 'CODE_SENT', user: null });
+      const [audit] = await db.query(
+        `SELECT action FROM audit_logs WHERE action = 'auth.admin_password_reset'`,
+      );
+      expect(audit).toEqual({ action: 'auth.admin_password_reset' });
+    });
+
+    it('does not treat a trainee or employer email as a staff account', async () => {
+      await createUser(db, Role.EMPLOYER, 'hr@example.com');
+      await request(server)
+        .post('/api/auth/forgot-password')
+        .send({ as: 'ADMIN', identifier: 'hr@example.com' })
+        .expect(200, { ok: true });
+      expect(mailer.sent).toHaveLength(0);
+    });
+
     it('answers the same for unknown accounts and sends nothing', async () => {
       await request(server)
         .post('/api/auth/forgot-password')
