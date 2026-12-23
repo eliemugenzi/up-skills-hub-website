@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   detectUploadType,
+  formatPhone,
   COUNTRY_CODES,
   isValidApplicantPhone,
   registrationSchema,
@@ -170,5 +171,17 @@ describe('registrationSchema: country and phone', () => {
       country: 'OTHER',
     });
     expect(result.error?.issues.some((issue) => issue.path[0] === 'country')).toBe(true);
+  });
+});
+
+describe('formatPhone', () => {
+  it('shows Rwandan numbers in international form', () => {
+    expect(formatPhone('0788412900')).toBe('+250 788 412 900');
+    expect(formatPhone('+250783204511')).toBe('+250 783 204 511');
+  });
+
+  it('keeps other countries and leaves unreadable numbers as stored', () => {
+    expect(formatPhone('+254712345678')).toBe('+254 712 345678');
+    expect(formatPhone('12')).toBe('12');
   });
 });

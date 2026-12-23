@@ -8,12 +8,13 @@ import {
 } from '@up-skills-hub/shared';
 import { DataSource } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
+import { AuditLog } from '../audit/audit-log.entity';
 import { MailerService } from '../mailer/mailer.service';
 import { employerRequestReceivedEmail } from '../mailer/templates';
 import { User } from '../users/user.entity';
 import { EmployerProfile } from './employer-profile.entity';
 
-/** Employer accounts: the public sign-up request (FR-AUTH-05). Approval comes with AD7 (FR-ADM-02). */
+/** Employer accounts: the public sign-up request (FR-AUTH-05). Admins review it in AD3 (FR-ADM-02). */
 @Injectable()
 export class EmployersService {
   private readonly logger = new Logger(EmployersService.name);
@@ -30,8 +31,34 @@ export class EmployersService {
   async register(input: EmployerRegistration): Promise<void> {
     try {
       await this.dataSource.transaction(async (manager) => {
-        const taken = await manager.getRepository(User).existsBy({ email: input.email });
-        if (taken) throw this.emailTaken();
+        const existing = await manager
+          .getRepository(User)
+          .findOne({ where: { email: input.email }, relations: { employerProfile: true } });
+        // FR-ADM-02: a rejected applicant may send a new request with the same email.
+        if (
+          existing?.role === Role.EMPLOYER &&
+          existing.status === UserStatus.REJECTED &&
+          existing.employerProfile
+        ) {
+          await manager
+            .getRepository(User)
+            .update(existing.id, { phone: input.phone, status: UserStatus.PENDING });
+          await manager.getRepository(EmployerProfile).update(existing.employerProfile.id, {
+            ...this.profileFields(input),
+            rejectedBy: null,
+            rejectedAt: null,
+            rejectionReason: null,
+          });
+          await manager.getRepository(AuditLog).insert({
+            actorId: existing.id,
+            action: 'employer.request_again',
+            entity: 'employer',
+            entityId: existing.employerProfile.id,
+            metadata: null,
+          });
+          return;
+        }
+        if (existing) throw this.emailTaken();
         const user = await manager.getRepository(User).save(
           manager.getRepository(User).create({
             role: Role.EMPLOYER,
@@ -44,14 +71,12 @@ export class EmployersService {
         );
         await manager.getRepository(EmployerProfile).insert({
           userId: user.id,
-          type: input.accountType,
-          name: input.name,
-          contactPerson: input.contactPerson,
-          tin: input.tin ?? null,
-          website: input.companyWebsite ?? null,
-          description: input.description,
+          ...this.profileFields(input),
           approvedBy: null,
           approvedAt: null,
+          rejectedBy: null,
+          rejectedAt: null,
+          rejectionReason: null,
         });
       });
     } catch (error) {
@@ -70,6 +95,17 @@ export class EmployersService {
     }
   }
 
+  private profileFields(input: EmployerRegistration) {
+    return {
+      type: input.accountType,
+      name: input.name,
+      contactPerson: input.contactPerson,
+      tin: input.tin ?? null,
+      website: input.companyWebsite ?? null,
+      description: input.description,
+    };
+  }
+
   private emailTaken(): ApiException {
     return new ApiException(
       HttpStatus.CONFLICT,
@@ -78,7 +114,7 @@ export class EmployersService {
     );
   }
 
-  /** AD5: the employer's own company details. */
+  /** E1: the employer's own company details. */
   async home(userId: string): Promise<EmployerHome> {
     const profile = await this.dataSource
       .getRepository(EmployerProfile)

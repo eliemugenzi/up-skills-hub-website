@@ -34,7 +34,7 @@ export type DashboardNavItem = {
   /** Pages not built yet have no href and show a "Soon" tag. */
   href?: string;
   /** Shows a count badge, e.g. new registrations. */
-  count?: 'newRegistrations';
+  count?: 'newRegistrations' | 'pendingEmployers';
 };
 
 export type DashboardNavGroup = { key?: string; items: DashboardNavItem[] };
@@ -56,7 +56,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
           count: 'newRegistrations',
         },
         { key: 'trainees', icon: Users, href: '/admin/trainees' },
-        { key: 'employers', icon: Building2 },
+        { key: 'employers', icon: Building2, href: '/admin/employers', count: 'pendingEmployers' },
       ],
     },
     {

@@ -98,6 +98,103 @@ export function employerRequestReceivedEmail(contactPerson: string, company: str
   );
 }
 
+/**
+ * FR-ADM-02, FR-AUTH-04: the request was approved. The password is temporary:
+ * it must be changed at first login (FR-AUTH-03).
+ */
+export function employerApprovedEmail(
+  account: { contactPerson: string; company: string; email: string; password: string },
+  loginUrl: string,
+): EmailMessage {
+  return email(
+    'Your employer account is approved',
+    `${account.company} can now log in to Up Skills Hub.`,
+    [
+      { type: 'heading', overline: 'Employer account', text: 'Your account is approved' },
+      { type: 'paragraph', text: `Hello ${account.contactPerson},` },
+      {
+        type: 'status',
+        tone: 'success',
+        label: 'Approved',
+        text: `${account.company} is now an approved employer on Up Skills Hub.`,
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Email', value: account.email },
+          { label: 'Temporary password', value: account.password, mono: true },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Log in with your email and this password. You will be asked to choose your own password straight away.',
+      },
+      { type: 'button', label: 'Log in', url: loginUrl },
+    ],
+  );
+}
+
+/** FR-ADM-02: the request was turned down, with the Admin's reason. */
+export function employerRejectedEmail(
+  contactPerson: string,
+  company: string,
+  reason: string,
+  contactUrl: string,
+): EmailMessage {
+  return email(
+    'About your employer request',
+    `We could not approve the employer request for ${company}.`,
+    [
+      { type: 'heading', overline: 'Employer account', text: 'We could not approve your request' },
+      { type: 'paragraph', text: `Hello ${contactPerson},` },
+      {
+        type: 'paragraph',
+        text: `Thank you for your interest in Up Skills Hub. We reviewed the employer request for ${company} and could not approve it.`,
+      },
+      { type: 'status', tone: 'warning', label: 'Reason', text: reason },
+      {
+        type: 'paragraph',
+        text: 'You can send a new request with the same email once this is resolved, or contact us with any questions.',
+      },
+      { type: 'button', label: 'Contact Up Skills Hub', url: contactUrl },
+    ],
+  );
+}
+
+/**
+ * FR-ADM-02: new login details for an approved employer ("Resend login
+ * details"). Old sessions are signed out; a new password is chosen at login.
+ */
+export function employerNewPasswordEmail(
+  account: { contactPerson: string; email: string; password: string },
+  loginUrl: string,
+): EmailMessage {
+  return email(
+    'Your new Up Skills Hub login details',
+    'A new temporary password for your employer account.',
+    [
+      { type: 'heading', overline: 'Login details', text: 'Your new temporary password' },
+      { type: 'paragraph', text: `Hello ${account.contactPerson},` },
+      {
+        type: 'paragraph',
+        text: 'Up Skills Hub staff set a new temporary password for your employer account. Your old password no longer works.',
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Email', value: account.email },
+          { label: 'Temporary password', value: account.password, mono: true },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Log in with your email and this password, then choose your own password. If you did not ask for this, contact Up Skills Hub.',
+      },
+      { type: 'button', label: 'Log in', url: loginUrl },
+    ],
+  );
+}
+
 /** FR-CRD-05: confirms a registration to the applicant. */
 export function registrationReceivedEmail(fullName: string, choices: ChoiceLine[]): EmailMessage {
   return email(

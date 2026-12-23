@@ -244,6 +244,118 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/admin/employers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminEmployersController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminEmployersController_detail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_approve'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_reject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/deactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_deactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/reactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_reactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/resend-login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_resendLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/auth/login/trainee': {
     parameters: {
       query?: never;
@@ -1121,6 +1233,80 @@ export interface components {
       /** Format: date-time */
       approvedAt: string | null;
     };
+    EmployerListResponseDto_Output: {
+      employers: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        type: 'COMPANY' | 'INDIVIDUAL';
+        contactPerson: string;
+        email: string | null;
+        phone: string | null;
+        tin: string | null;
+        website: string | null;
+        description: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'DEACTIVATED';
+        /** Format: date-time */
+        requestedAt: string;
+        /** Format: date-time */
+        approvedAt: string | null;
+        approvedBy: string | null;
+        /** Format: date-time */
+        rejectedAt: string | null;
+        rejectionReason: string | null;
+        /** Format: date-time */
+        lastLoginAt: string | null;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      counts: {
+        PENDING: number;
+        APPROVED: number;
+        REJECTED: number;
+        DEACTIVATED: number;
+      };
+    };
+    EmployerDetailResponseDto_Output: {
+      employer: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        type: 'COMPANY' | 'INDIVIDUAL';
+        contactPerson: string;
+        email: string | null;
+        phone: string | null;
+        tin: string | null;
+        website: string | null;
+        description: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'DEACTIVATED';
+        /** Format: date-time */
+        requestedAt: string;
+        /** Format: date-time */
+        approvedAt: string | null;
+        approvedBy: string | null;
+        /** Format: date-time */
+        rejectedAt: string | null;
+        rejectionReason: string | null;
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        activity: {
+          id: string;
+          action: string;
+          /** Format: date-time */
+          at: string;
+          actor: string | null;
+          detail: string | null;
+        }[];
+      };
+    };
+    RejectEmployerDto: {
+      reason: string;
+    };
     TraineeLoginDto: {
       memberId: string;
       password: string;
@@ -1185,7 +1371,7 @@ export interface components {
     };
     ForgotPasswordDto: {
       /** @enum {string} */
-      as: 'TRAINEE' | 'EMPLOYER';
+      as: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
       identifier: string;
     };
     CheckResetTokenDto: {
@@ -1777,6 +1963,159 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['EmployerHomeResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_list: {
+    parameters: {
+      query?: {
+        status?: 'PENDING' | 'APPROVED' | 'REJECTED' | 'DEACTIVATED';
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_detail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_approve: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_reject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RejectEmployerDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_deactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_reactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_resendLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
         };
       };
     };

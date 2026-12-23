@@ -79,6 +79,18 @@ describe('forgotPasswordSchema (FR-AUTH-06)', () => {
     });
   });
 
+  it('takes an email for staff', () => {
+    expect(
+      forgotPasswordSchema.parse({ as: 'ADMIN', identifier: 'Diane@UpSkillsHub.rw ' }),
+    ).toEqual({
+      as: 'ADMIN',
+      identifier: 'diane@upskillshub.rw',
+    });
+    expect(
+      forgotPasswordSchema.safeParse({ as: 'ADMIN', identifier: 'USH-2026-0001' }).success,
+    ).toBe(false);
+  });
+
   it('reports a wrong format on the identifier field', () => {
     const result = forgotPasswordSchema.safeParse({ as: 'EMPLOYER', identifier: 'USH-2026-0001' });
     expect(result.success).toBe(false);

@@ -10,7 +10,8 @@ export function LinkTabs({
   label,
   className,
 }: {
-  items: { label: string; href: string; active: boolean }[];
+  /** `count` adds a small number pill after the label, e.g. "Pending 2". */
+  items: { label: string; href: string; active: boolean; count?: number }[];
   label: string;
   className?: string;
 }) {
@@ -31,6 +32,18 @@ export function LinkTabs({
               )}
             >
               {item.label}
+              {item.count === undefined ? null : (
+                <span
+                  className={cn(
+                    'ml-sm inline-flex h-6 min-w-6 items-center justify-center rounded-full border px-sm text-caption tabular-nums',
+                    item.active
+                      ? 'border-primary-container bg-primary-container text-on-primary-container'
+                      : 'border-outline text-on-surface-variant',
+                  )}
+                >
+                  {item.count}
+                </span>
+              )}
             </Link>
           </li>
         ))}

@@ -13,9 +13,12 @@ type Result = { ok: true } | { ok: false; message: string };
 export function ResetPasswordPanel({
   token,
   action,
+  loginHref = '/login',
 }: {
   token: string;
   action: (input: unknown) => Promise<Result>;
+  /** Where "Go to login" leads: /admin/login for staff. */
+  loginHref?: string;
 }) {
   const t = useTranslations('Auth.reset');
   const [done, setDone] = useState(false);
@@ -35,7 +38,7 @@ export function ResetPasswordPanel({
           {t('doneTitle')}
         </h1>
         <p className="text-body-md text-on-surface-variant">{t('doneText')}</p>
-        <ButtonLink href="/login" fullWidth>
+        <ButtonLink href={loginHref} fullWidth>
           {t('goToLogin')}
         </ButtonLink>
       </div>

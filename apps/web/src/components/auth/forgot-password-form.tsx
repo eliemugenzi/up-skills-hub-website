@@ -9,20 +9,20 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { describedBy, Field } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { type Audience } from '@/app/(auth)/search-params';
+import { type ResetAudience } from '@/app/(auth)/search-params';
 
 type Result = { ok: true } | { ok: false; message: string };
 
 /**
  * A3 "Forgot password" (FR-AUTH-06). Trainees and interns give their ID,
- * employers their email. The answer is the same whether or not an account
+ * employers and staff their email. The answer is the same whether or not an account
  * exists.
  */
 export function ForgotPasswordForm({
   as,
   action,
 }: {
-  as: Audience;
+  as: ResetAudience;
   action: (input: unknown) => Promise<Result>;
 }) {
   const t = useTranslations('Auth');
@@ -85,7 +85,13 @@ export function ForgotPasswordForm({
           autoComplete="username"
           autoCapitalize={isTrainee ? 'characters' : 'none'}
           spellCheck={false}
-          placeholder={isTrainee ? t('login.memberIdPlaceholder') : t('forgot.emailPlaceholder')}
+          placeholder={
+            isTrainee
+              ? t('login.memberIdPlaceholder')
+              : as === Role.ADMIN
+                ? t('staff.emailPlaceholder')
+                : t('forgot.emailPlaceholder')
+          }
           aria-required
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy('forgot-identifier', { error })}

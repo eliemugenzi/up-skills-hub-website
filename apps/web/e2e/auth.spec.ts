@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
+import { ADMIN_EMAIL, ADMIN_PASSWORD } from './admin-session';
 import { latestEmail } from './mailpit';
 
 /*
@@ -8,13 +9,12 @@ import { latestEmail } from './mailpit';
  *
  * Seeded accounts (apps/api/src/database/seed.ts), password SEED_PASSWORD:
  * USH-2026-0002 (ready trainee), hiring@kigalitech.example.com (approved
- * employer), admin@upskillshub.rw (admin).
+ * employer). Staff sign in as the tests' own admin (e2e/test-admin.ts).
  */
 const PASSWORD = process.env.SEED_PASSWORD ?? 'Kigali2026';
 const TRAINEE_ID = 'USH-2026-0002';
 const TRAINEE_EMAIL = 'eric.trainee@example.com';
 const EMPLOYER_EMAIL = 'hiring@kigalitech.example.com';
-const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@upskillshub.rw';
 async function logOut(page: Page) {
   // Under 1024px the dashboard links and Log out are in the menu.
   const menu = page.getByRole('button', { name: 'Open menu' });
@@ -95,7 +95,7 @@ test.describe('flows that change shared state', () => {
   test('staff log in with the code emailed to them', async ({ page }) => {
     await page.goto('/admin/login');
     await page.getByLabel('Email').fill(ADMIN_EMAIL);
-    await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+    await page.getByLabel('Password', { exact: true }).fill(ADMIN_PASSWORD);
     const since = Date.now();
     await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -142,6 +142,29 @@ test('an unusable reset link shows the invalid state', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Send a new link' })).toHaveAttribute(
     'href',
     '/forgot-password',
+  );
+});
+
+test('staff reach their own "Forgot password" from the staff login', async ({ page }) => {
+  await page.goto('/admin/login');
+  await page.getByRole('link', { name: 'Forgot password?' }).click();
+  await expect(page).toHaveURL(/\/forgot-password\?as=staff$/);
+  await expect(page.getByText(/staff email/)).toBeVisible();
+  // No trainee/employer tabs for staff.
+  await expect(page.getByRole('link', { name: 'Trainee / Intern' })).toHaveCount(0);
+  await page.getByLabel('Email').fill('nobody-staff@example.com');
+  await page.getByRole('button', { name: 'Send reset link' }).click();
+  await expect(page.getByText(/If an account exists, we sent a reset link/)).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Back to login' })).toHaveAttribute(
+    'href',
+    '/admin/login',
+  );
+
+  // A dead staff link asks for a new staff link.
+  await page.goto('/reset-password?token=not-a-real-token&for=staff');
+  await expect(page.getByRole('link', { name: 'Send a new link' })).toHaveAttribute(
+    'href',
+    '/forgot-password?as=staff',
   );
 });
 

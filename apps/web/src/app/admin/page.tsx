@@ -42,7 +42,11 @@ const QUEUE: { key: QueueKey; icon: ReactNode; href: string | null }[] = [
     icon: <UserPlus strokeWidth={1.75} aria-hidden />,
     href: '/admin/registrations?status=confirmed',
   },
-  { key: 'employersToApprove', icon: <Building2 strokeWidth={1.75} aria-hidden />, href: null },
+  {
+    key: 'employersToApprove',
+    icon: <Building2 strokeWidth={1.75} aria-hidden />,
+    href: '/admin/employers',
+  },
 ];
 
 const monthName = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' });

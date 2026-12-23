@@ -22,6 +22,8 @@ export const UserStatus = {
   PENDING: 'PENDING',
   ACTIVE: 'ACTIVE',
   DEACTIVATED: 'DEACTIVATED',
+  /** An employer request the Admin turned down (FR-ADM-02). */
+  REJECTED: 'REJECTED',
 } as const;
 export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus];
 
