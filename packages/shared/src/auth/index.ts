@@ -59,7 +59,12 @@ export function memberKindOf(memberId: string): MemberKind {
   return INTERN_ID_PATTERN.test(memberId) ? MemberKind.INTERN : MemberKind.TRAINEE;
 }
 
-const emailSchema = z.string().trim().toLowerCase().pipe(z.email('Enter a valid email address.'));
+/** A trimmed, lower-case email address, as accounts store it. */
+export const emailSchema = z
+  .string()
+  .trim()
+  .toLowerCase()
+  .pipe(z.email('Enter a valid email address.'));
 
 /**
  * FR-AUTH-03: at least 8 characters with a letter and a number. The checklist
@@ -139,6 +144,37 @@ export const newPasswordFormSchema = z
     message: 'The passwords do not match.',
   });
 export type NewPasswordFormInput = z.infer<typeof newPasswordFormSchema>;
+
+/**
+ * Changing your password while signed in: the current password proves it is
+ * you, not someone at an unattended computer. The form also confirms it.
+ */
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Enter your current password.').max(128),
+    newPassword: newPasswordSchema,
+  })
+  .refine((value) => value.newPassword !== value.currentPassword, {
+    path: ['newPassword'],
+    message: 'Choose a password different from your current one.',
+  });
+export type ChangePasswordInput = z.infer<typeof changePasswordSchema>;
+
+export const changePasswordFormSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Enter your current password.').max(128),
+    newPassword: newPasswordSchema,
+    confirmPassword: z.string().min(1, 'Re-enter your new password.'),
+  })
+  .refine((value) => value.newPassword === value.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'The passwords do not match.',
+  })
+  .refine((value) => value.newPassword !== value.currentPassword, {
+    path: ['newPassword'],
+    message: 'Choose a password different from your current one.',
+  });
+export type ChangePasswordFormInput = z.infer<typeof changePasswordFormSchema>;
 
 /**
  * FR-AUTH-06: trainees and interns give their ID, employers and staff their

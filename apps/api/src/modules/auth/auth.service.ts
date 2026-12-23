@@ -6,6 +6,7 @@ import {
   ADMIN_CODE_MINUTES,
   type AdminChallengeResponse,
   AdminLoginStep,
+  type ChangePasswordInput,
   type EmployerLoginInput,
   ErrorCode,
   type ForgotPasswordInput,
@@ -250,6 +251,52 @@ export class AuthService implements OnModuleInit {
     if (!user || user.status !== UserStatus.ACTIVE) {
       throw new ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, 'Please log in.');
     }
+    // Only for a system-generated password. Anyone else must prove it is them
+    // with the current password (changePassword), so an unattended signed-in
+    // browser is not enough to take the account over.
+    if (!user.mustChangePassword) {
+      throw new ApiException(
+        HttpStatus.CONFLICT,
+        ErrorCode.CONFLICT,
+        'Your password is already set. To change it, enter your current password.',
+      );
+    }
+    return this.applyNewPassword(auth, user, newPassword);
+  }
+
+  /**
+   * Changing your password while signed in (AD11 My account): checks the
+   * current one, keeps this session and signs out every other one.
+   */
+  async changePassword(
+    auth: AuthUser,
+    input: ChangePasswordInput,
+  ): Promise<{ user: SessionUser; accessToken: string }> {
+    const user = await this.users.findById(auth.id);
+    if (!user || user.status !== UserStatus.ACTIVE) {
+      throw new ApiException(HttpStatus.UNAUTHORIZED, ErrorCode.UNAUTHORIZED, 'Please log in.');
+    }
+    if (!(await verifyPassword(user.passwordHash, input.currentPassword))) {
+      throw new ApiException(
+        HttpStatus.BAD_REQUEST,
+        ErrorCode.INVALID_CREDENTIALS,
+        'Your current password is not correct.',
+      );
+    }
+    const result = await this.applyNewPassword(auth, user, input.newPassword);
+    if (user.role === Role.ADMIN) {
+      // FR-ADM-10: a staff password change is an admin action.
+      await this.audit.record({
+        actorId: user.id,
+        action: 'auth.admin_password_change',
+        entity: 'user',
+        entityId: user.id,
+      });
+    }
+    return result;
+  }
+
+  private async applyNewPassword(auth: AuthUser, user: User, newPassword: string) {
     await this.users.setPassword(user.id, await hashPassword(newPassword), false);
     await this.sessions.revokeAllForUser(user.id, auth.sessionId);
     user.mustChangePassword = false;

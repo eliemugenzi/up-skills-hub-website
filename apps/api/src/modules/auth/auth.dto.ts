@@ -9,6 +9,7 @@ import {
   resetPasswordSchema,
   resetTokenStatusSchema,
   sessionResponseSchema,
+  changePasswordSchema,
   setPasswordSchema,
   traineeLoginSchema,
 } from '@up-skills-hub/shared';
@@ -19,6 +20,7 @@ export class EmployerLoginDto extends createZodDto(employerLoginSchema) {}
 export class AdminLoginDto extends createZodDto(adminLoginSchema) {}
 export class AdminVerifyDto extends createZodDto(adminVerifySchema) {}
 export class SetPasswordDto extends createZodDto(setPasswordSchema) {}
+export class ChangePasswordDto extends createZodDto(changePasswordSchema) {}
 export class ForgotPasswordDto extends createZodDto(forgotPasswordSchema) {}
 export class CheckResetTokenDto extends createZodDto(checkResetTokenSchema) {}
 export class ResetPasswordDto extends createZodDto(resetPasswordSchema) {}

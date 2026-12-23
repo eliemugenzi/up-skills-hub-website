@@ -31,13 +31,17 @@ export function passwordResetEmail(name: string, url: string): EmailMessage {
 }
 
 /** The first admin account, created with `db:create-admin` (or on deploy from BOOTSTRAP_ADMIN_EMAIL). */
-export function adminAccountEmail(password: string, loginUrl: string): EmailMessage {
+export function adminAccountEmail(
+  password: string,
+  loginUrl: string,
+  name: string | null = null,
+): EmailMessage {
   return email(
     'Your Up Skills Hub admin account',
     'Your admin account is ready. Log in with the temporary password inside.',
     [
       { type: 'heading', overline: 'Staff account', text: 'Your admin account is ready' },
-      { type: 'paragraph', text: 'Hello,' },
+      { type: 'paragraph', text: name ? `Hello ${name},` : 'Hello,' },
       {
         type: 'paragraph',
         text: 'An Up Skills Hub admin account was created for this email address.',
@@ -49,6 +53,41 @@ export function adminAccountEmail(password: string, loginUrl: string): EmailMess
       {
         type: 'paragraph',
         text: 'Log in on the staff login page with this email and password. We will email you a 6-digit code to finish logging in, then ask you to choose your own password.',
+      },
+      { type: 'button', label: 'Go to staff login', url: loginUrl },
+      {
+        type: 'note',
+        text: 'If you did not expect this email, tell your Up Skills Hub team straight away.',
+      },
+    ],
+  );
+}
+
+/** AD11 "Resend login details" for a staff account (FR-ADM-10). */
+export function adminNewPasswordEmail(
+  account: { name: string | null; email: string; password: string },
+  loginUrl: string,
+): EmailMessage {
+  return email(
+    'Your new Up Skills Hub staff login details',
+    'A new temporary password for your staff account.',
+    [
+      { type: 'heading', overline: 'Staff account', text: 'Your new temporary password' },
+      { type: 'paragraph', text: account.name ? `Hello ${account.name},` : 'Hello,' },
+      {
+        type: 'paragraph',
+        text: 'Another Up Skills Hub admin set a new temporary password for your staff account. Your old password no longer works, and you were signed out everywhere.',
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Email', value: account.email },
+          { label: 'Temporary password', value: account.password, mono: true },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Log in on the staff login page with this password. We will email you a 6-digit code to finish logging in, then ask you to choose your own password.',
       },
       { type: 'button', label: 'Go to staff login', url: loginUrl },
       {

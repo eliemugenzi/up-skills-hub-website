@@ -26,6 +26,9 @@ export const badgeVariants = cva(
   },
 );
 
+/** One of the badge's colour tones. */
+export type BadgeTone = NonNullable<VariantProps<typeof badgeVariants>['tone']>;
+
 export function Badge({
   className,
   tone,

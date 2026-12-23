@@ -24,6 +24,8 @@ export const ErrorCode = {
   ALREADY_ENROLLED: 'ALREADY_ENROLLED',
   /** The action does not fit the registration's status (e.g. confirming before payment). */
   INVALID_STATUS: 'INVALID_STATUS',
+  /** An email carrying a password could not be sent, so the change was not saved. */
+  EMAIL_NOT_SENT: 'EMAIL_NOT_SENT',
 } as const;
 export type ErrorCode = (typeof ErrorCode)[keyof typeof ErrorCode];
 

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { parseEnv } from 'node:util';
-import { ADMIN_EMAIL, ADMIN_PASSWORD } from './admin-session';
+import { ADMIN_EMAIL, ADMIN_NAME, ADMIN_PASSWORD } from './admin-session';
 
 /*
  * The Playwright flows sign in as their own admin, never as a person's dev
@@ -10,7 +10,7 @@ import { ADMIN_EMAIL, ADMIN_PASSWORD } from './admin-session';
  * password?") must not break the tests, and the tests must not change it.
  *
  * Before each run this makes sure ADMIN_EMAIL exists, is active, is not
- * locked and has ADMIN_PASSWORD. The web app has no database access, so it
+ * locked and has ADMIN_PASSWORD and ADMIN_NAME. The web app has no database access, so it
  * borrows the API's `pg` and `argon2` and reads its DATABASE_URL.
  */
 const apiDir = path.join(__dirname, '../../api');
@@ -50,18 +50,38 @@ export async function ensureTestAdmin(): Promise<void> {
     if (rows[0]) {
       await db.query(
         `UPDATE users SET password_hash = $2, status = 'ACTIVE', must_change_password = false,
-           updated_at = now() WHERE email = $1`,
-        [ADMIN_EMAIL, hash],
+           name = $3, updated_at = now() WHERE email = $1`,
+        [ADMIN_EMAIL, hash, ADMIN_NAME],
       );
     } else {
       await db.query(
-        `INSERT INTO users (role, email, password_hash, status, must_change_password)
-         VALUES ('ADMIN', $1, $2, 'ACTIVE', false)`,
-        [ADMIN_EMAIL, hash],
+        `INSERT INTO users (role, email, password_hash, status, must_change_password, name)
+         VALUES ('ADMIN', $1, $2, 'ACTIVE', false, $3)`,
+        [ADMIN_EMAIL, hash, ADMIN_NAME],
       );
     }
     // A previous run's wrong-password tests must not leave it locked (FR-AUTH-07).
     await db.query('DELETE FROM login_attempts WHERE identifier = $1', [`ADMIN:${ADMIN_EMAIL}`]);
+  } finally {
+    await db.end();
+  }
+}
+
+/** Throwaway admins the AD11 invite test creates; removed before and after it. */
+export const INVITED_PREFIX = 'e2e-invite-';
+
+export async function removeInvitedAdmins(): Promise<void> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  try {
+    const pattern = `${INVITED_PREFIX}%@example.com`;
+    await db.query(
+      `DELETE FROM audit_logs WHERE entity_id IN
+         (SELECT id FROM users WHERE role = 'ADMIN' AND email LIKE $1)`,
+      [pattern],
+    );
+    // Sessions, sign-in codes and reset links go with the account (ON DELETE CASCADE).
+    await db.query(`DELETE FROM users WHERE role = 'ADMIN' AND email LIKE $1`, [pattern]);
   } finally {
     await db.end();
   }

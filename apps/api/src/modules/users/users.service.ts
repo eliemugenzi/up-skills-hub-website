@@ -6,13 +6,15 @@ import { User } from './user.entity';
 
 /**
  * The name shown for a user: a trainee's full name, an employer's contact
- * person, else the first part of the email (staff accounts have no name yet).
+ * person, a staff member's name, else the first part of the email (staff
+ * created before names were asked for).
  * Needs traineeProfile and employerProfile loaded to use the names.
  */
 export function displayNameOf(user: User): string {
   return (
     user.traineeProfile?.fullName ??
     user.employerProfile?.contactPerson ??
+    user.name ??
     user.email?.split('@')[0] ??
     'Up Skills Hub'
   );

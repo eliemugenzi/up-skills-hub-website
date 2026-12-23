@@ -22,7 +22,14 @@ export type CreateAdminResult =
 export async function createAdmin(
   db: DataSource,
   send: (to: string, message: EmailMessage) => Promise<void>,
-  input: { email: string; loginUrl: string },
+  input: {
+    email: string;
+    loginUrl: string;
+    /** AD11 invitations give a name; the command line and bootstrap may not. */
+    name?: string | null;
+    /** The admin who sent the invitation; null from the command line. */
+    actorId?: string | null;
+  },
 ): Promise<CreateAdminResult> {
   const email = input.email.trim().toLowerCase();
   return db.transaction(async (manager) => {
@@ -40,21 +47,22 @@ export async function createAdmin(
         role: Role.ADMIN,
         email,
         phone: null,
+        name: input.name ?? null,
         passwordHash: await hashPassword(password),
         status: UserStatus.ACTIVE,
         mustChangePassword: true,
       }),
     );
     const log = new AuditLog();
-    log.actorId = null;
+    log.actorId = input.actorId ?? null;
     log.action = 'admin.create';
     log.entity = 'User';
     log.entityId = user.id;
-    log.metadata = { via: 'command line' };
+    log.metadata = { via: input.actorId ? 'invitation' : 'command line' };
     await manager.getRepository(AuditLog).save(log);
 
     // Sent inside the transaction: if the email fails, the account is rolled back.
-    await send(email, adminAccountEmail(password, input.loginUrl));
+    await send(email, adminAccountEmail(password, input.loginUrl, input.name ?? null));
     return { status: 'CREATED' as const, userId: user.id };
   });
 }
