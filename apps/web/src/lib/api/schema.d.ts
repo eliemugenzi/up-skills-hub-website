@@ -820,6 +820,134 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/contact-messages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['LeadsController_contact'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/service-requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['LeadsController_serviceRequest'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_counts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_export'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminInboxController_status'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/{id}/notes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminInboxController_note'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/admin/overview': {
     parameters: {
       query?: never;
@@ -1671,6 +1799,121 @@ export interface components {
       memberId: string;
       created: boolean;
       enrolments: number;
+    };
+    ContactMessageDto: {
+      fullName: string;
+      /** Format: email */
+      email: string;
+      phone?: string;
+      subject: string;
+      message: string;
+      /** @enum {boolean} */
+      consent: true;
+    };
+    ServiceRequestDto: {
+      fullName: string;
+      organisation?: string;
+      phone: string;
+      /** Format: email */
+      email: string;
+      serviceSlug: string;
+      description: string;
+      budget?: number;
+      /** @enum {boolean} */
+      consent: true;
+    };
+    InboxListResponseDto_Output: {
+      items: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        kind: 'CONTACT' | 'SERVICE_REQUEST';
+        /** @enum {string} */
+        status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        fullName: string;
+        email: string;
+        phone: string | null;
+        subject: string | null;
+        organisation: string | null;
+        serviceSlug: string | null;
+        budget: number | null;
+        preview: string;
+        /** Format: date-time */
+        createdAt: string;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      counts: {
+        CONTACT: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+        SERVICE_REQUEST: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+      };
+    };
+    InboxCountsResponseDto_Output: {
+      counts: {
+        CONTACT: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+        SERVICE_REQUEST: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+      };
+    };
+    InboxItemResponseDto_Output: {
+      item: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        kind: 'CONTACT' | 'SERVICE_REQUEST';
+        /** @enum {string} */
+        status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        fullName: string;
+        email: string;
+        phone: string | null;
+        subject: string | null;
+        organisation: string | null;
+        serviceSlug: string | null;
+        budget: number | null;
+        preview: string;
+        /** Format: date-time */
+        createdAt: string;
+        message: string;
+        notes: {
+          /** Format: uuid */
+          id: string;
+          body: string;
+          author: string | null;
+          /** Format: date-time */
+          createdAt: string;
+        }[];
+        activity: {
+          id: string;
+          action: string;
+          /** Format: date-time */
+          at: string;
+          actor: string | null;
+          detail: string | null;
+        }[];
+      };
+    };
+    SetInboxStatusDto: {
+      /** @enum {string} */
+      status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+    };
+    AddInboxNoteDto: {
+      body: string;
     };
     AdminOverviewResponseDto_Output: {
       queue: {
@@ -2946,6 +3189,190 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['EnrolFromRegistrationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  LeadsController_contact: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ContactMessageDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  LeadsController_serviceRequest: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ServiceRequestDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_list: {
+    parameters: {
+      query?: {
+        kind?: 'CONTACT' | 'SERVICE_REQUEST';
+        status?: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_counts: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxCountsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_export: {
+    parameters: {
+      query?: {
+        kind?: 'CONTACT' | 'SERVICE_REQUEST';
+        status?: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description CSV file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  AdminInboxController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxItemResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_status: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SetInboxStatusDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxItemResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_note: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddInboxNoteDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxItemResponseDto_Output'];
         };
       };
     };

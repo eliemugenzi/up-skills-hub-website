@@ -16,16 +16,11 @@ import { readApiError } from '@/lib/auth/api-error';
  * Server actions validate input with the shared schemas, then call these.
  *
  * Registrations go to the API, which stores them, emails a confirmation and
- * notifies the Admin team. TODO(FR-ADM-07): do the same for service requests
- * and contact messages; until then those only simulate a successful submission.
+ * notifies the Admin team. Service requests and contact messages go to the
+ * API's AD10 Inbox, which alerts every active admin by email.
  */
 
 export type LeadResult = { ok: true } | { ok: false; message: string };
-
-async function simulateSubmission(): Promise<LeadResult> {
-  await new Promise((resolve) => setTimeout(resolve, 300));
-  return { ok: true };
-}
 
 /**
  * POST /api/registrations as multipart: the registration as JSON in `data`,
@@ -79,10 +74,25 @@ function fileProblems(
   return Object.keys(files).length ? files : undefined;
 }
 
-export async function submitServiceRequest(_input: ServiceRequestInput): Promise<LeadResult> {
-  return simulateSubmission();
+/**
+ * FR-SRV-02: POST /api/service-requests. Throws when the API refuses or cannot
+ * be reached; the server action turns that into the form's error message.
+ */
+export async function submitServiceRequest(input: ServiceRequestInput): Promise<LeadResult> {
+  const { response, error } = await (
+    await serverApi()
+  ).POST('/api/service-requests', { body: input });
+  if (!response.ok)
+    throw new Error(`Service request refused: ${response.status} ${JSON.stringify(error)}`);
+  return { ok: true };
 }
 
-export async function submitContactMessage(_input: ContactMessageInput): Promise<LeadResult> {
-  return simulateSubmission();
+/** FR-CNT-02: POST /api/contact-messages. Throws like submitServiceRequest. */
+export async function submitContactMessage(input: ContactMessageInput): Promise<LeadResult> {
+  const { response, error } = await (
+    await serverApi()
+  ).POST('/api/contact-messages', { body: input });
+  if (!response.ok)
+    throw new Error(`Contact message refused: ${response.status} ${JSON.stringify(error)}`);
+  return { ok: true };
 }

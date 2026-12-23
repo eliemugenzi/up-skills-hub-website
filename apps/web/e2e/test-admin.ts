@@ -86,3 +86,26 @@ export async function removeInvitedAdmins(): Promise<void> {
     await db.end();
   }
 }
+
+/**
+ * Inbox items a browser test sent through the public Contact or Services form
+ * (FR-CNT-02, FR-SRV-02), removed with their audit lines. Each spec passes
+ * its own sender pattern, so parallel specs never delete each other's items.
+ */
+export function removeInboxMessagesFrom(emailPattern: string): () => Promise<void> {
+  return async () => {
+    const db = new Client({ connectionString: databaseUrl() });
+    await db.connect();
+    try {
+      await db.query(
+        `DELETE FROM audit_logs WHERE entity = 'inbox_message' AND entity_id IN
+           (SELECT id FROM inbox_messages WHERE email LIKE $1)`,
+        [emailPattern],
+      );
+      // Notes go with the message (ON DELETE CASCADE).
+      await db.query(`DELETE FROM inbox_messages WHERE email LIKE $1`, [emailPattern]);
+    } finally {
+      await db.end();
+    }
+  };
+}

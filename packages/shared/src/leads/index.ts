@@ -176,7 +176,11 @@ export const serviceRequestSchema = z.object({
   organisation: trimmed(160).optional(),
   phone: rwandaPhoneSchema,
   email: emailSchema,
-  serviceSlug: z.string().min(1, 'Choose a service.'),
+  serviceSlug: z
+    .string()
+    .min(1, 'Choose a service.')
+    .max(80)
+    .regex(/^[a-z0-9-]+$/, 'Choose a service.'),
   description: requiredText(2000, 'Tell us what you need.'),
   /** Approximate budget in whole RWF. */
   budget: z.number().int().positive().optional(),

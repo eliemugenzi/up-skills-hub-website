@@ -5,6 +5,7 @@ import { DashboardShell } from '@/components/dashboard/dashboard-shell';
 import { ToastProvider } from '@/components/ui/toast';
 import { requireRole } from '@/lib/auth/session';
 import { getPendingEmployerCount } from '@/lib/data/admin-employers';
+import { getInboxCounts } from '@/lib/data/admin-inbox';
 import { getRegistrationCounts } from '@/lib/data/admin-registrations';
 
 /**
@@ -13,13 +14,22 @@ import { getRegistrationCounts } from '@/lib/data/admin-registrations';
  */
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const user = await requireRole(Role.ADMIN);
-  const [counts, pendingEmployers, t] = await Promise.all([
+  const [counts, pendingEmployers, inbox, t] = await Promise.all([
     getRegistrationCounts(),
     getPendingEmployerCount(),
+    getInboxCounts(),
     getTranslations('Common'),
   ]);
   return (
-    <DashboardShell user={user} counts={{ newRegistrations: counts?.NEW ?? 0, pendingEmployers }}>
+    <DashboardShell
+      user={user}
+      counts={{
+        newRegistrations: counts?.NEW ?? 0,
+        pendingEmployers,
+        newContactMessages: inbox?.CONTACT.NEW ?? 0,
+        newServiceRequests: inbox?.SERVICE_REQUEST.NEW ?? 0,
+      }}
+    >
       <ToastProvider closeLabel={t('close')}>{children}</ToastProvider>
     </DashboardShell>
   );

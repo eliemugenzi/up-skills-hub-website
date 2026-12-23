@@ -34,7 +34,7 @@ export type DashboardNavItem = {
   /** Pages not built yet have no href and show a "Soon" tag. */
   href?: string;
   /** Shows a count badge, e.g. new registrations. */
-  count?: 'newRegistrations' | 'pendingEmployers';
+  count?: 'newRegistrations' | 'pendingEmployers' | 'newContactMessages' | 'newServiceRequests';
 };
 
 export type DashboardNavGroup = { key?: string; items: DashboardNavItem[] };
@@ -78,8 +78,18 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
     {
       key: 'inbox',
       items: [
-        { key: 'contactMessages', icon: Mail },
-        { key: 'serviceRequests', icon: Inbox },
+        {
+          key: 'contactMessages',
+          icon: Mail,
+          href: '/admin/inbox',
+          count: 'newContactMessages',
+        },
+        {
+          key: 'serviceRequests',
+          icon: Inbox,
+          href: '/admin/inbox/service-requests',
+          count: 'newServiceRequests',
+        },
       ],
     },
     {

@@ -10,6 +10,7 @@ import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { EmployersModule } from './modules/employers/employers.module';
 import { HealthModule } from './modules/health/health.module';
+import { LeadsModule } from './modules/leads/leads.module';
 import { MailerModule } from './modules/mailer/mailer.module';
 import { ProgramsModule } from './modules/programs/programs.module';
 import { RegistrationsModule } from './modules/registrations/registrations.module';
@@ -41,6 +42,7 @@ import { UsersModule } from './modules/users/users.module';
     AuthModule,
     ProgramsModule,
     RegistrationsModule,
+    LeadsModule,
     ReportsModule,
   ],
   providers: [

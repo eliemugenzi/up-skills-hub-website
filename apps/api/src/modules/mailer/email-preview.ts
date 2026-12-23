@@ -8,6 +8,7 @@ import { MailerService } from './mailer.service';
 import {
   adminAccountEmail,
   adminNewPasswordEmail,
+  newInboxMessageEmail,
   adminCodeEmail,
   employerApprovedEmail,
   employerNewPasswordEmail,
@@ -45,6 +46,28 @@ function samples(web: string): Record<string, EmailMessage> {
   return {
     'password-reset': passwordResetEmail('Aline Uwase', `${web}/reset-password?token=sample`),
     'admin-account': adminAccountEmail('Kq7-mX2p-9Lw', `${web}/admin/login`, 'Grace Mukamana'),
+    'inbox-contact': newInboxMessageEmail(
+      {
+        kind: 'CONTACT',
+        fullName: 'Jean Bosco Habimana',
+        email: 'jb.habimana@example.com',
+        phone: '+250 788 309 412',
+        subjectLine: 'Weekend classes for Power BI?',
+        organisation: null,
+      },
+      `${web}/admin/inbox?id=sample`,
+    ),
+    'inbox-service-request': newInboxMessageEmail(
+      {
+        kind: 'SERVICE_REQUEST',
+        fullName: 'Claire Uwera',
+        email: 'claire@inzozicafe.example.com',
+        phone: '+250 788 745 120',
+        subjectLine: 'Website & App Creation',
+        organisation: 'Inzozi Café',
+      },
+      `${web}/admin/inbox/service-requests?id=sample`,
+    ),
     'admin-new-password': adminNewPasswordEmail(
       { name: 'Grace Mukamana', email: 'grace@upskillshub.rw', password: 'Rt4-nB8q-2Zs' },
       `${web}/admin/login`,

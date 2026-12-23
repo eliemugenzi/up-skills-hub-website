@@ -21,7 +21,8 @@ export async function sendContactMessage(input: unknown): Promise<LeadResult> {
 
   try {
     return await submitContactMessage(parsed.data);
-  } catch {
+  } catch (cause) {
+    console.error('Contact message could not be sent.', cause);
     const common = await getTranslations('Common');
     return { ok: false, message: common('formError') };
   }
