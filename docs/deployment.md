@@ -8,7 +8,7 @@ Up Skills Hub runs on Railway as three services built from this repository (web,
 | **api** | NestJS (`apps/api`), config in `apps/api/railway.json` | Only the web service, over Railway's private network |
 | **Postgres** | Railway's PostgreSQL | Only the api service |
 | **storage** | SeaweedFS with its S3 API (`docker/seaweedfs`), files on a Railway volume | Only the api service; files are private |
-| **Email** | Resend, through its HTTPS API (Railway blocks outgoing SMTP on lower plans) | n/a |
+| **Email** | Resend or Brevo, through their HTTPS APIs (Railway blocks outgoing SMTP on lower plans) | n/a |
 
 Browsers only talk to the web service. It forwards `/api/*` to the api service, so login cookies stay first-party and no CORS is needed. The api service needs its own public domain only later, when payment providers have to call its webhooks.
 
@@ -36,7 +36,7 @@ Railway rebuilds a service when files under its `watchPatterns` change (a change
 2. **Add the api service** from this GitHub repo. Settings → Config-as-code path: `/apps/api/railway.json` (with the leading `/`: Railway does not look for config files inside a service's folders, so without this path it guesses its own commands and fails to build because `packages/shared` is never built). The build log should then show `pnpm turbo run build --filter=api`. Leave the root directory empty, because the build needs the whole monorepo. Name the service `api`, so its private address is `api.railway.internal`. Don't generate a public domain.
 3. **Add the web service** from the same repo, with config path `/apps/web/railway.json`. Generate a domain, or add your own (`upskillshub.rw`) and set the DNS records Railway shows.
 4. **Add the storage service** from the same repo (see "File storage" below): root directory `docker/seaweedfs`, config path `/docker/seaweedfs/railway.json`, name it `storage`, attach a volume at `/data`, set its variables. Don't generate a public domain.
-5. **Set up email in Resend:** add and verify your domain (Resend → Domains; add the DNS records it shows), so `MAIL_FROM` can use it and mail does not land in spam. Create an API key with "Sending access" for the api service. Until the domain is verified, Resend refuses to send from it and the API logs `Resend refused the email (403)`. No domain yet? See "Without working email" below.
+5. **Set up email in Resend:** add and verify your domain (Resend → Domains; add the DNS records it shows), so `MAIL_FROM` can use it and mail does not land in spam. Create an API key with "Sending access" for the api service. Until the domain is verified, Resend refuses to send from it and the API logs `Resend refused the email (403)`. No domain yet? Use Brevo ("Sending through Brevo" below), or as a last resort see "Without working email".
 6. **Set the variables** below, then deploy both services.
 7. **Log in as the first admin:** the email from `BOOTSTRAP_ADMIN_EMAIL` receives a temporary password. Log in at `/admin/login`, enter the 6-digit code that is emailed next, and choose a new password. You can then clear `BOOTSTRAP_ADMIN_EMAIL`. Leaving it set is harmless; later deploys see that the admin exists and change nothing.
 
@@ -57,7 +57,8 @@ The API checks every variable when it starts (`apps/api/src/config/env.ts`) and 
 | `TRUST_PROXY` | `1` (the web service is the one hop in front of the API) |
 | `RESEND_API_KEY` | Your Resend API key. Production sends through Resend's HTTPS API by default; leave the `SMTP_*` variables unset |
 | `MAIL_FROM` | e.g. `Up Skills Hub <no-reply@upskillshub.rw>`, on the domain you verified |
-| `MAIL_TRANSPORT` | Leave unset (Resend). `LOG` only while email cannot be delivered: see "Without working email" |
+| `MAIL_TRANSPORT` | Leave unset (Resend). `BREVO` to send through Brevo: see "Sending through Brevo". `LOG` only while email cannot be delivered: see "Without working email" |
+| `BREVO_API_KEY` | Only with `MAIL_TRANSPORT=BREVO`: Brevo's **API key** (not its SMTP key) |
 | `ADMIN_LOGIN_CODE` | Leave unset (`ON`). `OFF` only while email cannot reach admins: see "Without working email" |
 | `S3_ENDPOINT` | `http://storage.railway.internal:8333` |
 | `S3_BUCKET` | `${{storage.S3_BUCKET}}` |
@@ -84,9 +85,21 @@ The storage service refuses to start with shorter keys or without them.
 |---|---|
 | `API_URL` | `http://api.railway.internal:4000` (needed at build time and at runtime) |
 
+## Sending through Brevo
+
+Brevo's free plan (300 emails a day) delivers to any recipient without a domain of our own, through its HTTPS API, so Railway's SMTP block does not matter.
+
+1. Create a free account at brevo.com. New accounts may need Brevo's approval before they can send.
+2. **Senders, Domains & Dedicated IPs → Senders:** add the address emails should come from (a Gmail address works) and confirm it from the email Brevo sends.
+3. **SMTP & API → API keys:** create an API key. Use the API key, not the SMTP key: the SMTP key needs outgoing SMTP, which Railway blocks.
+4. **Security → Authorised IPs:** turn the IP restriction off. Brevo blocks API calls from unknown IP addresses by default (the API logs `Brevo refused the email (401): We have detected you are using an unrecognised IP address`), and Railway's outgoing addresses are not fixed.
+5. On the api service set `MAIL_TRANSPORT=BREVO`, `BREVO_API_KEY`, and `MAIL_FROM=Up Skills Hub <the address from step 2>`. If `ADMIN_LOGIN_CODE` is `OFF`, set it to `ON` (or delete it: `ON` is the default) once a test email has arrived, then redeploy.
+
+Brevo cannot vouch for a Gmail address, so it sends from one of its own addresses (on `brevosend.com`) with our name. Mail still arrives, but more of it can land in spam; tell people to check their spam folder. Verifying a domain of our own (in Brevo or Resend) removes this.
+
 ## Without working email
 
-Until a domain is verified in Resend, Resend delivers only to the address of the Resend account itself, and Railway's Hobby plan blocks SMTP, so Gmail or another SMTP server is no way out either. Two switches on the **production** api service keep the platform usable meanwhile. They are for production only: in development Mailpit catches every email, codes included, so leave both out of your local `.env`. Both are stopgaps with a real security cost; remove them as soon as email works (verify a domain, then delete both variables and redeploy).
+Prefer Brevo (above). If no provider can deliver at all (until a domain is verified in Resend, Resend delivers only to the address of the Resend account itself, and Railway's Hobby plan blocks SMTP, so Gmail or another SMTP server is no way out either), two switches on the **production** api service keep the platform usable meanwhile. They are for production only: in development Mailpit catches every email, codes included, so leave both out of your local `.env`. Both are stopgaps with a real security cost; remove them as soon as email works (set up Brevo or verify a domain, then delete both variables and redeploy).
 
 - **`MAIL_TRANSPORT=LOG`**: no email is sent. Each one is written to the api service's logs instead, as a warning starting with `NOT SENT (MAIL_TRANSPORT=LOG)`, with its full text: temporary passwords, Trainee and Intern IDs, password-reset links. Staff copy what a person needs from Railway's logs (search for `NOT SENT`) and pass it on by phone or in person. Everyone who can open the project's logs can read these, and Railway keeps logs for a while, so limit who has access to the project and ask people to change their password at first login (the platform requires it anyway).
 - **`ADMIN_LOGIN_CODE=OFF`**: staff sign in at `/admin/login` with email and password only, without the emailed 6-digit code (FR-AUTH-09). The password check, lockout after 5 failures and rate limits still apply, and each login is still written to the audit log, marked `withoutCode`. With `MAIL_TRANSPORT=LOG` the code would only be in the logs anyway.
