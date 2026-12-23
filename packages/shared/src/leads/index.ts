@@ -1,5 +1,9 @@
 import countries from 'i18n-iso-countries';
-import { isSupportedCountry, isValidPhoneNumber } from 'libphonenumber-js';
+import {
+  isSupportedCountry,
+  isValidPhoneNumber,
+  parsePhoneNumberFromString,
+} from 'libphonenumber-js';
 import { z } from 'zod';
 import { COURSE_MODES } from '../content/index.js';
 
@@ -18,6 +22,16 @@ export const rwandaPhoneSchema = z
   .string()
   .transform((value) => value.replace(/[\s-]/g, ''))
   .pipe(z.string().regex(/^(\+?250|0)?7[2389]\d{7}$/, RWANDA_PHONE_MESSAGE));
+
+/**
+ * A stored phone number for display: "0788412900" becomes "+250 788 412 900".
+ * Numbers without a country code are read as Rwandan; anything that cannot be
+ * parsed is shown as it was stored.
+ */
+export function formatPhone(value: string): string {
+  const parsed = parsePhoneNumberFromString(value, 'RW');
+  return parsed?.isValid() ? parsed.formatInternational() : value;
+}
 
 /** Rwanda Law N° 058/2021: every form that collects personal data asks for consent. */
 export const consentSchema = z.literal(true, {

@@ -8,6 +8,9 @@ import { MailerService } from './mailer.service';
 import {
   adminAccountEmail,
   adminCodeEmail,
+  employerApprovedEmail,
+  employerNewPasswordEmail,
+  employerRejectedEmail,
   employerRequestReceivedEmail,
   newRegistrationEmail,
   passwordResetEmail,
@@ -43,6 +46,25 @@ function samples(web: string): Record<string, EmailMessage> {
     'admin-account': adminAccountEmail('Kq7-mX2p-9Lw', `${web}/admin/login`),
     'admin-code': adminCodeEmail('482913'),
     'employer-request': employerRequestReceivedEmail('Eric Mugisha', 'Kigali Digital Ltd'),
+    'employer-approved': employerApprovedEmail(
+      {
+        contactPerson: 'Eric Mugisha',
+        company: 'Kigali Digital Ltd',
+        email: 'eric@kigalidigital.rw',
+        password: 'Kq7-mX2p-9Lw',
+      },
+      `${web}/login?as=employer`,
+    ),
+    'employer-rejected': employerRejectedEmail(
+      'Eric Mugisha',
+      'Kigali Digital Ltd',
+      'We could not confirm the company TIN. Send a new request with the TIN on your RDB certificate.',
+      `${web}/contact`,
+    ),
+    'employer-new-password': employerNewPasswordEmail(
+      { contactPerson: 'Eric Mugisha', email: 'eric@kigalidigital.rw', password: 'Kq7-mX2p-9Lw' },
+      `${web}/login?as=employer`,
+    ),
     'registration-received': registrationReceivedEmail('Aline Uwase', programs),
     'new-registration': newRegistrationEmail(
       {

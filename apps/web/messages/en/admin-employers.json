@@ -1,0 +1,149 @@
+{
+  "AdminEmployers": {
+    "metaTitle": "Employers",
+    "title": "Employers",
+    "tabsLabel": "Employer status",
+    "tabs": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "DEACTIVATED": "Deactivated"
+    },
+    "searchLabel": "Search employers",
+    "searchPlaceholder": "Company, contact or email",
+    "types": {
+      "COMPANY": "Company",
+      "INDIVIDUAL": "Individual"
+    },
+    "statuses": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "DEACTIVATED": "Deactivated"
+    },
+    "submitted": "Submitted {date}, {time}",
+    "fields": {
+      "contactPerson": "Contact person",
+      "email": "Work email",
+      "phone": "Phone",
+      "tin": "TIN",
+      "website": "Website",
+      "description": "Business description",
+      "type": "Type",
+      "requestedOn": "Requested on",
+      "approvedOn": "Approved on",
+      "approvedBy": "Approved by",
+      "rejectedOn": "Rejected on",
+      "reason": "Reason",
+      "lastLogin": "Last login"
+    },
+    "notProvided": "Not provided",
+    "never": "Never",
+    "opensInNewTab": "(opens in a new tab)",
+    "table": {
+      "label": "Employers",
+      "employer": "Employer",
+      "contact": "Contact",
+      "email": "Email",
+      "approvedOn": "Approved on",
+      "approvedBy": "Approved by",
+      "rejectedOn": "Rejected on",
+      "reason": "Reason",
+      "requestedOn": "Requested on",
+      "tasksPosted": "Tasks posted",
+      "tasksSoon": "Shown once job posting opens",
+      "status": "Status",
+      "view": "View",
+      "viewEmployer": "View {name}"
+    },
+    "empty": {
+      "PENDING": {
+        "title": "No requests waiting",
+        "text": "New employer requests from the website appear here for approval."
+      },
+      "APPROVED": {
+        "title": "No approved employers yet",
+        "text": "Employers you approve appear here."
+      },
+      "REJECTED": {
+        "title": "No rejected requests",
+        "text": "Requests you reject appear here."
+      },
+      "DEACTIVATED": {
+        "title": "No deactivated employers",
+        "text": "Employers you deactivate appear here, and can be reactivated."
+      },
+      "search": "No employers match “{q}”. Check the spelling, or try another tab.",
+      "clear": "Clear search"
+    },
+    "showing": "Showing {from}–{to} of {total}",
+    "pagination": {
+      "nav": "Employer pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    },
+    "close": "Close",
+    "cancel": "Cancel",
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "deactivate": "Deactivate",
+      "reactivate": "Reactivate",
+      "resend": "Resend login details",
+      "approved": "{name} is approved. Login details were emailed to {email}.",
+      "rejected": "The request from {name} was rejected and the reason emailed.",
+      "deactivated": "{name} is deactivated and was signed out.",
+      "reactivated": "{name} can log in again.",
+      "resent": "New login details were emailed to {email}.",
+      "working": "Working…"
+    },
+    "approveDialog": {
+      "title": "Approve {name}?",
+      "text": "We'll activate the account and email login details to {email}. They choose their own password at first login.",
+      "confirm": "Approve and send"
+    },
+    "rejectDialog": {
+      "title": "Reject employer request",
+      "reason": "Reason",
+      "reasonHelp": "This reason is emailed to the applicant. They can send a new request with the same email.",
+      "confirm": "Reject request"
+    },
+    "deactivateDialog": {
+      "title": "Deactivate {name}?",
+      "text": "They will no longer be able to log in, and are signed out now. You can reactivate their account later from the Deactivated tab.",
+      "confirm": "Deactivate"
+    },
+    "resendDialog": {
+      "title": "Resend login details?",
+      "text": "We'll email a new temporary password to {email}. Their current password stops working and they are signed out.",
+      "confirm": "Send new details"
+    },
+    "detail": {
+      "metaTitle": "{name} · Employers",
+      "breadcrumb": "Breadcrumb",
+      "back": "Employers",
+      "company": "Company details",
+      "review": "Review",
+      "activity": "Activity log",
+      "noActivity": "Nothing recorded yet.",
+      "by": "by {name}",
+      "actions": {
+        "employer": {
+          "request": "Sent the employer request",
+          "request_again": "Sent a new request after a rejection",
+          "approve": "Approved; login details emailed",
+          "reject": "Rejected",
+          "deactivate": "Deactivated",
+          "reactivate": "Reactivated",
+          "resend_login": "New login details emailed"
+        },
+        "auth": {
+          "last_login": "Last login"
+        },
+        "other": "{action}"
+      }
+    }
+  }
+}

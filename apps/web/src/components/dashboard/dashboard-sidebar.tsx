@@ -12,7 +12,7 @@ import { logout } from '@/app/(auth)/actions';
 import { cn } from '@/lib/cn';
 import { activeNavItem, DASHBOARD_NAV, type DashboardNavKind } from './dashboard-nav';
 
-export type DashboardCounts = { newRegistrations?: number };
+export type DashboardCounts = { newRegistrations?: number; pendingEmployers?: number };
 export type DashboardPerson = { name: string; detail: string };
 
 /**
