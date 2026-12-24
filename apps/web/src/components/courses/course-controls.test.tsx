@@ -3,6 +3,7 @@ import { CourseCategoryTabs } from './course-category-tabs';
 import { CourseSearch, SEARCH_DEBOUNCE_MS } from './course-search';
 import { CourseSortSelect } from './course-sort';
 import { renderWithIntl } from './test-utils';
+import { chooseOption } from '@/components/ui/select-test-utils';
 
 const replace = vi.fn();
 let search = '';
@@ -97,8 +98,8 @@ describe('CourseSortSelect', () => {
     search = 'sort=price-asc';
     renderWithIntl(<CourseSortSelect />);
     const select = screen.getByRole('combobox', { name: 'Sort programs' });
-    expect(select).toHaveValue('price-asc');
-    fireEvent.change(select, { target: { value: 'featured' } });
+    expect(select).toHaveTextContent('Fee: Low to High');
+    chooseOption(select, /featured/i);
     expect(replace).toHaveBeenCalledWith('/courses', { scroll: false });
   });
 });

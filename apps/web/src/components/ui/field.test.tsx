@@ -49,7 +49,7 @@ describe('form controls', () => {
     expect(screen.getByText('RWF')).toBeInTheDocument();
   });
 
-  it('renders a textarea and a native select', () => {
+  it('renders a textarea and a select', () => {
     render(
       <>
         <Textarea aria-label="Message" />
@@ -60,7 +60,7 @@ describe('form controls', () => {
       </>,
     );
     expect(screen.getByRole('textbox', { name: 'Message' })).toBeInTheDocument();
-    expect(screen.getByRole('combobox', { name: 'Mode' })).toHaveValue('online');
+    expect(screen.getByRole('combobox', { name: 'Mode' })).toHaveTextContent('Online');
   });
 
   it('labels checkboxes and radio cards', () => {

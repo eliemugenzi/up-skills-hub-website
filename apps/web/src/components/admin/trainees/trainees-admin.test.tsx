@@ -7,6 +7,7 @@ import messages from '../../../../messages/en/admin-trainees.json';
 import { EnrolmentBadges } from './enrolment-badges';
 import { ImportTrainees } from './import-trainees';
 import { TraineeTable } from './trainee-table';
+import { chooseOption } from '@/components/ui/select-test-utils';
 
 const actions = vi.hoisted(() => ({
   createTraineeAction: vi.fn(),
@@ -201,10 +202,15 @@ describe('EnrolmentBadges (Ad2)', () => {
         stages={['Registration', 'Orientation', 'Project Assignment']}
       />,
     );
-    fireEvent.change(screen.getByLabelText('Internship stage'), { target: { value: '2' } });
+    chooseOption(screen.getByLabelText('Internship stage'), '2. Orientation');
     await waitFor(() => expect(actions.setStageAction).toHaveBeenCalledWith('t-1', 'enr-1', 2));
     expect(await screen.findByText(/Stage saved/)).toBeTruthy();
-    expect(screen.getByRole('option', { name: '3. Project Assignment' })).toBeTruthy();
+    expect(
+      within(screen.getByRole('listbox', { hidden: true })).getByRole('option', {
+        name: '3. Project Assignment',
+        hidden: true,
+      }),
+    ).toBeTruthy();
   });
 
   it('has no stage for a course', () => {

@@ -11,6 +11,7 @@ import { RowControls } from '@/components/admin/content/row-controls';
 import { ToastProvider } from '@/components/ui/toast';
 import { ProjectDrawer } from './project-drawer';
 import { StoryDrawer } from './story-drawer';
+import { chooseOption } from '@/components/ui/select-test-utils';
 
 const actions = vi.hoisted(() => ({
   saveStoryAction: vi.fn(),
@@ -84,9 +85,7 @@ describe('StoryDrawer (AD12)', () => {
     fireEvent.change(within(drawer()).getByLabelText(/^Person/), {
       target: { value: 'Grace Uwimana' },
     });
-    fireEvent.change(within(drawer()).getByLabelText(/^Program/), {
-      target: { value: 'Frontend Development' },
-    });
+    chooseOption(within(drawer()).getByLabelText(/^Program/), 'Frontend Development');
     fireEvent.change(within(drawer()).getByLabelText(/^Quote/), {
       target: { value: 'I built my first client site here.' },
     });
@@ -137,8 +136,8 @@ describe('StoryDrawer (AD12)', () => {
   it('shows a typed program under Other when it is not in the list', () => {
     renderAdmin(<StoryDrawer story={STORY} type="TESTIMONIAL" programs={PROGRAMS} />);
     fireEvent.click(screen.getByRole('button', { name: 'Edit Grace Uwimana' }));
-    expect(within(drawer()).getByLabelText(/^Program\b/, { selector: 'select' })).toHaveValue(
-      '__other__',
+    expect(within(drawer()).getByRole('combobox', { name: /^Program\b/ })).toHaveTextContent(
+      /other/i,
     );
     expect(within(drawer()).getByLabelText(/^Program name/)).toHaveValue(
       'A course no longer offered',
