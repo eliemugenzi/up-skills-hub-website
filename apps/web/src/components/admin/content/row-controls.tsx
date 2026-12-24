@@ -9,14 +9,24 @@ import {
   partnerVisibilityAction,
   serviceVisibilityAction,
 } from '@/app/admin/services/actions';
+import { moveTeamMemberAction, teamVisibilityAction } from '@/app/admin/content/actions';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/components/ui/toast';
 
-/** Which row: a service by its slug, or a partner by its id. */
-export type ContentRowTarget =
-  | { kind: 'service'; key: string; name: string; visible: boolean }
-  | { kind: 'partner'; key: string; name: string; visible: boolean };
+/** Which row: a service by its slug, a partner or a team member (AD9) by its id. */
+export type ContentRowTarget = {
+  kind: 'service' | 'partner' | 'team';
+  key: string;
+  name: string;
+  visible: boolean;
+};
+
+const actions = {
+  service: { move: moveServiceAction, visibility: serviceVisibilityAction },
+  partner: { move: movePartnerAction, visibility: partnerVisibilityAction },
+  team: { move: moveTeamMemberAction, visibility: teamVisibilityAction },
+} as const;
 
 const iconButton =
   'inline-flex size-11 items-center justify-center rounded-md text-on-surface-variant transition-colors duration-120 ease-out hover:bg-surface-alt hover:text-on-surface focus-ring disabled:pointer-events-none disabled:opacity-40';
@@ -48,17 +58,10 @@ export function RowControls({
     });
 
   const move = (direction: 'UP' | 'DOWN') =>
-    run(() =>
-      target.kind === 'service'
-        ? moveServiceAction(target.key, direction)
-        : movePartnerAction(target.key, direction),
-    );
+    run(() => actions[target.kind].move(target.key, direction));
   const setVisible = (visible: boolean) =>
     run(
-      () =>
-        target.kind === 'service'
-          ? serviceVisibilityAction(target.key, visible)
-          : partnerVisibilityAction(target.key, visible),
+      () => actions[target.kind].visibility(target.key, visible),
       t(visible ? 'shownToast' : 'hiddenToast', values),
     );
 

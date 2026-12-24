@@ -2185,6 +2185,487 @@
         "tags": ["admin"]
       }
     },
+    "/api/site-content": {
+      "get": {
+        "operationId": "SiteContentController_content",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["content"]
+      }
+    },
+    "/api/admin/site-content": {
+      "get": {
+        "operationId": "AdminSiteContentController_content",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/hero": {
+      "put": {
+        "operationId": "AdminSiteContentController_hero",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HeroSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/stats": {
+      "put": {
+        "operationId": "AdminSiteContentController_stats",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatsSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/intro": {
+      "put": {
+        "operationId": "AdminSiteContentController_intro",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IntroSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/about": {
+      "put": {
+        "operationId": "AdminSiteContentController_about",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AboutSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/approach": {
+      "put": {
+        "operationId": "AdminSiteContentController_approach",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproachSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/contact": {
+      "put": {
+        "operationId": "AdminSiteContentController_contact",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/social": {
+      "put": {
+        "operationId": "AdminSiteContentController_social",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SocialSectionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/site-content/{section}/image": {
+      "put": {
+        "operationId": "AdminSiteContentController_image",
+        "parameters": [
+          {
+            "name": "section",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": ["HERO", "ABOUT"],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["image"],
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSiteContentResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/team": {
+      "post": {
+        "operationId": "AdminSiteContentController_createMember",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The person as JSON (teamMemberInputSchema)."
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTeamMemberResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/team/{id}": {
+      "put": {
+        "operationId": "AdminSiteContentController_updateMember",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The person as JSON (teamMemberInputSchema)."
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTeamMemberResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminSiteContentController_deleteMember",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/team/{id}/visibility": {
+      "put": {
+        "operationId": "AdminSiteContentController_memberVisibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTeamMemberResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/team/{id}/move": {
+      "post": {
+        "operationId": "AdminSiteContentController_moveMember",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminTeamListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
     "/api/contact-messages": {
       "post": {
         "operationId": "LeadsController_contact",
@@ -5725,6 +6206,1014 @@
           }
         },
         "required": ["partner"],
+        "additionalProperties": false
+      },
+      "PublicSiteContentResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "object",
+            "properties": {
+              "hero": {
+                "type": "object",
+                "properties": {
+                  "overline": {
+                    "type": "string"
+                  },
+                  "headline": {
+                    "type": "string"
+                  },
+                  "highlight": {
+                    "type": "string"
+                  },
+                  "subtext": {
+                    "type": "string"
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "imageAlt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "overline",
+                  "headline",
+                  "highlight",
+                  "subtext",
+                  "imageUrl",
+                  "imageAlt"
+                ],
+                "additionalProperties": false
+              },
+              "intro": {
+                "type": "object",
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  },
+                  "pillars": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "icon": {
+                          "type": "string",
+                          "enum": [
+                            "award",
+                            "bar-chart",
+                            "briefcase",
+                            "building",
+                            "calculator",
+                            "cloud",
+                            "code",
+                            "compass",
+                            "cpu",
+                            "file-spreadsheet",
+                            "folder-check",
+                            "folder-kanban",
+                            "globe",
+                            "graduation-cap",
+                            "handshake",
+                            "languages",
+                            "laptop",
+                            "layers",
+                            "layout",
+                            "lightbulb",
+                            "megaphone",
+                            "palette",
+                            "pen-tool",
+                            "rocket",
+                            "server",
+                            "shield-check",
+                            "smartphone",
+                            "target",
+                            "trending-up",
+                            "users",
+                            "wrench"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["icon", "title", "text"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["heading", "pillars"],
+                "additionalProperties": false
+              },
+              "achievements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "enum": [
+                        "award",
+                        "bar-chart",
+                        "briefcase",
+                        "building",
+                        "calculator",
+                        "cloud",
+                        "code",
+                        "compass",
+                        "cpu",
+                        "file-spreadsheet",
+                        "folder-check",
+                        "folder-kanban",
+                        "globe",
+                        "graduation-cap",
+                        "handshake",
+                        "languages",
+                        "laptop",
+                        "layers",
+                        "layout",
+                        "lightbulb",
+                        "megaphone",
+                        "palette",
+                        "pen-tool",
+                        "rocket",
+                        "server",
+                        "shield-check",
+                        "smartphone",
+                        "target",
+                        "trending-up",
+                        "users",
+                        "wrench"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["icon", "value", "label"],
+                  "additionalProperties": false
+                }
+              },
+              "about": {
+                "type": "object",
+                "properties": {
+                  "intro": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "imageAlt": {
+                    "type": "string"
+                  },
+                  "mission": {
+                    "type": "string"
+                  },
+                  "vision": {
+                    "type": "string"
+                  },
+                  "approach": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["title", "text"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["intro", "imageUrl", "imageAlt", "mission", "vision", "approach"],
+                "additionalProperties": false
+              },
+              "contact": {
+                "type": "object",
+                "properties": {
+                  "phone": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "openingHours": {
+                    "type": "string"
+                  },
+                  "mapQuery": {
+                    "type": "string"
+                  },
+                  "area": {
+                    "type": "string"
+                  },
+                  "whatsapp": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": ["phone", "email", "address", "openingHours", "mapQuery", "whatsapp"],
+                "additionalProperties": false
+              },
+              "social": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "type": "string",
+                      "enum": ["LINKEDIN", "INSTAGRAM", "YOUTUBE", "FACEBOOK", "X"]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": ["network", "url"],
+                  "additionalProperties": false
+                }
+              },
+              "team": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "linkedinUrl": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "photoUrl": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["id", "name", "role", "linkedinUrl", "photoUrl"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["hero", "intro", "achievements", "about", "contact", "social", "team"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["content"],
+        "additionalProperties": false
+      },
+      "AdminSiteContentResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "content": {
+            "type": "object",
+            "properties": {
+              "hero": {
+                "type": "object",
+                "properties": {
+                  "overline": {
+                    "type": "string"
+                  },
+                  "headline": {
+                    "type": "string"
+                  },
+                  "highlight": {
+                    "type": "string"
+                  },
+                  "subtext": {
+                    "type": "string"
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "imageAlt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "overline",
+                  "headline",
+                  "highlight",
+                  "subtext",
+                  "imageUrl",
+                  "imageAlt"
+                ],
+                "additionalProperties": false
+              },
+              "intro": {
+                "type": "object",
+                "properties": {
+                  "heading": {
+                    "type": "string"
+                  },
+                  "pillars": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "icon": {
+                          "type": "string",
+                          "enum": [
+                            "award",
+                            "bar-chart",
+                            "briefcase",
+                            "building",
+                            "calculator",
+                            "cloud",
+                            "code",
+                            "compass",
+                            "cpu",
+                            "file-spreadsheet",
+                            "folder-check",
+                            "folder-kanban",
+                            "globe",
+                            "graduation-cap",
+                            "handshake",
+                            "languages",
+                            "laptop",
+                            "layers",
+                            "layout",
+                            "lightbulb",
+                            "megaphone",
+                            "palette",
+                            "pen-tool",
+                            "rocket",
+                            "server",
+                            "shield-check",
+                            "smartphone",
+                            "target",
+                            "trending-up",
+                            "users",
+                            "wrench"
+                          ]
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["icon", "title", "text"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["heading", "pillars"],
+                "additionalProperties": false
+              },
+              "achievements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "icon": {
+                      "type": "string",
+                      "enum": [
+                        "award",
+                        "bar-chart",
+                        "briefcase",
+                        "building",
+                        "calculator",
+                        "cloud",
+                        "code",
+                        "compass",
+                        "cpu",
+                        "file-spreadsheet",
+                        "folder-check",
+                        "folder-kanban",
+                        "globe",
+                        "graduation-cap",
+                        "handshake",
+                        "languages",
+                        "laptop",
+                        "layers",
+                        "layout",
+                        "lightbulb",
+                        "megaphone",
+                        "palette",
+                        "pen-tool",
+                        "rocket",
+                        "server",
+                        "shield-check",
+                        "smartphone",
+                        "target",
+                        "trending-up",
+                        "users",
+                        "wrench"
+                      ]
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["icon", "value", "label"],
+                  "additionalProperties": false
+                }
+              },
+              "about": {
+                "type": "object",
+                "properties": {
+                  "intro": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "imageUrl": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "imageAlt": {
+                    "type": "string"
+                  },
+                  "mission": {
+                    "type": "string"
+                  },
+                  "vision": {
+                    "type": "string"
+                  },
+                  "approach": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "title": {
+                          "type": "string"
+                        },
+                        "text": {
+                          "type": "string"
+                        }
+                      },
+                      "required": ["title", "text"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["intro", "imageUrl", "imageAlt", "mission", "vision", "approach"],
+                "additionalProperties": false
+              },
+              "contact": {
+                "type": "object",
+                "properties": {
+                  "phone": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                  },
+                  "address": {
+                    "type": "string"
+                  },
+                  "openingHours": {
+                    "type": "string"
+                  },
+                  "mapQuery": {
+                    "type": "string"
+                  },
+                  "area": {
+                    "type": "string"
+                  },
+                  "whatsapp": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": ["phone", "email", "address", "openingHours", "mapQuery", "whatsapp"],
+                "additionalProperties": false
+              },
+              "social": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "network": {
+                      "type": "string",
+                      "enum": ["LINKEDIN", "INSTAGRAM", "YOUTUBE", "FACEBOOK", "X"]
+                    },
+                    "url": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "required": ["network", "url"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": ["hero", "intro", "achievements", "about", "contact", "social"],
+            "additionalProperties": false
+          },
+          "published": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                  "nullable": true
+                },
+                "by": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": ["at", "by"],
+              "additionalProperties": false
+            },
+            "required": ["HERO", "STATS", "INTRO", "ABOUT", "APPROACH", "CONTACT", "SOCIAL"]
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "linkedinUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "photoUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["id", "name", "role", "linkedinUrl", "photoUrl", "visible", "sortOrder"],
+              "additionalProperties": false
+            }
+          },
+          "teamPublished": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "nullable": true
+              },
+              "by": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["at", "by"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["content", "published", "team", "teamPublished"],
+        "additionalProperties": false
+      },
+      "HeroSectionDto": {
+        "type": "object",
+        "properties": {
+          "overline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "highlight": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "subtext": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "imageAlt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": ["overline", "headline", "highlight", "subtext", "imageAlt"]
+      },
+      "StatsSectionDto": {
+        "type": "object",
+        "properties": {
+          "achievements": {
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "award",
+                    "bar-chart",
+                    "briefcase",
+                    "building",
+                    "calculator",
+                    "cloud",
+                    "code",
+                    "compass",
+                    "cpu",
+                    "file-spreadsheet",
+                    "folder-check",
+                    "folder-kanban",
+                    "globe",
+                    "graduation-cap",
+                    "handshake",
+                    "languages",
+                    "laptop",
+                    "layers",
+                    "layout",
+                    "lightbulb",
+                    "megaphone",
+                    "palette",
+                    "pen-tool",
+                    "rocket",
+                    "server",
+                    "shield-check",
+                    "smartphone",
+                    "target",
+                    "trending-up",
+                    "users",
+                    "wrench"
+                  ]
+                },
+                "value": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 12
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "description": {
+                  "type": "string",
+                  "maxLength": 80
+                }
+              },
+              "required": ["icon", "value", "label", "description"]
+            }
+          }
+        },
+        "required": ["achievements"]
+      },
+      "IntroSectionDto": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "pillars": {
+            "minItems": 4,
+            "maxItems": 4,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "award",
+                    "bar-chart",
+                    "briefcase",
+                    "building",
+                    "calculator",
+                    "cloud",
+                    "code",
+                    "compass",
+                    "cpu",
+                    "file-spreadsheet",
+                    "folder-check",
+                    "folder-kanban",
+                    "globe",
+                    "graduation-cap",
+                    "handshake",
+                    "languages",
+                    "laptop",
+                    "layers",
+                    "layout",
+                    "lightbulb",
+                    "megaphone",
+                    "palette",
+                    "pen-tool",
+                    "rocket",
+                    "server",
+                    "shield-check",
+                    "smartphone",
+                    "target",
+                    "trending-up",
+                    "users",
+                    "wrench"
+                  ]
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": ["icon", "title", "text"]
+            }
+          }
+        },
+        "required": ["heading", "pillars"]
+      },
+      "AboutSectionDto": {
+        "type": "object",
+        "properties": {
+          "intro": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            }
+          },
+          "mission": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "vision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "imageAlt": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": ["intro", "mission", "vision", "imageAlt"]
+      },
+      "ApproachSectionDto": {
+        "type": "object",
+        "properties": {
+          "approach": {
+            "minItems": 3,
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 40
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              },
+              "required": ["title", "text"]
+            }
+          }
+        },
+        "required": ["approach"]
+      },
+      "ContactSectionDto": {
+        "type": "object",
+        "properties": {
+          "address": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "area": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 30,
+            "pattern": "^\\+?[\\d\\s()-]{9,}$"
+          },
+          "whatsapp": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30,
+                "pattern": "^\\+?[\\d\\s()-]{9,}$"
+              }
+            ]
+          },
+          "openingHours": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "mapQuery": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "required": ["address", "area", "email", "phone", "whatsapp", "openingHours", "mapQuery"]
+      },
+      "SocialSectionDto": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "object",
+            "properties": {
+              "LINKEDIN": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "INSTAGRAM": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "YOUTUBE": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "FACEBOOK": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "X": {
+                "type": "string",
+                "maxLength": 300
+              }
+            },
+            "required": ["LINKEDIN", "INSTAGRAM", "YOUTUBE", "FACEBOOK", "X"]
+          }
+        },
+        "required": ["links"]
+      },
+      "AdminTeamMemberResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "member": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "linkedinUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "photoUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "sortOrder": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["id", "name", "role", "linkedinUrl", "photoUrl", "visible", "sortOrder"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["member"],
+        "additionalProperties": false
+      },
+      "AdminTeamListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "team": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "linkedinUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "photoUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["id", "name", "role", "linkedinUrl", "photoUrl", "visible", "sortOrder"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["team"],
         "additionalProperties": false
       },
       "ContactMessageDto": {

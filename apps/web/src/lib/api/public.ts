@@ -8,7 +8,11 @@ const apiUrl = process.env.API_URL ?? 'http://localhost:4000';
 export const PUBLIC_CONTENT_REVALIDATE_SECONDS = 300;
 
 /** Cache tags of public content that admins edit; their actions refresh them with updateTag(). */
-export const CONTENT_TAGS = { services: 'content:services', partners: 'content:partners' } as const;
+export const CONTENT_TAGS = {
+  services: 'content:services',
+  partners: 'content:partners',
+  site: 'content:site',
+} as const;
 
 /**
  * Typed API client for public, visitor-independent content. Sends no cookies

@@ -1012,6 +1012,230 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/site-content': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['SiteContentController_content'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminSiteContentController_content'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/hero': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_hero'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/stats': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_stats'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/intro': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_intro'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/about': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_about'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/approach': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_approach'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/contact': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_contact'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/social': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_social'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/{section}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_image'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminSiteContentController_createMember'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_updateMember'];
+    post?: never;
+    delete: operations['AdminSiteContentController_deleteMember'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_memberVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminSiteContentController_moveMember'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/contact-messages': {
     parameters: {
       query?: never;
@@ -2204,6 +2428,411 @@ export interface components {
         visible: boolean;
         sortOrder: number;
       };
+    };
+    PublicSiteContentResponseDto_Output: {
+      content: {
+        hero: {
+          overline: string;
+          headline: string;
+          highlight: string;
+          subtext: string;
+          imageUrl: string | null;
+          imageAlt: string;
+        };
+        intro: {
+          heading: string;
+          pillars: {
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            text: string;
+          }[];
+        };
+        achievements: {
+          /** @enum {string} */
+          icon:
+            | 'award'
+            | 'bar-chart'
+            | 'briefcase'
+            | 'building'
+            | 'calculator'
+            | 'cloud'
+            | 'code'
+            | 'compass'
+            | 'cpu'
+            | 'file-spreadsheet'
+            | 'folder-check'
+            | 'folder-kanban'
+            | 'globe'
+            | 'graduation-cap'
+            | 'handshake'
+            | 'languages'
+            | 'laptop'
+            | 'layers'
+            | 'layout'
+            | 'lightbulb'
+            | 'megaphone'
+            | 'palette'
+            | 'pen-tool'
+            | 'rocket'
+            | 'server'
+            | 'shield-check'
+            | 'smartphone'
+            | 'target'
+            | 'trending-up'
+            | 'users'
+            | 'wrench';
+          value: string;
+          label: string;
+          description?: string;
+        }[];
+        about: {
+          intro: string[];
+          imageUrl: string | null;
+          imageAlt: string;
+          mission: string;
+          vision: string;
+          approach: {
+            title: string;
+            text: string;
+          }[];
+        };
+        contact: {
+          phone: string;
+          /** Format: email */
+          email: string;
+          address: string;
+          openingHours: string;
+          mapQuery: string;
+          area?: string;
+          whatsapp: string | null;
+        };
+        social: {
+          /** @enum {string} */
+          network: 'LINKEDIN' | 'INSTAGRAM' | 'YOUTUBE' | 'FACEBOOK' | 'X';
+          /** Format: uri */
+          url: string;
+        }[];
+        team: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          role: string;
+          linkedinUrl: string | null;
+          photoUrl: string | null;
+        }[];
+      };
+    };
+    AdminSiteContentResponseDto_Output: {
+      content: {
+        hero: {
+          overline: string;
+          headline: string;
+          highlight: string;
+          subtext: string;
+          imageUrl: string | null;
+          imageAlt: string;
+        };
+        intro: {
+          heading: string;
+          pillars: {
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            text: string;
+          }[];
+        };
+        achievements: {
+          /** @enum {string} */
+          icon:
+            | 'award'
+            | 'bar-chart'
+            | 'briefcase'
+            | 'building'
+            | 'calculator'
+            | 'cloud'
+            | 'code'
+            | 'compass'
+            | 'cpu'
+            | 'file-spreadsheet'
+            | 'folder-check'
+            | 'folder-kanban'
+            | 'globe'
+            | 'graduation-cap'
+            | 'handshake'
+            | 'languages'
+            | 'laptop'
+            | 'layers'
+            | 'layout'
+            | 'lightbulb'
+            | 'megaphone'
+            | 'palette'
+            | 'pen-tool'
+            | 'rocket'
+            | 'server'
+            | 'shield-check'
+            | 'smartphone'
+            | 'target'
+            | 'trending-up'
+            | 'users'
+            | 'wrench';
+          value: string;
+          label: string;
+          description?: string;
+        }[];
+        about: {
+          intro: string[];
+          imageUrl: string | null;
+          imageAlt: string;
+          mission: string;
+          vision: string;
+          approach: {
+            title: string;
+            text: string;
+          }[];
+        };
+        contact: {
+          phone: string;
+          /** Format: email */
+          email: string;
+          address: string;
+          openingHours: string;
+          mapQuery: string;
+          area?: string;
+          whatsapp: string | null;
+        };
+        social: {
+          /** @enum {string} */
+          network: 'LINKEDIN' | 'INSTAGRAM' | 'YOUTUBE' | 'FACEBOOK' | 'X';
+          /** Format: uri */
+          url: string;
+        }[];
+      };
+      published: {
+        [key: string]: {
+          /** Format: date-time */
+          at: string | null;
+          by: string | null;
+        };
+      };
+      team: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        role: string;
+        linkedinUrl: string | null;
+        photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+      teamPublished: {
+        /** Format: date-time */
+        at: string | null;
+        by: string | null;
+      };
+    };
+    HeroSectionDto: {
+      overline: string;
+      headline: string;
+      highlight: string;
+      subtext: string;
+      imageAlt: string;
+    };
+    StatsSectionDto: {
+      achievements: {
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        value: string;
+        label: string;
+        description: string;
+      }[];
+    };
+    IntroSectionDto: {
+      heading: string;
+      pillars: {
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        title: string;
+        text: string;
+      }[];
+    };
+    AboutSectionDto: {
+      intro: string[];
+      mission: string;
+      vision: string;
+      imageAlt: string;
+    };
+    ApproachSectionDto: {
+      approach: {
+        title: string;
+        text: string;
+      }[];
+    };
+    ContactSectionDto: {
+      address: string;
+      area: string;
+      email: string;
+      phone: string;
+      whatsapp: '' | string;
+      openingHours: string;
+      mapQuery: string;
+    };
+    SocialSectionDto: {
+      links: {
+        LINKEDIN: string;
+        INSTAGRAM: string;
+        YOUTUBE: string;
+        FACEBOOK: string;
+        X: string;
+      };
+    };
+    AdminTeamMemberResponseDto_Output: {
+      member: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        role: string;
+        linkedinUrl: string | null;
+        photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      };
+    };
+    AdminTeamListResponseDto_Output: {
+      team: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        role: string;
+        linkedinUrl: string | null;
+        photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
     };
     ContactMessageDto: {
       fullName: string;
@@ -3936,6 +4565,371 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AdminPartnerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  SiteContentController_content: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_content: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_hero: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HeroSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_stats: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StatsSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_intro: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['IntroSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_about: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AboutSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_approach: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApproachSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_contact: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ContactSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_social: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SocialSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_image: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        section: 'HERO' | 'ABOUT';
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_createMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The person as JSON (teamMemberInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamMemberResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_updateMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The person as JSON (teamMemberInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamMemberResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_deleteMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_memberVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamMemberResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_moveMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamListResponseDto_Output'];
         };
       };
     };

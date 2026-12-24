@@ -24,7 +24,7 @@ import { Partner } from './partner.entity';
 import { SiteService } from './service.entity';
 
 /** Folders of public content files: /api/content/files/<folder>/<name>. */
-export const CONTENT_FOLDERS = ['services', 'partners'] as const;
+export const CONTENT_FOLDERS = ['services', 'partners', 'site', 'team'] as const;
 export type ContentFolder = (typeof CONTENT_FOLDERS)[number];
 /** File names the API itself gives uploads: a UUID and an image extension. */
 export const CONTENT_FILE_NAME = /^[0-9a-f-]{36}\.(png|jpg|webp)$/;
@@ -187,7 +187,7 @@ export class ContentService {
   ): Promise<AdminService[]> {
     await this.dataSource.transaction(async (manager) => {
       const service = await this.lockService(manager, slug);
-      await this.swap(manager, SiteService, service, direction);
+      await swapPosition(manager, SiteService, service, direction);
       await this.audit.record(
         {
           actorId,
@@ -206,7 +206,7 @@ export class ContentService {
     const image = checkContentImage(file, 'image');
     const existing = await this.dataSource.getRepository(SiteService).findOneBy({ slug });
     if (!existing) throw notFound('This service was not found.');
-    const imageUrl = await this.store('services', image);
+    const imageUrl = await storeContentImage(this.storage, 'services', image);
     await this.dataSource.transaction(async (manager) => {
       const service = await this.lockService(manager, slug);
       await manager.getRepository(SiteService).update(service.id, { imageUrl });
@@ -238,7 +238,7 @@ export class ContentService {
     actorId: string,
   ): Promise<AdminPartner> {
     const image = checkContentImage(logo, 'logo');
-    const logoUrl = await this.store('partners', image);
+    const logoUrl = await storeContentImage(this.storage, 'partners', image);
     const partner = await this.dataSource.transaction(async (manager) => {
       const repo = manager.getRepository(Partner);
       // Serialises concurrent creates so two partners never share a position.
@@ -279,7 +279,7 @@ export class ContentService {
     if (!(await this.dataSource.getRepository(Partner).existsBy({ id }))) {
       throw notFound('This partner was not found.');
     }
-    const logoUrl = image ? await this.store('partners', image) : undefined;
+    const logoUrl = image ? await storeContentImage(this.storage, 'partners', image) : undefined;
     await this.dataSource.transaction(async (manager) => {
       const partner = await this.lockPartner(manager, id);
       await manager.getRepository(Partner).update(partner.id, {
@@ -328,7 +328,7 @@ export class ContentService {
   ): Promise<AdminPartner[]> {
     await this.dataSource.transaction(async (manager) => {
       const partner = await this.lockPartner(manager, id);
-      await this.swap(manager, Partner, partner, direction);
+      await swapPosition(manager, Partner, partner, direction);
       await this.audit.record(
         {
           actorId,
@@ -384,37 +384,45 @@ export class ContentService {
     if (!partner) throw notFound('This partner was not found.');
     return partner;
   }
-
-  /** Swaps a row's position with its neighbour; at either end nothing changes. */
-  private async swap<T extends SiteService | Partner>(
-    manager: EntityManager,
-    target: EntityTarget<T>,
-    row: T,
-    direction: MoveDirection,
-  ): Promise<void> {
-    const repo = manager.getRepository<SiteService | Partner>(target as EntityTarget<SiteService>);
-    const up = direction === 'UP';
-    const neighbour = await repo.findOne({
-      where: { sortOrder: up ? LessThan(row.sortOrder) : MoreThan(row.sortOrder) },
-      order: { sortOrder: up ? 'DESC' : 'ASC' },
-      lock: { mode: 'pessimistic_write' },
-    });
-    if (!neighbour) return;
-    await repo.update(row.id, { sortOrder: neighbour.sortOrder });
-    await repo.update(neighbour.id, { sortOrder: row.sortOrder });
-  }
-
-  private async store(
-    folder: ContentFolder,
-    image: ReturnType<typeof checkContentImage>,
-  ): Promise<string> {
-    const name = `${randomUUID()}.${image.extension}`;
-    await this.storage.put(`content/${folder}/${name}`, image.buffer, image.contentType);
-    return `/api/content/files/${folder}/${name}`;
-  }
 }
 
-function notFound(message: string): ApiException {
+/** Anything ordered by Move up / Move down. */
+interface Ordered {
+  id: string;
+  sortOrder: number;
+}
+
+/** Swaps a row's position with its neighbour; at either end nothing changes. */
+export async function swapPosition<T extends Ordered>(
+  manager: EntityManager,
+  target: EntityTarget<T>,
+  row: T,
+  direction: MoveDirection,
+): Promise<void> {
+  const repo = manager.getRepository<Ordered>(target as EntityTarget<Ordered>);
+  const up = direction === 'UP';
+  const neighbour = await repo.findOne({
+    where: { sortOrder: up ? LessThan(row.sortOrder) : MoreThan(row.sortOrder) },
+    order: { sortOrder: up ? 'DESC' : 'ASC' },
+    lock: { mode: 'pessimistic_write' },
+  });
+  if (!neighbour) return;
+  await repo.update(row.id, { sortOrder: neighbour.sortOrder });
+  await repo.update(neighbour.id, { sortOrder: row.sortOrder });
+}
+
+/** Stores a checked image under a new name and returns its public web path. */
+export async function storeContentImage(
+  storage: StorageService,
+  folder: ContentFolder,
+  image: ReturnType<typeof checkContentImage>,
+): Promise<string> {
+  const name = `${randomUUID()}.${image.extension}`;
+  await storage.put(`content/${folder}/${name}`, image.buffer, image.contentType);
+  return `/api/content/files/${folder}/${name}`;
+}
+
+export function notFound(message: string): ApiException {
   return new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, message);
 }
 

@@ -1,0 +1,128 @@
+{
+  "AdminSite": {
+    "metaTitle": "Site content",
+    "metaTitleSection": "{section} · Site content",
+    "title": "Site content",
+    "pageIntro": "Edit the text, figures, contact details and team the public website shows. Publishing a section updates the website straight away.",
+    "viewPage": "View page",
+    "opensInNewTab": "(opens in a new tab)",
+    "sectionsLabel": "Sections",
+    "sections": {
+      "hero": "Home hero",
+      "stats": "Home stats",
+      "intro": "What is Up Skills Hub",
+      "about": "About: story, mission & vision",
+      "approach": "About: training approach",
+      "team": "Team members",
+      "contact": "Contact details",
+      "social": "Footer & social links"
+    },
+    "publishedBy": "Last published {date} by {name}",
+    "publishedOn": "Last published {date}",
+    "notPublished": "Not changed here yet: the website shows its starting content.",
+    "publishedToast": "{section} published. The website shows it now.",
+    "discard": "Discard",
+    "publish": "Publish changes",
+    "publishing": "Publishing…",
+    "optional": "(optional)",
+    "currentImage": "Current photo",
+    "imageAlt": "Photo description",
+    "imageAltHelper": "Read out by screen readers in place of the photo, e.g. “Two trainees working on a laptop”.",
+    "icon": "Icon",
+    "itemControls": "Order and remove {label}",
+    "moveUp": "Move {label} up",
+    "moveDown": "Move {label} down",
+    "remove": "Remove {label}",
+    "hero": {
+      "overline": "Overline",
+      "headline": "Headline",
+      "highlight": "Highlighted words",
+      "highlightHelper": "Words from the headline, written the same way, shown in colour.",
+      "subtext": "Sub-text",
+      "buttons": "Buttons: Explore Programs and Apply Now",
+      "buttonsHelper": "These two buttons always lead to the programs and to registration, so they can’t be changed here.",
+      "image": "Hero photo",
+      "imageHelper": "PNG, JPG or WebP, at most 2 MB. A wide photo works best (about 1600 × 1066)."
+    },
+    "stats": {
+      "intro": "The four counters under the Home hero, also shown on About Us. Use the arrows to change their order.",
+      "item": "Counter {number}",
+      "value": "Number",
+      "label": "Label",
+      "description": "Line under the label"
+    },
+    "intro": {
+      "description": "The Home section that introduces Up Skills Hub with four pillars.",
+      "heading": "Heading",
+      "item": "Pillar {number}",
+      "title": "Title",
+      "text": "Text"
+    },
+    "about": {
+      "description": "The opening of About Us, with its photo, and the mission and vision cards.",
+      "paragraph": "Paragraph {number}",
+      "paragraphText": "Text",
+      "boldHelper": "Put words between ** and ** to show them in bold, e.g. **Up Skills Hub**.",
+      "addParagraph": "Add paragraph",
+      "mission": "Mission",
+      "vision": "Vision",
+      "image": "About photo",
+      "imageHelper": "PNG, JPG or WebP, at most 2 MB."
+    },
+    "approach": {
+      "description": "The numbered steps of “Our training approach” on About Us: {min} to {max} steps.",
+      "item": "Step {number}",
+      "title": "Step name",
+      "text": "Text",
+      "add": "Add step"
+    },
+    "contact": {
+      "description": "Shown on Contact Us and in the footer of every page.",
+      "address": "Address",
+      "area": "Area",
+      "areaHelper": "A short place name for headings and the map pin, e.g. Remera, Kigali.",
+      "email": "Email",
+      "phone": "Phone",
+      "whatsapp": "WhatsApp number",
+      "whatsappHelper": "Leave empty to hide the WhatsApp button.",
+      "openingHours": "Opening hours",
+      "mapQuery": "Place on the map",
+      "mapQueryHelper": "What the embedded map searches for, e.g. KG 173 Street, Remera, Kigali."
+    },
+    "social": {
+      "description": "The icons in the footer of every page. Leave a network empty to hide its icon.",
+      "placeholder": "https://"
+    },
+    "team": {
+      "shownCount": "{count, plural, =0 {Nobody shown on About Us yet} one {# person shown on About Us} other {# people shown on About Us}}",
+      "add": "Add member",
+      "addTitle": "Add team member",
+      "editTitle": "Edit team member",
+      "editFor": "Edit {name}",
+      "photo": "Photo",
+      "photoHelper": "Optional. PNG, JPG or WebP, at most 2 MB; a square photo works best. Without one, the person’s initials are shown.",
+      "currentPhoto": "Current photo",
+      "name": "Name",
+      "role": "Role",
+      "rolePlaceholder": "e.g. Head of Academic Internships",
+      "linkedin": "LinkedIn",
+      "linkedinHelper": "e.g. in/grace-uwimana or a full linkedin.com address.",
+      "visible": "Show on About Us",
+      "save": "Save member",
+      "saving": "Saving…",
+      "added": "{name} added.",
+      "saved": "{name} saved.",
+      "delete": "Delete",
+      "deleteFor": "Delete {name}",
+      "deleted": "{name} removed from the team.",
+      "deleteDialog": {
+        "title": "Delete {name}?",
+        "text": "They will no longer appear on About Us. To take them off for a while, hide them instead.",
+        "confirm": "Delete member"
+      },
+      "listLabel": "Team members in website order",
+      "emptyTitle": "No team members yet",
+      "emptyText": "Add the people visitors should meet. The team section appears on About Us once someone is added."
+    }
+  }
+}
