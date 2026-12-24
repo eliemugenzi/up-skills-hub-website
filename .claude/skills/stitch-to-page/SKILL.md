@@ -114,6 +114,7 @@ Rebuild each inline script with React and the platform, not by porting DOM code:
    node .claude/skills/stitch-to-page/scripts/screenshot.mjs --design design/<folder>/code.html --url http://localhost:3000/<route> --out <scratchpad>/shots
    ```
    Look at both at 1280px and yours at 360 and 768px. Fix layout, spacing and hierarchy differences that are not deliberate deviations. Stop any dev server you started when you are done.
+   Screens that need a signed-in user or test data (dashboards, admin): take the screenshots from a temporary spec in `apps/web/e2e/` run with plain `pnpm exec playwright test <spec>`, which uses the test servers and test database, and delete the spec afterwards. Never run Playwright against the dev servers (`PLAYWRIGHT_PORT=3000`): anything a spec creates would land in the dev database (CLAUDE.md, Conventions).
 2. Tests: Vitest for each new primitive and interactive component; a Playwright spec `apps/web/e2e/<screen>.spec.ts` that loads the page and exercises its main flow (filter, submit, open the dialog…) on both the desktop and `mobile-360` projects; API unit and e2e tests for any API slice.
 3. Run `pnpm lint`, `pnpm typecheck` and `pnpm test` (and `pnpm test:e2e` when you touched the API or added a Playwright spec). If an API contract changed, regenerate the client in the same change.
 

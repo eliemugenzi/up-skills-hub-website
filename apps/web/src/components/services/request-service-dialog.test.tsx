@@ -44,7 +44,7 @@ describe('RequestServiceDialog', () => {
   it('opens with the chosen service selected', () => {
     renderDialog(vi.fn());
     expect(screen.getByRole('dialog', { name: 'Request a Service' })).toHaveAttribute('open');
-    expect(screen.getByLabelText(/^Service/)).toHaveValue('it-support');
+    expect(screen.getByLabelText(/^Service/)).toHaveTextContent('IT Support');
   });
 
   it('shows inline errors and does not submit an empty form', async () => {

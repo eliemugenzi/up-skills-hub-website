@@ -105,7 +105,10 @@ describe('RowControls (AD13)', () => {
     renderAdmin(<RowControls target={target} position={3} count={6} />);
     fireEvent.click(screen.getByRole('button', { name: 'Move IT Support up' }));
     await waitFor(() => expect(actions.moveServiceAction).toHaveBeenCalledWith('it-support', 'UP'));
-    fireEvent.click(screen.getByRole('button', { name: 'Hide IT Support from the website' }));
+    // The controls are disabled while the move is pending; wait until they are back.
+    const hide = screen.getByRole('button', { name: 'Hide IT Support from the website' });
+    await waitFor(() => expect(hide.hasAttribute('disabled')).toBe(false));
+    fireEvent.click(hide);
     expect(await screen.findByText('IT Support is hidden from the website.')).toBeTruthy();
     expect(actions.serviceVisibilityAction).toHaveBeenCalledWith('it-support', false);
   });

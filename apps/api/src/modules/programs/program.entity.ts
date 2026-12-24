@@ -123,6 +123,20 @@ export class Program extends BaseEntity {
   @Column({ name: 'image_url', type: 'varchar', length: 300, nullable: true })
   imageUrl: string | null;
 
+  /** The outline PDF's original file name, size in bytes and upload time (AD5). */
+  @Column({ name: 'outline_name', type: 'varchar', length: 200, nullable: true })
+  outlineName: string | null;
+
+  @Column({ name: 'outline_size', type: 'int', nullable: true })
+  outlineSize: number | null;
+
+  @Column({ name: 'outline_uploaded_at', type: 'timestamptz', nullable: true })
+  outlineUploadedAt: Date | null;
+
+  /** Set the first time the program is published; the slug cannot change after that. */
+  @Column({ name: 'slug_locked_at', type: 'timestamptz', nullable: true })
+  slugLockedAt: Date | null;
+
   @Column({ name: 'start_anytime', type: 'boolean', default: true })
   startAnytime: boolean;
 
@@ -158,6 +172,10 @@ export class ProgramOption extends BaseEntity {
 
   @Column({ type: 'varchar', length: 120 })
   label: string;
+
+  /** Hidden options are not offered any more; past registrations keep them. */
+  @Column({ type: 'boolean', default: true })
+  visible: boolean;
 
   @Column({ name: 'sort_order', type: 'int' })
   sortOrder: number;

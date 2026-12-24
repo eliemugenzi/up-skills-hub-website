@@ -8,13 +8,15 @@ import { User } from '../users/user.entity';
  * checked by the shared section schemas. Saving publishes it at once.
  */
 export const LEADERSHIP_KEY = 'LEADERSHIP';
+/** The Internship page's texts, edited in AD5 with the internship program. */
+export const INTERNSHIP_KEY = 'INTERNSHIP';
 
 @Entity('site_sections')
 export class SiteSectionRow extends BaseEntity {
   @Index('UQ_site_sections_key', { unique: true })
-  /** An AD9 section, or LEADERSHIP: the CEO's message edited in AD12. */
+  /** An AD9 section, LEADERSHIP (the CEO's message, AD12) or INTERNSHIP (AD5). */
   @Column({ type: 'varchar', length: 20 })
-  key: SiteSection | typeof LEADERSHIP_KEY;
+  key: SiteSection | typeof LEADERSHIP_KEY | typeof INTERNSHIP_KEY;
 
   @Column({ type: 'jsonb' })
   value: Record<string, unknown>;

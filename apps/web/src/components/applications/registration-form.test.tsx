@@ -5,6 +5,7 @@ import { countryOptions } from '@/lib/countries';
 import { RegistrationForm } from './registration-form';
 import { type PickerProgram } from './program-picker';
 import { renderWithMessages } from './test-utils';
+import { chooseOption } from '@/components/ui/select-test-utils';
 
 const programs: PickerProgram[] = [
   {
@@ -202,9 +203,7 @@ describe('RegistrationForm (P4 registration)', () => {
   it('asks how to follow the language course once one is chosen', async () => {
     const action = renderForm(vi.fn().mockResolvedValue({ ok: true }), []);
     expect(screen.queryByRole('radiogroup', { name: /French A1/ })).toBeNull();
-    fireEvent.change(screen.getByLabelText(/Language or exam preparation/), {
-      target: { value: 'french-a1' },
-    });
+    chooseOption(screen.getByLabelText(/Language or exam preparation/), 'French A1');
     fireEvent.click(continueButton());
     expect(await screen.findByText('Choose onsite or online.')).toBeInTheDocument();
     chooseMode('French A1', 'Online');

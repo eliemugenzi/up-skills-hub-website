@@ -75,7 +75,7 @@ Shows container states and whether the API, web app, Swagger and Mailpit answer.
 | Containers `Exited` | `docker compose logs <service>`; then `up.sh`. |
 | Pages that call the API error or show no data | The API is not running or crashed: check the `dev.sh` output, then `status.sh`. |
 | Changes in `packages/shared` not picked up | `pnpm --filter @up-skills-hub/shared build` (the apps import its build output), then reload. |
-| Next.js "another instance is running" / stale behaviour | Two `next dev` processes in `apps/web`: `stop.sh`, then start again. Playwright also starts one on :3100; see the check-project skill. |
+| Next.js "another instance is running" / stale behaviour | Two `next dev` processes sharing `apps/web/.next`: `stop.sh`, then start again. (Playwright's own server on :3100 builds into `.next-e2e`, so it does not clash with the dev server.) |
 | Migration errors | Read the error; fix the migration. Do not revert or drop data without asking the user. |
 
 ## Other useful commands

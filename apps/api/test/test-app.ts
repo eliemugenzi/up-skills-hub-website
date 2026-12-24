@@ -16,7 +16,7 @@ import { Roles } from '../src/common/decorators/auth.decorators';
 import { configureApp } from '../src/app.setup';
 import { loadCatalogue } from '../src/database/seed-data/catalogue';
 import { INITIAL_PARTNERS } from '../src/database/seed-data/partners';
-import { INITIAL_SITE_SECTIONS } from '../src/database/seed-data/site-content';
+import { INITIAL_INTERNSHIP, INITIAL_SITE_SECTIONS } from '../src/database/seed-data/site-content';
 import { INITIAL_SERVICES } from '../src/database/seed-data/services';
 import { hashPassword } from '../src/modules/auth/crypto';
 import { EmployerProfile } from '../src/modules/employers/employer-profile.entity';
@@ -169,14 +169,29 @@ export async function seedSiteContent(db: DataSource): Promise<void> {
   await db.query(`INSERT INTO site_sections (key, value) VALUES ('LEADERSHIP', $1)`, [
     JSON.stringify({ name: '', role: '', quote: '', photoUrl: null, visible: false }),
   ]);
+  // AD5: the Internship page's texts (ProgramAdmin migration).
+  await db.query(`INSERT INTO site_sections (key, value) VALUES ('INTERNSHIP', $1)`, [
+    JSON.stringify(INITIAL_INTERNSHIP),
+  ]);
 }
 
-/** Loads (or restores) the real program catalogue, as the development seed does. */
+/**
+ * Loads (or restores) the real program catalogue, as the development seed
+ * does. Programs are not truncated between tests, so this also removes
+ * programs a test added (AD5) and puts back order, publishing and options.
+ * Call it after resetDatabase, which removes what points at programs.
+ */
 export async function seedPrograms(db: DataSource): Promise<void> {
-  await db.transaction((manager) =>
-    importCatalogue(manager, loadCatalogue(), { updateExisting: true }),
+  const catalogue = loadCatalogue();
+  await db.query(`DELETE FROM programs WHERE NOT (slug = ANY($1))`, [
+    catalogue.map((program) => program.slug),
+  ]);
+  await db.transaction((manager) => importCatalogue(manager, catalogue, { updateExisting: true }));
+  await db.query(
+    `UPDATE programs SET is_published = true, slug_locked_at = now(), sort_order = number,
+       outline_pdf_url = NULL, outline_name = NULL, outline_size = NULL, outline_uploaded_at = NULL`,
   );
-  await db.query(`UPDATE programs SET is_published = true`);
+  await db.query(`UPDATE program_options SET visible = true`);
 }
 
 /** Logs in an admin through both steps (password, then the emailed code); returns the cookies. */

@@ -637,7 +637,8 @@ export class AdminTraineesService {
     const enrolments = await this.enrolments.find({
       where: { traineeProfileId: In(profileIds) },
       relations: { program: true, programOption: true },
-      order: { createdAt: 'ASC' },
+      // Enrolments made together share one timestamp; then the catalogue order decides.
+      order: { createdAt: 'ASC', program: { number: 'ASC' }, programOption: { sortOrder: 'ASC' } },
     });
     for (const enrolment of enrolments) {
       const list = map.get(enrolment.traineeProfileId) ?? [];

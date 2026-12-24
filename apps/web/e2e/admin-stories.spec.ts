@@ -38,8 +38,9 @@ test('a story needs consent to be published, then shows on the website', async (
     .getByLabel(/^Person/)
     .fill(person);
   await drawer(page)
-    .getByLabel(/^Program/)
-    .selectOption('__other__');
+    .getByRole('combobox', { name: /^Program/ })
+    .click();
+  await drawer(page).getByRole('option', { name: 'Other (type it)' }).click();
   await drawer(page)
     .getByLabel(/^Program name/)
     .fill('Frontend Development');
@@ -88,10 +89,12 @@ test('a featured story shows on Home', async ({ page }) => {
 
 test('filters narrow the list and keep the choice in the address', async ({ page }) => {
   await page.goto('/admin/stories');
-  await page.getByLabel('Status').selectOption('hidden');
+  await page.getByLabel('Status').click();
+  await page.getByRole('option', { name: /^Hidden/ }).click();
   await expect(page).toHaveURL(/status=hidden/);
   await expect(page.getByRole('listitem').filter({ hasText: person })).toHaveCount(0);
-  await page.getByLabel('Status').selectOption('published');
+  await page.getByLabel('Status').click();
+  await page.getByRole('option', { name: /^Published/ }).click();
   await expect(page.getByRole('listitem').filter({ hasText: person })).toBeVisible();
 });
 

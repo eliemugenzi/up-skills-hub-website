@@ -33,7 +33,8 @@ export function toProgramView(program: Program): ProgramView {
       })),
     };
   }
-  const options = bySortOrder(program.options);
+  // Hidden options (AD5) stay on past registrations but are not offered.
+  const options = bySortOrder(program.options).filter((option) => option.visible !== false);
   return {
     kind: 'TRAINING',
     number: program.number,

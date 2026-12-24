@@ -34,7 +34,8 @@ test.describe('P4 registration', () => {
     await chooseMode(page, 'Frontend Development', 'Onsite');
     await page.getByRole('checkbox', { name: 'AI for Business' }).check();
     await chooseMode(page, 'AI for Business', 'Online');
-    await page.getByLabel('Language or exam preparation').selectOption('french-a1');
+    await page.getByLabel('Language or exam preparation').click();
+    await page.getByRole('option', { name: 'French A1', exact: true }).click();
     await chooseMode(page, 'French A1', 'Online');
     await page.getByRole('button', { name: 'Continue' }).click();
 
@@ -115,8 +116,8 @@ test.describe('P4 registration', () => {
 
   test('an exam program from the URL is pre-selected in the dropdown', async ({ page }) => {
     await page.goto('/register?program=french-exam-preparation');
-    await expect(page.getByLabel('Language or exam preparation')).toHaveValue(
-      'french-exam-preparation',
+    await expect(page.getByLabel('Language or exam preparation')).toHaveText(
+      'French Exam Preparation',
     );
   });
 
@@ -129,7 +130,8 @@ test.describe('P4 registration', () => {
     await expect(
       picker.getByRole('checkbox', { name: 'CPA Examination Preparation' }),
     ).toBeAttached();
-    const languages = page.getByLabel('Language or exam preparation').locator('option');
+    await page.getByLabel('Language or exam preparation').click();
+    const languages = page.getByRole('listbox').getByRole('option');
     await expect(languages).toHaveText([
       'None selected',
       'English A1',

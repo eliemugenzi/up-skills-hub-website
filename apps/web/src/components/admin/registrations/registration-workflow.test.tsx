@@ -6,6 +6,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import messages from '../../../../messages/en/admin-registrations.json';
 import { RecordPayment } from './record-payment';
 import { RegistrationActions } from './registration-actions';
+import { chooseOption } from '@/components/ui/select-test-utils';
 
 const actions = vi.hoisted(() => ({
   recordPaymentAction: vi.fn(),
@@ -68,7 +69,7 @@ describe('RecordPayment (Ad7)', () => {
   it('records a cash payment without a reference and closes', async () => {
     actions.recordPaymentAction.mockResolvedValue({ ok: true, data: undefined });
     open();
-    fireEvent.change(screen.getByLabelText(/Payment method/), { target: { value: 'CASH' } });
+    chooseOption(screen.getByLabelText(/Payment method/), 'Cash');
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
     expect(actions.recordPaymentAction).toHaveBeenCalledWith(

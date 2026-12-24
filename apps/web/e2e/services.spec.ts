@@ -19,7 +19,7 @@ test('a service card opens the request dialog, which sends a request', async ({ 
 
   const dialog = page.getByRole('dialog', { name: 'Request a Service' });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByLabel(/^Service/)).toHaveValue('it-support');
+  await expect(dialog.getByLabel(/^Service/)).toHaveText(/^IT Support/);
 
   await dialog.getByRole('button', { name: 'Send request' }).click();
   await expect(dialog.getByText('Enter your full name.')).toBeVisible();

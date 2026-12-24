@@ -62,8 +62,8 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
     {
       key: 'learning',
       items: [
-        { key: 'programs', icon: BookOpen },
-        { key: 'internship', icon: GraduationCap },
+        { key: 'programs', icon: BookOpen, href: '/admin/programs' },
+        { key: 'internship', icon: GraduationCap, href: '/admin/programs/internship' },
       ],
     },
     {

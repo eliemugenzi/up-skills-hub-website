@@ -25,10 +25,10 @@ import {
   swapPosition,
   type UploadedImage,
 } from './content.service';
-import { SiteSectionRow } from './site-section.entity';
+import { INTERNSHIP_KEY, SiteSectionRow } from './site-section.entity';
 import { TeamMember } from './team-member.entity';
 
-type Content = Omit<PublicSiteContent, 'team'>;
+type Content = Omit<PublicSiteContent, 'team' | 'internship'>;
 type SectionUpdate = z.output<typeof updateSiteSectionSchema>;
 type TeamInput = z.output<typeof teamMemberInputSchema>;
 
@@ -49,13 +49,26 @@ export class SiteContentService {
   // Public
 
   async publicContent(): Promise<PublicSiteContent> {
-    const [rows, team] = await Promise.all([
+    const [rows, team, internship] = await Promise.all([
       this.sections(),
       this.dataSource
         .getRepository(TeamMember)
         .find({ where: { visible: true }, order: { sortOrder: 'ASC' } }),
+      this.dataSource.getRepository(SiteSectionRow).findOneBy({ key: INTERNSHIP_KEY }),
     ]);
-    return { ...compose(rows), team: team.map(toTeamView) };
+    if (!internship) {
+      // Only possible if the ProgramAdmin migration did not run.
+      throw new ApiException(
+        HttpStatus.INTERNAL_SERVER_ERROR,
+        ErrorCode.INTERNAL_ERROR,
+        'Site content is missing: INTERNSHIP.',
+      );
+    }
+    return {
+      ...compose(rows),
+      internship: internship.value as PublicSiteContent['internship'],
+      team: team.map(toTeamView),
+    };
   }
 
   // Admin

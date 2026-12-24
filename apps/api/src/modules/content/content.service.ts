@@ -24,10 +24,18 @@ import { Partner } from './partner.entity';
 import { SiteService } from './service.entity';
 
 /** Folders of public content files: /api/content/files/<folder>/<name>. */
-export const CONTENT_FOLDERS = ['services', 'partners', 'site', 'team', 'stories'] as const;
+export const CONTENT_FOLDERS = [
+  'services',
+  'partners',
+  'site',
+  'team',
+  'stories',
+  'programs',
+] as const;
 export type ContentFolder = (typeof CONTENT_FOLDERS)[number];
 /** File names the API itself gives uploads: a UUID and an image extension. */
-export const CONTENT_FILE_NAME = /^[0-9a-f-]{36}\.(png|jpg|webp)$/;
+/** Names the API generated: images, and course outline PDFs (AD5). */
+export const CONTENT_FILE_NAME = /^[0-9a-f-]{36}\.(png|jpg|webp|pdf)$/;
 
 const EXTENSIONS: Record<ContentImageType, 'png' | 'jpg' | 'webp'> = {
   'image/png': 'png',
@@ -38,6 +46,8 @@ const EXTENSIONS: Record<ContentImageType, 'png' | 'jpg' | 'webp'> = {
 export interface UploadedImage {
   buffer: Buffer;
   size: number;
+  /** The name on the user's computer, when the upload sent one. */
+  originalname?: string;
 }
 
 /** The first of this month in Kigali (UTC+2), as an instant. */
@@ -417,7 +427,7 @@ export async function swapPosition<T extends Ordered>(
 export async function storeContentImage(
   storage: StorageService,
   folder: ContentFolder,
-  image: ReturnType<typeof checkContentImage>,
+  image: { buffer: Buffer; contentType: string; extension: string },
 ): Promise<string> {
   const name = `${randomUUID()}.${image.extension}`;
   await storage.put(`content/${folder}/${name}`, image.buffer, image.contentType);
