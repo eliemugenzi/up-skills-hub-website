@@ -16,20 +16,18 @@ import {
   type Testimonial,
   courseCategorySchema,
   enrolmentInfoSchema,
-  partnerSchema,
+  partnerListResponseSchema,
   programListResponseSchema,
-  serviceSchema,
+  serviceListResponseSchema,
   siteContentSchema,
   successProjectSchema,
   leadershipTestimonialSchema,
   testimonialSchema,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
-import { publicApi } from '@/lib/api/public';
+import { CONTENT_TAGS, publicApi } from '@/lib/api/public';
 import { sampleCategoryNotes } from './sample/category-notes';
 import { sampleEnrolmentInfo } from './sample/enrolment';
-import { samplePartners } from './sample/partners';
-import { sampleServices } from './sample/services';
 import { sampleSiteContent } from './sample/site-content';
 import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from './sample/stories';
 
@@ -40,6 +38,8 @@ import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from 
  * Programs come from the API (GET /api/programs). Pages that show them are
  * rendered per request, never at build time (so building needs no API), and
  * the API's answer is cached for a few minutes (publicApi).
+ *
+ * Services and partners come from the API too (AD13).
  *
  * TODO(FR-ADM-08): replace the other bodies with calls to the public content
  * API once those endpoints exist. The schemas parse the data either way, so
@@ -105,20 +105,39 @@ export async function getEnrolmentInfo(): Promise<EnrolmentInfo> {
   return enrolmentInfoSchema.parse(sampleEnrolmentInfo);
 }
 
-/** Partner logos, in display order. */
-export async function listPartners(): Promise<Partner[]> {
-  return z.array(partnerSchema).parse(samplePartners);
-}
+/** The visible partner logos, in the Admin's order (AD13). Fetched once per request. */
+export const listPartners = cache(async (): Promise<Partner[]> => {
+  await connection();
+  const { data, error } = await publicApi([CONTENT_TAGS.partners]).GET('/api/partners');
+  if (!data) throw new Error(`Could not load partners from the API: ${JSON.stringify(error)}`);
+  return partnerListResponseSchema.parse(data).partners;
+});
 
-export async function listServices(): Promise<Service[]> {
-  return z
-    .array(serviceSchema)
-    .parse(sampleServices)
-    .toSorted((a, b) => a.sortOrder - b.sortOrder);
-}
+/** The visible services, in the Admin's order (FR-SRV-01, AD13). Fetched once per request. */
+export const listServices = cache(async (): Promise<Service[]> => {
+  await connection();
+  const { data, error } = await publicApi([CONTENT_TAGS.services]).GET('/api/services');
+  if (!data) throw new Error(`Could not load services from the API: ${JSON.stringify(error)}`);
+  return serviceListResponseSchema.parse(data).services;
+});
 
 export async function getService(slug: string): Promise<Service | null> {
   return (await listServices()).find((service) => service.slug === slug) ?? null;
+}
+
+/**
+ * For page sections that can do without it (the Home services preview, the
+ * partner strip): the loader's answer, or null when the API cannot give it,
+ * so one failing call does not take the whole page down.
+ */
+export async function orNull<T>(load: () => Promise<T>, what: string): Promise<T | null> {
+  try {
+    return await load();
+  } catch (error) {
+    unstable_rethrow(error);
+    console.error(`${what} are unavailable; showing the page without them.`, error);
+    return null;
+  }
 }
 
 export async function listTestimonials(

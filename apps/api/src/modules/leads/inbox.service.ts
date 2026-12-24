@@ -26,6 +26,7 @@ import { ApiException } from '../../common/exceptions/api.exception';
 import { type Env } from '../../config/env';
 import { AuditLog } from '../audit/audit-log.entity';
 import { AuditService } from '../audit/audit.service';
+import { ContentService } from '../content/content.service';
 import { MailerService } from '../mailer/mailer.service';
 import { newInboxMessageEmail } from '../mailer/templates';
 import { csvCell } from '../registrations/registrations-csv';
@@ -40,21 +41,6 @@ const EXPORT_LIMIT = 5000;
 
 function likePattern(text: string): string {
   return `%${text.replace(/[\\%_]/g, (char) => `\\${char}`)}%`;
-}
-
-const ACRONYMS = new Set(['it', 'ui', 'ux', 'seo', 'ai', 'bi']);
-
-/**
- * "website-app-creation" → "Website app creation", for the staff email.
- * TODO(AD13): use the service's real name once services are stored in the API.
- */
-export function serviceLabel(slug: string): string {
-  const words = slug
-    .split('-')
-    .filter(Boolean)
-    .map((word) => (ACRONYMS.has(word) ? word.toUpperCase() : word));
-  const text = words.join(' ');
-  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 /**
@@ -73,6 +59,7 @@ export class InboxService {
     private readonly audit: AuditService,
     private readonly mailer: MailerService,
     private readonly config: ConfigService<Env, true>,
+    private readonly content: ContentService,
   ) {}
 
   async submitContact(input: ContactMessageInput): Promise<void> {
@@ -90,7 +77,17 @@ export class InboxService {
     await this.notifyStaff(saved);
   }
 
+  /** The service must be one shown on the website (FR-SRV-02). */
   async submitServiceRequest(input: ServiceRequestInput): Promise<void> {
+    const serviceName = await this.content.visibleServiceName(input.serviceSlug);
+    if (!serviceName) {
+      throw new ApiException(
+        HttpStatus.BAD_REQUEST,
+        ErrorCode.VALIDATION_FAILED,
+        'Choose a service.',
+        [{ path: ['serviceSlug'], message: 'Choose a service.' }],
+      );
+    }
     const saved = await this.messages.save(
       this.messages.create({
         kind: InboxKind.SERVICE_REQUEST,
@@ -104,7 +101,7 @@ export class InboxService {
         consentedAt: new Date(),
       }),
     );
-    await this.notifyStaff(saved);
+    await this.notifyStaff(saved, serviceName);
   }
 
   async list(query: z.output<typeof inboxListQuerySchema>): Promise<InboxListResponse> {
@@ -317,7 +314,7 @@ export class InboxService {
   }
 
   /** Every active admin gets a short alert; a failed email never loses the message. */
-  private async notifyStaff(message: InboxMessage): Promise<void> {
+  private async notifyStaff(message: InboxMessage, serviceName?: string): Promise<void> {
     const web = this.config.get('WEB_ORIGIN', { infer: true });
     const path =
       message.kind === InboxKind.CONTACT ? '/admin/inbox' : '/admin/inbox/service-requests';
@@ -331,7 +328,7 @@ export class InboxService {
         subjectLine:
           message.kind === InboxKind.CONTACT
             ? (message.subject ?? '')
-            : serviceLabel(message.serviceSlug ?? ''),
+            : (serviceName ?? message.serviceSlug ?? ''),
         organisation: message.organisation,
       },
       url,

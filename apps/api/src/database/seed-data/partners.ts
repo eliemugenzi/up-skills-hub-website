@@ -1,5 +1,9 @@
 import type { Partner } from '@up-skills-hub/shared';
 
+// AD13: the first content of the partners table, put in by the ServicesAndPartners
+// migration (copied from the web app's former sample data). Admins edit it from then on;
+// do not change this file to change the site.
+
 /**
  * Up Skills Hub's partners. Logos cropped from the client's screenshots of
  * their current site (December 2026); replace them with the original files
@@ -8,7 +12,7 @@ import type { Partner } from '@up-skills-hub/shared';
  * TODO: the names of `partner-r` and `partner-ac` are not known yet, and
  * `partner-sc` (a green bag) may be SHOPACLA's icon rather than its own partner.
  */
-export const samplePartners: Partner[] = [
+export const INITIAL_PARTNERS: readonly Partner[] = [
   {
     id: 'tsinda-media',
     name: 'Tsinda Media',

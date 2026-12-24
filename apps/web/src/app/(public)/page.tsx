@@ -16,6 +16,7 @@ import {
   listProgramsIfAvailable,
   listPartners,
   listServices,
+  orNull,
   listTestimonials,
 } from '@/lib/data/content';
 
@@ -38,8 +39,8 @@ export default async function HomePage({
     // The rest of the home page still shows when the API is down.
     listProgramsIfAvailable(),
     listTestimonials({ type: 'TESTIMONIAL', featured: true }),
-    listServices(),
-    listPartners(),
+    orNull(listServices, 'Services'),
+    orNull(listPartners, 'Partners'),
   ]);
 
   return (
@@ -53,8 +54,8 @@ export default async function HomePage({
       />
       <MarketplaceSteps />
       <StoriesPreview testimonials={testimonials} />
-      <ServicesPreview services={services} />
-      <PartnerLogos partners={partners} />
+      {services?.length ? <ServicesPreview services={services} /> : null}
+      {partners?.length ? <PartnerLogos partners={partners} /> : null}
       <CtaBand title={t('title')}>
         <ButtonLink href="/courses" surface="dark" className="px-2xl">
           {t('joinTraining')}

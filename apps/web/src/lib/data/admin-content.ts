@@ -1,0 +1,19 @@
+import 'server-only';
+import { type AdminPartner, type AdminService } from '@up-skills-hub/shared';
+import { serverApi } from '@/lib/api/server';
+
+/**
+ * AD13 Services & partners (FR-ADM-08), read from the API with the
+ * signed-in admin's cookies: hidden ones included, with admin fields.
+ */
+export async function listAdminServices(): Promise<AdminService[]> {
+  const { data, error } = await (await serverApi()).GET('/api/admin/services');
+  if (!data) throw new Error(`Could not load services: ${JSON.stringify(error)}`);
+  return data.services;
+}
+
+export async function listAdminPartners(): Promise<AdminPartner[]> {
+  const { data, error } = await (await serverApi()).GET('/api/admin/partners');
+  if (!data) throw new Error(`Could not load partners: ${JSON.stringify(error)}`);
+  return data.partners;
+}

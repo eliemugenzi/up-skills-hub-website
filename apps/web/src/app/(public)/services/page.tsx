@@ -6,7 +6,7 @@ import { RequestServiceDialog } from '@/components/services/request-service-dial
 import { ServicesList } from '@/components/services/services-list';
 import { ButtonLink } from '@/components/ui/button';
 import { Section, SectionHeader } from '@/components/ui/section';
-import { getService, listPartners, listServices } from '@/lib/data/content';
+import { getService, listPartners, listServices, orNull } from '@/lib/data/content';
 import { requestService } from './actions';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,7 +27,8 @@ export default async function ServicesPage({
   const [t, services, partners, { request }] = await Promise.all([
     getTranslations('Services'),
     listServices(),
-    listPartners(),
+    // The page is about services; the partner strip below them is optional.
+    orNull(listPartners, 'Partners'),
     searchParams,
   ]);
   const requested = typeof request === 'string' ? request : undefined;
@@ -47,7 +48,7 @@ export default async function ServicesPage({
         />
       </Section>
       <ServicesList services={services} />
-      <PartnerLogos partners={partners} tone="alt" />
+      {partners?.length ? <PartnerLogos partners={partners} tone="alt" /> : null}
       {services.length ? (
         <CtaBand title={t('cta.title')} intro={t('cta.intro')}>
           <ButtonLink href="/services?request" scroll={false} surface="dark" className="px-2xl">

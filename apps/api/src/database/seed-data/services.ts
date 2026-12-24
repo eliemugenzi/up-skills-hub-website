@@ -1,7 +1,11 @@
 import type { Service } from '@up-skills-hub/shared';
 
+// AD13: the first content of the services table, put in by the ServicesAndPartners
+// migration (copied from the web app's former sample data). Admins edit it from then on;
+// do not change this file to change the site.
+
 /** SRD §4.8 initial services. Copy is from the Stitch P7 export (sample). */
-export const sampleServices: Service[] = [
+export const INITIAL_SERVICES: readonly Service[] = [
   {
     slug: 'training',
     name: 'Training',
