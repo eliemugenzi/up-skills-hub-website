@@ -19,18 +19,15 @@ import {
   enrolmentInfoSchema,
   partnerListResponseSchema,
   publicSiteContentResponseSchema,
+  publicStoriesResponseSchema,
   programListResponseSchema,
   serviceListResponseSchema,
-  successProjectSchema,
-  leadershipTestimonialSchema,
-  testimonialSchema,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
 import { CONTENT_TAGS, publicApi } from '@/lib/api/public';
 import { sampleCategoryNotes } from './sample/category-notes';
 import { sampleEnrolmentInfo } from './sample/enrolment';
 import { sampleInternship } from './sample/site-content';
-import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from './sample/stories';
 
 /*
  * Content loaders for the public site. Pages and components get content only
@@ -41,7 +38,8 @@ import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from 
  * the API's answer is cached for a few minutes (publicApi).
  *
  * Services and partners (AD13) and the site's sections and team (AD9) come
- * from the API too, tagged so an admin's save shows at once.
+ * from the API too, as do success stories (AD12), tagged so an admin's save
+ * shows at once.
  *
  * TODO(FR-ADM-08): replace the other bodies with calls to the public content
  * API once those endpoints exist. The schemas parse the data either way, so
@@ -156,21 +154,27 @@ export async function orNull<T>(load: () => Promise<T>, what: string): Promise<T
   }
 }
 
+/** Published stories with consent, visible projects and the CEO's message (AD12). */
+const loadStories = cache(async () => {
+  await connection();
+  const { data, error } = await publicApi([CONTENT_TAGS.stories]).GET('/api/stories');
+  if (!data)
+    throw new Error(`Could not load success stories from the API: ${JSON.stringify(error)}`);
+  return publicStoriesResponseSchema.parse(data);
+});
+
 export async function listTestimonials(
   filter: { type?: Testimonial['type']; featured?: boolean } = {},
 ): Promise<Testimonial[]> {
-  return z
-    .array(testimonialSchema)
-    .parse(sampleTestimonials)
+  return (await loadStories()).testimonials
     .filter((t) => (filter.type ? t.type === filter.type : true))
     .filter((t) => (filter.featured === undefined ? true : t.featured === filter.featured));
 }
 
 export async function listSuccessProjects(): Promise<SuccessProject[]> {
-  return z.array(successProjectSchema).parse(sampleProjects);
+  return (await loadStories()).projects;
 }
 
-/** FR-STR-02: the CEO's message that opens Success Stories, if there is one. */
 export async function getLeadershipTestimonial(): Promise<LeadershipTestimonial | null> {
-  return leadershipTestimonialSchema.parse(sampleLeadershipTestimonial);
+  return (await loadStories()).leadership;
 }

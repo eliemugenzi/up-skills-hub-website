@@ -266,7 +266,14 @@ export class SiteContentService {
     const rows = await this.dataSource
       .getRepository(SiteSectionRow)
       .find({ relations: withAuthor ? { updatedBy: true } : {} });
-    const byKey = new Map(rows.map((row) => [row.key, row]));
+    // Only AD9's sections; the CEO message row (AD12) is read by StoriesService.
+    const byKey = new Map(
+      rows.flatMap((row) =>
+        (SITE_SECTIONS as readonly string[]).includes(row.key)
+          ? [[row.key as SiteSection, row] as const]
+          : [],
+      ),
+    );
     const missing = SITE_SECTIONS.filter((key) => !byKey.has(key));
     if (missing.length > 0) {
       // Only possible if the SiteContent migration did not run.

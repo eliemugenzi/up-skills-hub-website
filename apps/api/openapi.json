@@ -2666,6 +2666,479 @@
         "tags": ["admin"]
       }
     },
+    "/api/stories": {
+      "get": {
+        "operationId": "StoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicStoriesResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["content"]
+      }
+    },
+    "/api/admin/stories": {
+      "get": {
+        "operationId": "AdminStoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStoriesResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "post": {
+        "operationId": "AdminStoriesController_createStory",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The story (storyInputSchema) as JSON."
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStoryResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/stories/leadership": {
+      "put": {
+        "operationId": "AdminStoriesController_leadership",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The message (leadershipInputSchema) as JSON."
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStoriesResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/stories/{id}": {
+      "put": {
+        "operationId": "AdminStoriesController_updateStory",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The story (storyInputSchema) as JSON."
+                  },
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStoryResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminStoriesController_deleteStory",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/stories/{id}/visibility": {
+      "put": {
+        "operationId": "AdminStoriesController_storyVisibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStoryResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/stories/{id}/move": {
+      "post": {
+        "operationId": "AdminStoriesController_moveStory",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminStoryListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/projects": {
+      "post": {
+        "operationId": "AdminStoriesController_createProject",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The project (projectInputSchema) as JSON."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminProjectResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/projects/{id}": {
+      "put": {
+        "operationId": "AdminStoriesController_updateProject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The project (projectInputSchema) as JSON."
+                  },
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminProjectResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminStoriesController_deleteProject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/projects/{id}/visibility": {
+      "put": {
+        "operationId": "AdminStoriesController_projectVisibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminProjectResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/projects/{id}/move": {
+      "post": {
+        "operationId": "AdminStoriesController_moveProject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminProjectListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
     "/api/contact-messages": {
       "post": {
         "operationId": "LeadsController_contact",
@@ -7214,6 +7687,666 @@
           }
         },
         "required": ["team"],
+        "additionalProperties": false
+      },
+      "PublicStoriesResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "testimonials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["TESTIMONIAL", "INTERNSHIP"]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "currentRole": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "photoUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "cohort": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tag": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "featured": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "name",
+                "course",
+                "currentRole",
+                "quote",
+                "photoUrl",
+                "featured"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "technologies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "trainees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "profileSlug": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": ["name", "profileSlug"],
+                    "additionalProperties": false
+                  }
+                },
+                "liveUrl": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "imageUrl",
+                "technologies",
+                "trainees",
+                "liveUrl"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "leadership": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "photoUrl": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["id", "name", "role", "quote", "photoUrl"],
+            "additionalProperties": false,
+            "nullable": true
+          }
+        },
+        "required": ["testimonials", "projects", "leadership"],
+        "additionalProperties": false
+      },
+      "AdminStoriesResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "testimonials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["TESTIMONIAL", "INTERNSHIP"]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "currentRole": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "photoUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "cohort": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tag": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "featured": {
+                  "type": "boolean"
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "consentAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                  "nullable": true
+                },
+                "consentBy": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "name",
+                "course",
+                "currentRole",
+                "quote",
+                "photoUrl",
+                "featured",
+                "visible",
+                "sortOrder",
+                "consentAt",
+                "consentBy"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "technologies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "trainees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "profileSlug": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": ["name", "profileSlug"],
+                    "additionalProperties": false
+                  }
+                },
+                "liveUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "imageUrl",
+                "technologies",
+                "trainees",
+                "liveUrl",
+                "visible",
+                "sortOrder"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "leadership": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "photoUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "required": ["name", "role", "quote", "photoUrl", "visible"],
+            "additionalProperties": false
+          },
+          "leadershipPublished": {
+            "type": "object",
+            "properties": {
+              "at": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "nullable": true
+              },
+              "by": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": ["at", "by"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["testimonials", "projects", "leadership", "leadershipPublished"],
+        "additionalProperties": false
+      },
+      "AdminStoryResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "story": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string",
+                "enum": ["TESTIMONIAL", "INTERNSHIP"]
+              },
+              "name": {
+                "type": "string"
+              },
+              "course": {
+                "type": "string"
+              },
+              "currentRole": {
+                "type": "string",
+                "nullable": true
+              },
+              "quote": {
+                "type": "string"
+              },
+              "photoUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "cohort": {
+                "type": "string",
+                "nullable": true
+              },
+              "tag": {
+                "type": "string",
+                "nullable": true
+              },
+              "imageUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "featured": {
+                "type": "boolean"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "sortOrder": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "consentAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                "nullable": true
+              },
+              "consentBy": {
+                "type": "string",
+                "nullable": true
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "name",
+              "course",
+              "currentRole",
+              "quote",
+              "photoUrl",
+              "featured",
+              "visible",
+              "sortOrder",
+              "consentAt",
+              "consentBy"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["story"],
+        "additionalProperties": false
+      },
+      "AdminStoryListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "testimonials": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": ["TESTIMONIAL", "INTERNSHIP"]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "course": {
+                  "type": "string"
+                },
+                "currentRole": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "photoUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "cohort": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "tag": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "featured": {
+                  "type": "boolean"
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "consentAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$",
+                  "nullable": true
+                },
+                "consentBy": {
+                  "type": "string",
+                  "nullable": true
+                }
+              },
+              "required": [
+                "id",
+                "type",
+                "name",
+                "course",
+                "currentRole",
+                "quote",
+                "photoUrl",
+                "featured",
+                "visible",
+                "sortOrder",
+                "consentAt",
+                "consentBy"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["testimonials"],
+        "additionalProperties": false
+      },
+      "AdminProjectResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "project": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "imageUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "technologies": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "trainees": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "profileSlug": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["name", "profileSlug"],
+                  "additionalProperties": false
+                }
+              },
+              "liveUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "sortOrder": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "description",
+              "imageUrl",
+              "technologies",
+              "trainees",
+              "liveUrl",
+              "visible",
+              "sortOrder"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["project"],
+        "additionalProperties": false
+      },
+      "AdminProjectListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "projects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "technologies": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "trainees": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "profileSlug": {
+                        "type": "string",
+                        "nullable": true
+                      }
+                    },
+                    "required": ["name", "profileSlug"],
+                    "additionalProperties": false
+                  }
+                },
+                "liveUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "description",
+                "imageUrl",
+                "technologies",
+                "trainees",
+                "liveUrl",
+                "visible",
+                "sortOrder"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["projects"],
         "additionalProperties": false
       },
       "ContactMessageDto": {

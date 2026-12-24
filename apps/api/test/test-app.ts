@@ -105,6 +105,8 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'stories',
+  'success_projects',
   'team_members',
   'site_sections',
   'services',
@@ -163,6 +165,10 @@ export async function seedSiteContent(db: DataSource): Promise<void> {
       JSON.stringify(value),
     ]);
   }
+  // AD12: the CEO message starts empty and hidden (SuccessStories migration).
+  await db.query(`INSERT INTO site_sections (key, value) VALUES ('LEADERSHIP', $1)`, [
+    JSON.stringify({ name: '', role: '', quote: '', photoUrl: null, visible: false }),
+  ]);
 }
 
 /** Loads (or restores) the real program catalogue, as the development seed does. */

@@ -38,7 +38,7 @@ export default async function HomePage({
     getSiteContent(),
     // The rest of the home page still shows when the API is down.
     listProgramsIfAvailable(),
-    listTestimonials({ type: 'TESTIMONIAL', featured: true }),
+    listTestimonials({ featured: true }),
     orNull(listServices, 'Services'),
     orNull(listPartners, 'Partners'),
   ]);

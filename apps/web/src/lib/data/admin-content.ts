@@ -3,6 +3,8 @@ import {
   type AdminPartner,
   type AdminService,
   type AdminSiteContent,
+  type AdminStories,
+  adminStoriesResponseSchema,
   adminSiteContentSchema,
 } from '@up-skills-hub/shared';
 import { serverApi } from '@/lib/api/server';
@@ -28,4 +30,11 @@ export async function getAdminSiteContent(): Promise<AdminSiteContent> {
   const { data, error } = await (await serverApi()).GET('/api/admin/site-content');
   if (!data) throw new Error(`Could not load site content: ${JSON.stringify(error)}`);
   return adminSiteContentSchema.parse(data);
+}
+
+/** AD12 Success stories: every story and project (hidden ones too) and the CEO message. */
+export async function getAdminStories(): Promise<AdminStories> {
+  const { data, error } = await (await serverApi()).GET('/api/admin/stories');
+  if (!data) throw new Error(`Could not load success stories: ${JSON.stringify(error)}`);
+  return adminStoriesResponseSchema.parse(data);
 }

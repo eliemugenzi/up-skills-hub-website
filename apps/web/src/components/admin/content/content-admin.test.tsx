@@ -25,6 +25,12 @@ vi.mock('@/app/admin/content/actions', () => ({
   moveTeamMemberAction: vi.fn(),
   teamVisibilityAction: vi.fn(),
 }));
+vi.mock('@/app/admin/stories/actions', () => ({
+  moveStoryAction: vi.fn(),
+  storyVisibilityAction: vi.fn(),
+  moveProjectAction: vi.fn(),
+  projectVisibilityAction: vi.fn(),
+}));
 
 const renderAdmin = (ui: ReactElement) =>
   render(
