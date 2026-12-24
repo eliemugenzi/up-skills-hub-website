@@ -71,7 +71,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
       items: [
         { key: 'siteContent', icon: FileText },
         { key: 'stories', icon: Award },
-        { key: 'services', icon: Briefcase },
+        { key: 'services', icon: Briefcase, href: '/admin/services' },
         { key: 'team', icon: UserCheck },
       ],
     },

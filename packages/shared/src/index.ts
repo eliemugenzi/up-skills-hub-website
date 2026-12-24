@@ -12,4 +12,5 @@ export * from './leads/index.js';
 export * from './money/index.js';
 export * from './registrations/index.js';
 export * from './reports/index.js';
+export * from './site-admin/index.js';
 export * from './trainees/index.js';

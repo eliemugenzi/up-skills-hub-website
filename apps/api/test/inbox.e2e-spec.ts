@@ -8,6 +8,7 @@ import {
   loginAsAdmin,
   PASSWORD,
   resetDatabase,
+  seedSiteContent,
   type TestApp,
 } from './test-app';
 
@@ -54,6 +55,7 @@ describe('AD10 inbox (e2e, FR-ADM-07, FR-CNT-02, FR-SRV-02)', () => {
 
   beforeEach(async () => {
     await resetDatabase(ctx.db);
+    await seedSiteContent(ctx.db);
     ctx.mailer.sent.length = 0;
     await createUser(ctx.db, Role.ADMIN, 'admin@example.com');
     admin = await loginAsAdmin(server, ctx.mailer);
@@ -90,7 +92,9 @@ describe('AD10 inbox (e2e, FR-ADM-07, FR-CNT-02, FR-SRV-02)', () => {
         budget: 800000,
         message: 'A menu website with reservations.',
       });
-      expect(ctx.mailer.sent[0]!.message.subject).toBe('New service request: Website app creation');
+      expect(ctx.mailer.sent[0]!.message.subject).toBe(
+        'New service request: Website & App Creation',
+      );
     });
 
     it('keeps the message when the alert email fails', async () => {
@@ -109,6 +113,12 @@ describe('AD10 inbox (e2e, FR-ADM-07, FR-CNT-02, FR-SRV-02)', () => {
         .post('/api/service-requests')
         .send({ ...SERVICE, serviceSlug: '<script>' })
         .expect(400);
+      await request(server)
+        .post('/api/service-requests')
+        .send({ ...SERVICE, serviceSlug: 'not-a-service' })
+        .expect(400);
+      await ctx.db.query(`UPDATE services SET visible = false WHERE slug = 'website-app-creation'`);
+      await request(server).post('/api/service-requests').send(SERVICE).expect(400);
       expect(await ctx.db.query(`SELECT id FROM inbox_messages`)).toHaveLength(0);
     });
   });

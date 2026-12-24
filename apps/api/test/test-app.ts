@@ -15,6 +15,8 @@ import { AppModule } from '../src/app.module';
 import { Roles } from '../src/common/decorators/auth.decorators';
 import { configureApp } from '../src/app.setup';
 import { loadCatalogue } from '../src/database/seed-data/catalogue';
+import { INITIAL_PARTNERS } from '../src/database/seed-data/partners';
+import { INITIAL_SERVICES } from '../src/database/seed-data/services';
 import { hashPassword } from '../src/modules/auth/crypto';
 import { EmployerProfile } from '../src/modules/employers/employer-profile.entity';
 import { MailerService } from '../src/modules/mailer/mailer.service';
@@ -102,6 +104,8 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'services',
+  'partners',
   'inbox_notes',
   'inbox_messages',
   'enrolments',
@@ -121,6 +125,32 @@ const TABLES = [
 /** Empties every table except the program catalogue (see seedPrograms). */
 export async function resetDatabase(db: DataSource): Promise<void> {
   await db.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(', ')} CASCADE`);
+}
+
+/** Restores the six services and the partners the ServicesAndPartners migration starts with. */
+export async function seedSiteContent(db: DataSource): Promise<void> {
+  for (const service of INITIAL_SERVICES) {
+    await db.query(
+      `INSERT INTO services (slug, name, icon, summary, description, benefits, image_url, sort_order)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [
+        service.slug,
+        service.name,
+        service.icon,
+        service.summary,
+        service.description,
+        JSON.stringify(service.benefits),
+        service.imageUrl,
+        service.sortOrder,
+      ],
+    );
+  }
+  for (const [index, partner] of INITIAL_PARTNERS.entries()) {
+    await db.query(
+      `INSERT INTO partners (name, logo_url, website_url, sort_order) VALUES ($1, $2, $3, $4)`,
+      [partner.name, partner.logoUrl, partner.websiteUrl, index + 1],
+    );
+  }
 }
 
 /** Loads (or restores) the real program catalogue, as the development seed does. */

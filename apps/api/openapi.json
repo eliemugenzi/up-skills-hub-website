@@ -1709,6 +1709,482 @@
         "tags": ["admin"]
       }
     },
+    "/api/services": {
+      "get": {
+        "operationId": "ContentController_services",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["content"]
+      }
+    },
+    "/api/partners": {
+      "get": {
+        "operationId": "ContentController_partners",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["content"]
+      }
+    },
+    "/api/content/files/{folder}/{name}": {
+      "get": {
+        "operationId": "ContentController_file",
+        "parameters": [
+          {
+            "name": "folder",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The image",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["content"]
+      }
+    },
+    "/api/admin/services": {
+      "get": {
+        "operationId": "AdminContentController_services",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminServiceListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/services/{slug}": {
+      "put": {
+        "operationId": "AdminContentController_updateService",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateServiceDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminServiceResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/services/{slug}/visibility": {
+      "put": {
+        "operationId": "AdminContentController_serviceVisibility",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminServiceResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/services/{slug}/move": {
+      "post": {
+        "operationId": "AdminContentController_moveService",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminServiceListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/services/{slug}/image": {
+      "put": {
+        "operationId": "AdminContentController_serviceImage",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["image"],
+                "properties": {
+                  "image": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminServiceResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/partners": {
+      "get": {
+        "operationId": "AdminContentController_partners",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPartnerListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "post": {
+        "operationId": "AdminContentController_createPartner",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The partner as JSON (partnerInputSchema)."
+                  },
+                  "logo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPartnerResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/partners/{id}": {
+      "put": {
+        "operationId": "AdminContentController_updatePartner",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The partner as JSON (partnerInputSchema)."
+                  },
+                  "logo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPartnerResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "delete": {
+        "operationId": "AdminContentController_deletePartner",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/partners/{id}/visibility": {
+      "put": {
+        "operationId": "AdminContentController_partnerVisibility",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VisibilityDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPartnerResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/partners/{id}/move": {
+      "post": {
+        "operationId": "AdminContentController_movePartner",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPartnerListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
     "/api/contact-messages": {
       "post": {
         "operationId": "LeadsController_contact",
@@ -4772,6 +5248,483 @@
           }
         },
         "required": ["memberId", "created", "enrolments"],
+        "additionalProperties": false
+      },
+      "ServiceListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "award",
+                    "bar-chart",
+                    "briefcase",
+                    "building",
+                    "calculator",
+                    "cloud",
+                    "code",
+                    "compass",
+                    "cpu",
+                    "file-spreadsheet",
+                    "folder-check",
+                    "folder-kanban",
+                    "globe",
+                    "graduation-cap",
+                    "handshake",
+                    "languages",
+                    "laptop",
+                    "layers",
+                    "layout",
+                    "lightbulb",
+                    "megaphone",
+                    "palette",
+                    "pen-tool",
+                    "rocket",
+                    "server",
+                    "shield-check",
+                    "smartphone",
+                    "target",
+                    "trending-up",
+                    "users",
+                    "wrench"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "benefits": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "slug",
+                "name",
+                "icon",
+                "summary",
+                "description",
+                "benefits",
+                "imageUrl",
+                "sortOrder"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["services"],
+        "additionalProperties": false
+      },
+      "PartnerListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "partners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "logoUrl": {
+                  "type": "string"
+                },
+                "websiteUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "nullable": true
+                }
+              },
+              "required": ["id", "name", "logoUrl", "websiteUrl"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["partners"],
+        "additionalProperties": false
+      },
+      "AdminServiceListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "services": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string",
+                  "enum": [
+                    "award",
+                    "bar-chart",
+                    "briefcase",
+                    "building",
+                    "calculator",
+                    "cloud",
+                    "code",
+                    "compass",
+                    "cpu",
+                    "file-spreadsheet",
+                    "folder-check",
+                    "folder-kanban",
+                    "globe",
+                    "graduation-cap",
+                    "handshake",
+                    "languages",
+                    "laptop",
+                    "layers",
+                    "layout",
+                    "lightbulb",
+                    "megaphone",
+                    "palette",
+                    "pen-tool",
+                    "rocket",
+                    "server",
+                    "shield-check",
+                    "smartphone",
+                    "target",
+                    "trending-up",
+                    "users",
+                    "wrench"
+                  ]
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "benefits": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "imageUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "requestsThisMonth": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "slug",
+                "name",
+                "icon",
+                "summary",
+                "description",
+                "benefits",
+                "imageUrl",
+                "sortOrder",
+                "visible",
+                "requestsThisMonth"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["services"],
+        "additionalProperties": false
+      },
+      "UpdateServiceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "award",
+              "bar-chart",
+              "briefcase",
+              "building",
+              "calculator",
+              "cloud",
+              "code",
+              "compass",
+              "cpu",
+              "file-spreadsheet",
+              "folder-check",
+              "folder-kanban",
+              "globe",
+              "graduation-cap",
+              "handshake",
+              "languages",
+              "laptop",
+              "layers",
+              "layout",
+              "lightbulb",
+              "megaphone",
+              "palette",
+              "pen-tool",
+              "rocket",
+              "server",
+              "shield-check",
+              "smartphone",
+              "target",
+              "trending-up",
+              "users",
+              "wrench"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1500
+          },
+          "benefits": {
+            "maxItems": 6,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 140
+            }
+          }
+        },
+        "required": ["name", "icon", "summary", "description", "benefits"]
+      },
+      "AdminServiceResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "service": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]+$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "award",
+                  "bar-chart",
+                  "briefcase",
+                  "building",
+                  "calculator",
+                  "cloud",
+                  "code",
+                  "compass",
+                  "cpu",
+                  "file-spreadsheet",
+                  "folder-check",
+                  "folder-kanban",
+                  "globe",
+                  "graduation-cap",
+                  "handshake",
+                  "languages",
+                  "laptop",
+                  "layers",
+                  "layout",
+                  "lightbulb",
+                  "megaphone",
+                  "palette",
+                  "pen-tool",
+                  "rocket",
+                  "server",
+                  "shield-check",
+                  "smartphone",
+                  "target",
+                  "trending-up",
+                  "users",
+                  "wrench"
+                ]
+              },
+              "summary": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "benefits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "imageUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "sortOrder": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "requestsThisMonth": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "slug",
+              "name",
+              "icon",
+              "summary",
+              "description",
+              "benefits",
+              "imageUrl",
+              "sortOrder",
+              "visible",
+              "requestsThisMonth"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["service"],
+        "additionalProperties": false
+      },
+      "VisibilityDto": {
+        "type": "object",
+        "properties": {
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": ["visible"]
+      },
+      "MoveDto": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": ["UP", "DOWN"]
+          }
+        },
+        "required": ["direction"]
+      },
+      "AdminPartnerListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "partners": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "logoUrl": {
+                  "type": "string"
+                },
+                "websiteUrl": {
+                  "type": "string",
+                  "format": "uri",
+                  "nullable": true
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "sortOrder": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["id", "name", "logoUrl", "websiteUrl", "visible", "sortOrder"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["partners"],
+        "additionalProperties": false
+      },
+      "AdminPartnerResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "partner": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "logoUrl": {
+                "type": "string"
+              },
+              "websiteUrl": {
+                "type": "string",
+                "format": "uri",
+                "nullable": true
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "sortOrder": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["id", "name", "logoUrl", "websiteUrl", "visible", "sortOrder"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["partner"],
         "additionalProperties": false
       },
       "ContactMessageDto": {

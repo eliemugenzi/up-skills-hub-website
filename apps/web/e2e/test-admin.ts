@@ -109,3 +109,57 @@ export function removeInboxMessagesFrom(emailPattern: string): () => Promise<voi
     }
   };
 }
+
+/** Partners the AD13 flow adds are named with this prefix and removed afterwards. */
+export const E2E_PARTNER_PREFIX = 'E2E Partner';
+
+/**
+ * AD13 edits the real services and partners of the dev database. This keeps
+ * a copy of every service and of the partners' order and visibility, and
+ * returns a function that puts them back and deletes the partners the test
+ * added, so a run leaves the site as it found it.
+ */
+export async function snapshotSiteContent(): Promise<() => Promise<void>> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  const { rows: services } = await db.query<Record<string, unknown>>(
+    `SELECT slug, name, icon, summary, description, benefits, image_url, visible, sort_order FROM services`,
+  );
+  const { rows: partners } = await db.query<{ id: string; visible: boolean; sort_order: number }>(
+    `SELECT id, visible, sort_order FROM partners`,
+  );
+  await db.end();
+  return async () => {
+    const restore = new Client({ connectionString: databaseUrl() });
+    await restore.connect();
+    try {
+      for (const row of services) {
+        await restore.query(
+          `UPDATE services SET name = $2, icon = $3, summary = $4, description = $5,
+             benefits = $6, image_url = $7, visible = $8, sort_order = $9 WHERE slug = $1`,
+          [
+            row.slug,
+            row.name,
+            row.icon,
+            row.summary,
+            row.description,
+            JSON.stringify(row.benefits),
+            row.image_url,
+            row.visible,
+            row.sort_order,
+          ],
+        );
+      }
+      for (const row of partners) {
+        await restore.query(`UPDATE partners SET visible = $2, sort_order = $3 WHERE id = $1`, [
+          row.id,
+          row.visible,
+          row.sort_order,
+        ]);
+      }
+      await restore.query(`DELETE FROM partners WHERE name LIKE $1`, [`${E2E_PARTNER_PREFIX}%`]);
+    } finally {
+      await restore.end();
+    }
+  };
+}

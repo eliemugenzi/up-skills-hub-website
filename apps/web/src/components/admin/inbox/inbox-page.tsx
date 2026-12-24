@@ -16,7 +16,7 @@ import { Pagination } from '@/components/ui/pagination';
 import { UrlSearch } from '@/components/dashboard/url-search';
 import { cn } from '@/lib/cn';
 import { getInboxItem, listInbox } from '@/lib/data/admin-inbox';
-import { listServices } from '@/lib/data/content';
+import { listAdminServices } from '@/lib/data/admin-content';
 import { inboxHref, inboxStatusFromUrl, type InboxView } from './inbox-format';
 import { InboxDetail } from './inbox-detail';
 import { InboxList } from './inbox-list';
@@ -55,7 +55,7 @@ export async function InboxPage({
       q: view.q || undefined,
       page: view.page,
     }),
-    listServices(),
+    listAdminServices(),
   ]);
   const serviceNames = new Map(services.map((service) => [service.slug, service.name]));
   // On a wide screen the newest item opens by default; on a phone the list shows first.

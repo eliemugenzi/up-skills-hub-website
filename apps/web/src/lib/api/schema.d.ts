@@ -820,6 +820,198 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/services': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ContentController_services'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/partners': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ContentController_partners'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/content/files/{folder}/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ContentController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminContentController_services'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_updateService'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_serviceVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminContentController_moveService'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_serviceImage'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminContentController_partners'];
+    put?: never;
+    post: operations['AdminContentController_createPartner'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_updatePartner'];
+    post?: never;
+    delete: operations['AdminContentController_deletePartner'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_partnerVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminContentController_movePartner'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/contact-messages': {
     parameters: {
       query?: never;
@@ -1799,6 +1991,219 @@ export interface components {
       memberId: string;
       created: boolean;
       enrolments: number;
+    };
+    ServiceListResponseDto_Output: {
+      services: {
+        slug: string;
+        name: string;
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        summary: string;
+        description: string;
+        benefits: string[];
+        imageUrl: string | null;
+        sortOrder: number;
+      }[];
+    };
+    PartnerListResponseDto_Output: {
+      partners: {
+        id: string;
+        name: string;
+        logoUrl: string;
+        /** Format: uri */
+        websiteUrl: string | null;
+      }[];
+    };
+    AdminServiceListResponseDto_Output: {
+      services: {
+        slug: string;
+        name: string;
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        summary: string;
+        description: string;
+        benefits: string[];
+        imageUrl: string | null;
+        sortOrder: number;
+        visible: boolean;
+        requestsThisMonth: number;
+      }[];
+    };
+    UpdateServiceDto: {
+      name: string;
+      /** @enum {string} */
+      icon:
+        | 'award'
+        | 'bar-chart'
+        | 'briefcase'
+        | 'building'
+        | 'calculator'
+        | 'cloud'
+        | 'code'
+        | 'compass'
+        | 'cpu'
+        | 'file-spreadsheet'
+        | 'folder-check'
+        | 'folder-kanban'
+        | 'globe'
+        | 'graduation-cap'
+        | 'handshake'
+        | 'languages'
+        | 'laptop'
+        | 'layers'
+        | 'layout'
+        | 'lightbulb'
+        | 'megaphone'
+        | 'palette'
+        | 'pen-tool'
+        | 'rocket'
+        | 'server'
+        | 'shield-check'
+        | 'smartphone'
+        | 'target'
+        | 'trending-up'
+        | 'users'
+        | 'wrench';
+      summary: string;
+      description: string;
+      benefits: string[];
+    };
+    AdminServiceResponseDto_Output: {
+      service: {
+        slug: string;
+        name: string;
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        summary: string;
+        description: string;
+        benefits: string[];
+        imageUrl: string | null;
+        sortOrder: number;
+        visible: boolean;
+        requestsThisMonth: number;
+      };
+    };
+    VisibilityDto: {
+      visible: boolean;
+    };
+    MoveDto: {
+      /** @enum {string} */
+      direction: 'UP' | 'DOWN';
+    };
+    AdminPartnerListResponseDto_Output: {
+      partners: {
+        id: string;
+        name: string;
+        logoUrl: string;
+        /** Format: uri */
+        websiteUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+    };
+    AdminPartnerResponseDto_Output: {
+      partner: {
+        id: string;
+        name: string;
+        logoUrl: string;
+        /** Format: uri */
+        websiteUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      };
     };
     ContactMessageDto: {
       fullName: string;
@@ -3189,6 +3594,348 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['EnrolFromRegistrationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ContentController_services: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ServiceListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ContentController_partners: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PartnerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ContentController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        folder: string;
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  AdminContentController_services: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_updateService: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateServiceDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_serviceVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_moveService: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_serviceImage: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_partners: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_createPartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The partner as JSON (partnerInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          logo?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_updatePartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The partner as JSON (partnerInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          logo?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_deletePartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_partnerVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_movePartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerListResponseDto_Output'];
         };
       };
     };
