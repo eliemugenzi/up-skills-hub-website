@@ -14,4 +14,5 @@ export * from './registrations/index.js';
 export * from './reports/index.js';
 export * from './site-admin/index.js';
 export * from './site-sections/index.js';
+export * from './stories/index.js';
 export * from './trainees/index.js';

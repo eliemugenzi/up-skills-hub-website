@@ -178,7 +178,10 @@ export async function snapshotSiteSections(): Promise<() => Promise<void>> {
     value: unknown;
     updated_by_id: string | null;
     updated_at: Date;
-  }>(`SELECT key, value, updated_by_id, updated_at FROM site_sections`);
+  }>(
+    // The CEO message (AD12) is left to snapshotStories, so parallel specs never undo each other.
+    `SELECT key, value, updated_by_id, updated_at FROM site_sections WHERE key <> 'LEADERSHIP'`,
+  );
   await db.end();
   return async () => {
     const restore = new Client({ connectionString: databaseUrl() });
@@ -191,6 +194,44 @@ export async function snapshotSiteSections(): Promise<() => Promise<void>> {
         );
       }
       await restore.query(`DELETE FROM team_members WHERE name LIKE $1`, [`${E2E_TEAM_PREFIX}%`]);
+    } finally {
+      await restore.end();
+    }
+  };
+}
+
+export const E2E_STORY_PREFIX = 'E2E Story';
+
+/**
+ * AD12: saves the CEO message (its site_sections row, and only that row, so
+ * this never undoes another spec's AD9 changes when they run in parallel) and
+ * returns a function that puts it back and deletes E2E stories and projects.
+ */
+export async function snapshotStories(): Promise<() => Promise<void>> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  const { rows } = await db.query<{
+    value: unknown;
+    updated_by_id: string | null;
+    updated_at: Date;
+  }>(`SELECT value, updated_by_id, updated_at FROM site_sections WHERE key = 'LEADERSHIP'`);
+  await db.end();
+  return async () => {
+    const restore = new Client({ connectionString: databaseUrl() });
+    await restore.connect();
+    try {
+      const [row] = rows;
+      if (row) {
+        await restore.query(
+          `UPDATE site_sections SET value = $1, updated_by_id = $2, updated_at = $3
+           WHERE key = 'LEADERSHIP'`,
+          [JSON.stringify(row.value), row.updated_by_id, row.updated_at],
+        );
+      }
+      await restore.query(`DELETE FROM stories WHERE name LIKE $1`, [`${E2E_STORY_PREFIX}%`]);
+      await restore.query(`DELETE FROM success_projects WHERE title LIKE $1`, [
+        `${E2E_STORY_PREFIX}%`,
+      ]);
     } finally {
       await restore.end();
     }

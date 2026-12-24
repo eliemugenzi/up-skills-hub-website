@@ -1,4 +1,10 @@
 import {
+  adminProjectResponseSchema,
+  adminProjectSchema,
+  adminStoriesResponseSchema,
+  adminStoryResponseSchema,
+  adminStorySchema,
+  publicStoriesResponseSchema,
   adminPartnerListResponseSchema,
   adminSiteContentResponseSchema,
   adminTeamListResponseSchema,
@@ -49,3 +55,17 @@ export class AdminTeamMemberResponseDto extends createZodDto(adminTeamMemberResp
 export class AdminTeamListResponseDto extends createZodDto(adminTeamListResponseSchema) {}
 /** Multipart team form: the fields as JSON in `data` (teamMemberInputSchema), plus `photo`. */
 export class TeamMemberFormDto extends createZodDto(z.object({ data: z.string().max(2000) })) {}
+
+// AD12 Success stories
+export class PublicStoriesResponseDto extends createZodDto(publicStoriesResponseSchema) {}
+export class AdminStoriesResponseDto extends createZodDto(adminStoriesResponseSchema) {}
+export class AdminStoryResponseDto extends createZodDto(adminStoryResponseSchema) {}
+export class AdminProjectResponseDto extends createZodDto(adminProjectResponseSchema) {}
+export class AdminStoryListResponseDto extends createZodDto(
+  z.object({ testimonials: z.array(adminStorySchema) }),
+) {}
+export class AdminProjectListResponseDto extends createZodDto(
+  z.object({ projects: z.array(adminProjectSchema) }),
+) {}
+/** Multipart forms in AD12: the fields as JSON in `data`, plus optional images. */
+export class StoryFormDto extends createZodDto(z.object({ data: z.string().max(4000) })) {}

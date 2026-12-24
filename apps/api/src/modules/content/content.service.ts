@@ -24,7 +24,7 @@ import { Partner } from './partner.entity';
 import { SiteService } from './service.entity';
 
 /** Folders of public content files: /api/content/files/<folder>/<name>. */
-export const CONTENT_FOLDERS = ['services', 'partners', 'site', 'team'] as const;
+export const CONTENT_FOLDERS = ['services', 'partners', 'site', 'team', 'stories'] as const;
 export type ContentFolder = (typeof CONTENT_FOLDERS)[number];
 /** File names the API itself gives uploads: a UUID and an image extension. */
 export const CONTENT_FILE_NAME = /^[0-9a-f-]{36}\.(png|jpg|webp)$/;
@@ -398,11 +398,13 @@ export async function swapPosition<T extends Ordered>(
   target: EntityTarget<T>,
   row: T,
   direction: MoveDirection,
+  /** Only rows matching this are neighbours, e.g. `{ type }` for one list of a shared table. */
+  scope: Record<string, unknown> = {},
 ): Promise<void> {
   const repo = manager.getRepository<Ordered>(target as EntityTarget<Ordered>);
   const up = direction === 'UP';
   const neighbour = await repo.findOne({
-    where: { sortOrder: up ? LessThan(row.sortOrder) : MoreThan(row.sortOrder) },
+    where: { ...scope, sortOrder: up ? LessThan(row.sortOrder) : MoreThan(row.sortOrder) },
     order: { sortOrder: up ? 'DESC' : 'ASC' },
     lock: { mode: 'pessimistic_write' },
   });

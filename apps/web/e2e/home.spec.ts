@@ -16,7 +16,6 @@ test.describe('P1 Home', () => {
       'Programs',
       'Academic Internship & Mentorship',
       'Hire trained talent in 4 steps',
-      "Graduates building Rwanda's digital future",
       'Digital solutions for growing businesses',
       'Ready to grow?',
     ]) {
@@ -24,6 +23,8 @@ test.describe('P1 Home', () => {
         page.getByRole('main').getByRole('heading', { level: 2, name, exact: true }),
       ).toBeVisible();
     }
+    // "Graduates building Rwanda's digital future" shows only once an admin
+    // features stories (AD12); admin-stories.spec.ts covers it.
   });
 
   test('shows six programs, filters them by category tab and links to all programs', async ({

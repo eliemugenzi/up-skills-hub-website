@@ -1236,6 +1236,166 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/stories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['StoriesController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminStoriesController_list'];
+    put?: never;
+    post: operations['AdminStoriesController_createStory'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/leadership': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_leadership'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_updateStory'];
+    post?: never;
+    delete: operations['AdminStoriesController_deleteStory'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_storyVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminStoriesController_moveStory'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminStoriesController_createProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_updateProject'];
+    post?: never;
+    delete: operations['AdminStoriesController_deleteProject'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_projectVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminStoriesController_moveProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/contact-messages': {
     parameters: {
       query?: never;
@@ -2830,6 +2990,162 @@ export interface components {
         role: string;
         linkedinUrl: string | null;
         photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+    };
+    PublicStoriesResponseDto_Output: {
+      testimonials: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+      }[];
+      projects: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+      }[];
+      leadership: {
+        id: string;
+        name: string;
+        role: string;
+        quote: string;
+        photoUrl: string | null;
+      } | null;
+    };
+    AdminStoriesResponseDto_Output: {
+      testimonials: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+        visible: boolean;
+        sortOrder: number;
+        /** Format: date-time */
+        consentAt: string | null;
+        consentBy: string | null;
+      }[];
+      projects: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+      leadership: {
+        name: string;
+        role: string;
+        quote: string;
+        photoUrl: string | null;
+        visible: boolean;
+      };
+      leadershipPublished: {
+        /** Format: date-time */
+        at: string | null;
+        by: string | null;
+      };
+    };
+    AdminStoryResponseDto_Output: {
+      story: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+        visible: boolean;
+        sortOrder: number;
+        /** Format: date-time */
+        consentAt: string | null;
+        consentBy: string | null;
+      };
+    };
+    AdminStoryListResponseDto_Output: {
+      testimonials: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+        visible: boolean;
+        sortOrder: number;
+        /** Format: date-time */
+        consentAt: string | null;
+        consentBy: string | null;
+      }[];
+    };
+    AdminProjectResponseDto_Output: {
+      project: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      };
+    };
+    AdminProjectListResponseDto_Output: {
+      projects: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
         visible: boolean;
         sortOrder: number;
       }[];
@@ -4930,6 +5246,355 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AdminTeamListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  StoriesController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicStoriesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoriesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_createStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The story (storyInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_leadership: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The message (leadershipInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoriesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_updateStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The story (storyInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_deleteStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_storyVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_moveStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_createProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project (projectInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_updateProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project (projectInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_deleteProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_projectVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_moveProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectListResponseDto_Output'];
         };
       };
     };
