@@ -11,15 +11,16 @@ import {
   type Program,
   type Service,
   type SiteContent,
+  type TeamMember,
   type SuccessProject,
   type LeadershipTestimonial,
   type Testimonial,
   courseCategorySchema,
   enrolmentInfoSchema,
   partnerListResponseSchema,
+  publicSiteContentResponseSchema,
   programListResponseSchema,
   serviceListResponseSchema,
-  siteContentSchema,
   successProjectSchema,
   leadershipTestimonialSchema,
   testimonialSchema,
@@ -28,7 +29,7 @@ import { z } from 'zod';
 import { CONTENT_TAGS, publicApi } from '@/lib/api/public';
 import { sampleCategoryNotes } from './sample/category-notes';
 import { sampleEnrolmentInfo } from './sample/enrolment';
-import { sampleSiteContent } from './sample/site-content';
+import { sampleInternship } from './sample/site-content';
 import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from './sample/stories';
 
 /*
@@ -39,15 +40,30 @@ import { sampleProjects, sampleLeadershipTestimonial, sampleTestimonials } from 
  * rendered per request, never at build time (so building needs no API), and
  * the API's answer is cached for a few minutes (publicApi).
  *
- * Services and partners come from the API too (AD13).
+ * Services and partners (AD13) and the site's sections and team (AD9) come
+ * from the API too, tagged so an admin's save shows at once.
  *
  * TODO(FR-ADM-08): replace the other bodies with calls to the public content
  * API once those endpoints exist. The schemas parse the data either way, so
  * the return types will not change.
  */
 
+const loadSiteContent = cache(async () => {
+  await connection();
+  const { data, error } = await publicApi([CONTENT_TAGS.site]).GET('/api/site-content');
+  if (!data) throw new Error(`Could not load site content from the API: ${JSON.stringify(error)}`);
+  return publicSiteContentResponseSchema.parse(data).content;
+});
+
+/** The editable site text, figures and contact details (AD9), plus the Internship texts. */
 export async function getSiteContent(): Promise<SiteContent> {
-  return siteContentSchema.parse(sampleSiteContent);
+  const { team: _team, ...content } = await loadSiteContent();
+  return { ...content, internship: sampleInternship };
+}
+
+/** The people in "Meet our team" on About Us, in the Admin's order (FR-ABT-01). */
+export async function listTeam(): Promise<TeamMember[]> {
+  return (await loadSiteContent()).team;
 }
 
 /**

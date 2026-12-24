@@ -1,5 +1,16 @@
 import {
   adminPartnerListResponseSchema,
+  adminSiteContentResponseSchema,
+  adminTeamListResponseSchema,
+  adminTeamMemberResponseSchema,
+  publicSiteContentResponseSchema,
+  aboutSectionSchema,
+  approachSectionSchema,
+  contactSectionSchema,
+  heroSectionSchema,
+  introSectionSchema,
+  socialSectionSchema,
+  statsSectionSchema,
   adminPartnerResponseSchema,
   adminServiceListResponseSchema,
   adminServiceResponseSchema,
@@ -23,3 +34,18 @@ export class VisibilityDto extends createZodDto(visibilitySchema) {}
 export class MoveDto extends createZodDto(moveSchema) {}
 /** Multipart partner form: the fields as JSON in `data` (partnerInputSchema), plus `logo`. */
 export class PartnerFormDto extends createZodDto(z.object({ data: z.string().max(2000) })) {}
+
+// AD9 Site content
+export class PublicSiteContentResponseDto extends createZodDto(publicSiteContentResponseSchema) {}
+export class AdminSiteContentResponseDto extends createZodDto(adminSiteContentResponseSchema) {}
+export class HeroSectionDto extends createZodDto(heroSectionSchema) {}
+export class StatsSectionDto extends createZodDto(statsSectionSchema) {}
+export class IntroSectionDto extends createZodDto(introSectionSchema) {}
+export class AboutSectionDto extends createZodDto(aboutSectionSchema) {}
+export class ApproachSectionDto extends createZodDto(approachSectionSchema) {}
+export class ContactSectionDto extends createZodDto(contactSectionSchema) {}
+export class SocialSectionDto extends createZodDto(socialSectionSchema) {}
+export class AdminTeamMemberResponseDto extends createZodDto(adminTeamMemberResponseSchema) {}
+export class AdminTeamListResponseDto extends createZodDto(adminTeamListResponseSchema) {}
+/** Multipart team form: the fields as JSON in `data` (teamMemberInputSchema), plus `photo`. */
+export class TeamMemberFormDto extends createZodDto(z.object({ data: z.string().max(2000) })) {}

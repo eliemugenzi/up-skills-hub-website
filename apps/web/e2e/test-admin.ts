@@ -163,3 +163,36 @@ export async function snapshotSiteContent(): Promise<() => Promise<void>> {
     }
   };
 }
+
+export const E2E_TEAM_PREFIX = 'E2E Team';
+
+/**
+ * AD9: saves every site section and the team, and returns a function that
+ * puts them back (values, who published them, and deletes E2E team members).
+ */
+export async function snapshotSiteSections(): Promise<() => Promise<void>> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  const { rows } = await db.query<{
+    key: string;
+    value: unknown;
+    updated_by_id: string | null;
+    updated_at: Date;
+  }>(`SELECT key, value, updated_by_id, updated_at FROM site_sections`);
+  await db.end();
+  return async () => {
+    const restore = new Client({ connectionString: databaseUrl() });
+    await restore.connect();
+    try {
+      for (const row of rows) {
+        await restore.query(
+          `UPDATE site_sections SET value = $2, updated_by_id = $3, updated_at = $4 WHERE key = $1`,
+          [row.key, JSON.stringify(row.value), row.updated_by_id, row.updated_at],
+        );
+      }
+      await restore.query(`DELETE FROM team_members WHERE name LIKE $1`, [`${E2E_TEAM_PREFIX}%`]);
+    } finally {
+      await restore.end();
+    }
+  };
+}

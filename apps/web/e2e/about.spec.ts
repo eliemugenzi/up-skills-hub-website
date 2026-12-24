@@ -1,8 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('about page shows mission, vision, achievements, approach and the CTA, without a team section', async ({
-  page,
-}) => {
+test('about page shows mission, vision, achievements, approach and the CTA', async ({ page }) => {
   await page.goto('/about');
   await expect(page.getByRole('heading', { level: 1, name: 'About Up Skills Hub' })).toBeVisible();
   const founded = page.getByText(/was founded in November 2024 by/);
@@ -17,8 +15,7 @@ test('about page shows mission, vision, achievements, approach and the CTA, with
     page.getByRole('heading', { level: 2, name: 'How we turn learners into professionals' }),
   ).toBeVisible();
 
-  await expect(page.getByText('Our team', { exact: true })).toHaveCount(0);
-  await expect(page.getByRole('heading', { name: 'Meet the mentors and builders' })).toHaveCount(0);
+  // The team section depends on who admins add (AD9); admin-site-content.spec covers it.
 
   await expect(page.getByRole('link', { name: 'Hire Our Talent', exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Join Training', exact: true }).click();

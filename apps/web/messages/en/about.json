@@ -25,6 +25,11 @@
       "joinTraining": "Join Training",
       "hireTalent": "Hire Our Talent"
     },
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "team": {
+      "overline": "Our team",
+      "title": "Meet the people behind Up Skills Hub",
+      "linkedin": "LinkedIn<sr> profile of {name}</sr>"
+    }
   }
 }

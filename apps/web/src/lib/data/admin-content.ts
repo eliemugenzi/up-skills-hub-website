@@ -1,5 +1,10 @@
 import 'server-only';
-import { type AdminPartner, type AdminService } from '@up-skills-hub/shared';
+import {
+  type AdminPartner,
+  type AdminService,
+  type AdminSiteContent,
+  adminSiteContentSchema,
+} from '@up-skills-hub/shared';
 import { serverApi } from '@/lib/api/server';
 
 /**
@@ -16,4 +21,11 @@ export async function listAdminPartners(): Promise<AdminPartner[]> {
   const { data, error } = await (await serverApi()).GET('/api/admin/partners');
   if (!data) throw new Error(`Could not load partners: ${JSON.stringify(error)}`);
   return data.partners;
+}
+
+/** AD9 Site content: every section, who last published it, and the whole team. */
+export async function getAdminSiteContent(): Promise<AdminSiteContent> {
+  const { data, error } = await (await serverApi()).GET('/api/admin/site-content');
+  if (!data) throw new Error(`Could not load site content: ${JSON.stringify(error)}`);
+  return adminSiteContentSchema.parse(data);
 }

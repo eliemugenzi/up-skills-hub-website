@@ -3,10 +3,11 @@ import { getTranslations } from 'next-intl/server';
 import { AboutIntro } from '@/components/about/about-intro';
 import { Achievements } from '@/components/about/achievements';
 import { MissionVision } from '@/components/about/mission-vision';
+import { TeamSection } from '@/components/about/team-section';
 import { TrainingApproach } from '@/components/about/training-approach';
 import { CtaBand } from '@/components/marketing/cta-band';
 import { ButtonLink } from '@/components/ui/button';
-import { getSiteContent } from '@/lib/data/content';
+import { getSiteContent, listTeam } from '@/lib/data/content';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('About.meta');
@@ -15,11 +16,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /**
  * P10 About Us (FR-ABT-01). Built from the Stitch prompt and DESIGN.md §7:
- * there is no export for this screen yet. All content is admin-editable. The
- * team section was removed at the client's request.
+ * there is no export for this screen yet. All content is admin-editable (AD9),
+ * including the team, which shows only once an admin has added people.
  */
 export default async function AboutPage() {
-  const [t, content] = await Promise.all([getTranslations('About.cta'), getSiteContent()]);
+  const [t, content, team] = await Promise.all([
+    getTranslations('About.cta'),
+    getSiteContent(),
+    listTeam(),
+  ]);
 
   return (
     <>
@@ -27,6 +32,7 @@ export default async function AboutPage() {
       <MissionVision about={content.about} />
       <Achievements achievements={content.achievements} />
       <TrainingApproach approach={content.about.approach} />
+      <TeamSection team={team} />
       <CtaBand title={t('title')}>
         <ButtonLink href="/courses" surface="dark" className="px-2xl">
           {t('joinTraining')}

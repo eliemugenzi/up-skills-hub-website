@@ -21,6 +21,10 @@ const actions = vi.hoisted(() => ({
   deletePartnerAction: vi.fn(),
 }));
 vi.mock('@/app/admin/services/actions', () => actions);
+vi.mock('@/app/admin/content/actions', () => ({
+  moveTeamMemberAction: vi.fn(),
+  teamVisibilityAction: vi.fn(),
+}));
 
 const renderAdmin = (ui: ReactElement) =>
   render(

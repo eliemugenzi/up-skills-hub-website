@@ -16,6 +16,7 @@ import { Roles } from '../src/common/decorators/auth.decorators';
 import { configureApp } from '../src/app.setup';
 import { loadCatalogue } from '../src/database/seed-data/catalogue';
 import { INITIAL_PARTNERS } from '../src/database/seed-data/partners';
+import { INITIAL_SITE_SECTIONS } from '../src/database/seed-data/site-content';
 import { INITIAL_SERVICES } from '../src/database/seed-data/services';
 import { hashPassword } from '../src/modules/auth/crypto';
 import { EmployerProfile } from '../src/modules/employers/employer-profile.entity';
@@ -104,6 +105,8 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'team_members',
+  'site_sections',
   'services',
   'partners',
   'inbox_notes',
@@ -127,7 +130,10 @@ export async function resetDatabase(db: DataSource): Promise<void> {
   await db.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(', ')} CASCADE`);
 }
 
-/** Restores the six services and the partners the ServicesAndPartners migration starts with. */
+/**
+ * Restores the six services and the partners the ServicesAndPartners
+ * migration starts with, and the site sections from the SiteContent one.
+ */
 export async function seedSiteContent(db: DataSource): Promise<void> {
   for (const service of INITIAL_SERVICES) {
     await db.query(
@@ -150,6 +156,12 @@ export async function seedSiteContent(db: DataSource): Promise<void> {
       `INSERT INTO partners (name, logo_url, website_url, sort_order) VALUES ($1, $2, $3, $4)`,
       [partner.name, partner.logoUrl, partner.websiteUrl, index + 1],
     );
+  }
+  for (const [key, value] of Object.entries(INITIAL_SITE_SECTIONS)) {
+    await db.query(`INSERT INTO site_sections (key, value) VALUES ($1, $2)`, [
+      key,
+      JSON.stringify(value),
+    ]);
   }
 }
 
