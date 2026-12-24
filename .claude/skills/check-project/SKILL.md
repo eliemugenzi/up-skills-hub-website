@@ -23,14 +23,17 @@ The script finds pnpm on its own (see the run-project skill) and prints a table 
 ## What e2e needs
 
 - **Postgres running.** If it is not, the script skips e2e and says so. Start it with `.claude/skills/run-project/scripts/up.sh`.
-- **One Next.js dev server per folder.** Playwright normally starts its own on :3100. If this project's dev server already runs on :3000, the script sets `PLAYWRIGHT_PORT=3000` so Playwright reuses it instead of starting a second one that would clash.
+- **Nothing else.** Both suites use only the test database (`TEST_DATABASE_URL`). Playwright starts its own API on :4100 (`apps/web/e2e/start-api.mjs` wipes and rebuilds `up_skills_hub_test`, then serves it with a test bucket and a test mail sender) and its own Next.js server on :3100 (built into `.next-e2e`, so it runs beside the dev server). The dev stack on :3000/:4000 can keep running and is never used. **Never set `PLAYWRIGHT_PORT` or otherwise point Playwright at the dev servers: that writes test data into the dev database.**
+- **One suite at a time.** `pnpm test:e2e` runs the API e2e suite, then Playwright; they share the test database, so don't start one by hand while the other runs.
 - **Chromium for Playwright.** If Playwright says the browser is missing: `pnpm --filter web exec playwright install chromium`.
 
 To run one spec or test while fixing something (after `source .claude/skills/run-project/scripts/pnpm-env.sh` so `pnpm` resolves):
 
 ```bash
 cd apps/web && pnpm exec vitest run src/components/ui/button.test.tsx
-cd apps/web && PLAYWRIGHT_PORT=3000 pnpm exec playwright test e2e/courses.spec.ts   # reusing a running dev server
+cd apps/web && pnpm exec playwright test e2e/courses.spec.ts   # starts its own test servers
+pnpm --filter web test:e2e:ui       # the user can watch: Playwright UI mode (same test servers and test database)
+pnpm --filter web test:e2e:report   # last run's HTML report with traces of failed tests
 pnpm --filter api exec jest src/modules/health
 pnpm --filter api test:e2e
 ```

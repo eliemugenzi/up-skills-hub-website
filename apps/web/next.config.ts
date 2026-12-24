@@ -13,6 +13,9 @@ if (!process.env.API_URL && process.env.NODE_ENV === 'production') {
 }
 
 const nextConfig: NextConfig = {
+  // The Playwright server (playwright.config.ts) builds into its own folder, so
+  // it can run beside the dev server: Next allows one `next dev` per folder.
+  distDir: process.env.NEXT_DIST_DIR ?? '.next',
   reactStrictMode: true,
   poweredByHeader: false,
   // src/i18n/request.ts reads messages/ from disk at runtime.

@@ -11,7 +11,8 @@ import { ADMIN_EMAIL, ADMIN_NAME, ADMIN_PASSWORD } from './admin-session';
  *
  * Before each run this makes sure ADMIN_EMAIL exists, is active, is not
  * locked and has ADMIN_PASSWORD and ADMIN_NAME. The web app has no database access, so it
- * borrows the API's `pg` and `argon2` and reads its DATABASE_URL.
+ * borrows the API's `pg` and `argon2` and reads its TEST_DATABASE_URL: the
+ * browser tests only ever use the test database, never the dev one.
  */
 const apiDir = path.join(__dirname, '../../api');
 const fromApi = createRequire(path.join(apiDir, 'package.json'));
@@ -28,11 +29,19 @@ const argon2 = fromApi('argon2') as {
   hash(password: string, options: { type: number }): Promise<string>;
 };
 
+/**
+ * The TEST database (TEST_DATABASE_URL in apps/api/.env), the one the e2e API
+ * serves (e2e/start-api.mjs). Never the dev database: anything else throws.
+ */
 function databaseUrl(): string {
-  if (process.env.DATABASE_URL) return process.env.DATABASE_URL;
   const env = parseEnv(readFileSync(path.join(apiDir, '.env'), 'utf8'));
-  if (!env.DATABASE_URL) throw new Error('DATABASE_URL is not set in apps/api/.env');
-  return env.DATABASE_URL;
+  const url = process.env.TEST_DATABASE_URL ?? env.TEST_DATABASE_URL;
+  if (!url) throw new Error('TEST_DATABASE_URL is not set in apps/api/.env');
+  const name = new URL(url).pathname.slice(1);
+  if (!name.endsWith('_test')) {
+    throw new Error(`Browser tests only use a *_test database, not "${name}" (TEST_DATABASE_URL).`);
+  }
+  return url;
 }
 
 export async function ensureTestAdmin(): Promise<void> {
@@ -114,7 +123,7 @@ export function removeInboxMessagesFrom(emailPattern: string): () => Promise<voi
 export const E2E_PARTNER_PREFIX = 'E2E Partner';
 
 /**
- * AD13 edits the real services and partners of the dev database. This keeps
+ * AD13 edits the services and partners of the test database. This keeps
  * a copy of every service and of the partners' order and visibility, and
  * returns a function that puts them back and deletes the partners the test
  * added, so a run leaves the site as it found it.

@@ -31,13 +31,10 @@ step test      pnpm test
 if ! $quick; then
   step build pnpm build
   if docker compose exec -T postgres pg_isready -U ush >/dev/null 2>&1; then
-    # Playwright starts its own Next.js server on :3100, but two `next dev`
-    # processes cannot share apps/web. Reuse this project's server on :3000 if one runs.
-    export PLAYWRIGHT_PORT=3100
-    for pid in $(lsof -nP -tiTCP:"$WEB_PORT" -sTCP:LISTEN 2>/dev/null); do
-      cwd=$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')
-      case "$cwd" in "$ROOT"*) export PLAYWRIGHT_PORT=$WEB_PORT ;; esac
-    done
+    # API e2e (Jest) then Playwright, both on the TEST database only. Playwright
+    # starts its own API (:4100) and web (:3100) servers, so the dev stack can
+    # keep running; never point it at the dev servers (that writes to the dev DB).
+    unset PLAYWRIGHT_PORT
     step e2e pnpm test:e2e
   else
     printf '▶ %-12s \033[33mskipped\033[0m: Postgres is not running (run-project/scripts/up.sh)\n' e2e

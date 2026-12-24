@@ -27,7 +27,12 @@
     "test:e2e": {
       "dependsOn": ["^build"],
       "cache": false,
-      "passThroughEnv": ["PLAYWRIGHT_PORT", "CI"]
+      "passThroughEnv": ["E2E_WEB_PORT", "E2E_API_PORT", "CI"]
+    },
+    "web#test:e2e": {
+      "dependsOn": ["^build", "api#test:e2e"],
+      "cache": false,
+      "passThroughEnv": ["E2E_WEB_PORT", "E2E_API_PORT", "CI"]
     }
   }
 }
