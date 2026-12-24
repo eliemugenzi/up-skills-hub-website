@@ -27,7 +27,6 @@ import { z } from 'zod';
 import { CONTENT_TAGS, publicApi } from '@/lib/api/public';
 import { sampleCategoryNotes } from './sample/category-notes';
 import { sampleEnrolmentInfo } from './sample/enrolment';
-import { sampleInternship } from './sample/site-content';
 
 /*
  * Content loaders for the public site. Pages and components get content only
@@ -37,9 +36,9 @@ import { sampleInternship } from './sample/site-content';
  * rendered per request, never at build time (so building needs no API), and
  * the API's answer is cached for a few minutes (publicApi).
  *
- * Services and partners (AD13) and the site's sections and team (AD9) come
- * from the API too, as do success stories (AD12), tagged so an admin's save
- * shows at once.
+ * Services and partners (AD13), the site's sections and team (AD9), success
+ * stories (AD12) and the Internship texts (AD5) come from the API too, tagged
+ * so an admin's save shows at once.
  *
  * TODO(FR-ADM-08): replace the other bodies with calls to the public content
  * API once those endpoints exist. The schemas parse the data either way, so
@@ -53,10 +52,10 @@ const loadSiteContent = cache(async () => {
   return publicSiteContentResponseSchema.parse(data).content;
 });
 
-/** The editable site text, figures and contact details (AD9), plus the Internship texts. */
+/** The editable site text, figures and contact details (AD9), and the Internship texts (AD5). */
 export async function getSiteContent(): Promise<SiteContent> {
   const { team: _team, ...content } = await loadSiteContent();
-  return { ...content, internship: sampleInternship };
+  return content;
 }
 
 /** The people in "Meet our team" on About Us, in the Admin's order (FR-ABT-01). */
@@ -70,7 +69,7 @@ export async function listTeam(): Promise<TeamMember[]> {
  */
 export const listPrograms = cache(async (): Promise<Program[]> => {
   await connection();
-  const { data, error } = await publicApi().GET('/api/programs');
+  const { data, error } = await publicApi([CONTENT_TAGS.programs]).GET('/api/programs');
   if (!data) throw new Error(`Could not load programs from the API: ${JSON.stringify(error)}`);
   return programListResponseSchema.parse(data).programs;
 });

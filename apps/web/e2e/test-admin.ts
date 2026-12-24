@@ -179,8 +179,10 @@ export async function snapshotSiteSections(): Promise<() => Promise<void>> {
     updated_by_id: string | null;
     updated_at: Date;
   }>(
-    // The CEO message (AD12) is left to snapshotStories, so parallel specs never undo each other.
-    `SELECT key, value, updated_by_id, updated_at FROM site_sections WHERE key <> 'LEADERSHIP'`,
+    // The CEO message (AD12) and the Internship texts (AD5) are left to their own
+    // snapshots, so parallel specs never undo each other.
+    `SELECT key, value, updated_by_id, updated_at FROM site_sections
+     WHERE key NOT IN ('LEADERSHIP', 'INTERNSHIP')`,
   );
   await db.end();
   return async () => {
@@ -232,6 +234,86 @@ export async function snapshotStories(): Promise<() => Promise<void>> {
       await restore.query(`DELETE FROM success_projects WHERE title LIKE $1`, [
         `${E2E_STORY_PREFIX}%`,
       ]);
+    } finally {
+      await restore.end();
+    }
+  };
+}
+
+export const E2E_PROGRAM_PREFIX = 'E2E Program';
+
+/**
+ * AD5: saves the Academic Internship (its program row, levels and the
+ * INTERNSHIP site section, nothing else) and every training program's order
+ * and visibility, and returns a function that puts them back and deletes the
+ * E2E programs.
+ */
+export async function snapshotPrograms(): Promise<() => Promise<void>> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  const [section] = (
+    await db.query<{ value: unknown; updated_by_id: string | null; updated_at: Date }>(
+      `SELECT value, updated_by_id, updated_at FROM site_sections WHERE key = 'INTERNSHIP'`,
+    )
+  ).rows;
+  const [internship] = (
+    await db.query<{ id: string; name: string; short_description: string; duration_note: string }>(
+      `SELECT id, name, short_description, duration_note FROM programs WHERE kind = 'INTERNSHIP'`,
+    )
+  ).rows;
+  const levels = internship
+    ? (
+        await db.query<Record<string, unknown>>(
+          `SELECT * FROM internship_levels WHERE program_id = $1`,
+          [internship.id],
+        )
+      ).rows
+    : [];
+  const programs = (
+    await db.query<{ id: string; sort_order: number; is_published: boolean }>(
+      `SELECT id, sort_order, is_published FROM programs WHERE kind = 'TRAINING'`,
+    )
+  ).rows;
+  await db.end();
+
+  return async () => {
+    const restore = new Client({ connectionString: databaseUrl() });
+    await restore.connect();
+    try {
+      await restore.query('BEGIN');
+      await restore.query(`DELETE FROM programs WHERE name LIKE $1`, [`${E2E_PROGRAM_PREFIX}%`]);
+      for (const program of programs) {
+        await restore.query(
+          `UPDATE programs SET sort_order = $2, is_published = $3 WHERE id = $1`,
+          [program.id, program.sort_order, program.is_published],
+        );
+      }
+      if (section) {
+        await restore.query(
+          `UPDATE site_sections SET value = $1, updated_by_id = $2, updated_at = $3
+           WHERE key = 'INTERNSHIP'`,
+          [JSON.stringify(section.value), section.updated_by_id, section.updated_at],
+        );
+      }
+      if (internship) {
+        await restore.query(
+          `UPDATE programs SET name = $2, short_description = $3, duration_note = $4 WHERE id = $1`,
+          [internship.id, internship.name, internship.short_description, internship.duration_note],
+        );
+        await restore.query(`DELETE FROM internship_levels WHERE program_id = $1`, [internship.id]);
+        for (const level of levels) {
+          const columns = Object.keys(level);
+          await restore.query(
+            `INSERT INTO internship_levels (${columns.join(', ')})
+             VALUES (${columns.map((_, index) => `$${index + 1}`).join(', ')})`,
+            columns.map((column) => level[column]),
+          );
+        }
+      }
+      await restore.query('COMMIT');
+    } catch (error) {
+      await restore.query('ROLLBACK');
+      throw error;
     } finally {
       await restore.end();
     }

@@ -24,7 +24,8 @@ const LANGUAGES = 'LANGUAGES_EXAMS';
 
 /**
  * The program catalogue (FR-CRS-01..03, FR-ADM-03). Public reads only ever
- * see published programs. Editing comes with the Admin courses screen.
+ * see published programs and visible options. Admins edit them in AD5
+ * (AdminProgramsService).
  */
 @Injectable()
 export class ProgramsService {
@@ -158,7 +159,10 @@ export class ProgramsService {
     if (option?.program) {
       const { program } = option;
       const usable =
-        program.isPublished && program.category === LANGUAGES && program.optionsKind === 'LEVELS';
+        option.visible &&
+        program.isPublished &&
+        program.category === LANGUAGES &&
+        program.optionsKind === 'LEVELS';
       return usable ? { program, option } : null;
     }
     const program = await this.programs.findOneBy({ slug, isPublished: true });

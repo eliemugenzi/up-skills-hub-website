@@ -210,8 +210,8 @@ export const publishedSchema = z.object({
 });
 export type Published = z.infer<typeof publishedSchema>;
 
-/** The public site content without the Internship texts (not edited in AD9). */
-export const publicSiteContentSchema = siteContentSchema.omit({ internship: true }).extend({
+/** The public site content, with the Internship texts edited in AD5 and the team. */
+export const publicSiteContentSchema = siteContentSchema.extend({
   team: z.array(teamMemberSchema),
 });
 export type PublicSiteContent = z.infer<typeof publicSiteContentSchema>;

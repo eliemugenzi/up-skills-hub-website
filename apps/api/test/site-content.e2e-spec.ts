@@ -102,13 +102,15 @@ describe('AD9 site content (e2e, FR-ADM-08, FR-ABT-01)', () => {
     expect(res.body.content.achievements).toHaveLength(4);
     expect(res.body.content.about.approach.length).toBeGreaterThanOrEqual(3);
     expect(res.body.content.team).toEqual([]);
-    expect(res.body.content).not.toHaveProperty('internship');
+    // The Internship texts are edited in AD5 and served with the rest of the site.
+    expect(res.body.content.internship.steps.length).toBeGreaterThan(0);
 
     const adminView = await request(server)
       .get('/api/admin/site-content')
       .set('Cookie', admin)
       .expect(200);
     expect(adminView.body.published.HERO).toEqual({ at: null, by: null });
+    expect(adminView.body.content).not.toHaveProperty('internship');
   });
 
   it('publishes a section at once, keeps its image and records who did it', async () => {

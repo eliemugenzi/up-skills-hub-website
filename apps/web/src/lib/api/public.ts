@@ -13,6 +13,7 @@ export const CONTENT_TAGS = {
   partners: 'content:partners',
   site: 'content:site',
   stories: 'content:stories',
+  programs: 'content:programs',
 } as const;
 
 /**

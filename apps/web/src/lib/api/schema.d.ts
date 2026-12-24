@@ -308,6 +308,134 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/admin/programs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminProgramsController_list'];
+    put?: never;
+    post: operations['AdminProgramsController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/internship': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminProgramsController_internship'];
+    put: operations['AdminProgramsController_updateInternship'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminProgramsController_get'];
+    put: operations['AdminProgramsController_update'];
+    post?: never;
+    delete: operations['AdminProgramsController_delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/duplicate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminProgramsController_duplicate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminProgramsController_visibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminProgramsController_move'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/outline': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminProgramsController_outline'];
+    post?: never;
+    delete: operations['AdminProgramsController_removeOutline'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminProgramsController_image'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/employers/register': {
     parameters: {
       query?: never;
@@ -2065,6 +2193,349 @@ export interface components {
             }[];
           };
     };
+    AdminProgramListResponseDto_Output: {
+      programs: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        kind: 'TRAINING' | 'INTERNSHIP';
+        number: number;
+        slug: string;
+        name: string;
+        category: string;
+        fee: number | null;
+        /** @enum {string|null} */
+        paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        duration: {
+          value: number;
+          /** @enum {string} */
+          unit: 'MONTHS' | 'WEEKS';
+        } | null;
+        modes: ('ONLINE' | 'ONSITE')[];
+        published: boolean;
+        enrolled: number;
+        deletable: boolean;
+      }[];
+    };
+    ProgramInputDto: {
+      name: string;
+      slug: string;
+      /** @enum {string} */
+      category:
+        | 'SOFTWARE_DEVELOPMENT'
+        | 'CLOUD_DEVOPS'
+        | 'CYBERSECURITY'
+        | 'AI_DATA'
+        | 'BUSINESS_MARKETING'
+        | 'DESIGN_MEDIA'
+        | 'OFFICE_PROFESSIONAL'
+        | 'ACCOUNTING_FINANCE'
+        | 'LANGUAGES_EXAMS';
+      /** @enum {string} */
+      icon:
+        | 'award'
+        | 'bar-chart'
+        | 'briefcase'
+        | 'building'
+        | 'calculator'
+        | 'cloud'
+        | 'code'
+        | 'compass'
+        | 'cpu'
+        | 'file-spreadsheet'
+        | 'folder-check'
+        | 'folder-kanban'
+        | 'globe'
+        | 'graduation-cap'
+        | 'handshake'
+        | 'languages'
+        | 'laptop'
+        | 'layers'
+        | 'layout'
+        | 'lightbulb'
+        | 'megaphone'
+        | 'palette'
+        | 'pen-tool'
+        | 'rocket'
+        | 'server'
+        | 'shield-check'
+        | 'smartphone'
+        | 'target'
+        | 'trending-up'
+        | 'users'
+        | 'wrench';
+      shortDescription: string;
+      overview: string;
+      level: string;
+      toBeConfirmed: boolean;
+      fee: number | null;
+      /** @enum {string} */
+      paymentFrequency: 'MONTHLY' | 'ONCE';
+      duration: {
+        value: number;
+        /** @enum {string} */
+        unit: 'MONTHS' | 'WEEKS';
+      } | null;
+      modes: ('ONLINE' | 'ONSITE')[];
+      schedule: {
+        /** @enum {string} */
+        mode: 'ONLINE' | 'ONSITE';
+        days: string;
+        time: string;
+        location: string;
+      }[];
+      startAnytime: boolean;
+      skillsLearned: string[];
+      jobs: string[];
+      tools: string[];
+      businessIdeas: string[];
+      requirements: string[];
+      faqs: {
+        question: string;
+        answer: string;
+      }[];
+      options: {
+        /** @enum {string} */
+        kind: 'LEVELS' | 'EXAMS';
+        items: {
+          /** Format: uuid */
+          id: string | null;
+          label: string;
+          visible: boolean;
+        }[];
+      } | null;
+    };
+    AdminProgramResponseDto_Output: {
+      program: {
+        /** Format: uuid */
+        id: string;
+        number: number;
+        slug: string;
+        slugLocked: boolean;
+        published: boolean;
+        deletable: boolean;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        shortDescription: string;
+        overview: string;
+        level: string;
+        fee: number | null;
+        /** @enum {string} */
+        paymentFrequency: 'MONTHLY' | 'ONCE';
+        duration: {
+          value: number;
+          /** @enum {string} */
+          unit: 'MONTHS' | 'WEEKS';
+        } | null;
+        modes: ('ONLINE' | 'ONSITE')[];
+        schedule: {
+          /** @enum {string} */
+          mode: 'ONLINE' | 'ONSITE';
+          days: string;
+          time: string;
+          location: string;
+        }[];
+        startAnytime: boolean;
+        skillsLearned: string[];
+        jobs: string[];
+        tools: string[];
+        businessIdeas: string[];
+        requirements: string[];
+        faqs: {
+          question: string;
+          answer: string;
+        }[];
+        options: {
+          /** @enum {string} */
+          kind: 'LEVELS' | 'EXAMS';
+          items: {
+            /** Format: uuid */
+            id: string;
+            slug: string;
+            label: string;
+            visible: boolean;
+            inUse: boolean;
+          }[];
+        } | null;
+        outline: {
+          url: string;
+          name: string;
+          size: number;
+          uploadedAt: string;
+        } | null;
+        imageUrl: string | null;
+      };
+    };
+    AdminInternshipResponseDto_Output: {
+      internship: {
+        /** Format: uuid */
+        id: string;
+        slug: string;
+        published: boolean;
+        name: string;
+        shortDescription: string;
+        durationNote: string;
+        levels: {
+          level: string;
+          duration: string;
+          programFee: number;
+          mentorshipFee: number;
+          requirements: string;
+        }[];
+        intro: string;
+        steps: {
+          title: string;
+          text: string;
+        }[];
+        areas: {
+          /** @enum {string} */
+          icon:
+            | 'award'
+            | 'bar-chart'
+            | 'briefcase'
+            | 'building'
+            | 'calculator'
+            | 'cloud'
+            | 'code'
+            | 'compass'
+            | 'cpu'
+            | 'file-spreadsheet'
+            | 'folder-check'
+            | 'folder-kanban'
+            | 'globe'
+            | 'graduation-cap'
+            | 'handshake'
+            | 'languages'
+            | 'laptop'
+            | 'layers'
+            | 'layout'
+            | 'lightbulb'
+            | 'megaphone'
+            | 'palette'
+            | 'pen-tool'
+            | 'rocket'
+            | 'server'
+            | 'shield-check'
+            | 'smartphone'
+            | 'target'
+            | 'trending-up'
+            | 'users'
+            | 'wrench';
+          title: string;
+          fields: string[];
+        }[];
+        registrationFee: number;
+        highestStage: number | null;
+      };
+    };
+    InternshipInputDto: {
+      name: string;
+      shortDescription: string;
+      durationNote: string;
+      levels: {
+        level: string;
+        duration: string;
+        programFee: number;
+        mentorshipFee: number;
+        requirements: string;
+      }[];
+      intro: string;
+      steps: {
+        title: string;
+        text: string;
+      }[];
+      areas: {
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        title: string;
+        fields: string[];
+      }[];
+    };
+    VisibilityDto: {
+      visible: boolean;
+    };
+    MoveDto: {
+      /** @enum {string} */
+      direction: 'UP' | 'DOWN';
+    };
+    OkResponseDto_Output: {
+      /** @enum {boolean} */
+      ok: true;
+    };
     EmployerRegistrationDto: {
       /** @enum {string} */
       accountType: 'COMPANY' | 'INDIVIDUAL';
@@ -2077,10 +2548,6 @@ export interface components {
       description: string;
       /** @enum {boolean} */
       consent: true;
-    };
-    OkResponseDto_Output: {
-      /** @enum {boolean} */
-      ok: true;
     };
     EmployerHomeResponseDto_Output: {
       name: string;
@@ -2560,13 +3027,6 @@ export interface components {
         requestsThisMonth: number;
       };
     };
-    VisibilityDto: {
-      visible: boolean;
-    };
-    MoveDto: {
-      /** @enum {string} */
-      direction: 'UP' | 'DOWN';
-    };
     AdminPartnerListResponseDto_Output: {
       partners: {
         id: string;
@@ -2677,6 +3137,92 @@ export interface components {
           label: string;
           description?: string;
         }[];
+        internship: {
+          intro: string;
+          registrationFee: number;
+          flexibleIntake: boolean;
+          steps: {
+            title: string;
+            text: string;
+          }[];
+          benefits: {
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            text: string;
+          }[];
+          areas: {
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            fields: string[];
+          }[];
+          journey: string[];
+          imageUrl: string | null;
+          imageAlt: string;
+        };
         about: {
           intro: string[];
           imageUrl: string | null;
@@ -3825,6 +4371,311 @@ export interface operations {
       };
     };
   };
+  AdminProgramsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramInputDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_internship: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternshipResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_updateInternship: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InternshipInputDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternshipResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramInputDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_duplicate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_visibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_move: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_outline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PDF, at most 5 MB.
+           */
+          outline: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_removeOutline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_image: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
   EmployersController_register: {
     parameters: {
       query?: never;
@@ -4602,6 +5453,7 @@ export interface operations {
           'image/png': string;
           'image/jpeg': string;
           'image/webp': string;
+          'application/pdf': string;
         };
       };
     };

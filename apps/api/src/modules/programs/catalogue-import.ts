@@ -37,7 +37,9 @@ export async function importCatalogue(
       programId = existing.id;
       result.updated.push(view.slug);
     } else {
-      const saved = await programs.save(programs.create({ ...columns, isPublished: true }));
+      const saved = await programs.save(
+        programs.create({ ...columns, isPublished: true, slugLockedAt: new Date() }),
+      );
       programId = saved.id;
       result.created.push(view.slug);
     }
