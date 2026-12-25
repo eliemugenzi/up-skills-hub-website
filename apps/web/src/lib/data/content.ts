@@ -40,9 +40,11 @@ import { sampleEnrolmentInfo } from './sample/enrolment';
  * stories (AD12) and the Internship texts (AD5) come from the API too, tagged
  * so an admin's save shows at once.
  *
- * TODO(FR-ADM-08): replace the other bodies with calls to the public content
- * API once those endpoints exist. The schemas parse the data either way, so
- * the return types will not change.
+ * Two things stay in code on purpose (decided 25 Dec 2026): the registration
+ * fee and Mobile Money details (sample/enrolment.ts) and the language-package
+ * notes on the Programs page (sample/category-notes.ts). Move them to the API
+ * if admins need to change them; the schemas already parse them, so the
+ * return types would not change.
  */
 
 const loadSiteContent = cache(async () => {
