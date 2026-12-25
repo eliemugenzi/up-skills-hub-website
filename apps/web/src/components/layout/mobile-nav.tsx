@@ -1,25 +1,36 @@
 'use client';
 
-import { Menu } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
-import { ButtonLink } from '@/components/ui/button';
+import { logout } from '@/app/(auth)/actions';
+import { Button, ButtonLink } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { cn } from '@/lib/cn';
+import type { AccountLabels, HeaderAccount } from './account';
 import { HEADER_ACTIONS, isActive } from './nav-items';
 
 /**
  * Hamburger menu under 1280px (FR-GLB-03, DESIGN.md §6: full-screen drawer).
  * Both header buttons stay at the top of the menu, because they do not fit
- * beside the logo on a 360px screen.
+ * beside the logo on a 360px screen; signed-in users get only the buttons
+ * that apply to them (headerActionsFor). A signed-in user sees their name with
+ * My Dashboard and Logout at the end, in place of "Login" (FR-GLB-04).
  */
 export function MobileNav({
   items,
   labels,
+  actions = { hireTalent: true, joinTraining: true },
+  account,
+  accountLabels,
 }: {
   items: { href: string; label: string }[];
+  /** Which header buttons this user gets (headerActionsFor). */
+  actions?: { hireTalent: boolean; joinTraining: boolean };
   labels: { open: string; close: string; title: string; hireTalent: string; joinTraining: string };
+  account?: HeaderAccount | null;
+  accountLabels: AccountLabels;
 }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
@@ -48,14 +59,25 @@ export function MobileNav({
         variant="full"
       >
         <div className="flex flex-col gap-xl" onClick={closeOnLink}>
-          <div className="grid grid-cols-1 gap-sm sm:grid-cols-2">
-            <ButtonLink href={HEADER_ACTIONS.hireTalent} variant="hire" fullWidth>
-              {labels.hireTalent}
-            </ButtonLink>
-            <ButtonLink href={HEADER_ACTIONS.joinTraining} fullWidth>
-              {labels.joinTraining}
-            </ButtonLink>
-          </div>
+          {actions.hireTalent || actions.joinTraining ? (
+            <div
+              className={cn(
+                'grid grid-cols-1 gap-sm',
+                actions.hireTalent && actions.joinTraining && 'sm:grid-cols-2',
+              )}
+            >
+              {actions.hireTalent ? (
+                <ButtonLink href={HEADER_ACTIONS.hireTalent} variant="hire" fullWidth>
+                  {labels.hireTalent}
+                </ButtonLink>
+              ) : null}
+              {actions.joinTraining ? (
+                <ButtonLink href={HEADER_ACTIONS.joinTraining} fullWidth>
+                  {labels.joinTraining}
+                </ButtonLink>
+              ) : null}
+            </div>
+          ) : null}
           <nav aria-label={labels.title}>
             <ul className="flex flex-col">
               {items.map((item) => {
@@ -77,6 +99,26 @@ export function MobileNav({
               })}
             </ul>
           </nav>
+          {account ? (
+            <section aria-label={accountLabels.menu} className="flex flex-col gap-sm">
+              <p className="truncate text-body-sm text-on-surface-variant">
+                {accountLabels.signedInAs}{' '}
+                <span className="font-semibold text-on-surface">{account.name}</span>
+              </p>
+              <div className="grid grid-cols-1 gap-sm sm:grid-cols-2">
+                <ButtonLink href={account.dashboardHref} variant="secondary" fullWidth>
+                  <LayoutDashboard className="size-5" strokeWidth={1.75} aria-hidden />
+                  {accountLabels.dashboard}
+                </ButtonLink>
+                <form action={logout}>
+                  <Button type="submit" variant="ghost" fullWidth>
+                    <LogOut className="size-5" strokeWidth={1.75} aria-hidden />
+                    {accountLabels.logout}
+                  </Button>
+                </form>
+              </div>
+            </section>
+          ) : null}
         </div>
       </Dialog>
     </div>

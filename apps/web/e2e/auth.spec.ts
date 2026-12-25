@@ -3,9 +3,9 @@ import { ADMIN_EMAIL, ADMIN_PASSWORD } from './admin-session';
 import { latestEmail } from './mailpit';
 
 /*
- * Authentication flows (A1–A4) against the real API and the development
- * database. Needs `docker compose up -d`, the API running and
- * `pnpm --filter api db:seed`. Emails are read from Mailpit.
+ * Authentication flows (A1–A4) against the real API on the test database,
+ * which Playwright rebuilds and seeds before each run (e2e/start-api.mjs).
+ * Emails are read from Mailpit.
  *
  * Seeded accounts (apps/api/src/database/seed.ts), password SEED_PASSWORD:
  * USH-2026-0002 (ready trainee), hiring@kigalitech.example.com (approved
@@ -84,6 +84,60 @@ test('an employer opening their dashboard logs in on the Employer tab and return
     page.getByRole('heading', { name: 'Welcome, Kigali Tech Ltd. Your account is approved.' }),
   ).toBeVisible();
   await logOut(page);
+});
+
+test("the public header shows a signed-in user's name with My Dashboard and Log out (FR-GLB-04)", async ({
+  page,
+}) => {
+  await page.goto('/login?as=employer');
+  await page.getByLabel('Email').fill(EMPLOYER_EMAIL);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page).toHaveURL(/\/employer$/);
+
+  await page.goto('/about');
+  const header = page.getByRole('banner');
+  const mobileMenu = header.getByRole('button', { name: 'Open menu' });
+  if (await mobileMenu.isVisible()) {
+    // Under 1280px the account sits at the end of the menu.
+    await mobileMenu.click();
+    const account = page.getByRole('region', { name: 'Your account' });
+    await expect(account).toContainText('Signed in as');
+    // An employer gets "Hire Talent" but not "Join Training".
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByRole('link', { name: 'Hire Talent' })).toBeVisible();
+    await expect(dialog.getByRole('link', { name: /Join Training/ })).toHaveCount(0);
+    await expect(page.getByRole('dialog').getByRole('link', { name: 'Login' })).toHaveCount(0);
+    await account.getByRole('link', { name: 'My Dashboard' }).click();
+    await expect(page).toHaveURL(/\/employer$/);
+    await page.goto('/about');
+    await header.getByRole('button', { name: 'Open menu' }).click();
+    await page
+      .getByRole('region', { name: 'Your account' })
+      .getByRole('button', { name: 'Log out' })
+      .click();
+  } else {
+    await expect(header.getByRole('link', { name: 'Login' })).toHaveCount(0);
+    // An employer gets "Hire Talent" but not "Join Training".
+    await expect(header.getByRole('link', { name: 'Hire Talent' })).toBeVisible();
+    await expect(header.getByRole('link', { name: /Join Training/ })).toHaveCount(0);
+    const account = header.locator('button[aria-haspopup="menu"]');
+    await account.click();
+    const menu = page.getByRole('menu', { name: 'Your account' });
+    await menu.getByRole('menuitem', { name: 'My Dashboard' }).click();
+    await expect(page).toHaveURL(/\/employer$/);
+    await page.goto('/about');
+    await account.click();
+    await menu.getByRole('menuitem', { name: 'Log out' }).click();
+  }
+  await expect(page).toHaveURL(/\/login/);
+  await page.goto('/about');
+  if (await mobileMenu.isVisible()) {
+    await mobileMenu.click();
+    await expect(page.getByRole('dialog').getByRole('link', { name: 'Login' })).toBeVisible();
+  } else {
+    await expect(header.getByRole('link', { name: 'Login' })).toBeVisible();
+  }
 });
 
 test.describe('flows that change shared state', () => {
