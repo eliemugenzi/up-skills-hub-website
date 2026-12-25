@@ -1,6 +1,6 @@
 import 'server-only';
-import { DASHBOARD_PATHS, Role, type SessionUser } from '@up-skills-hub/shared';
-import { headers } from 'next/headers';
+import { AUTH_COOKIES, DASHBOARD_PATHS, Role, type SessionUser } from '@up-skills-hub/shared';
+import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { cache } from 'react';
 import { serverApi } from '@/lib/api/server';
@@ -12,8 +12,12 @@ import { toUrlValue } from '@/lib/url-enum';
  * If the API cannot be reached the visitor counts as signed out, so the login
  * page still renders (and its form reports the failure) instead of crashing;
  * dashboards then send them to login, never in.
+ * Visitors without session cookies are signed out without asking the API: the
+ * public header calls this on every page, and most visitors are anonymous.
  */
 export const getSession = cache(async (): Promise<SessionUser | null> => {
+  const jar = await cookies();
+  if (!jar.has(AUTH_COOKIES.ACCESS_TOKEN) && !jar.has(AUTH_COOKIES.REFRESH_TOKEN)) return null;
   const api = await serverApi();
   try {
     const { data } = await api.GET('/api/auth/me');

@@ -3,15 +3,25 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/cn';
+import type { AccountLabels, HeaderAccount } from './account';
+import { AccountMenu } from './account-menu';
 import { isActive } from './nav-items';
 
-/** Desktop navigation links; the current section is green with a 2px underline (DESIGN.md §6). */
+/**
+ * Desktop navigation links; the current section is green with a 2px underline
+ * (DESIGN.md §6). A signed-in user's name and menu end the list in place of
+ * "Login" (FR-GLB-04).
+ */
 export function NavLinks({
   items,
   label,
+  account,
+  accountLabels,
 }: {
   items: { href: string; label: string }[];
   label: string;
+  account?: HeaderAccount | null;
+  accountLabels: AccountLabels;
 }) {
   const pathname = usePathname();
   return (
@@ -36,6 +46,11 @@ export function NavLinks({
             </li>
           );
         })}
+        {account ? (
+          <li>
+            <AccountMenu account={account} labels={accountLabels} />
+          </li>
+        ) : null}
       </ul>
     </nav>
   );

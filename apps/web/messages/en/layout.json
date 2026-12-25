@@ -30,6 +30,12 @@
       "location": "Kigali, Rwanda",
       "slogan": "Excellence in IT Services",
       "allPrograms": "View all programs"
+    },
+    "account": {
+      "menu": "Your account",
+      "dashboard": "My Dashboard",
+      "logout": "Log out",
+      "signedInAs": "Signed in as"
     }
   }
 }

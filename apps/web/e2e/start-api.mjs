@@ -60,6 +60,10 @@ const env = {
   // Its own sender, so global-teardown.ts can clear this run's mail from Mailpit.
   MAIL_FROM: `Up Skills Hub (tests) <${E2E_MAIL_SENDER}>`,
   ADMIN_LOGIN_CODE: 'ON',
+  // Rate limits apply per visitor, but every test comes from this one machine
+  // (the Jest e2e suite raises them too).
+  THROTTLE_LIMIT: '100000',
+  AUTH_THROTTLE_LIMIT: '100000',
   PREPARE_DATABASE_ON_START: 'false',
   DATABASE_LOGGING: 'false',
 };

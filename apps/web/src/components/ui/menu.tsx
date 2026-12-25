@@ -1,6 +1,6 @@
 'use client';
 
-import { MoreHorizontal } from 'lucide-react';
+import { ChevronDown, MoreHorizontal } from 'lucide-react';
 import {
   type KeyboardEvent,
   type ReactNode,
@@ -27,16 +27,20 @@ export interface MenuItem {
  * A "More actions" button (⋯) that opens a short list of actions: Arrow
  * keys move between them, Escape or a click outside closes it, and focus goes
  * back to the button. Items are buttons or links, so they work without a mouse.
+ * With `trigger` the button shows that text and a chevron instead of ⋯ (the
+ * header's account menu); the text is then the button's name.
  */
 export function Menu({
   label,
   items,
   disabled = false,
+  trigger,
 }: {
   /** The button's accessible name, e.g. "More actions for Frontend Development". */
   label: string;
   items: MenuItem[];
   disabled?: boolean;
+  trigger?: string;
 }) {
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -94,15 +98,34 @@ export function Menu({
       <button
         ref={button}
         type="button"
-        aria-label={label}
+        aria-label={trigger ? undefined : label}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         disabled={disabled}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-11 items-center justify-center rounded-md text-on-surface-variant transition-colors duration-120 ease-out hover:bg-surface-alt hover:text-on-surface focus-ring disabled:pointer-events-none disabled:opacity-40"
+        className={cn(
+          'inline-flex items-center justify-center rounded-md transition-colors duration-120 ease-out focus-ring disabled:pointer-events-none disabled:opacity-40',
+          trigger
+            ? 'h-11 max-w-48 gap-xs px-sm text-label text-on-surface hover:bg-surface-alt hover:text-primary'
+            : 'size-11 text-on-surface-variant hover:bg-surface-alt hover:text-on-surface',
+        )}
       >
-        <MoreHorizontal className="size-5" strokeWidth={1.75} aria-hidden />
+        {trigger ? (
+          <>
+            <span className="truncate">{trigger}</span>
+            <ChevronDown
+              className={cn(
+                'size-4 shrink-0 motion-safe:transition-transform',
+                open && 'rotate-180',
+              )}
+              strokeWidth={1.75}
+              aria-hidden
+            />
+          </>
+        ) : (
+          <MoreHorizontal className="size-5" strokeWidth={1.75} aria-hidden />
+        )}
       </button>
       {open ? (
         <ul
