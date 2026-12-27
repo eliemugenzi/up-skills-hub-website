@@ -63,6 +63,8 @@ export type JobListQuery = z.input<typeof jobListQuerySchema>;
 export const jobEmployerSchema = z.object({
   name: z.string(),
   logoUrl: z.string().nullable(),
+  /** Trainees' ratings of this employer; null until the first one ("New employer"). */
+  rating: z.object({ average: z.number(), count: z.number().int() }).nullable(),
 });
 export type JobEmployer = z.infer<typeof jobEmployerSchema>;
 

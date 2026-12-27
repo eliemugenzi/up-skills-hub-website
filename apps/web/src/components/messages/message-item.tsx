@@ -20,15 +20,14 @@ export function MessageItem({
   const t = useTranslations('Messages');
 
   if (message.event) {
-    const Icon = message.event === 'MARKED_DONE' ? CheckCircle2 : UserCheck;
+    const done = message.event === 'MARKED_DONE' || message.event === 'COMPLETED';
+    const Icon = done ? CheckCircle2 : UserCheck;
     return (
       <li className="flex justify-center">
         <p
           className={cn(
             'inline-flex items-center gap-xs rounded-full px-md py-xs text-caption',
-            message.event === 'MARKED_DONE'
-              ? 'bg-success-container text-success'
-              : 'bg-surface text-on-surface-variant',
+            done ? 'bg-success-container text-success' : 'bg-surface text-on-surface-variant',
           )}
         >
           <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />

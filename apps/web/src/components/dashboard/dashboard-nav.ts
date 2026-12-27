@@ -136,7 +136,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
           href: '/employer/messages',
           count: 'unreadMessages',
         },
-        { key: 'payments', icon: CreditCard },
+        { key: 'payments', icon: CreditCard, href: '/employer/payments' },
         { key: 'ratings', icon: Star },
       ],
     },
@@ -164,15 +164,13 @@ function learnerNav(programKey: string, programIcon: LucideIcon): DashboardNavGr
           href: '/trainee/messages',
           count: 'unreadMessages',
         },
+        { key: 'ratings', icon: Star, href: '/trainee/ratings' },
         { key: 'jobs', icon: Search, href: '/jobs' },
       ],
     },
     {
       key: 'comingSoon',
-      items: [
-        { key: 'ratings', icon: Star },
-        { key: 'testimonials', icon: Quote },
-      ],
+      items: [{ key: 'testimonials', icon: Quote }],
     },
   ];
 }

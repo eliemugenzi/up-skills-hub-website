@@ -52,6 +52,21 @@ type ListQuery = z.output<typeof jobListQuerySchema>;
 type MyJobsQuery = z.output<typeof myJobsQuerySchema>;
 
 /** Today in Kigali, in SQL. */
+/** Trainees' visible ratings of the task's employer (`e` is employer_profiles). */
+export const EMPLOYER_RATING = `
+  (SELECT round(avg(r.stars)::numeric, 1)::float FROM ratings r
+   WHERE r.ratee_user_id = e.user_id AND NOT r.hidden) AS employer_rating,
+  (SELECT count(*)::int FROM ratings r
+   WHERE r.ratee_user_id = e.user_id AND NOT r.hidden) AS employer_rating_count`;
+
+export const employerRating = (row: {
+  employer_rating: number | null;
+  employer_rating_count: number;
+}) =>
+  row.employer_rating !== null
+    ? { average: row.employer_rating, count: row.employer_rating_count }
+    : null;
+
 export const KIGALI_TODAY = `(now() AT TIME ZONE 'Africa/Kigali')::date`;
 
 /**
@@ -77,6 +92,8 @@ interface CardRow {
   days_left: number;
   employer_name: string;
   logo_url: string | null;
+  employer_rating: number | null;
+  employer_rating_count: number;
   approved_at: Date | null;
   applicant_count: number;
 }
@@ -568,7 +585,8 @@ export class JobsService {
   private cardColumns() {
     return `t.id, t.reference, t.title, t.description, t.budget_rwf, t.deadline_on::text AS deadline_on,
             greatest(t.deadline_on - ${KIGALI_TODAY}, 0) AS days_left,
-            e.name AS employer_name, e.logo_url, t.approved_at, ${ACTIVE_APPLICATIONS} AS applicant_count`;
+            e.name AS employer_name, e.logo_url, t.approved_at, ${ACTIVE_APPLICATIONS} AS applicant_count,
+            ${EMPLOYER_RATING}`;
   }
 
   private toCard(row: CardRow, skills: JobDetail['skills']): JobCard {
@@ -581,7 +599,11 @@ export class JobsService {
       deadlineOn: row.deadline_on,
       daysLeft: Number(row.days_left),
       skills,
-      employer: { name: row.employer_name, logoUrl: logoUrl(row.logo_url) },
+      employer: {
+        name: row.employer_name,
+        logoUrl: logoUrl(row.logo_url),
+        rating: employerRating(row),
+      },
       // Lists only hold approved tasks; detail() overrides this for unapproved ones.
       postedAt: row.approved_at?.toISOString() ?? '',
       applicantCount: row.applicant_count,

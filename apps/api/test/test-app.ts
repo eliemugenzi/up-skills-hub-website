@@ -105,6 +105,8 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'ratings',
+  'direct_payments',
   'messages',
   'message_threads',
   'task_invites',

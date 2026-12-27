@@ -38,7 +38,25 @@
     },
     "completed": {
       "amount": "Agreed budget",
-      "completedOn": "Completed {date}"
+      "completedOn": "Completed {date}",
+      "paid": "{employer} recorded paying {amount} by {method} on {date}.",
+      "notRecorded": "No payment recorded.",
+      "confirmed": "Payment received",
+      "confirm": "Confirm payment received",
+      "confirmTitle": "Did you receive {amount}?",
+      "confirmText": "{employer} recorded paying you {amount} by {method} on {date}. Confirm only once the money has arrived.",
+      "confirmYes": "Yes, I received it",
+      "confirmCancel": "Not yet",
+      "confirming": "Confirming…",
+      "confirmDone": "Thanks, {employer} has been told.",
+      "rate": "Rate {employer}",
+      "yourRating": "You rated {stars} of 5",
+      "methods": {
+        "MTN_MOMO": "MTN MoMo",
+        "AIRTEL_MONEY": "Airtel Money",
+        "BANK_TRANSFER": "Bank transfer",
+        "CASH": "Cash"
+      }
     },
     "empty": {
       "APPLIED": {

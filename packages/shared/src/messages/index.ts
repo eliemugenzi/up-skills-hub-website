@@ -64,6 +64,7 @@ export function detectMessageAttachmentType(bytes: Uint8Array): MessageAttachmen
 export const MessageEvent = {
   HIRED: 'HIRED',
   MARKED_DONE: 'MARKED_DONE',
+  COMPLETED: 'COMPLETED',
 } as const;
 export type MessageEvent = (typeof MessageEvent)[keyof typeof MessageEvent];
 

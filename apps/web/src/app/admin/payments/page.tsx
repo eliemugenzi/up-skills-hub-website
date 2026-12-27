@@ -3,7 +3,7 @@ import { CreditCard, Download } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-import { DateRangeFilter } from '@/components/admin/payments/date-range-filter';
+import { DateRangeFilter } from '@/components/dashboard/date-range-filter';
 import {
   PAYMENT_METHODS,
   PAYMENT_STATUSES,

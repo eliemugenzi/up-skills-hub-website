@@ -7,8 +7,8 @@ import { ButtonLink } from '@/components/ui/button';
 
 /**
  * E4 / T4 right column: the hired task's terms. The trainee can mark the
- * work done here; the employer's "Confirm work complete" and both sides'
- * "Open a dispute" come with the completion and disputes screens.
+ * work done here, and the employer opens E5 to confirm completion and rate;
+ * both sides' "Open a dispute" comes with the disputes screen.
  */
 export function TaskSummary({ thread }: { thread: ThreadDetail }) {
   const t = useTranslations('Messages.summary');
@@ -57,13 +57,31 @@ export function TaskSummary({ thread }: { thread: ThreadDetail }) {
           />
         ) : null}
         {trainee ? (
-          <ButtonLink href={`/jobs/${thread.taskId}`} variant="secondary" fullWidth>
-            {t('viewBrief')}
-          </ButtonLink>
+          <>
+            {thread.taskStatus === TaskStatus.COMPLETED ? (
+              <ButtonLink href={`/trainee/jobs?tab=completed`} fullWidth>
+                {t('completed')}
+              </ButtonLink>
+            ) : null}
+            <ButtonLink href={`/jobs/${thread.taskId}`} variant="secondary" fullWidth>
+              {t('viewBrief')}
+            </ButtonLink>
+          </>
         ) : (
           <>
-            {thread.taskStatus === TaskStatus.IN_PROGRESS && thread.doneMarkedAt ? (
-              <p className="text-body-sm text-on-surface-variant">{t('confirmSoon')}</p>
+            {thread.taskStatus === TaskStatus.IN_PROGRESS ? (
+              <>
+                {thread.doneMarkedAt ? (
+                  <p className="text-body-sm text-on-surface-variant">{t('confirmSoon')}</p>
+                ) : null}
+                <ButtonLink href={`/employer/jobs/${thread.taskId}/complete`} fullWidth>
+                  {t('complete')}
+                </ButtonLink>
+              </>
+            ) : thread.taskStatus === TaskStatus.COMPLETED ? (
+              <ButtonLink href={`/employer/jobs/${thread.taskId}/complete`} fullWidth>
+                {t('completed')}
+              </ButtonLink>
             ) : null}
             <ButtonLink
               href={`/employer/jobs/${thread.taskId}/applicants`}

@@ -1,0 +1,79 @@
+{
+  "Ratings": {
+    "metaTitle": "My Ratings",
+    "title": "My Ratings",
+    "subtitle": "What employers said about your work, and the ratings you gave.",
+    "stars": {
+      "legend": "Your rating",
+      "star": "{count, plural, one {# star} other {# stars}}",
+      "required": "Choose a star rating.",
+      "POOR": "Poor",
+      "FAIR": "Fair",
+      "GOOD": "Good",
+      "VERY_GOOD": "Very good",
+      "EXCELLENT": "Excellent"
+    },
+    "tags": {
+      "legend": "What stood out?",
+      "hint": "Optional. Pick any that apply.",
+      "GREAT_COMMUNICATION": "Great communication",
+      "ON_TIME": "On time",
+      "HIGH_QUALITY": "High quality",
+      "WOULD_HIRE_AGAIN": "Would hire again",
+      "CLEAR_INSTRUCTIONS": "Clear instructions",
+      "PAID_ON_TIME": "Paid on time",
+      "RESPECTFUL": "Respectful",
+      "WOULD_WORK_AGAIN": "Would work again"
+    },
+    "comment": "Comment",
+    "optional": "(optional)",
+    "count": "{count} / {max}",
+    "visibleNote": "Your rating appears on {name}’s profile. You can edit it for 48 hours.",
+    "submit": "Submit rating",
+    "save": "Save changes",
+    "working": "Saving…",
+    "cancel": "Cancel",
+    "submitted": "Rating submitted. Thank you!",
+    "saved": "Rating updated.",
+    "ratingCount": "{count, plural, one {# rating} other {# ratings}}",
+    "starsOutOf": "{stars} out of 5 stars",
+    "summary": {
+      "label": "Your rating summary",
+      "none": "No ratings yet",
+      "noneText": "Employers rate you after they confirm a task is complete.",
+      "distribution": "Ratings by stars",
+      "bar": "{stars, plural, one {# star} other {# stars}}: {count}",
+      "topTags": "Most used tags"
+    },
+    "banner": {
+      "text": "Rate {employer} for {title}",
+      "daysLeft": "{count, plural, =0 {Last day} one {# day left} other {# days left}}",
+      "action": "Rate now"
+    },
+    "tabs": {
+      "label": "Ratings",
+      "RECEIVED": "Received",
+      "GIVEN": "Given",
+      "TO_GIVE": "To give"
+    },
+    "editableUntil": "Editable until {date}",
+    "edit": "Edit",
+    "rate": "Rate",
+    "completedOn": "Completed {date}",
+    "empty": {
+      "RECEIVED": "No ratings received yet",
+      "RECEIVEDText": "When an employer rates your work, it appears here and on your public profile.",
+      "GIVEN": "You haven’t rated anyone yet",
+      "GIVENText": "After a task is completed, rate the employer to help other trainees.",
+      "TO_GIVE": "You’re all caught up",
+      "TO_GIVEText": "There’s nobody to rate right now.",
+      "action": "Find jobs"
+    },
+    "dialog": {
+      "title": "Rate {employer}",
+      "editTitle": "Edit your rating of {employer}",
+      "task": "For {title}"
+    },
+    "outOfFive": "out of 5"
+  }
+}

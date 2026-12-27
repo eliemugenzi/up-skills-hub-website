@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { EmployerRating } from './employer-rating';
 
 /**
  * A Browse Jobs card (M3, FR-JOB-01): employer, title, excerpt, skills,
@@ -19,7 +20,7 @@ export function JobCard({ job }: { job: JobCardData }) {
         <Avatar name={job.employer.name} src={job.employer.logoUrl} size="sm" unoptimized />
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-sm gap-y-xs">
           <span className="truncate text-label text-on-surface">{job.employer.name}</span>
-          <Badge tone="highlight">{t('newEmployer')}</Badge>
+          <EmployerRating rating={job.employer.rating} />
         </div>
         <span className="hidden shrink-0 text-caption text-on-surface-variant sm:block">
           {t('posted', { date: formatDate(job.postedAt) })}

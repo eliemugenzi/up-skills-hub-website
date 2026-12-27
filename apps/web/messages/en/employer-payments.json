@@ -1,0 +1,69 @@
+{
+  "EmployerPayments": {
+    "metaTitle": "Payments",
+    "title": "Payments",
+    "subtitle": "Posting fees you paid to Up Skills Hub, and what you paid trainees directly.",
+    "period": {
+      "label": "Period",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply dates",
+      "clear": "Clear dates"
+    },
+    "export": "Export CSV",
+    "tabs": {
+      "label": "Payment type",
+      "FEES": "Posting fees",
+      "TRAINEES": "Payments to trainees"
+    },
+    "stats": {
+      "feesPaid": "Total fees paid",
+      "tasksPosted": "Tasks posted",
+      "refunded": "Refunded",
+      "paidToTrainees": "Paid to trainees",
+      "awaiting": "Waiting for confirmation"
+    },
+    "fees": {
+      "caption": "Posting fees",
+      "date": "Date",
+      "task": "Task",
+      "amount": "Amount",
+      "method": "Method",
+      "reference": "Reference",
+      "status": "Status",
+      "receipt": "Receipt",
+      "view": "View receipt",
+      "viewFor": "View receipt for {title}"
+    },
+    "trainees": {
+      "caption": "Payments to trainees",
+      "task": "Task",
+      "trainee": "Trainee",
+      "amount": "Amount",
+      "method": "Method",
+      "paidOn": "Date paid",
+      "confirmation": "Confirmation",
+      "waiting": "Waiting for confirmation",
+      "confirmed": "Trainee confirmed",
+      "note": "Task budgets are paid directly to trainees. Up Skills Hub only records them."
+    },
+    "feeStatus": {
+      "PENDING": "Pending",
+      "PAID": "Paid",
+      "FAILED": "Failed",
+      "REFUNDED": "Refunded"
+    },
+    "feeMethods": {
+      "MTN_MOMO": "MTN MoMo",
+      "AIRTEL_MONEY": "Airtel Money",
+      "CARD": "Card"
+    },
+    "empty": {
+      "FEES": "No posting fees in this period",
+      "FEESText": "Fees appear here after you pay for a task.",
+      "TRAINEES": "No payments to trainees in this period",
+      "TRAINEESText": "When you complete a task, the payment you record appears here.",
+      "action": "Post a job"
+    }
+  }
+}

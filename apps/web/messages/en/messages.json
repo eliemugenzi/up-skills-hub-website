@@ -10,7 +10,8 @@
     "sentFile": "Sent a file: {name}",
     "events": {
       "HIRED": "Hired for this task",
-      "MARKED_DONE": "Work marked as done"
+      "MARKED_DONE": "Work marked as done",
+      "COMPLETED": "Task completed"
     },
     "eventLine": {
       "HIRED": {
@@ -20,6 +21,10 @@
       "MARKED_DONE": {
         "EMPLOYER": "{name} marked the work as done · {when}",
         "TRAINEE": "You marked the work as done · {when}"
+      },
+      "COMPLETED": {
+        "EMPLOYER": "You confirmed the task is complete · {when}",
+        "TRAINEE": "{name} confirmed the task is complete · {when}"
       }
     },
     "today": "Today",
@@ -53,7 +58,10 @@
       "doneOn": "Marked done {date}",
       "openApplicants": "View applicants",
       "viewBrief": "View task brief",
-      "confirmSoon": "Once you've checked the work, you'll confirm completion and record your payment here."
+      "confirmSoon": "Once you've checked the work, confirm completion and record your payment.",
+      "complete": "Confirm work complete",
+      "rate": "Rate {name}",
+      "completed": "Completion and rating"
     },
     "live": {
       "offline": "Reconnecting… new messages will appear when you're back online."

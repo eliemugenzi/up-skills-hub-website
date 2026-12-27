@@ -302,7 +302,7 @@ export const talentListQuerySchema = z.object({
 });
 export type TalentListQuery = z.input<typeof talentListQuerySchema>;
 
-/** Ratings arrive with Phase 4; until then every rating is null ("New talent"). */
+/** The average of employers' ratings; null until the first one ("New talent"). */
 export const talentRatingSchema = z
   .object({ average: z.number(), count: z.number().int() })
   .nullable();
@@ -347,7 +347,7 @@ export const talentListResponseSchema = z.object({
 });
 export type TalentListResponse = z.infer<typeof talentListResponseSchema>;
 
-/** The public profile (M2, FR-PRF-01). Completed tasks and reviews arrive with Phase 4. */
+/** The public profile (M2, FR-PRF-01), with completed tasks and visible reviews. */
 export const publicProfileSchema = z.object({
   slug: z.string(),
   fullName: z.string(),
@@ -374,6 +374,7 @@ export const publicProfileSchema = z.object({
       date: z.iso.date(),
       stars: z.number().int(),
       comment: z.string().nullable(),
+      tags: z.array(z.string()),
     }),
   ),
 });

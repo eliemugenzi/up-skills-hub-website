@@ -1,5 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import {
+  TalentSort,
   type CourseCategory,
   type District,
   type EnrolmentStatus,
@@ -54,12 +55,30 @@ interface ProfileRow {
   bio: string | null;
 }
 
+/** Per-profile rating and completed-task numbers (`p` is trainee_profiles). */
+const STATS = `
+  SELECT (SELECT round(avg(r.stars)::numeric, 1)::float FROM ratings r
+          WHERE r.ratee_user_id = p.user_id AND NOT r.hidden) AS rating_average,
+         (SELECT count(*)::int FROM ratings r
+          WHERE r.ratee_user_id = p.user_id AND NOT r.hidden) AS rating_count,
+         (SELECT count(*)::int FROM applications a JOIN tasks t ON t.id = a.task_id
+          WHERE a.trainee_profile_id = p.id AND a.status = 'SELECTED'
+            AND t.status = 'COMPLETED') AS completed_tasks`;
+
+interface Stats {
+  rating_average: number | null;
+  rating_count: number;
+  completed_tasks: number;
+}
+
+const ratingOf = (row: Stats) =>
+  row.rating_average !== null ? { average: row.rating_average, count: row.rating_count } : null;
+
 /**
  * M1 Browse Talent and M2 the public profile (FR-TAL-01–03, FR-PRF-01–02).
  * Only public profiles are reachable, and never with phone, email or the
- * member ID. Ratings and completed tasks arrive with Phase 4: until then
- * every rating is null, so the rating filter matches nobody and the rating
- * and task sorts fall back to the newest profiles.
+ * member ID. Ratings count only visible reviews from employers; an
+ * unrated trainee shows "New talent" and sorts after rated ones.
  */
 @Injectable()
 export class TalentService {
@@ -89,22 +108,31 @@ export class TalentService {
         SELECT 1 FROM trainee_skills ts JOIN skills s ON s.id = ts.skill_id
         WHERE ts.trainee_profile_id = p.id AND s.name ILIKE ${like}))`);
     }
-    // No ratings exist before Phase 4, so a minimum rating matches nobody yet.
-    if (query.minRating !== undefined) where.push('false');
+    if (query.minRating !== undefined) {
+      where.push(`st.rating_average >= ${param(query.minRating)}`);
+    }
 
-    const from = `FROM trainee_profiles p JOIN users u ON u.id = p.user_id WHERE ${where.join(' AND ')}`;
+    const from = `FROM trainee_profiles p JOIN users u ON u.id = p.user_id
+                  CROSS JOIN LATERAL (${STATS}) st
+                  WHERE ${where.join(' AND ')}`;
+    const order =
+      query.sort === TalentSort.TOP_RATED
+        ? 'st.rating_average DESC NULLS LAST, st.rating_count DESC, p.created_at DESC'
+        : query.sort === TalentSort.MOST_TASKS
+          ? 'st.completed_tasks DESC, p.created_at DESC'
+          : 'p.created_at DESC';
     const [{ count }] = (await this.dataSource.query(
       `SELECT count(*)::int AS count ${from}`,
       params,
     )) as [{ count: number }];
     const page = Math.min(query.page, Math.max(1, Math.ceil(count / TALENT_PAGE_SIZE)));
     const rows = (await this.dataSource.query(
-      `SELECT p.id, p.slug, p.full_name, p.kind, p.photo_url, p.headline, p.district, p.bio
+      `SELECT p.id, p.slug, p.full_name, p.kind, p.photo_url, p.headline, p.district, p.bio, st.*
        ${from}
-       ORDER BY p.created_at DESC, p.id
+       ORDER BY ${order}, p.id
        LIMIT ${TALENT_PAGE_SIZE} OFFSET ${(page - 1) * TALENT_PAGE_SIZE}`,
       params,
-    )) as ProfileRow[];
+    )) as (ProfileRow & Stats)[];
 
     const ids = rows.map((row) => row.id);
     const [skills, programs, skillCounts] = await Promise.all([
@@ -127,8 +155,8 @@ export class TalentService {
             .map(({ id, name, category }) => ({ id, name, category })),
           skillCount: own.length,
           program: programs.get(row.id) ?? null,
-          rating: null,
-          completedTasks: 0,
+          rating: ratingOf(row),
+          completedTasks: row.completed_tasks,
         };
       }),
       total: count,
@@ -140,18 +168,29 @@ export class TalentService {
 
   async profile(slug: string): Promise<PublicProfile> {
     const [row] = (await this.dataSource.query(
-      `SELECT p.id, p.slug, p.full_name, p.kind, p.photo_url, p.headline, p.district, p.bio
-       FROM trainee_profiles p JOIN users u ON u.id = p.user_id
+      `SELECT p.id, p.user_id, p.slug, p.full_name, p.kind, p.photo_url, p.headline, p.district,
+              p.bio, st.*
+       FROM trainee_profiles p JOIN users u ON u.id = p.user_id CROSS JOIN LATERAL (${STATS}) st
        WHERE p.slug = $1 AND ${PUBLIC}`,
       [slug],
-    )) as ProfileRow[];
+    )) as (ProfileRow & Stats & { user_id: string })[];
     if (!row) {
       throw new ApiException(HttpStatus.NOT_FOUND, ErrorCode.NOT_FOUND, 'Profile not found.');
     }
-    const [skills, programs, projects] = await Promise.all([
+    const [skills, programs, projects, completed, reviews] = await Promise.all([
       this.skillsOf([row.id]),
       this.programsOf([row.id]),
       this.projectsOf(row.id),
+      this.completedOf(row.id),
+      this.dataSource.query(
+        `SELECT e.name AS employer, (r.created_at AT TIME ZONE 'Africa/Kigali')::date::text AS date,
+                r.stars, r.comment, r.tags
+         FROM ratings r JOIN tasks t ON t.id = r.task_id
+         JOIN employer_profiles e ON e.id = t.employer_profile_id
+         WHERE r.ratee_user_id = $1 AND r.direction = 'EMPLOYER_TO_TRAINEE' AND NOT r.hidden
+         ORDER BY r.created_at DESC LIMIT 20`,
+        [row.user_id],
+      ) as Promise<PublicProfile['reviews']>,
     ]);
     return {
       slug: row.slug,
@@ -164,10 +203,31 @@ export class TalentService {
       skills: skills.get(row.id) ?? [],
       projects,
       program: programs.get(row.id) ?? null,
-      rating: null,
-      completedTasks: [],
-      reviews: [],
+      rating: ratingOf(row),
+      completedTasks: completed,
+      reviews,
     };
+  }
+
+  /** M2: the trainee's completed tasks, newest first, with the employer's stars if visible. */
+  private async completedOf(profileId: string): Promise<PublicProfile['completedTasks']> {
+    const rows = (await this.dataSource.query(
+      `SELECT t.title, e.name AS employer,
+              (coalesce(t.completed_at, t.updated_at) AT TIME ZONE 'Africa/Kigali')::date::text AS completed_on,
+              r.stars
+       FROM applications a JOIN tasks t ON t.id = a.task_id
+       JOIN employer_profiles e ON e.id = t.employer_profile_id
+       LEFT JOIN ratings r ON r.task_id = t.id AND r.direction = 'EMPLOYER_TO_TRAINEE' AND NOT r.hidden
+       WHERE a.trainee_profile_id = $1 AND a.status = 'SELECTED' AND t.status = 'COMPLETED'
+       ORDER BY coalesce(t.completed_at, t.updated_at) DESC LIMIT 20`,
+      [profileId],
+    )) as { title: string; employer: string; completed_on: string; stars: number | null }[];
+    return rows.map((row) => ({
+      title: row.title,
+      employer: row.employer,
+      completedOn: row.completed_on,
+      rating: row.stars,
+    }));
   }
 
   /** A photo or project image of a profile that is public right now; otherwise nothing. */

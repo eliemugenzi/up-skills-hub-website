@@ -41,7 +41,9 @@
     "hiredBanner": {
       "title": "You hired {name} · {budget} · due {due}",
       "text": "Up Skills Hub doesn't hold the budget: you pay them directly once the work is done. The other applicants were told the task is filled.",
-      "done": "{name} marked the work as done on {date}. Confirming completion and recording your payment opens soon."
+      "done": "{name} marked the work as done on {date}. Check it, then confirm completion and record your payment.",
+      "complete": "Complete task",
+      "completed": "Task completed"
     },
     "empty": {
       "none": {

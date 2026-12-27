@@ -15,6 +15,7 @@ import { getTranslations } from 'next-intl/server';
 import { ApplicationPanel } from '@/components/jobs/application-panel';
 import { ApplyDrawer } from '@/components/jobs/apply-drawer';
 import { Alert } from '@/components/ui/alert';
+import { EmployerRating } from '@/components/jobs/employer-rating';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge, type BadgeTone } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
@@ -182,9 +183,7 @@ export default async function TaskDetailsPage({ params }: Props) {
               <Avatar name={job.employer.name} src={job.employer.logoUrl} unoptimized />
               <p className="text-h4 text-on-surface">{job.employer.name}</p>
             </div>
-            <Badge tone="highlight" className="self-start">
-              {tCard('newEmployer')}
-            </Badge>
+            <EmployerRating rating={job.employer.rating} className="self-start" />
           </Card>
           <ActionPanel job={job} applied={applied} card={card} role={user?.role ?? null} />
         </aside>
