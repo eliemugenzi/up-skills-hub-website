@@ -106,14 +106,15 @@ test('an admin renames themselves and needs their current password to change it'
   await expect(page.getByText('Your current password is not correct.')).toBeVisible();
 });
 
-test('the Security and Fees tabs show what the platform uses', async ({ page }) => {
+test('the Security tab shows what the platform uses and Fees is editable', async ({ page }) => {
   await page.goto('/admin/settings/security');
   await expect(page.getByText('Emailed sign-in code')).toBeVisible();
   await expect(page.getByText('Lock account after 5 failed logins')).toBeVisible();
 
   await page.getByRole('link', { name: /Fees & payments/ }).click();
   await expect(page).toHaveURL(/\/admin\/settings\/fees$/);
-  await expect(page.getByText('Fee settings will be editable in a later release.')).toBeVisible();
-  await expect(page.getByText('a 300,000 RWF task pays a 3,000 RWF posting fee')).toBeVisible();
-  await expect(page.getByText('10,000 RWF')).toBeVisible();
+  // The posting rules are editable (FR-ADM-05); admin-marketplace.spec.ts changes them.
+  await expect(page.getByLabel(/^Posting fee \(%\)/)).toBeVisible();
+  await expect(page.getByLabel(/^Minimum task budget/)).toBeVisible();
+  await expect(page.getByText(/A 300,000 RWF task costs [\d,]+ RWF to post\./)).toBeVisible();
 });

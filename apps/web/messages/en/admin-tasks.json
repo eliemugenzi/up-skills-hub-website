@@ -1,0 +1,138 @@
+{
+  "AdminTasks": {
+    "metaTitle": "Task approvals",
+    "title": "Task approvals",
+    "intro": "Review paid employer tasks before they go live on the Talent Marketplace.",
+    "tabsLabel": "Task review status",
+    "tabs": { "PENDING": "Pending", "APPROVED": "Approved", "REJECTED": "Rejected" },
+    "searchLabel": "Search tasks",
+    "searchPlaceholder": "Search task or employer",
+    "showing": "Showing {from}–{to} of {total}",
+    "statuses": {
+      "PENDING_PAYMENT": "Awaiting payment",
+      "PENDING_APPROVAL": "Pending approval",
+      "OPEN": "Live",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired",
+      "DISPUTED": "Disputed"
+    },
+    "table": {
+      "label": "Tasks",
+      "title": "Task",
+      "employer": "Employer",
+      "budget": "Budget",
+      "fee": "Fee",
+      "skills": "Skills",
+      "submitted": "Submitted",
+      "reviewed": "Reviewed",
+      "status": "Status",
+      "action": "Action",
+      "feePaid": "{fee} paid",
+      "feeRefunded": "{fee} refunded",
+      "review": "Review",
+      "view": "View",
+      "reviewTask": "Review {title}",
+      "viewTask": "View {title}"
+    },
+    "empty": {
+      "PENDING": {
+        "title": "No tasks waiting for review",
+        "text": "Paid tasks appear here as soon as employers post them."
+      },
+      "APPROVED": {
+        "title": "No approved tasks yet",
+        "text": "Tasks you approve are listed here."
+      },
+      "REJECTED": { "title": "No rejected tasks", "text": "Tasks you turn down are listed here." },
+      "search": "Nothing matches “{q}”.",
+      "clear": "Clear search"
+    },
+    "pagination": {
+      "nav": "Task pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    },
+    "detail": {
+      "metaTitle": "{title} · Task approvals",
+      "breadcrumb": "Breadcrumb",
+      "back": "Task approvals",
+      "submitted": "Submitted {date}, {time} · Task ID {reference}",
+      "budget": "Task budget",
+      "deadline": "Deadline",
+      "deadlineDays": "{count, plural, one {# day} other {# days}} after approval",
+      "deadlineOn": "By {date}",
+      "description": "Description",
+      "skills": "Required skills",
+      "attachments": "Attachments",
+      "noAttachments": "No attachments.",
+      "download": "Download {name}",
+      "employer": "Employer",
+      "approvedEmployer": "Approved employer",
+      "approvedOn": "Approved on",
+      "tasksPosted": "Tasks posted",
+      "contact": "Contact person",
+      "email": "Email",
+      "phone": "Phone",
+      "payment": "Posting fee payment",
+      "noPayment": "No payment recorded.",
+      "amount": "Amount",
+      "method": "Method",
+      "reference": "Reference",
+      "paidAt": "Paid at",
+      "refundedAt": "Refunded at",
+      "simulated": "Simulated",
+      "simulatedNote": "Simulated payment: no money was charged.",
+      "review": "Review",
+      "reviewedBy": "Reviewed by",
+      "reviewedOn": "Reviewed on",
+      "rejectReason": "Reason",
+      "rejectMessage": "Message to the employer",
+      "checklistTitle": "Before you approve",
+      "checklist": [
+        "The description says clearly what to deliver.",
+        "The budget is realistic for the work.",
+        "The task is legal and appropriate for trainees."
+      ]
+    },
+    "paymentStatuses": {
+      "PENDING": "Pending",
+      "PAID": "Paid",
+      "FAILED": "Failed",
+      "REFUNDED": "Refunded"
+    },
+    "methods": { "MTN_MOMO": "MTN MoMo", "AIRTEL_MONEY": "Airtel Money", "CARD": "Card" },
+    "rejectReasons": {
+      "UNCLEAR_DESCRIPTION": "The description is unclear",
+      "BUDGET_TOO_LOW": "The budget is too low for the work",
+      "NOT_ALLOWED": "The task is not allowed on Up Skills Hub",
+      "OTHER": "Other"
+    },
+    "actions": {
+      "approve": "Approve and publish",
+      "reject": "Reject",
+      "working": "Working…",
+      "approved": "“{title}” is live. The employer has been emailed.",
+      "rejected": "“{title}” was rejected and its fee refunded."
+    },
+    "approveDialog": {
+      "title": "Publish “{title}”?",
+      "text": "The task goes live on the Talent Marketplace and the employer is emailed.",
+      "confirm": "Approve and publish"
+    },
+    "rejectDialog": {
+      "title": "Reject this task?",
+      "reason": "Reason",
+      "message": "Message to the employer",
+      "messageHelp": "Optional, unless the reason is Other. Say what to change so they can post again.",
+      "refund": "The {fee} posting fee will be refunded automatically (simulated: no money moves).",
+      "confirm": "Reject and refund"
+    },
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}
