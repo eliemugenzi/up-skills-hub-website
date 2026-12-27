@@ -526,3 +526,102 @@ export function taskRejectedEmail(
     ],
   );
 }
+
+/** FR-JOB-04: a trainee applied to the employer's task. */
+export function newApplicationEmail(
+  task: { title: string },
+  applicant: { name: string; proposedPriceRwf: number | null; deliveryDays: number | null },
+  contactPerson: string,
+  dashboardUrl: string,
+): EmailMessage {
+  const rows = [{ label: 'Applicant', value: applicant.name }];
+  if (applicant.proposedPriceRwf !== null) {
+    rows.push({ label: 'Proposed price', value: rwf(applicant.proposedPriceRwf) });
+  }
+  if (applicant.deliveryDays !== null) {
+    rows.push({ label: 'Delivery time', value: `${applicant.deliveryDays} days` });
+  }
+  return email(`New application: ${task.title}`, `${applicant.name} applied to “${task.title}”.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'New application' },
+    { type: 'paragraph', text: `Hello ${contactPerson},` },
+    { type: 'paragraph', text: `${applicant.name} applied to “${task.title}”.` },
+    { type: 'details', rows },
+    {
+      type: 'note',
+      text: 'Reviewing applicants and choosing one opens soon. We will email you when it does.',
+    },
+    { type: 'button', label: 'Open My Jobs', url: dashboardUrl },
+  ]);
+}
+
+/** FR-PRF-03: an employer invited the trainee to apply (M2 Hire Now). */
+export function taskInviteEmail(
+  task: { title: string; budgetRwf: number; deadline: string },
+  employerName: string,
+  traineeName: string,
+  taskUrl: string,
+): EmailMessage {
+  return email(
+    `${employerName} invited you to apply: ${task.title}`,
+    `${employerName} saw your profile and invited you to apply.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'You are invited to apply' },
+      { type: 'paragraph', text: `Hello ${traineeName},` },
+      {
+        type: 'paragraph',
+        text: `${employerName} saw your Up Skills Hub profile and invited you to apply to their task.`,
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Task', value: task.title },
+          { label: 'Budget', value: rwf(task.budgetRwf) },
+          { label: 'Applications close', value: task.deadline },
+        ],
+      },
+      { type: 'button', label: 'See the task and apply', url: taskUrl },
+    ],
+  );
+}
+
+/** The employer cancelled a task the trainee applied to. */
+export function taskCancelledEmail(
+  task: { title: string },
+  traineeName: string,
+  jobsUrl: string,
+): EmailMessage {
+  return email(`Task cancelled: ${task.title}`, `The employer cancelled “${task.title}”.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'Task cancelled' },
+    { type: 'paragraph', text: `Hello ${traineeName},` },
+    {
+      type: 'status',
+      tone: 'warning',
+      label: 'Cancelled',
+      text: `The employer cancelled “${task.title}”, so it no longer takes applications. Thank you for applying.`,
+    },
+    { type: 'button', label: 'Browse other tasks', url: jobsUrl },
+  ]);
+}
+
+/** FR-JOB-05: applications closed at the deadline without anyone selected. */
+export function taskExpiredEmail(
+  task: { title: string; applicants: number },
+  contactPerson: string,
+  dashboardUrl: string,
+): EmailMessage {
+  return email(`Applications closed: ${task.title}`, `“${task.title}” reached its deadline.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'Applications closed' },
+    { type: 'paragraph', text: `Hello ${contactPerson},` },
+    {
+      type: 'status',
+      tone: 'warning',
+      label: 'Expired',
+      text:
+        task.applicants === 1
+          ? `“${task.title}” reached its deadline with 1 application and no one selected, so it is now closed.`
+          : `“${task.title}” reached its deadline with ${task.applicants} applications and no one selected, so it is now closed.`,
+    },
+    { type: 'paragraph', text: 'You can post it again with a new deadline from My Jobs.' },
+    { type: 'button', label: 'Open My Jobs', url: dashboardUrl },
+  ]);
+}
