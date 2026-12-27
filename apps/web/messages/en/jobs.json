@@ -59,7 +59,8 @@
       "posted": "Posted {date}",
       "applicants": "{count, plural, =0 {No applicants yet} =1 {1 applicant} other {# applicants}}",
       "view": "View & apply",
-      "viewTask": "View and apply: {title}"
+      "viewTask": "View and apply: {title}",
+      "employerRating": "{average} ({count, plural, one {# rating} other {# ratings}})"
     },
     "detail": {
       "breadcrumb": "Breadcrumb",

@@ -22,3 +22,13 @@ export async function withdrawFromMyJobsAction(taskId: string) {
     '/trainee',
   );
 }
+
+/** T3 Completed: the employer's direct payment arrived (FR-HIR-04). */
+export async function confirmPaymentAction(taskId: string) {
+  if (!idSchema.safeParse(taskId).success) return notFoundResult();
+  return adminCall(
+    (api) =>
+      api.POST('/api/trainee/jobs/{id}/payment-received', { params: { path: { id: taskId } } }),
+    '/trainee',
+  );
+}

@@ -1,0 +1,69 @@
+{
+  "Completion": {
+    "metaTitle": "Complete task",
+    "breadcrumb": "Breadcrumb",
+    "titleComplete": "Complete task",
+    "titleRate": "Rate {name}",
+    "titleDone": "Task completed",
+    "steps": {
+      "label": "Completion progress",
+      "done": "completed",
+      "confirm": "Confirm completion and payment",
+      "rate": "Rate {name}"
+    },
+    "summary": {
+      "trainee": "Trainee: {name}",
+      "agreed": "Agreed budget",
+      "hiredOn": "Hired on <b>{date}</b>",
+      "markedDone": "Marked done on <b>{date}</b>",
+      "notMarkedDone": "Not marked done yet"
+    },
+    "form": {
+      "delivered": "{name} delivered the work as agreed",
+      "amount": "Amount paid to {name}",
+      "method": "Payment method",
+      "paidOn": "Date paid",
+      "reference": "Reference",
+      "optional": "(optional)",
+      "referencePlaceholder": "e.g. MP2612270091",
+      "earlyNote": "{name} hasn’t marked the work as done yet. Confirm only if you received it.",
+      "note": "Up Skills Hub doesn’t hold the task budget. {name} will be asked to confirm they received it.",
+      "submit": "Confirm completion",
+      "working": "Confirming…",
+      "done": "Task completed. Now rate {name}."
+    },
+    "methods": {
+      "MTN_MOMO": "MTN MoMo",
+      "AIRTEL_MONEY": "Airtel Money",
+      "BANK_TRANSFER": "Bank transfer",
+      "CASH": "Cash"
+    },
+    "rate": {
+      "heading": "How was working with {name}?",
+      "meta": "{title} · {amount}",
+      "later": "Rate later",
+      "closes": "You can rate until {date}."
+    },
+    "done": {
+      "heading": "Task completed",
+      "text": "{title} is complete. {name} has been told and will confirm your payment.",
+      "yourRating": "Your rating",
+      "theyWill": "{name} will rate you too.",
+      "theyDid": "{name} has rated you.",
+      "edit": "Edit rating",
+      "notRated": "You didn’t rate {name}.",
+      "closed": "Rating closed on {date}.",
+      "rateNow": "Rate {name}",
+      "paymentConfirmed": "{name} confirmed receiving {amount}.",
+      "paymentWaiting": "Waiting for {name} to confirm receiving {amount}.",
+      "postAnother": "Post another task",
+      "backToJobs": "Back to My Jobs"
+    },
+    "unavailable": {
+      "title": "This task can’t be completed here",
+      "DISPUTED": "This task is under dispute. Up Skills Hub will contact you.",
+      "other": "Only a task in progress can be completed.",
+      "back": "Back to My Jobs"
+    }
+  }
+}

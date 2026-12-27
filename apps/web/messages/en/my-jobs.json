@@ -50,7 +50,9 @@
       "edit": "Edit task",
       "view": "View task",
       "cancel": "Cancel task",
-      "applicants": "View applicants"
+      "applicants": "View applicants",
+      "complete": "Complete task",
+      "completed": "Completion and rating"
     },
     "cancel": {
       "title": "Cancel “{title}”?",

@@ -7,11 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
 /**
- * AD6 period: two dates (Kigali days, inclusive) put in the URL as `from` and
- * `to`, so the totals and the export follow the same period.
+ * A period of two dates (Kigali days, inclusive) put in the URL as `from` and
+ * `to`, so the totals and the export follow the same period (AD6, E6).
  */
-export function DateRangeFilter() {
-  const t = useTranslations('AdminPayments.filters');
+export function DateRangeFilter({
+  namespace = 'AdminPayments.filters',
+}: {
+  namespace?: 'AdminPayments.filters' | 'EmployerPayments.period';
+}) {
+  const t = useTranslations(namespace);
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

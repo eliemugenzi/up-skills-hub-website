@@ -55,14 +55,14 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | T2 | `/trainee/skills` (skills and portfolio on one page) | FR-TRN-02, 03 | 3 |
 | T3 | `/trainee/jobs` | FR-TRN-04, 05 | 4 (built) |
 | T4 | `/trainee/messages` | FR-TRN-07, FR-HIR-02 | 4 (built) |
-| T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
+| T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 (built) |
 | E1 | `/employer` (home) | FR-EMP-01 | built |
 | E7 | `/employer/company` | FR-EMP-07 | 3 (built) |
 | E2 | `/employer/jobs` | FR-EMP-02, 03 | 3 (built) |
 | E3 | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 (built) |
 | E4 | `/employer/messages` | FR-EMP-05, FR-HIR-02 | 4 (built) |
-| E5 | `/employer/jobs/[id]/complete` *(proposed)* | FR-HIR-04, 05 | 4 |
-| E6 | `/employer/payments` | FR-EMP-04 | 4 |
+| E5 | `/employer/jobs/[id]/complete` | FR-HIR-04, 05 | 4 (built) |
+| E6 | `/employer/payments` | FR-EMP-04 | 4 (built) |
 | AD1 | `/admin` | — | built |
 | AD2 | `/admin/trainees`, `/admin/trainees/[id]` | FR-ADM-01 | built |
 | AD3 | `/admin/employers`, `/admin/employers/[id]` | FR-ADM-02 | built |

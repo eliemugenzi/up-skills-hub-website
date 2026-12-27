@@ -4,6 +4,7 @@ import {
   ApplicationStatus,
   formatDate,
   formatRwf,
+  TaskStatus,
 } from '@up-skills-hub/shared';
 import { ArrowLeft, CheckCircle2, Users } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -20,6 +21,7 @@ import { MY_JOB_STATUS_TONES } from '@/components/employer/jobs/my-jobs-format';
 import { UrlSelect } from '@/components/dashboard/url-select';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
+import { ButtonLink } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { getTaskApplicants } from '@/lib/data/hiring';
@@ -112,6 +114,17 @@ export default async function ApplicantsPage({
                   })
                 : t('hiredBanner.text')}
             </p>
+            {task.status === TaskStatus.IN_PROGRESS || task.status === TaskStatus.COMPLETED ? (
+              <ButtonLink
+                href={`/employer/jobs/${task.id}/complete`}
+                size="compact"
+                className="mt-xs self-start"
+              >
+                {task.status === TaskStatus.IN_PROGRESS
+                  ? t('hiredBanner.complete')
+                  : t('hiredBanner.completed')}
+              </ButtonLink>
+            ) : null}
           </div>
         </div>
       ) : null}
