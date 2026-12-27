@@ -1,10 +1,16 @@
 import { Role } from '@up-skills-hub/shared';
+import { getTranslations } from 'next-intl/server';
 import { type ReactNode } from 'react';
 import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { ToastProvider } from '@/components/ui/toast';
 import { requireRole } from '@/lib/auth/session';
 
 /** FR-AUTH-08: every page under /trainee is for the trainee role, in the dashboard frame. */
 export default async function TraineeLayout({ children }: { children: ReactNode }) {
-  const user = await requireRole(Role.TRAINEE);
-  return <DashboardShell user={user}>{children}</DashboardShell>;
+  const [user, t] = await Promise.all([requireRole(Role.TRAINEE), getTranslations('Common')]);
+  return (
+    <DashboardShell user={user}>
+      <ToastProvider closeLabel={t('close')}>{children}</ToastProvider>
+    </DashboardShell>
+  );
 }

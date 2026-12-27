@@ -24,11 +24,14 @@ export function Avatar({
   src,
   size = 'md',
   className,
+  unoptimized,
 }: {
   name: string;
   src: string | null;
   size?: keyof typeof sizes;
   className?: string;
+  /** For private files the image optimiser cannot fetch (it has no cookies). */
+  unoptimized?: boolean;
 }) {
   return (
     <span
@@ -44,6 +47,7 @@ export function Avatar({
           alt={name}
           width={pixels[size]}
           height={pixels[size]}
+          unoptimized={unoptimized}
           className="size-full object-cover"
         />
       ) : (

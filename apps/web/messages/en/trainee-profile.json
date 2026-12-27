@@ -1,0 +1,181 @@
+{
+  "TraineeProfile": {
+    "metaTitle": "My Profile",
+    "skillsMetaTitle": "Skills & Portfolio",
+    "title": "My Profile",
+    "intro": "Build the public profile employers see when browsing Up Skills Hub talent.",
+    "strength": {
+      "title": "Profile strength",
+      "intro": "Complete your profile so employers can discover and hire you on the Talent Marketplace.",
+      "percent": "{value}%",
+      "label": "Profile strength: {value}%",
+      "done": "Done",
+      "todo": "To do",
+      "items": {
+        "photo": "Add a photo",
+        "headline": "Write a headline",
+        "bio": "Write your bio",
+        "threeSkills": "Add 3 skills",
+        "project": "Add a portfolio project"
+      }
+    },
+    "photo": {
+      "title": "Photo",
+      "intro": "Use a clear, friendly photo of your face.",
+      "none": "No photo",
+      "change": "Change photo",
+      "add": "Add photo",
+      "remove": "Remove photo",
+      "helper": "PNG, JPG or WebP, at most 2 MB.",
+      "uploading": "Uploading…",
+      "saved": "Photo updated.",
+      "removed": "Photo removed.",
+      "type": "Choose a PNG, JPG or WebP image.",
+      "size": "The photo is larger than 2 MB."
+    },
+    "about": {
+      "title": "About you",
+      "fullName": "Full name",
+      "memberId": "Trainee ID",
+      "internId": "Intern ID",
+      "managed": "Managed by Up Skills Hub. Ask the team to correct a mistake.",
+      "headline": "Headline",
+      "headlinePlaceholder": "e.g. Frontend developer · React",
+      "bio": "Bio",
+      "bioPlaceholder": "Share what you build, the tools you use and the kind of projects you want to work on.",
+      "count": "{count} / {max}",
+      "district": "Location (district)",
+      "districtPlaceholder": "Choose your district",
+      "districtOption": "{district}, {province}",
+      "provinces": {
+        "KIGALI": "Kigali",
+        "EASTERN": "Eastern Province",
+        "NORTHERN": "Northern Province",
+        "SOUTHERN": "Southern Province",
+        "WESTERN": "Western Province"
+      }
+    },
+    "program": {
+      "title": "Program",
+      "verified": "Verified by Up Skills Hub",
+      "none": "Your program will show here once Up Skills Hub adds it.",
+      "status": {
+        "ACTIVE": "{program} · In progress",
+        "COMPLETED": "{program} · Graduated {date}",
+        "COMPLETED_NO_DATE": "{program} · Graduated",
+        "WITHDRAWN": "{program} · Withdrawn"
+      }
+    },
+    "visibility": {
+      "title": "Visibility",
+      "label": "Show my profile on the Talent Marketplace",
+      "description": "Your phone number and email are never shown publicly.",
+      "incomplete": "Add a photo, a bio and at least one skill to appear on the marketplace.",
+      "public": "Your profile is on the Talent Marketplace.",
+      "hidden": "Your profile is hidden from the Talent Marketplace."
+    },
+    "save": {
+      "unsaved": "Unsaved changes",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Profile saved."
+    },
+    "preview": {
+      "title": "How employers see you",
+      "public": "Public",
+      "hidden": "Hidden",
+      "intern": "Intern",
+      "noHeadline": "Add a headline",
+      "noSkills": "Add skills in Skills & Portfolio to show them here.",
+      "noRatings": "No ratings yet",
+      "moreSkills": "+{count} more",
+      "manageSkills": "Edit skills & portfolio"
+    },
+    "skills": {
+      "title": "Skills & Portfolio",
+      "intro": "Show the skills you learned and real projects you built to employers.",
+      "mine": "My skills",
+      "mineIntro": "Add up to {max} skills and set your level for each.",
+      "count": "{count} / {max} skills",
+      "levelFor": "Level for {skill}",
+      "levels": {
+        "BEGINNER": "Beginner",
+        "INTERMEDIATE": "Intermediate",
+        "ADVANCED": "Advanced"
+      },
+      "remove": "Remove {skill}",
+      "add": "Add skill",
+      "search": "Search the Up Skills Hub skills list…",
+      "noMatch": "No skill matches “{query}”.",
+      "addOne": "Add {skill}",
+      "full": "You have {max} skills. Remove one to add another.",
+      "emptyTitle": "Add the skills you learned so employers can find you",
+      "emptyText": "Pick skills from the Up Skills Hub list and set your level.",
+      "saved": "Skills saved.",
+      "hiddenSkill": "No longer offered",
+      "categories": {
+        "SOFTWARE_DEVELOPMENT": "Software Development",
+        "CLOUD_DEVOPS": "Cloud & DevOps",
+        "CYBERSECURITY": "Cybersecurity",
+        "AI_DATA": "AI & Data",
+        "BUSINESS_MARKETING": "Business & Marketing",
+        "DESIGN_MEDIA": "Design & Media",
+        "OFFICE_PROFESSIONAL": "Office & Professional Skills",
+        "ACCOUNTING_FINANCE": "Accounting & Finance",
+        "LANGUAGES_EXAMS": "Languages"
+      }
+    },
+    "portfolio": {
+      "title": "Portfolio projects",
+      "intro": "Use Move up and Move down to choose the order employers see.",
+      "add": "Add project",
+      "max": "You can show at most {max} projects.",
+      "emptyTitle": "Show what you can build",
+      "emptyText": "Upload screenshots, list the technologies you used and share live links to your work.",
+      "emptyAction": "Add your first project",
+      "noImage": "No image",
+      "imageAlt": "Screenshot of {title}",
+      "visit": "Visit project",
+      "visitFor": "Visit {title} (opens in a new tab)",
+      "edit": "Edit",
+      "editFor": "Edit {title}",
+      "delete": "Delete",
+      "deleteFor": "Delete {title}",
+      "moveUp": "Move up",
+      "moveUpFor": "Move {title} up",
+      "moveDown": "Move down",
+      "moveDownFor": "Move {title} down",
+      "deleteTitle": "Delete “{title}”?",
+      "deleteText": "It disappears from your profile. This cannot be undone.",
+      "deleting": "Deleting…",
+      "deleted": "Project deleted.",
+      "cancel": "Cancel"
+    },
+    "drawer": {
+      "addTitle": "Add project",
+      "editTitle": "Edit project",
+      "title": "Title",
+      "description": "Description",
+      "technologies": "Technologies",
+      "technologiesHelper": "Pick from your skills. Add skills above to see more here.",
+      "noSkills": "Add skills above first, then pick the ones this project used.",
+      "link": "Project link",
+      "linkHelper": "A full address starting with https://",
+      "images": "Project images",
+      "imagesCount": "{count} / {max} images",
+      "imagesHelper": "Up to {max} PNG, JPG or WebP images, at most 5 MB each. The first is the cover.",
+      "addImage": "Add images",
+      "removeImage": "Remove image {number}",
+      "imageAlt": "Image {number}",
+      "imageType": "Choose PNG, JPG or WebP images.",
+      "imageSize": "Each image must be at most 5 MB.",
+      "imageCount": "Add at most {max} images.",
+      "save": "Save project",
+      "saving": "Saving…",
+      "added": "“{title}” added to your portfolio.",
+      "saved": "“{title}” saved.",
+      "cancel": "Cancel",
+      "close": "Close"
+    }
+  }
+}
