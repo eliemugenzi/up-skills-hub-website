@@ -2228,6 +2228,134 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/employer/tasks/{id}/applicants': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_applicants'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/applications/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['EmployerHiringController_review'];
+    trace?: never;
+  };
+  '/api/employer/applications/{id}/hire': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerHiringController_hire'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/applicant-tasks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_applicantTasks'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/nav-counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_navCounts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/applicant-files/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/jobs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeJobsController_jobs'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/jobs/{id}/done': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeJobsController_markDone'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/contact-messages': {
     parameters: {
       query?: never;
@@ -5730,6 +5858,238 @@ export interface components {
     };
     InviteTraineeDto: {
       slug: string;
+    };
+    TaskApplicantsResponseDto_Output: {
+      task: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        budgetRwf: number;
+        /** Format: date */
+        deadlineOn: string | null;
+        applicantCount: number;
+        canHire: boolean;
+        hired: {
+          /** Format: uuid */
+          applicationId: string;
+          fullName: string;
+          agreedBudgetRwf: number;
+          /** Format: date-time */
+          hiredAt: string;
+          /** Format: date */
+          dueOn: string;
+          /** Format: date-time */
+          doneMarkedAt: string | null;
+        } | null;
+      };
+      applicants: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'SHORTLISTED' | 'SELECTED' | 'NOT_SELECTED' | 'DECLINED' | 'WITHDRAWN';
+        coverMessage: string;
+        proposedPriceRwf: number | null;
+        deliveryDays: number | null;
+        /** Format: date-time */
+        appliedAt: string;
+        trainee: {
+          fullName: string;
+          /** @enum {string} */
+          kind: 'TRAINEE' | 'INTERN';
+          photoUrl: string | null;
+          headline: string | null;
+          /** @enum {string|null} */
+          district:
+            | 'GASABO'
+            | 'KICUKIRO'
+            | 'NYARUGENGE'
+            | 'BUGESERA'
+            | 'GATSIBO'
+            | 'KAYONZA'
+            | 'KIREHE'
+            | 'NGOMA'
+            | 'NYAGATARE'
+            | 'RWAMAGANA'
+            | 'BURERA'
+            | 'GAKENKE'
+            | 'GICUMBI'
+            | 'MUSANZE'
+            | 'RULINDO'
+            | 'GISAGARA'
+            | 'HUYE'
+            | 'KAMONYI'
+            | 'MUHANGA'
+            | 'NYAMAGABE'
+            | 'NYANZA'
+            | 'NYARUGURU'
+            | 'RUHANGO'
+            | 'KARONGI'
+            | 'NGORORERO'
+            | 'NYABIHU'
+            | 'NYAMASHEKE'
+            | 'RUBAVU'
+            | 'RUSIZI'
+            | 'RUTSIRO'
+            | null;
+          slug: string | null;
+          rating: {
+            average: number;
+            count: number;
+          } | null;
+          completedTasks: number;
+          skills: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+            /** @enum {string} */
+            level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+          }[];
+          portfolio: {
+            title: string;
+            imageUrl: string | null;
+          }[];
+        };
+      }[];
+      counts: {
+        [key: string]: number;
+      };
+    };
+    ReviewApplicationDto: {
+      /** @enum {string} */
+      status: 'PENDING' | 'SHORTLISTED' | 'DECLINED';
+    };
+    ReviewApplicationResponseDto_Output: {
+      application: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'SHORTLISTED' | 'SELECTED' | 'NOT_SELECTED' | 'DECLINED' | 'WITHDRAWN';
+      };
+    };
+    HireApplicantDto: {
+      agreedBudgetRwf: number;
+      deliveryDays: number;
+    };
+    HireApplicantResponseDto_Output: {
+      hired: {
+        /** Format: uuid */
+        applicationId: string;
+        fullName: string;
+        agreedBudgetRwf: number;
+        /** Format: date-time */
+        hiredAt: string;
+        /** Format: date */
+        dueOn: string;
+        /** Format: date-time */
+        doneMarkedAt: string | null;
+      };
+    };
+    ApplicantTasksResponseDto_Output: {
+      tasks: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        /** Format: date */
+        deadlineOn: string | null;
+        applicantCount: number;
+        toReview: number;
+        hiredName: string | null;
+      }[];
+    };
+    EmployerNavCountsResponseDto_Output: {
+      newApplicants: number;
+    };
+    TraineeJobsResponseDto_Output: {
+      counts: {
+        [key: string]: number;
+      };
+      page: number;
+      pageSize: number;
+      applied: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        employerName: string;
+        budgetRwf: number;
+        /** Format: date-time */
+        appliedAt: string;
+        /** @enum {string} */
+        status:
+          'PENDING' | 'HIRED' | 'NOT_SELECTED' | 'WITHDRAWN' | 'TASK_CANCELLED' | 'TASK_CLOSED';
+        canWithdraw: boolean;
+      }[];
+      active: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        employer: {
+          name: string;
+          logoUrl: string | null;
+        };
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        agreedBudgetRwf: number;
+        /** Format: date */
+        dueOn: string;
+        daysLeft: number;
+        /** Format: date-time */
+        doneMarkedAt: string | null;
+      }[];
+      completed: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        employerName: string;
+        agreedBudgetRwf: number;
+        /** Format: date-time */
+        completedAt: string;
+      }[];
+    };
+    MarkDoneResponseDto_Output: {
+      /** Format: date-time */
+      doneMarkedAt: string;
     };
     ContactMessageDto: {
       fullName: string;
@@ -9741,6 +10101,185 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['InvitableTasksResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_applicants: {
+    parameters: {
+      query?: {
+        tab?: 'ALL' | 'SHORTLISTED' | 'DECLINED';
+        sort?: 'RATING' | 'PRICE' | 'NEWEST';
+      };
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TaskApplicantsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_review: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReviewApplicationDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReviewApplicationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_hire: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HireApplicantDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HireApplicantResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_applicantTasks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApplicantTasksResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_navCounts: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerNavCountsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  TraineeJobsController_jobs: {
+    parameters: {
+      query?: {
+        tab?: 'APPLIED' | 'ACTIVE' | 'COMPLETED';
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeJobsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeJobsController_markDone: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MarkDoneResponseDto_Output'];
         };
       };
     };

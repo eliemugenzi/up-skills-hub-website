@@ -94,7 +94,7 @@ function excerpt(text: string, max = 220): string {
 
 /**
  * M3 Browse Jobs, M4 Task details and apply, E2 My Jobs and M2 Hire Now
- * (Phase 3, PR 4). Selecting an applicant comes with Phase 4.
+ * (Phase 3, PR 4). Reviewing and hiring applicants is in HiringService.
  */
 @Injectable()
 export class JobsService {
@@ -659,7 +659,7 @@ export class JobsService {
   }
 
   private async notifyApplied(
-    task: { title: string; contact_person: string; email: string },
+    task: { id: string; title: string; contact_person: string; email: string },
     applicantName: string,
     input: ApplyForTaskInput,
   ) {
@@ -673,7 +673,7 @@ export class JobsService {
           deliveryDays: input.deliveryDays,
         },
         task.contact_person,
-        `${this.web()}/employer/jobs`,
+        `${this.web()}/employer/jobs/${task.id}/applicants`,
       ),
     );
   }

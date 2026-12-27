@@ -84,4 +84,22 @@ export class Task extends BaseEntity {
 
   @Column({ name: 'reject_message', type: 'text', nullable: true })
   rejectMessage: string | null;
+
+  /** Hiring (FR-HIR-01): the budget agreed with the hired trainee, and when. */
+  @Column({ name: 'agreed_budget_rwf', type: 'integer', nullable: true })
+  agreedBudgetRwf: number | null;
+
+  @Column({ name: 'hired_at', type: 'timestamptz', nullable: true })
+  hiredAt: Date | null;
+
+  /** The work is due at the end of this day (Kigali). */
+  @Column({ name: 'due_on', type: 'date', nullable: true })
+  dueOn: string | null;
+
+  /** FR-HIR-04: either side said the work is done; the employer then confirms. */
+  @Column({ name: 'done_marked_at', type: 'timestamptz', nullable: true })
+  doneMarkedAt: Date | null;
+
+  @Column({ name: 'done_marked_by', type: 'uuid', nullable: true })
+  doneMarkedBy: string | null;
 }
