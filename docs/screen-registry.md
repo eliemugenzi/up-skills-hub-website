@@ -114,8 +114,8 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | --- | --- | --- | --- | --- |
 | T6 | My profile: photo, bio, location, public profile switch | `/trainee/profile` | FR-TRN-01, FR-PRF-01 | 3 (built) |
 | T2 | Skills and portfolio | `/trainee/skills` | FR-TRN-02, 03 | 3 (built) |
-| M1 | Browse talent | `/talent` | FR-TAL-01–03 | 3 |
-| M2 | Public trainee profile | `/talent/[slug]` | FR-PRF-01–04 | 3 |
+| M1 | Browse talent | `/talent` | FR-TAL-01–03 | 3 (built) |
+| M2 | Public trainee profile | `/talent/[slug]` | FR-PRF-01–04 | 3 (built; Hire Now for visitors, invites in PR 4) |
 | M5 | Post a job | `/jobs/new` | FR-PST-01, 02, 05 | 3 |
 | M6 | Pay the posting fee | `/jobs/[id]/pay` | FR-PST-03 | 3 |
 | M7 | Payment received, awaiting approval | `/jobs/[id]/payment-received` | FR-PST-03, 04 | 3 |
