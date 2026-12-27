@@ -11,7 +11,8 @@ import { prepareDatabase } from './database/prepare-database';
 import { MailerService } from './modules/mailer/mailer.service';
 
 async function bootstrap(): Promise<void> {
-  const app = await NestFactory.create(AppModule);
+  // rawBody: payment webhooks are verified against the exact bytes received.
+  const app = await NestFactory.create(AppModule, { rawBody: true });
   configureApp(app);
 
   const config = app.get<ConfigService<Env, true>>(ConfigService);

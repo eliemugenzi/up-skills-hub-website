@@ -416,3 +416,113 @@ export function programsAddedEmail(
     ],
   );
 }
+
+const rwf = (amount: number) => `${amount.toLocaleString('en-US')} RWF`;
+
+/** M7, FR-PST-03: the posting fee was received; the task waits for approval. */
+export function paymentReceivedEmail(
+  payment: { reference: string; amountRwf: number; method: string; date: string },
+  task: { title: string; budgetRwf: number },
+  contactPerson: string,
+  receiptUrl: string,
+): EmailMessage {
+  return email(
+    `Payment received: ${task.title}`,
+    `We received the ${rwf(payment.amountRwf)} posting fee. Your task is waiting for approval.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'Payment received' },
+      { type: 'paragraph', text: `Hello ${contactPerson},` },
+      {
+        type: 'status',
+        tone: 'success',
+        label: 'Paid',
+        text: `We received the posting fee for “${task.title}”. Up Skills Hub usually approves tasks within 24 hours, and we'll email you as soon as it is live.`,
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Task', value: task.title },
+          { label: 'Budget', value: rwf(task.budgetRwf) },
+          { label: 'Posting fee', value: rwf(payment.amountRwf) },
+          { label: 'Method', value: payment.method },
+          { label: 'Reference', value: payment.reference, mono: true },
+          { label: 'Date', value: payment.date },
+        ],
+      },
+      {
+        type: 'note',
+        text: 'Simulated payment: no money was charged. Up Skills Hub has no payment provider connected yet.',
+      },
+      { type: 'button', label: 'View the receipt', url: receiptUrl },
+    ],
+  );
+}
+
+/** AD4, FR-ADM-04: tells staff a paid task is waiting for approval. */
+export function newTaskToReviewEmail(
+  task: { title: string; budgetRwf: number; employer: string },
+  reviewUrl: string,
+): EmailMessage {
+  return email(`Task to approve: ${task.title}`, `${task.employer} paid to post “${task.title}”.`, [
+    { type: 'heading', overline: 'Admin', text: 'New task to approve' },
+    {
+      type: 'details',
+      rows: [
+        { label: 'Task', value: task.title },
+        { label: 'Employer', value: task.employer },
+        { label: 'Budget', value: rwf(task.budgetRwf) },
+      ],
+    },
+    { type: 'button', label: 'Review the task', url: reviewUrl },
+  ]);
+}
+
+/** FR-ADM-04: the task is live on the marketplace. */
+export function taskApprovedEmail(
+  task: { title: string; deadline: string },
+  contactPerson: string,
+  dashboardUrl: string,
+): EmailMessage {
+  return email(
+    `Your task is live: ${task.title}`,
+    `“${task.title}” is now open to Up Skills Hub trainees.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'Your task is live' },
+      { type: 'paragraph', text: `Hello ${contactPerson},` },
+      {
+        type: 'status',
+        tone: 'success',
+        label: 'Approved',
+        text: `“${task.title}” is now open. Trained candidates can apply until ${task.deadline}.`,
+      },
+      { type: 'button', label: 'Open your dashboard', url: dashboardUrl },
+    ],
+  );
+}
+
+/** FR-PST-04: the task was turned down, with the reason; the fee is refunded (SRD Q3). */
+export function taskRejectedEmail(
+  task: { title: string; reason: string; message: string; refundRwf: number | null },
+  contactPerson: string,
+  postUrl: string,
+): EmailMessage {
+  return email(
+    `Your task was not approved: ${task.title}`,
+    `“${task.title}” needs changes before it can go live.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'Your task was not approved' },
+      { type: 'paragraph', text: `Hello ${contactPerson},` },
+      { type: 'status', tone: 'warning', label: 'Not approved', text: task.reason },
+      ...(task.message ? [{ type: 'paragraph' as const, text: task.message }] : []),
+      ...(task.refundRwf !== null
+        ? [
+            {
+              type: 'note' as const,
+              text: `The ${rwf(task.refundRwf)} posting fee has been refunded to your original payment method (simulated: no money was charged).`,
+            },
+          ]
+        : []),
+      { type: 'button', label: 'Post a new task', url: postUrl },
+    ],
+  );
+}

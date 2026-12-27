@@ -16,5 +16,6 @@ export * from './site-admin/index.js';
 export * from './site-sections/index.js';
 export * from './stories/index.js';
 export * from './talent/index.js';
+export * from './marketplace/index.js';
 export * from './program-admin/index.js';
 export * from './trainees/index.js';
