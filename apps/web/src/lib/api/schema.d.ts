@@ -276,6 +276,118 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/trainee/profile': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeProfileController_mine'];
+    put: operations['TraineeProfileController_update'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/photo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['TraineeProfileController_setPhoto'];
+    post?: never;
+    delete: operations['TraineeProfileController_removePhoto'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['TraineeProfileController_setSkills'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/projects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeProfileController_createProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/projects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['TraineeProfileController_updateProject'];
+    post?: never;
+    delete: operations['TraineeProfileController_deleteProject'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/projects/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeProfileController_moveProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/files/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeProfileController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/programs': {
     parameters: {
       query?: never;
@@ -1524,6 +1636,70 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['SkillsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminSkillsController_list'];
+    put?: never;
+    post: operations['AdminSkillsController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/skills/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminSkillsController_update'];
+    trace?: never;
+  };
+  '/api/admin/skills/{id}/merge': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminSkillsController_merge'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/contact-messages': {
     parameters: {
       query?: never;
@@ -1903,6 +2079,161 @@ export interface components {
         stage: number | null;
       }[];
       recommendationLetter: boolean;
+    };
+    MyProfileResponseDto_Output: {
+      profile: {
+        memberId: string;
+        /** @enum {string} */
+        kind: 'TRAINEE' | 'INTERN';
+        fullName: string;
+        photoUrl: string | null;
+        headline: string | null;
+        bio: string | null;
+        /** @enum {string|null} */
+        district:
+          | 'GASABO'
+          | 'KICUKIRO'
+          | 'NYARUGENGE'
+          | 'BUGESERA'
+          | 'GATSIBO'
+          | 'KAYONZA'
+          | 'KIREHE'
+          | 'NGOMA'
+          | 'NYAGATARE'
+          | 'RWAMAGANA'
+          | 'BURERA'
+          | 'GAKENKE'
+          | 'GICUMBI'
+          | 'MUSANZE'
+          | 'RULINDO'
+          | 'GISAGARA'
+          | 'HUYE'
+          | 'KAMONYI'
+          | 'MUHANGA'
+          | 'NYAMAGABE'
+          | 'NYANZA'
+          | 'NYARUGURU'
+          | 'RUHANGO'
+          | 'KARONGI'
+          | 'NGORORERO'
+          | 'NYABIHU'
+          | 'NYAMASHEKE'
+          | 'RUBAVU'
+          | 'RUSIZI'
+          | 'RUTSIRO'
+          | null;
+        program: {
+          name: string;
+          /** @enum {string} */
+          status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+          /** Format: date */
+          completedOn: string | null;
+        } | null;
+        showPublicly: boolean;
+        slug: string | null;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+          /** @enum {string} */
+          level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+        }[];
+        projects: {
+          /** Format: uuid */
+          id: string;
+          title: string;
+          description: string;
+          link: string | null;
+          technologies: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+          }[];
+          images: string[];
+        }[];
+        checklist: {
+          photo: boolean;
+          headline: boolean;
+          bio: boolean;
+          threeSkills: boolean;
+          project: boolean;
+        };
+        strength: number;
+        canPublish: boolean;
+        isPublic: boolean;
+      };
+    };
+    UpdateMyProfileDto: {
+      headline: string | null;
+      bio: string | null;
+      /** @enum {string|null} */
+      district:
+        | 'GASABO'
+        | 'KICUKIRO'
+        | 'NYARUGENGE'
+        | 'BUGESERA'
+        | 'GATSIBO'
+        | 'KAYONZA'
+        | 'KIREHE'
+        | 'NGOMA'
+        | 'NYAGATARE'
+        | 'RWAMAGANA'
+        | 'BURERA'
+        | 'GAKENKE'
+        | 'GICUMBI'
+        | 'MUSANZE'
+        | 'RULINDO'
+        | 'GISAGARA'
+        | 'HUYE'
+        | 'KAMONYI'
+        | 'MUHANGA'
+        | 'NYAMAGABE'
+        | 'NYANZA'
+        | 'NYARUGURU'
+        | 'RUHANGO'
+        | 'KARONGI'
+        | 'NGORORERO'
+        | 'NYABIHU'
+        | 'NYAMASHEKE'
+        | 'RUBAVU'
+        | 'RUSIZI'
+        | 'RUTSIRO'
+        | null;
+      showPublicly: boolean;
+    };
+    UpdateMySkillsDto: {
+      skills: {
+        /** Format: uuid */
+        skillId: string;
+        /** @enum {string} */
+        level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+      }[];
+    };
+    MoveProjectDto: {
+      /** @enum {string} */
+      direction: 'UP' | 'DOWN';
     };
     ProgramListResponseDto_Output: {
       programs: (
@@ -3696,6 +4027,99 @@ export interface components {
         sortOrder: number;
       }[];
     };
+    SkillListResponseDto_Output: {
+      skills: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+      }[];
+    };
+    AdminSkillListResponseDto_Output: {
+      skills: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        visible: boolean;
+        traineeCount: number;
+        taskCount: number;
+      }[];
+    };
+    CreateSkillDto: {
+      name: string;
+      /** @enum {string} */
+      category:
+        | 'SOFTWARE_DEVELOPMENT'
+        | 'CLOUD_DEVOPS'
+        | 'CYBERSECURITY'
+        | 'AI_DATA'
+        | 'BUSINESS_MARKETING'
+        | 'DESIGN_MEDIA'
+        | 'OFFICE_PROFESSIONAL'
+        | 'ACCOUNTING_FINANCE'
+        | 'LANGUAGES_EXAMS';
+    };
+    AdminSkillResponseDto_Output: {
+      skill: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        visible: boolean;
+        traineeCount: number;
+        taskCount: number;
+      };
+    };
+    UpdateSkillDto: {
+      name?: string;
+      /** @enum {string} */
+      category?:
+        | 'SOFTWARE_DEVELOPMENT'
+        | 'CLOUD_DEVOPS'
+        | 'CYBERSECURITY'
+        | 'AI_DATA'
+        | 'BUSINESS_MARKETING'
+        | 'DESIGN_MEDIA'
+        | 'OFFICE_PROFESSIONAL'
+        | 'ACCOUNTING_FINANCE'
+        | 'LANGUAGES_EXAMS';
+      visible?: boolean;
+    };
+    MergeSkillDto: {
+      /** Format: uuid */
+      intoId: string;
+    };
     ContactMessageDto: {
       fullName: string;
       /** Format: email */
@@ -4327,6 +4751,247 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['TraineeHomeResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_mine: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateMyProfileDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_setPhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_removePhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_setSkills: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateMySkillsDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_createProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project form as JSON. */
+          data: string;
+          /** @description Up to 5 new images, 5 MB each. */
+          images?: string[];
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_updateProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project form as JSON. */
+          data: string;
+          /** @description Up to 5 new images, 5 MB each. */
+          images?: string[];
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_deleteProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_moveProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveProjectDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
         };
       };
     };
@@ -6447,6 +7112,117 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['AdminProjectListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  SkillsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SkillListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateSkillDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateSkillDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_merge: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MergeSkillDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillListResponseDto_Output'];
         };
       };
     };

@@ -11,7 +11,11 @@ import { AdminTraineesService } from './admin-trainees.service';
 import { Enrolment } from './enrolment.entity';
 import { MemberIdService } from './member-id.service';
 import { TraineeAccountsService } from './trainee-accounts.service';
+import { PortfolioProject } from './portfolio-project.entity';
+import { TraineeProfileController } from './trainee-profile.controller';
 import { TraineeProfile } from './trainee-profile.entity';
+import { TraineeProfileService } from './trainee-profile.service';
+import { TraineeSkill } from './trainee-skill.entity';
 
 /**
  * Trainee and intern accounts: creation for every source (FR-AUTH-01/02) and
@@ -19,11 +23,25 @@ import { TraineeProfile } from './trainee-profile.entity';
  */
 @Module({
   imports: [
-    TypeOrmModule.forFeature([TraineeProfile, Enrolment, User, Registration, Session]),
+    TypeOrmModule.forFeature([
+      TraineeProfile,
+      Enrolment,
+      User,
+      Registration,
+      Session,
+      TraineeSkill,
+      PortfolioProject,
+    ]),
     ProgramsModule,
   ],
-  controllers: [AdminTraineesController, TraineeHomeController],
-  providers: [MemberIdService, TraineeAccountsService, AdminTraineesService, TraineeHomeService],
+  controllers: [AdminTraineesController, TraineeHomeController, TraineeProfileController],
+  providers: [
+    MemberIdService,
+    TraineeAccountsService,
+    AdminTraineesService,
+    TraineeHomeService,
+    TraineeProfileService,
+  ],
   exports: [MemberIdService, TraineeAccountsService, TypeOrmModule],
 })
 export class TraineesModule {}

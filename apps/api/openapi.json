@@ -664,6 +664,339 @@
         "tags": ["trainee"]
       }
     },
+    "/api/trainee/profile": {
+      "get": {
+        "operationId": "TraineeProfileController_mine",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      },
+      "put": {
+        "operationId": "TraineeProfileController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMyProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/trainee/profile/photo": {
+      "put": {
+        "operationId": "TraineeProfileController_setPhoto",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["photo"],
+                "properties": {
+                  "photo": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PNG, JPG or WebP, at most 2 MB."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      },
+      "delete": {
+        "operationId": "TraineeProfileController_removePhoto",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/trainee/profile/skills": {
+      "put": {
+        "operationId": "TraineeProfileController_setSkills",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMySkillsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/trainee/profile/projects": {
+      "post": {
+        "operationId": "TraineeProfileController_createProject",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The project form as JSON."
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary",
+                      "description": "PNG, JPG or WebP."
+                    },
+                    "description": "Up to 5 new images, 5 MB each."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/trainee/profile/projects/{id}": {
+      "put": {
+        "operationId": "TraineeProfileController_updateProject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["data"],
+                "properties": {
+                  "data": {
+                    "type": "string",
+                    "description": "The project form as JSON."
+                  },
+                  "images": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary",
+                      "description": "PNG, JPG or WebP."
+                    },
+                    "description": "Up to 5 new images, 5 MB each."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      },
+      "delete": {
+        "operationId": "TraineeProfileController_deleteProject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/trainee/profile/projects/{id}/move": {
+      "post": {
+        "operationId": "TraineeProfileController_moveProject",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MoveProjectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/trainee/profile/files/{name}": {
+      "get": {
+        "operationId": "TraineeProfileController_file",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The image",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
     "/api/programs": {
       "get": {
         "operationId": "ProgramsController_list",
@@ -3549,6 +3882,147 @@
         "tags": ["admin"]
       }
     },
+    "/api/skills": {
+      "get": {
+        "operationId": "SkillsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["skills"]
+      }
+    },
+    "/api/admin/skills": {
+      "get": {
+        "operationId": "AdminSkillsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSkillListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "post": {
+        "operationId": "AdminSkillsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateSkillDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSkillResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/skills/{id}": {
+      "patch": {
+        "operationId": "AdminSkillsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateSkillDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSkillResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/skills/{id}/merge": {
+      "post": {
+        "operationId": "AdminSkillsController_merge",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MergeSkillDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSkillListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
     "/api/contact-messages": {
       "post": {
         "operationId": "LeadsController_contact",
@@ -4717,6 +5191,347 @@
         },
         "required": ["memberId", "kind", "fullName", "email", "programs", "recommendationLetter"],
         "additionalProperties": false
+      },
+      "MyProfileResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "object",
+            "properties": {
+              "memberId": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN"]
+              },
+              "fullName": {
+                "type": "string"
+              },
+              "photoUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "headline": {
+                "type": "string",
+                "nullable": true
+              },
+              "bio": {
+                "type": "string",
+                "nullable": true
+              },
+              "district": {
+                "type": "string",
+                "enum": [
+                  "GASABO",
+                  "KICUKIRO",
+                  "NYARUGENGE",
+                  "BUGESERA",
+                  "GATSIBO",
+                  "KAYONZA",
+                  "KIREHE",
+                  "NGOMA",
+                  "NYAGATARE",
+                  "RWAMAGANA",
+                  "BURERA",
+                  "GAKENKE",
+                  "GICUMBI",
+                  "MUSANZE",
+                  "RULINDO",
+                  "GISAGARA",
+                  "HUYE",
+                  "KAMONYI",
+                  "MUHANGA",
+                  "NYAMAGABE",
+                  "NYANZA",
+                  "NYARUGURU",
+                  "RUHANGO",
+                  "KARONGI",
+                  "NGORORERO",
+                  "NYABIHU",
+                  "NYAMASHEKE",
+                  "RUBAVU",
+                  "RUSIZI",
+                  "RUTSIRO",
+                  null
+                ],
+                "nullable": true
+              },
+              "program": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["ACTIVE", "COMPLETED", "WITHDRAWN"]
+                  },
+                  "completedOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "nullable": true
+                  }
+                },
+                "required": ["name", "status", "completedOn"],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "showPublicly": {
+                "type": "boolean"
+              },
+              "slug": {
+                "type": "string",
+                "nullable": true
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "SOFTWARE_DEVELOPMENT",
+                        "CLOUD_DEVOPS",
+                        "CYBERSECURITY",
+                        "AI_DATA",
+                        "BUSINESS_MARKETING",
+                        "DESIGN_MEDIA",
+                        "OFFICE_PROFESSIONAL",
+                        "ACCOUNTING_FINANCE",
+                        "LANGUAGES_EXAMS"
+                      ]
+                    },
+                    "level": {
+                      "type": "string",
+                      "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"]
+                    }
+                  },
+                  "required": ["id", "name", "category", "level"],
+                  "additionalProperties": false
+                }
+              },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "link": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "technologies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "SOFTWARE_DEVELOPMENT",
+                              "CLOUD_DEVOPS",
+                              "CYBERSECURITY",
+                              "AI_DATA",
+                              "BUSINESS_MARKETING",
+                              "DESIGN_MEDIA",
+                              "OFFICE_PROFESSIONAL",
+                              "ACCOUNTING_FINANCE",
+                              "LANGUAGES_EXAMS"
+                            ]
+                          }
+                        },
+                        "required": ["id", "name", "category"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "images": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": ["id", "title", "description", "link", "technologies", "images"],
+                  "additionalProperties": false
+                }
+              },
+              "checklist": {
+                "type": "object",
+                "properties": {
+                  "photo": {
+                    "type": "boolean"
+                  },
+                  "headline": {
+                    "type": "boolean"
+                  },
+                  "bio": {
+                    "type": "boolean"
+                  },
+                  "threeSkills": {
+                    "type": "boolean"
+                  },
+                  "project": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["photo", "headline", "bio", "threeSkills", "project"],
+                "additionalProperties": false
+              },
+              "strength": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "canPublish": {
+                "type": "boolean"
+              },
+              "isPublic": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "memberId",
+              "kind",
+              "fullName",
+              "photoUrl",
+              "headline",
+              "bio",
+              "district",
+              "program",
+              "showPublicly",
+              "slug",
+              "skills",
+              "projects",
+              "checklist",
+              "strength",
+              "canPublish",
+              "isPublic"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["profile"],
+        "additionalProperties": false
+      },
+      "UpdateMyProfileDto": {
+        "type": "object",
+        "properties": {
+          "headline": {
+            "type": "string",
+            "maxLength": 60,
+            "nullable": true
+          },
+          "bio": {
+            "type": "string",
+            "maxLength": 500,
+            "nullable": true
+          },
+          "district": {
+            "type": "string",
+            "enum": [
+              "GASABO",
+              "KICUKIRO",
+              "NYARUGENGE",
+              "BUGESERA",
+              "GATSIBO",
+              "KAYONZA",
+              "KIREHE",
+              "NGOMA",
+              "NYAGATARE",
+              "RWAMAGANA",
+              "BURERA",
+              "GAKENKE",
+              "GICUMBI",
+              "MUSANZE",
+              "RULINDO",
+              "GISAGARA",
+              "HUYE",
+              "KAMONYI",
+              "MUHANGA",
+              "NYAMAGABE",
+              "NYANZA",
+              "NYARUGURU",
+              "RUHANGO",
+              "KARONGI",
+              "NGORORERO",
+              "NYABIHU",
+              "NYAMASHEKE",
+              "RUBAVU",
+              "RUSIZI",
+              "RUTSIRO",
+              null
+            ],
+            "nullable": true
+          },
+          "showPublicly": {
+            "type": "boolean"
+          }
+        },
+        "required": ["headline", "bio", "district", "showPublicly"]
+      },
+      "UpdateMySkillsDto": {
+        "type": "object",
+        "properties": {
+          "skills": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "skillId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "level": {
+                  "type": "string",
+                  "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"]
+                }
+              },
+              "required": ["skillId", "level"]
+            }
+          }
+        },
+        "required": ["skills"]
+      },
+      "MoveProjectDto": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": ["UP", "DOWN"]
+          }
+        },
+        "required": ["direction"]
       },
       "ProgramListResponseDto_Output": {
         "type": "object",
@@ -9904,6 +10719,209 @@
         },
         "required": ["projects"],
         "additionalProperties": false
+      },
+      "SkillListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "SOFTWARE_DEVELOPMENT",
+                    "CLOUD_DEVOPS",
+                    "CYBERSECURITY",
+                    "AI_DATA",
+                    "BUSINESS_MARKETING",
+                    "DESIGN_MEDIA",
+                    "OFFICE_PROFESSIONAL",
+                    "ACCOUNTING_FINANCE",
+                    "LANGUAGES_EXAMS"
+                  ]
+                }
+              },
+              "required": ["id", "name", "category"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["skills"],
+        "additionalProperties": false
+      },
+      "AdminSkillListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "SOFTWARE_DEVELOPMENT",
+                    "CLOUD_DEVOPS",
+                    "CYBERSECURITY",
+                    "AI_DATA",
+                    "BUSINESS_MARKETING",
+                    "DESIGN_MEDIA",
+                    "OFFICE_PROFESSIONAL",
+                    "ACCOUNTING_FINANCE",
+                    "LANGUAGES_EXAMS"
+                  ]
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "traineeCount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "taskCount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["id", "name", "category", "visible", "traineeCount", "taskCount"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["skills"],
+        "additionalProperties": false
+      },
+      "CreateSkillDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "SOFTWARE_DEVELOPMENT",
+              "CLOUD_DEVOPS",
+              "CYBERSECURITY",
+              "AI_DATA",
+              "BUSINESS_MARKETING",
+              "DESIGN_MEDIA",
+              "OFFICE_PROFESSIONAL",
+              "ACCOUNTING_FINANCE",
+              "LANGUAGES_EXAMS"
+            ]
+          }
+        },
+        "required": ["name", "category"]
+      },
+      "AdminSkillResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "skill": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "name": {
+                "type": "string"
+              },
+              "category": {
+                "type": "string",
+                "enum": [
+                  "SOFTWARE_DEVELOPMENT",
+                  "CLOUD_DEVOPS",
+                  "CYBERSECURITY",
+                  "AI_DATA",
+                  "BUSINESS_MARKETING",
+                  "DESIGN_MEDIA",
+                  "OFFICE_PROFESSIONAL",
+                  "ACCOUNTING_FINANCE",
+                  "LANGUAGES_EXAMS"
+                ]
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "traineeCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "taskCount": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": ["id", "name", "category", "visible", "traineeCount", "taskCount"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["skill"],
+        "additionalProperties": false
+      },
+      "UpdateSkillDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "SOFTWARE_DEVELOPMENT",
+              "CLOUD_DEVOPS",
+              "CYBERSECURITY",
+              "AI_DATA",
+              "BUSINESS_MARKETING",
+              "DESIGN_MEDIA",
+              "OFFICE_PROFESSIONAL",
+              "ACCOUNTING_FINANCE",
+              "LANGUAGES_EXAMS"
+            ]
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        }
+      },
+      "MergeSkillDto": {
+        "type": "object",
+        "properties": {
+          "intoId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": ["intoId"]
       },
       "ContactMessageDto": {
         "type": "object",

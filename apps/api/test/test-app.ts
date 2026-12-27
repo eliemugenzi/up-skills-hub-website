@@ -105,6 +105,9 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'portfolio_project_skills',
+  'portfolio_projects',
+  'trainee_skills',
   'stories',
   'success_projects',
   'team_members',
