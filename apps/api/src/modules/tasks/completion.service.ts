@@ -1,3 +1,4 @@
+import { canOpenDispute, latestDispute } from '../disputes/dispute-view';
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -115,6 +116,8 @@ export class CompletionService {
       canComplete: row.status === TaskStatus.IN_PROGRESS,
       canRate:
         row.status === TaskStatus.COMPLETED && !mine && !!until && Date.now() <= until.getTime(),
+      canDispute: canOpenDispute(row.status, row.completed_at),
+      dispute: await latestDispute(this.dataSource, taskId, userId),
     };
   }
 

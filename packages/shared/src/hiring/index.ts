@@ -195,6 +195,7 @@ export const traineeActiveJobSchema = z.object({
   /** Days until the due date, counting today; negative when overdue. */
   daysLeft: z.number().int(),
   doneMarkedAt: z.iso.datetime().nullable(),
+  canDispute: z.boolean(),
 });
 export type TraineeActiveJob = z.infer<typeof traineeActiveJobSchema>;
 
@@ -217,6 +218,7 @@ export const traineeCompletedJobSchema = z.object({
   myStars: z.number().int().nullable(),
   /** The trainee can still rate (within 14 days, not yet rated). */
   canRate: z.boolean(),
+  canDispute: z.boolean(),
 });
 export type TraineeCompletedJob = z.infer<typeof traineeCompletedJobSchema>;
 

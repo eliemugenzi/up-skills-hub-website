@@ -8,7 +8,8 @@ import { ApiException } from '../../common/exceptions/api.exception';
  * REJECTED (from PENDING_APPROVAL), CANCELLED (by the employer before a
  * trainee is selected, or when an admin refunds a task still in review),
  * EXPIRED (deadline passed with nobody selected) and DISPUTED (from
- * IN_PROGRESS or COMPLETED).
+ * IN_PROGRESS or COMPLETED). Resolving a dispute (AD14) returns the task to
+ * IN_PROGRESS (withdrawn while in progress) or closes it as COMPLETED.
  */
 export const TASK_TRANSITIONS: Record<TaskStatus, readonly TaskStatus[]> = {
   PENDING_PAYMENT: [TaskStatus.PENDING_APPROVAL, TaskStatus.CANCELLED],
@@ -19,7 +20,7 @@ export const TASK_TRANSITIONS: Record<TaskStatus, readonly TaskStatus[]> = {
   REJECTED: [],
   CANCELLED: [],
   EXPIRED: [],
-  DISPUTED: [],
+  DISPUTED: [TaskStatus.IN_PROGRESS, TaskStatus.COMPLETED],
 };
 
 export function canTransition(from: TaskStatus, to: TaskStatus): boolean {

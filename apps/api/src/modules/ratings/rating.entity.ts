@@ -1,4 +1,9 @@
-import { RatingDirection, type RatingTag } from '@up-skills-hub/shared';
+import {
+  RatingDirection,
+  type RatingTag,
+  REVIEW_HIDE_REASONS,
+  type ReviewHideReason,
+} from '@up-skills-hub/shared';
 import { Column, Entity, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../../database/base.entity';
 import { Task } from '../tasks/task.entity';
@@ -46,4 +51,13 @@ export class Rating extends BaseEntity {
 
   @Column({ name: 'hidden_by', type: 'uuid', nullable: true })
   hiddenBy: string | null;
+
+  @Column({
+    name: 'hidden_reason',
+    type: 'enum',
+    enum: REVIEW_HIDE_REASONS,
+    enumName: 'review_hide_reason',
+    nullable: true,
+  })
+  hiddenReason: ReviewHideReason | null;
 }
