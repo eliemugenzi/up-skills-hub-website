@@ -1,0 +1,171 @@
+{
+  "Jobs": {
+    "meta": {
+      "title": "Browse Jobs · Talent Marketplace",
+      "description": "Paid tasks from Kigali businesses, open to trained Up Skills Hub trainees and interns."
+    },
+    "filters": {
+      "title": "Filters",
+      "open": "Filters",
+      "clear": "Clear filters",
+      "updating": "Updating the results…",
+      "search": "Search",
+      "searchPlaceholder": "Task, skill or employer",
+      "skills": "Skills",
+      "noSkills": "Skills appear here once there are open tasks that need them.",
+      "budget": "Budget",
+      "anyBudget": "Any budget",
+      "budgets": {
+        "UNDER_100K": "Under 100,000 RWF",
+        "FROM_100K_TO_300K": "100,000–300,000 RWF",
+        "FROM_300K_TO_1M": "300,000–1,000,000 RWF",
+        "OVER_1M": "Over 1,000,000 RWF"
+      },
+      "deadline": "Deadline",
+      "anyDeadline": "Any deadline",
+      "deadlines": {
+        "WITHIN_7_DAYS": "Within 7 days",
+        "FROM_7_TO_30_DAYS": "7–30 days",
+        "OVER_30_DAYS": "More than 30 days"
+      },
+      "sortLabel": "Sort by",
+      "sort": {
+        "NEWEST": "Newest",
+        "BUDGET_HIGH": "Highest budget",
+        "DEADLINE_SOON": "Deadline soonest"
+      }
+    },
+    "results": {
+      "count": "{count, plural, =0 {No open tasks} =1 {1 open task} other {# open tasks}}",
+      "showing": "Showing {from}–{to} of {total} ({pageSize} per page)",
+      "emptyTitle": "No open tasks match these filters",
+      "emptyBody": "New tasks are posted every week. Try fewer filters or another search.",
+      "noneYetTitle": "No open tasks right now",
+      "noneYetBody": "New tasks are posted every week. Check back soon.",
+      "noneYetAction": "Browse talent",
+      "pagination": {
+        "nav": "Task pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page}",
+        "pageOf": "Page {page} of {count}"
+      }
+    },
+    "card": {
+      "budget": "Budget",
+      "daysLeft": "{count, plural, =1 {1 day left} other {# days left}}",
+      "lastDay": "Last day",
+      "newEmployer": "New employer",
+      "posted": "Posted {date}",
+      "applicants": "{count, plural, =0 {No applicants yet} =1 {1 applicant} other {# applicants}}",
+      "view": "View & apply",
+      "viewTask": "View and apply: {title}"
+    },
+    "detail": {
+      "breadcrumb": "Breadcrumb",
+      "browse": "Browse Jobs",
+      "statuses": {
+        "PENDING_PAYMENT": "Not posted",
+        "PENDING_APPROVAL": "In review",
+        "OPEN": "Open",
+        "IN_PROGRESS": "In progress",
+        "COMPLETED": "Completed",
+        "REJECTED": "Not approved",
+        "CANCELLED": "Cancelled",
+        "EXPIRED": "Closed",
+        "DISPUTED": "In dispute"
+      },
+      "budget": "Budget {amount}",
+      "deadlineDays": "Deadline {count, plural, =1 {1 day} other {# days}}, due {date}",
+      "deadlineDate": "Deadline {date}",
+      "deadlineAfterApproval": "Deadline {count, plural, =1 {1 day} other {# days}} after approval",
+      "myJobs": "My Jobs",
+      "posted": "Posted {date}",
+      "description": "Task description",
+      "skills": "Required skills",
+      "attachments": "Attachments",
+      "download": "Download",
+      "downloadFile": "Download {name}",
+      "employer": "Employer",
+      "taskBudget": "Task budget",
+      "paidDirectly": "Paid directly to you when the work is done",
+      "deadline": "Deadline",
+      "deadlineValue": "{count, plural, =1 {1 day} other {# days}} ({date})",
+      "metaDescription": "{employer} needs {title}. Budget {budget}. Apply by {date}."
+    },
+    "apply": {
+      "cta": "Apply for this task",
+      "title": "Apply for this task",
+      "subtitle": "{title} · {budget}",
+      "cover": "Cover message",
+      "coverHelper": "Why you are a good fit: similar work, how you would do it, when you can start. At least 30 characters.",
+      "counter": "{count} / {max}",
+      "price": "Proposed price",
+      "days": "Delivery time",
+      "optional": "(optional)",
+      "daysSuffix": "days",
+      "priceHelper": "Leave empty to accept the budget.",
+      "cardTitle": "Card the employer will see",
+      "noSkills": "No skills on your profile yet.",
+      "editProfile": "Edit your profile",
+      "withdrawNote": "You can withdraw before the employer chooses someone.",
+      "cancel": "Cancel",
+      "submit": "Submit application",
+      "submitting": "Sending…",
+      "sent": "Application sent.",
+      "again": "You withdrew your application. You can apply again while the task is open."
+    },
+    "applied": {
+      "title": "Application sent on {date}",
+      "body": "{employer} will review your profile and cover message. We will email you if they choose you.",
+      "yourMessage": "Your cover message",
+      "price": "Proposed price",
+      "days": "Delivery time",
+      "daysValue": "{count, plural, =1 {1 day} other {# days}}",
+      "budget": "The budget",
+      "withdraw": "Withdraw application",
+      "withdrawTitle": "Withdraw your application?",
+      "withdrawBody": "{employer} will no longer see it. You can apply again while the task is open.",
+      "withdrawConfirm": "Withdraw",
+      "keep": "Keep it",
+      "withdrawn": "Application withdrawn.",
+      "statuses": {
+        "PENDING": "Sent",
+        "SHORTLISTED": "Shortlisted",
+        "SELECTED": "Selected",
+        "NOT_SELECTED": "Not selected",
+        "DECLINED": "Declined",
+        "WITHDRAWN": "Withdrawn"
+      }
+    },
+    "owner": {
+      "title": "This is your task",
+      "body": {
+        "PENDING_PAYMENT": "Not posted yet. Pay the posting fee and an admin reviews it before it goes live.",
+        "PENDING_APPROVAL": "An admin is reviewing your task. We'll email you when it goes live.",
+        "REJECTED": "An admin did not approve this task. The reason:",
+        "LIVE": "Trainees see it in Browse Jobs. Applicants appear in My Jobs."
+      },
+      "pay": "Pay now",
+      "edit": "Edit task",
+      "myJobs": "Go to My Jobs"
+    },
+    "blocked": {
+      "signInTitle": "Sign in as a trainee or intern to apply",
+      "signInBody": "Only verified Up Skills Hub trainees and interns can apply for marketplace tasks.",
+      "signIn": "Sign in",
+      "newHere": "New here?",
+      "register": "Register for a program",
+      "notTraineeTitle": "Only trainees and interns apply",
+      "notTraineeBody": "Tasks are for Up Skills Hub trainees and interns. Employers can post their own tasks.",
+      "postJob": "Post a job",
+      "ownerTitle": "This is your task",
+      "ownerBody": "Applicants appear in My Jobs.",
+      "myJobs": "Go to My Jobs",
+      "closedTitle": "No longer taking applications",
+      "closedBody": "This task has closed. Browse other open tasks.",
+      "browse": "Browse open tasks",
+      "invited": "{employer} invited you to apply to this task."
+    }
+  }
+}

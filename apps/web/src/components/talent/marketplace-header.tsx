@@ -3,10 +3,13 @@ import { LinkTabs } from '@/components/ui/link-tabs';
 import { Container } from '@/components/ui/section';
 
 /**
- * The Talent Marketplace heading and its tabs (M1, M5–M7). Browse Jobs
- * opens with the job pages (Phase 3, PR 4).
+ * The Talent Marketplace heading and its tabs (M1, M3, M5–M7).
  */
-export async function MarketplaceHeader({ active = 'talent' }: { active?: 'talent' | 'post' }) {
+export async function MarketplaceHeader({
+  active = 'talent',
+}: {
+  active?: 'talent' | 'jobs' | 'post';
+}) {
   const t = await getTranslations('Talent.header');
   return (
     <header className="border-b border-outline bg-surface-alt">
@@ -18,7 +21,7 @@ export async function MarketplaceHeader({ active = 'talent' }: { active?: 'talen
           className="mt-lg border-b-0"
           items={[
             { label: t('browseTalent'), href: '/talent', active: active === 'talent' },
-            { label: t('browseJobs'), href: '/jobs', active: false, soon: t('soon') },
+            { label: t('browseJobs'), href: '/jobs', active: active === 'jobs' },
             { label: t('postJob'), href: '/jobs/new', active: active === 'post' },
           ]}
         />

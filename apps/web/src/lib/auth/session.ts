@@ -43,9 +43,11 @@ export function safeNext(next: unknown, user: SessionUser): string {
   if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//')) return home;
   if (next === home || next.startsWith(`${home}/`)) return next;
   // Employers also come back to the marketplace pages that sent them to log in
-  // (M2 Hire Now, M5–M7 posting and paying, receipts).
+  // (M2 Hire Now, M5–M7 posting and paying, receipts); trainees and interns
+  // to the task they wanted to apply to (M3, M4).
   const marketplace =
-    user.role === Role.EMPLOYER && /^\/(jobs|talent|pay|receipts)(\/|$|\?)/.test(next);
+    (user.role === Role.EMPLOYER && /^\/(jobs|talent|pay|receipts)(\/|$|\?)/.test(next)) ||
+    (user.role === Role.TRAINEE && /^\/(jobs(?!\/new)|talent)(\/|$|\?)/.test(next));
   return marketplace && !next.includes('\\') ? next : home;
 }
 

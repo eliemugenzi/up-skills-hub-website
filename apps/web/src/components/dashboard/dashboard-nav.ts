@@ -125,7 +125,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
     {
       key: 'hiring',
       items: [
-        { key: 'myJobs', icon: Briefcase },
+        { key: 'myJobs', icon: Briefcase, href: '/employer/jobs' },
         { key: 'applicants', icon: Users },
         { key: 'messages', icon: MessageSquare },
         { key: 'payments', icon: CreditCard },
@@ -146,10 +146,10 @@ function learnerNav(programKey: string, programIcon: LucideIcon): DashboardNavGr
         { key: 'settings', icon: Settings },
       ],
     },
+    { key: 'marketplace', items: [{ key: 'jobs', icon: Briefcase, href: '/jobs' }] },
     {
       key: 'comingSoon',
       items: [
-        { key: 'jobs', icon: Briefcase },
         { key: 'messages', icon: MessageSquare },
         { key: 'ratings', icon: Star },
         { key: 'testimonials', icon: Quote },
