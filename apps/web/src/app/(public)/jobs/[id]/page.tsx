@@ -311,10 +311,16 @@ async function ActionPanel({
 async function OwnerPanel({ job }: { job: JobDetail }) {
   const t = await getTranslations('Jobs.owner');
   const unpaid = job.status === TaskStatus.PENDING_PAYMENT;
+  const hired: TaskStatus[] = [TaskStatus.IN_PROGRESS, TaskStatus.DISPUTED, TaskStatus.COMPLETED];
   const stage =
     unpaid || job.status === TaskStatus.PENDING_APPROVAL || job.status === TaskStatus.REJECTED
       ? job.status
-      : 'LIVE';
+      : job.status === TaskStatus.OPEN
+        ? 'LIVE'
+        : hired.includes(job.status)
+          ? 'HIRED'
+          : 'CLOSED';
+  const applicantsHref = `/employer/jobs/${job.id}/applicants`;
   return (
     <Card className="flex flex-col gap-md p-lg sm:p-xl">
       <h2 className="text-h4 text-on-surface">{t('title')}</h2>
@@ -333,6 +339,10 @@ async function OwnerPanel({ job }: { job: JobDetail }) {
             {t('edit')}
           </ButtonLink>
         </>
+      ) : stage === 'LIVE' || stage === 'HIRED' ? (
+        <ButtonLink href={applicantsHref} variant="secondary" fullWidth>
+          {t(stage === 'LIVE' ? 'reviewApplicants' : 'seeHired')}
+        </ButtonLink>
       ) : (
         <ButtonLink href="/employer/jobs" variant="secondary" fullWidth>
           {t('myJobs')}

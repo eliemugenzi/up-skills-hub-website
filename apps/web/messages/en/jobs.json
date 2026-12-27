@@ -144,11 +144,15 @@
         "PENDING_PAYMENT": "Not posted yet. Pay the posting fee and an admin reviews it before it goes live.",
         "PENDING_APPROVAL": "An admin is reviewing your task. We'll email you when it goes live.",
         "REJECTED": "An admin did not approve this task. The reason:",
-        "LIVE": "Trainees see it in Browse Jobs. Applicants appear in My Jobs."
+        "LIVE": "Trainees see it in Browse Jobs. Review applicants and hire one while it's open.",
+        "HIRED": "You hired someone for this task. Their terms and progress are on the applicants page.",
+        "CLOSED": "This task is closed and no longer takes applications."
       },
       "pay": "Pay now",
       "edit": "Edit task",
-      "myJobs": "Go to My Jobs"
+      "myJobs": "Go to My Jobs",
+      "reviewApplicants": "Review applicants",
+      "seeHired": "See who you hired"
     },
     "blocked": {
       "signInTitle": "Sign in as a trainee or intern to apply",
@@ -160,7 +164,7 @@
       "notTraineeBody": "Tasks are for Up Skills Hub trainees and interns. Employers can post their own tasks.",
       "postJob": "Post a job",
       "ownerTitle": "This is your task",
-      "ownerBody": "Applicants appear in My Jobs.",
+      "ownerBody": "Review applicants from My Jobs.",
       "myJobs": "Go to My Jobs",
       "closedTitle": "No longer taking applications",
       "closedBody": "This task has closed. Browse other open tasks.",

@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Badge } from '@/components/ui/badge';
 import { MyJobActions } from './my-job-actions';
-import { MY_JOB_STATUS_TONES } from './my-jobs-format';
+import { MY_JOB_STATUS_TONES, WENT_LIVE } from './my-jobs-format';
 
 /**
- * E2 list: a table on wide screens and cards on phones. Applicants are a
- * count for now; reviewing and choosing them comes with Phase 4.
+ * E2 list: a table on wide screens and cards on phones. The applicant count
+ * opens E3 for every task that went live.
  */
 export async function MyJobsTable({ jobs }: { jobs: MyJob[] }) {
   const t = await getTranslations('MyJobs');
@@ -24,8 +24,16 @@ export async function MyJobsTable({ jobs }: { jobs: MyJob[] }) {
         {dash}
         <span className="sr-only">{t('table.noApplicants')}</span>
       </>
-    ) : (
+    ) : !WENT_LIVE.includes(job.status) ? (
       t('table.applicantCount', { count: job.applicantCount })
+    ) : (
+      <Link
+        href={`/employer/jobs/${job.id}/applicants`}
+        className="inline-flex min-h-11 items-center rounded-sm text-primary hover:underline focus-ring"
+        aria-label={t('table.applicantsFor', { count: job.applicantCount, title: job.title })}
+      >
+        {t('table.applicantCount', { count: job.applicantCount })}
+      </Link>
     );
   const status = (job: MyJob) => (
     <div className="flex flex-col items-start gap-xs">

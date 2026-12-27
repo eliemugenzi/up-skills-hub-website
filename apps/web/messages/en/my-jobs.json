@@ -41,14 +41,16 @@
       "payNowFor": "Pay the posting fee for {title}",
       "noApplicants": "No applicants until the task is paid and approved",
       "applicantCount": "{count, plural, =0 {0} one {# applicant} other {# applicants}}",
-      "afterApproval": "{days} days after approval"
+      "afterApproval": "{days} days after approval",
+      "applicantsFor": "{count, plural, =0 {No applicants} one {# applicant} other {# applicants}} for {title}: review"
     },
     "actions": {
       "label": "Actions for {title}",
       "pay": "Pay posting fee",
       "edit": "Edit task",
       "view": "View task",
-      "cancel": "Cancel task"
+      "cancel": "Cancel task",
+      "applicants": "View applicants"
     },
     "cancel": {
       "title": "Cancel “{title}”?",

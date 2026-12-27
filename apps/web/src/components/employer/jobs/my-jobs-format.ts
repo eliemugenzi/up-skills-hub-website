@@ -1,4 +1,4 @@
-import { MY_JOBS_TABS, MyJobsTab, type TaskStatus } from '@up-skills-hub/shared';
+import { MY_JOBS_TABS, MyJobsTab, TaskStatus } from '@up-skills-hub/shared';
 import { type BadgeTone } from '@/components/ui/badge';
 import { fromUrlValue, toUrlValue } from '@/lib/url-enum';
 
@@ -39,3 +39,15 @@ export const MY_JOB_STATUS_TONES: Record<TaskStatus, BadgeTone> = {
   EXPIRED: 'neutral',
   DISPUTED: 'error',
 };
+
+/**
+ * Statuses that mean the task was approved and went live, so it has an
+ * applicants page (E3). Cancelled tasks are left out: most never went live.
+ */
+export const WENT_LIVE: TaskStatus[] = [
+  TaskStatus.OPEN,
+  TaskStatus.IN_PROGRESS,
+  TaskStatus.DISPUTED,
+  TaskStatus.COMPLETED,
+  TaskStatus.EXPIRED,
+];
