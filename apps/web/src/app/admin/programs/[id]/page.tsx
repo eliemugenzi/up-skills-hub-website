@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { ProgramEditHeader } from '@/components/admin/programs/program-edit-header';
 import { ProgramFiles } from '@/components/admin/programs/program-files';
+import { ProgramAnnouncements } from '@/components/admin/programs/program-announcements';
 import { ProgramForm } from '@/components/admin/programs/program-form';
 import { ProgramVisibility } from '@/components/admin/programs/program-visibility';
-import { getAdminProgram } from '@/lib/data/admin-programs';
+import { getAdminProgram, listProgramAnnouncements } from '@/lib/data/admin-programs';
 import { getEnrolmentInfo } from '@/lib/data/content';
 
 type Params = Promise<{ id: string }>;
@@ -24,7 +25,10 @@ export default async function EditProgramPage({ params }: { params: Params }) {
   const t = await getTranslations('AdminPrograms.form');
   const program = await getAdminProgram((await params).id);
   if (!program) notFound();
-  const { registrationFee } = await getEnrolmentInfo();
+  const [{ registrationFee }, announcements] = await Promise.all([
+    getEnrolmentInfo(),
+    listProgramAnnouncements(program.id),
+  ]);
   return (
     <div className="flex flex-col gap-xl px-lg py-2xl lg:px-2xl">
       <ProgramEditHeader
@@ -44,6 +48,9 @@ export default async function EditProgramPage({ params }: { params: Params }) {
             </>
           }
         />
+      </div>
+      <div className="max-w-content">
+        <ProgramAnnouncements programId={program.id} announcements={announcements} />
       </div>
     </div>
   );

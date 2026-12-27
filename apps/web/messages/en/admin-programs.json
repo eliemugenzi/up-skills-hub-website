@@ -209,6 +209,20 @@
       "save": "Save internship",
       "saving": "Saving…",
       "saved": "Internship saved. The website shows it now."
+    },
+    "announcements": {
+      "title": "Announcements",
+      "intro": "Notices for this program's current trainees. They appear on each trainee's My program page; nobody is emailed.",
+      "titleLabel": "Title",
+      "bodyLabel": "Message",
+      "bodyHelp": "{count} of {max} characters",
+      "post": "Post announcement",
+      "posted": "Announcement posted. Current trainees see it on My program.",
+      "postedOn": "Posted {date}",
+      "remove": "Remove",
+      "removeFor": "Remove the announcement \"{title}\"",
+      "removeConfirm": "Remove \"{title}\"? Trainees will no longer see it.",
+      "empty": "No announcements yet."
     }
   }
 }

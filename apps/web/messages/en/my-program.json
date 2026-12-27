@@ -1,0 +1,82 @@
+{
+  "MyProgram": {
+    "metaTitle": "My program",
+    "title": "My program",
+    "viewPublicProfile": "View public profile",
+    "newTab": "(opens in a new tab)",
+    "programsLabel": "Your programs",
+    "status": {
+      "ACTIVE": "In progress",
+      "COMPLETED": "Completed",
+      "WITHDRAWN": "Withdrawn"
+    },
+    "modes": {
+      "ONSITE": "Onsite",
+      "ONLINE": "Online"
+    },
+    "onsiteAt": "Onsite · {location}",
+    "scheduleNotSet": "Schedule to be confirmed",
+    "started": "Started {date}",
+    "completedOn": "Completed {date}",
+    "progress": "Program progress",
+    "progressMonth": "Month {current} of {total}",
+    "progressMonthOpen": "Month {current}",
+    "progressDone": "100% · Completed",
+    "topics": {
+      "title": "What you're learning",
+      "titleDone": "What you learned",
+      "count": "{covered} of {total} topics covered",
+      "COVERED": "Covered",
+      "CURRENT": "In progress",
+      "UPCOMING": "Upcoming",
+      "empty": "Your trainers haven't published the topics for this program yet."
+    },
+    "resources": {
+      "title": "Resources",
+      "syllabus": "{program} syllabus",
+      "meta": "PDF · {size} · Updated {date}",
+      "metaNoDate": "PDF · {size}",
+      "pdf": "PDF",
+      "download": "Download course outline (PDF)",
+      "empty": "No course outline has been uploaded yet."
+    },
+    "announcements": {
+      "title": "Announcements",
+      "empty": "No announcements yet. Notices from your trainers will appear here."
+    },
+    "fees": {
+      "title": "Fees",
+      "perMonth": "{amount} / month",
+      "once": "{amount}, paid once",
+      "unknown": "Fee to be confirmed",
+      "recorded": "Recorded by Up Skills Hub",
+      "PAID": "Paid",
+      "DUE": "Due {date}",
+      "OVERDUE": "Overdue since {date}",
+      "UPCOMING": "Due {date}",
+      "paidOn": "Paid {date}",
+      "registration": "Registration fee {amount} · Paid",
+      "empty": "No fees to show yet.",
+      "note": "Pay at the Remera campus or with MoMo; staff record each payment here."
+    },
+    "help": {
+      "title": "Need help?",
+      "text": "Questions about your schedule, class materials, or fee records? Reach our {area} campus team.",
+      "textDone": "Questions about your certificate or alumni opportunities? Reach our {area} campus team.",
+      "areaFallback": "Kigali",
+      "call": "Call {phone}",
+      "whatsapp": "Chat on WhatsApp"
+    },
+    "graduated": {
+      "title": "Show employers what you learned: complete your profile",
+      "text": "Add your {program} projects and skills so employers can hire you on the Talent Marketplace.",
+      "action": "Go to My Profile"
+    },
+    "empty": {
+      "title": "No training program yet",
+      "text": "When Up Skills Hub enrols you in a program, its schedule, topics and fees appear here.",
+      "action": "Browse programs"
+    },
+    "notFound": "That program isn't on your account. Showing your first program instead."
+  }
+}

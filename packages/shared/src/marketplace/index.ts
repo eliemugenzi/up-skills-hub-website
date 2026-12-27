@@ -32,6 +32,12 @@ export const marketplaceFeesSchema = z.object({
     .int('Use whole francs.')
     .min(1_000, 'Use at least 1,000 RWF.')
     .max(100_000_000, 'Use at most 100,000,000 RWF.'),
+  /** T7: monthly training fees are due by this day of each month (FR-TRN-01). */
+  trainingFeeDueDay: z.coerce
+    .number({ error: 'Enter a day of the month.' })
+    .int('Use a whole day.')
+    .min(1, 'Use a day from 1 to 28.')
+    .max(28, 'Use a day from 1 to 28.'),
 });
 export type MarketplaceFees = z.infer<typeof marketplaceFeesSchema>;
 
@@ -39,6 +45,7 @@ export const MarketplaceFeeField = {
   FEE_PERCENT: 'FEE_PERCENT',
   MINIMUM_FEE: 'MINIMUM_FEE',
   MINIMUM_BUDGET: 'MINIMUM_BUDGET',
+  TRAINING_FEE_DUE_DAY: 'TRAINING_FEE_DUE_DAY',
 } as const;
 export type MarketplaceFeeField = (typeof MarketplaceFeeField)[keyof typeof MarketplaceFeeField];
 

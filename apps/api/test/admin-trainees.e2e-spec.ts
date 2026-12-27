@@ -105,6 +105,17 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
   });
 
   describe('create by hand', () => {
+    it('gives accounts created at the same moment different Trainee IDs (FR-AUTH-01)', async () => {
+      const results = await Promise.all(
+        [1, 2, 3, 4, 5].map((n) =>
+          as(admin).post('/api/admin/trainees', { ...manual, email: `same.time.${n}@example.com` }),
+        ),
+      );
+      expect(results.map((res) => res.status)).toEqual([201, 201, 201, 201, 201]);
+      const ids = results.map((res) => res.body.memberId as string).sort();
+      expect(ids).toEqual([1, 2, 3, 4, 5].map((n) => `USH-${year}-000${n}`));
+    });
+
     it('creates the account with its programs, emails the login and audits it', async () => {
       const res = await as(admin).post('/api/admin/trainees', manual).expect(201);
       expect(res.body.memberId).toBe(`USH-${year}-0001`);

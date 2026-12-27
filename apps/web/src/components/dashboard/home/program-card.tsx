@@ -77,7 +77,7 @@ export async function ProgramCard({
       </dl>
 
       <Link
-        href={`/courses/${program.slug}`}
+        href={`/trainee/program?enrolment=${program.enrolmentId}`}
         className="inline-flex min-h-11 items-center gap-xs self-start rounded-md text-label text-primary hover:underline focus-ring"
       >
         {t('viewProgram')}

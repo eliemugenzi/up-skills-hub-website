@@ -12,7 +12,7 @@ vi.mock('@/app/(public)/jobs/new/actions', () => actions);
 const router = vi.hoisted(() => ({ push: vi.fn(), refresh: vi.fn() }));
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
 
-const fees = { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000 };
+const fees = { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000, trainingFeeDueDay: 5 };
 const info: PostingInfo = { fees, employer: { name: 'Imena Ltd', logoUrl: null } };
 const skill = (n: number, name: string): Skill => ({
   id: `00000000-0000-4000-8000-00000000000${n}`,

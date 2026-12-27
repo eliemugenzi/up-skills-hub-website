@@ -115,7 +115,7 @@
       "minimumFeeLabel": "Minimum posting fee (RWF)",
       "minimumBudgetLabel": "Minimum task budget (RWF)",
       "preview": "A {budget} task costs {fee} to post.",
-      "applyNote": "Changes apply to new tasks only. Tasks already posted keep their fee.",
+      "applyNote": "Posting changes apply to new tasks only; tasks already posted keep their fee.",
       "save": "Save changes",
       "saved": "Fee settings saved.",
       "noChanges": "Nothing has changed yet.",
@@ -135,9 +135,15 @@
       "fields": {
         "FEE_PERCENT": "Posting fee",
         "MINIMUM_FEE": "Minimum posting fee",
-        "MINIMUM_BUDGET": "Minimum task budget"
+        "MINIMUM_BUDGET": "Minimum task budget",
+        "TRAINING_FEE_DUE_DAY": "Monthly fee due day"
       },
-      "percentValue": "{value}%"
+      "percentValue": "{value}%",
+      "trainingTitle": "Monthly training fees",
+      "trainingIntro": "Trainees see each month's fee as due by this day on My program, and overdue after it.",
+      "dueDayLabel": "Due by day of the month",
+      "dueDayHelp": "From 1 to 28, so it exists in every month.",
+      "dayValue": "Day {value}"
     }
   }
 }

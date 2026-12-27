@@ -8,7 +8,7 @@ import { FeesForm } from './fees-form';
 const actions = vi.hoisted(() => ({ saveFeesAction: vi.fn() }));
 vi.mock('@/app/admin/settings/actions', () => actions);
 
-const fees = { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000 };
+const fees = { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000, trainingFeeDueDay: 5 };
 
 const renderForm = () =>
   render(
@@ -71,6 +71,7 @@ describe('FeesForm (AD11)', () => {
         feePercent: 1.5,
         minimumFeeRwf: 500,
         minimumBudgetRwf: 20_000,
+        trainingFeeDueDay: 5,
       }),
     );
     expect(await screen.findByText('Fee settings saved.')).toBeTruthy();

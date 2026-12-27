@@ -64,6 +64,26 @@ export class Enrolment extends BaseEntity {
   @Column({ type: 'smallint', nullable: true })
   stage: number | null;
 
+  /** T7: the day classes started (Kigali date); defaults to the day it was created. */
+  @Column({
+    name: 'started_on',
+    type: 'date',
+    default: () => "((now() AT TIME ZONE 'Africa/Kigali'))::date",
+  })
+  startedOn: string;
+
+  /** T7: e.g. "Tue & Thu 09:00–12:00", set by staff. */
+  @Column({ type: 'varchar', length: 120, nullable: true })
+  schedule: string | null;
+
+  /** T7: topics covered, by name from the program's "What you'll learn" list. */
+  @Column({ name: 'topics_covered', type: 'text', array: true, default: () => "'{}'" })
+  topicsCovered: string[];
+
+  /** T7: the topic being taught now, if any. */
+  @Column({ name: 'current_topic', type: 'varchar', length: 120, nullable: true })
+  currentTopic: string | null;
+
   /** The registration it came from, if any. */
   @Column({ name: 'registration_id', type: 'uuid', nullable: true })
   registrationId: string | null;

@@ -148,7 +148,8 @@
       "tabs": {
         "profile": "Profile",
         "registrations": "Registrations",
-        "payments": "Payments"
+        "payments": "Payments",
+        "program": "Program progress"
       },
       "contact": "Contact",
       "email": "Email",
@@ -219,7 +220,10 @@
           "reactivate": "Account reactivated",
           "award_badge": "Program completed (badge)",
           "remove_badge": "Badge removed",
-          "set_stage": "Internship stage changed"
+          "set_stage": "Internship stage changed",
+          "program_progress": "Program progress updated",
+          "fee_record": "Monthly fee recorded",
+          "fee_delete": "Monthly fee removed"
         },
         "registration": {
           "create_account": "Account created from registration",
@@ -264,8 +268,57 @@
         "option": "{number}. {name}",
         "unnamed": "Stage",
         "saved": "Stage saved. The intern sees it on their dashboard."
-      }
+      },
+      "noTrainingPrograms": "No training programs on this account. The internship is managed from Programs and badges."
     },
-    "close": "Close"
+    "close": "Close",
+    "progress": {
+      "intro": "What the trainee sees on My program: when classes started, the schedule, topics covered and the fees recorded.",
+      "startedOn": "Start date",
+      "schedule": "Class schedule",
+      "scheduleHelp": "Days and times, as the trainee should see them.",
+      "schedulePlaceholder": "Tue & Thu 09:00–12:00",
+      "optional": "(optional)",
+      "topicsCovered": "Topics covered ({covered} of {total})",
+      "currentTopic": "Topic being taught now",
+      "noCurrent": "None",
+      "noTopics": "This program has no \"What you'll learn\" list yet. Add one in Programs to track topics.",
+      "save": "Save progress",
+      "saved": "Progress saved. The trainee sees it on My program.",
+      "methods": {
+        "MTN_MOMO": "MTN MoMo",
+        "AIRTEL_MONEY": "Airtel Money",
+        "CASH": "Cash",
+        "BANK": "Bank"
+      },
+      "fees": {
+        "title": "Monthly fees",
+        "noFee": "This program has no fee set.",
+        "amount": "{amount} {frequency, select, ONCE {paid once} other {per month}}. Due by the day set in Settings › Fees.",
+        "month": "Month",
+        "status": "Status",
+        "payment": "Payment",
+        "actions": "Actions",
+        "statuses": {
+          "PAID": "Paid",
+          "DUE": "Due {date}",
+          "OVERDUE": "Overdue since {date}",
+          "UPCOMING": "Due {date}"
+        },
+        "record": "Record payment",
+        "recordFor": "Record payment for {month}",
+        "remove": "Remove",
+        "removeFor": "Remove the payment for {month}",
+        "removeConfirm": "Remove the payment recorded for {month}? Use this only for a mistake.",
+        "none": "No fee months to show.",
+        "dialogTitle": "Record the fee for {month}",
+        "amountLabel": "Amount paid",
+        "methodLabel": "How it was paid",
+        "referenceLabel": "Payment reference",
+        "paidOnLabel": "Date paid",
+        "cancel": "Cancel",
+        "confirm": "Record payment"
+      }
+    }
   }
 }
