@@ -36,7 +36,7 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | ID | Route | Requirements | Data | Phase | Notes |
 | --- | --- | --- | --- | --- | --- |
 | M1 | `/talent` | FR-TAL-01–03 | API: public trainee profiles | 3 | Filters and page in URL params; 12 per page. |
-| M2 | `/talent/[slug]` | FR-PRF-01–04, FR-PRF-02 | API: public profile (never phone or email) | 3 | "Hire Now" dialog needs an approved employer session. |
+| M2 | `/talent/[slug]` | FR-PRF-01–04, FR-PRF-02 | API: public profile (never phone or email) | 3 | Hire Now: visitors sign in as an employer and return; the invite dialog comes with PR 4. |
 | M3 | `/jobs` | FR-JOB-01, 02 | API: open tasks | 3 | |
 | M4 | `/jobs/[id]` | FR-JOB-03, 04 | API: task; apply creates an Application | 3 | Apply drawer for logged-in trainees; banner for others. |
 | M5 | `/jobs/new` | FR-PST-01, 02, 05 | API: skills list, fee settings | 3 | Fee preview must use fee settings from the API (never constants). |

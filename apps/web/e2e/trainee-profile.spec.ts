@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { ADMIN_STATE } from './admin-session';
-import { latestEmail } from './mailpit';
+import { signInAsNewTrainee } from './trainee-session';
 
 /*
  * T6 My profile, T2 Skills & portfolio and the AD9 Skills list, end to end
@@ -9,7 +9,6 @@ import { latestEmail } from './mailpit';
  * adds, renames, hides and merges skills. Admin sign-in codes are per
  * account, so this runs once, on desktop, and checks 360px by resizing.
  */
-const NEW_PASSWORD = 'ProfileTest2026';
 /** The smallest valid PNG. */
 const PNG = Buffer.from(
   '89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a4c40000000049454e44ae426082',
@@ -46,36 +45,11 @@ async function fitsPhone(page: Page) {
   await page.setViewportSize({ width: 1280, height: 800 });
 }
 
-async function signInAsNewTrainee(page: Page) {
-  const email = `profile-${stamp}@example.com`;
-  const since = Date.now();
-  const created = await page.request.post('/api/admin/trainees', {
-    data: {
-      fullName: 'Profile Trainee',
-      phone: '0788 123 458',
-      programs: [{ slug: 'frontend-development', mode: 'ONSITE' }],
-      academicInternship: false,
-      email,
-    },
-  });
-  expect(created.status()).toBe(201);
-  const { memberId } = (await created.json()) as { memberId: string };
-  const password = /Temporary password: (\S+)/.exec(await latestEmail(page, email, since))![1]!;
-
-  await page.context().clearCookies();
-  await page.goto('/login');
-  await page.getByLabel('Trainee or Intern ID').fill(memberId);
-  await page.getByLabel('Password', { exact: true }).fill(password);
-  await page.getByRole('button', { name: 'Log in' }).click();
-  await page.getByLabel('New password').fill(NEW_PASSWORD);
-  await page.getByLabel('Confirm password').fill(NEW_PASSWORD);
-  await page.getByRole('button', { name: 'Continue to my dashboard' }).click();
-  await expect(page).toHaveURL(/\/trainee$/);
-  return memberId;
-}
-
 test('a trainee builds their profile, skills and portfolio and goes public', async ({ page }) => {
-  const memberId = await signInAsNewTrainee(page);
+  const memberId = await signInAsNewTrainee(page, {
+    fullName: 'Profile Trainee',
+    email: `profile-${stamp}@example.com`,
+  });
 
   // T6: an empty profile, the managed name and ID, the strength checklist.
   await page.getByRole('link', { name: 'My Profile', exact: true }).click();

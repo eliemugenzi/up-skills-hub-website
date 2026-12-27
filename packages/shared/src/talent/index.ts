@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { trainingCategorySchema } from '../content/index.js';
+import { courseCategorySchema, trainingCategorySchema } from '../content/index.js';
 import { EnrolmentStatus } from '../registrations/index.js';
 import { MemberKind } from '../auth/index.js';
 import { SkillLevel } from '../enums/index.js';
@@ -268,3 +268,114 @@ export function profileProgress(profile: {
     canPublish: checklist.photo && checklist.bio && profile.skillCount >= 1,
   };
 }
+
+// Browse Talent (M1) and the public profile (M2)
+
+/** FR-TAL-02: 12 cards per page. */
+export const TALENT_PAGE_SIZE = 12;
+
+export const TalentSort = {
+  TOP_RATED: 'TOP_RATED',
+  MOST_TASKS: 'MOST_TASKS',
+  NEWEST: 'NEWEST',
+} as const;
+export type TalentSort = (typeof TalentSort)[keyof typeof TalentSort];
+export const TALENT_SORTS = Object.values(TalentSort);
+
+/** One value or a repeated query parameter, as a list. */
+const manyIds = z
+  .union([z.uuid(), z.array(z.uuid()).max(TRAINEE_SKILLS_MAX)])
+  .optional()
+  .transform((value) => (value === undefined ? [] : Array.isArray(value) ? value : [value]));
+
+export const talentListQuerySchema = z.object({
+  /** Skills: profiles listing any of them. */
+  skill: manyIds,
+  /** Program category of any of the person's programs. */
+  category: courseCategorySchema.optional(),
+  /** Minimum average rating, 1–5. */
+  minRating: z.coerce.number().min(1).max(5).optional(),
+  /** Name or skill. */
+  q: z.string().trim().max(100).optional(),
+  sort: z.enum(TalentSort).default(TalentSort.TOP_RATED),
+  page: z.coerce.number().int().min(1).max(10_000).default(1),
+});
+export type TalentListQuery = z.input<typeof talentListQuerySchema>;
+
+/** Ratings arrive with Phase 4; until then every rating is null ("New talent"). */
+export const talentRatingSchema = z
+  .object({ average: z.number(), count: z.number().int() })
+  .nullable();
+
+export const talentProgramSchema = z
+  .object({
+    name: z.string(),
+    category: courseCategorySchema,
+    status: z.enum(EnrolmentStatus),
+    completedOn: z.iso.date().nullable(),
+  })
+  .nullable();
+export type TalentProgram = z.infer<typeof talentProgramSchema>;
+
+/** A Browse Talent card (FR-TAL-01). Never phone, email or member ID (FR-PRF-02, SRD Q8). */
+export const talentCardSchema = z.object({
+  slug: z.string(),
+  fullName: z.string(),
+  kind: z.enum(MemberKind),
+  photoUrl: z.string().nullable(),
+  headline: z.string().nullable(),
+  district: districtSchema.nullable(),
+  /** The first skills in the trainee's order. */
+  skills: z.array(skillSchema),
+  skillCount: z.number().int(),
+  program: talentProgramSchema,
+  rating: talentRatingSchema,
+  completedTasks: z.number().int(),
+});
+export type TalentCard = z.infer<typeof talentCardSchema>;
+
+export const talentSkillCountSchema = skillSchema.extend({ count: z.number().int() });
+export type TalentSkillCount = z.infer<typeof talentSkillCountSchema>;
+
+export const talentListResponseSchema = z.object({
+  talent: z.array(talentCardSchema),
+  total: z.number().int(),
+  page: z.number().int(),
+  pageSize: z.number().int(),
+  /** The skills most listed on public profiles, for the filter. */
+  skillCounts: z.array(talentSkillCountSchema),
+});
+export type TalentListResponse = z.infer<typeof talentListResponseSchema>;
+
+/** The public profile (M2, FR-PRF-01). Completed tasks and reviews arrive with Phase 4. */
+export const publicProfileSchema = z.object({
+  slug: z.string(),
+  fullName: z.string(),
+  kind: z.enum(MemberKind),
+  photoUrl: z.string().nullable(),
+  headline: z.string().nullable(),
+  district: districtSchema.nullable(),
+  bio: z.string(),
+  skills: z.array(traineeSkillSchema),
+  projects: z.array(portfolioProjectSchema),
+  program: talentProgramSchema,
+  rating: talentRatingSchema,
+  completedTasks: z.array(
+    z.object({
+      title: z.string(),
+      employer: z.string(),
+      completedOn: z.iso.date(),
+      rating: z.number().nullable(),
+    }),
+  ),
+  reviews: z.array(
+    z.object({
+      employer: z.string(),
+      date: z.iso.date(),
+      stars: z.number().int(),
+      comment: z.string().nullable(),
+    }),
+  ),
+});
+export type PublicProfile = z.infer<typeof publicProfileSchema>;
+export const publicProfileResponseSchema = z.object({ profile: publicProfileSchema });

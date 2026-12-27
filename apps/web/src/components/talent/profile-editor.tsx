@@ -9,7 +9,7 @@ import {
   RWANDA_DISTRICTS,
   updateMyProfileSchema,
 } from '@up-skills-hub/shared';
-import { Camera, Lock, Trash2, User } from 'lucide-react';
+import { Camera, ExternalLink, Lock, Trash2, User } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, useTransition } from 'react';
@@ -239,6 +239,17 @@ export function ProfileEditor({
           <Link href="/trainee/skills" className={buttonVariants({ variant: 'secondary' })}>
             {t('preview.manageSkills')}
           </Link>
+          {profile.isPublic && profile.slug ? (
+            <Link
+              href={`/talent/${profile.slug}`}
+              target="_blank"
+              className="inline-flex min-h-11 items-center justify-center gap-xs rounded-sm text-label text-primary hover:underline focus-ring"
+            >
+              {t('preview.viewPublic')}
+              <ExternalLink className="size-4" strokeWidth={1.75} aria-hidden />
+              <span className="sr-only">{t('preview.newTab')}</span>
+            </Link>
+          ) : null}
         </Card>
       </aside>
 

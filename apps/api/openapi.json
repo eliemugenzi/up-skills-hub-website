@@ -997,6 +997,178 @@
         "tags": ["trainee"]
       }
     },
+    "/api/talent": {
+      "get": {
+        "operationId": "TalentController_list",
+        "parameters": [
+          {
+            "name": "skill",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "maxItems": 10,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SOFTWARE_DEVELOPMENT",
+                "CLOUD_DEVOPS",
+                "CYBERSECURITY",
+                "AI_DATA",
+                "BUSINESS_MARKETING",
+                "DESIGN_MEDIA",
+                "OFFICE_PROFESSIONAL",
+                "ACCOUNTING_FINANCE",
+                "LANGUAGES_EXAMS",
+                "ACADEMIC_INTERNSHIP"
+              ]
+            }
+          },
+          {
+            "name": "minRating",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "TOP_RATED",
+              "type": "string",
+              "enum": ["TOP_RATED", "MOST_TASKS", "NEWEST"]
+            }
+          },
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 10000,
+              "default": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TalentListResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["talent"]
+      }
+    },
+    "/api/talent/files/{name}": {
+      "get": {
+        "operationId": "TalentController_file",
+        "parameters": [
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The image",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["talent"]
+      }
+    },
+    "/api/talent/{slug}": {
+      "get": {
+        "operationId": "TalentController_profile",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicProfileResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["talent"]
+      }
+    },
     "/api/programs": {
       "get": {
         "operationId": "ProgramsController_list",
@@ -5532,6 +5704,525 @@
           }
         },
         "required": ["direction"]
+      },
+      "TalentListResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "talent": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "string"
+                },
+                "fullName": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": ["TRAINEE", "INTERN"]
+                },
+                "photoUrl": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "headline": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "district": {
+                  "type": "string",
+                  "enum": [
+                    "GASABO",
+                    "KICUKIRO",
+                    "NYARUGENGE",
+                    "BUGESERA",
+                    "GATSIBO",
+                    "KAYONZA",
+                    "KIREHE",
+                    "NGOMA",
+                    "NYAGATARE",
+                    "RWAMAGANA",
+                    "BURERA",
+                    "GAKENKE",
+                    "GICUMBI",
+                    "MUSANZE",
+                    "RULINDO",
+                    "GISAGARA",
+                    "HUYE",
+                    "KAMONYI",
+                    "MUHANGA",
+                    "NYAMAGABE",
+                    "NYANZA",
+                    "NYARUGURU",
+                    "RUHANGO",
+                    "KARONGI",
+                    "NGORORERO",
+                    "NYABIHU",
+                    "NYAMASHEKE",
+                    "RUBAVU",
+                    "RUSIZI",
+                    "RUTSIRO",
+                    null
+                  ],
+                  "nullable": true
+                },
+                "skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "category": {
+                        "type": "string",
+                        "enum": [
+                          "SOFTWARE_DEVELOPMENT",
+                          "CLOUD_DEVOPS",
+                          "CYBERSECURITY",
+                          "AI_DATA",
+                          "BUSINESS_MARKETING",
+                          "DESIGN_MEDIA",
+                          "OFFICE_PROFESSIONAL",
+                          "ACCOUNTING_FINANCE",
+                          "LANGUAGES_EXAMS"
+                        ]
+                      }
+                    },
+                    "required": ["id", "name", "category"],
+                    "additionalProperties": false
+                  }
+                },
+                "skillCount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "program": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "SOFTWARE_DEVELOPMENT",
+                        "CLOUD_DEVOPS",
+                        "CYBERSECURITY",
+                        "AI_DATA",
+                        "BUSINESS_MARKETING",
+                        "DESIGN_MEDIA",
+                        "OFFICE_PROFESSIONAL",
+                        "ACCOUNTING_FINANCE",
+                        "LANGUAGES_EXAMS",
+                        "ACADEMIC_INTERNSHIP"
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": ["ACTIVE", "COMPLETED", "WITHDRAWN"]
+                    },
+                    "completedOn": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["name", "category", "status", "completedOn"],
+                  "additionalProperties": false,
+                  "nullable": true
+                },
+                "rating": {
+                  "type": "object",
+                  "properties": {
+                    "average": {
+                      "type": "number"
+                    },
+                    "count": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": ["average", "count"],
+                  "additionalProperties": false,
+                  "nullable": true
+                },
+                "completedTasks": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "slug",
+                "fullName",
+                "kind",
+                "photoUrl",
+                "headline",
+                "district",
+                "skills",
+                "skillCount",
+                "program",
+                "rating",
+                "completedTasks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "page": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "pageSize": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "skillCounts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": "string",
+                  "enum": [
+                    "SOFTWARE_DEVELOPMENT",
+                    "CLOUD_DEVOPS",
+                    "CYBERSECURITY",
+                    "AI_DATA",
+                    "BUSINESS_MARKETING",
+                    "DESIGN_MEDIA",
+                    "OFFICE_PROFESSIONAL",
+                    "ACCOUNTING_FINANCE",
+                    "LANGUAGES_EXAMS"
+                  ]
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["id", "name", "category", "count"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["talent", "total", "page", "pageSize", "skillCounts"],
+        "additionalProperties": false
+      },
+      "PublicProfileResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "profile": {
+            "type": "object",
+            "properties": {
+              "slug": {
+                "type": "string"
+              },
+              "fullName": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": ["TRAINEE", "INTERN"]
+              },
+              "photoUrl": {
+                "type": "string",
+                "nullable": true
+              },
+              "headline": {
+                "type": "string",
+                "nullable": true
+              },
+              "district": {
+                "type": "string",
+                "enum": [
+                  "GASABO",
+                  "KICUKIRO",
+                  "NYARUGENGE",
+                  "BUGESERA",
+                  "GATSIBO",
+                  "KAYONZA",
+                  "KIREHE",
+                  "NGOMA",
+                  "NYAGATARE",
+                  "RWAMAGANA",
+                  "BURERA",
+                  "GAKENKE",
+                  "GICUMBI",
+                  "MUSANZE",
+                  "RULINDO",
+                  "GISAGARA",
+                  "HUYE",
+                  "KAMONYI",
+                  "MUHANGA",
+                  "NYAMAGABE",
+                  "NYANZA",
+                  "NYARUGURU",
+                  "RUHANGO",
+                  "KARONGI",
+                  "NGORORERO",
+                  "NYABIHU",
+                  "NYAMASHEKE",
+                  "RUBAVU",
+                  "RUSIZI",
+                  "RUTSIRO",
+                  null
+                ],
+                "nullable": true
+              },
+              "bio": {
+                "type": "string"
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string",
+                      "enum": [
+                        "SOFTWARE_DEVELOPMENT",
+                        "CLOUD_DEVOPS",
+                        "CYBERSECURITY",
+                        "AI_DATA",
+                        "BUSINESS_MARKETING",
+                        "DESIGN_MEDIA",
+                        "OFFICE_PROFESSIONAL",
+                        "ACCOUNTING_FINANCE",
+                        "LANGUAGES_EXAMS"
+                      ]
+                    },
+                    "level": {
+                      "type": "string",
+                      "enum": ["BEGINNER", "INTERMEDIATE", "ADVANCED"]
+                    }
+                  },
+                  "required": ["id", "name", "category", "level"],
+                  "additionalProperties": false
+                }
+              },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "link": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "technologies": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string",
+                            "enum": [
+                              "SOFTWARE_DEVELOPMENT",
+                              "CLOUD_DEVOPS",
+                              "CYBERSECURITY",
+                              "AI_DATA",
+                              "BUSINESS_MARKETING",
+                              "DESIGN_MEDIA",
+                              "OFFICE_PROFESSIONAL",
+                              "ACCOUNTING_FINANCE",
+                              "LANGUAGES_EXAMS"
+                            ]
+                          }
+                        },
+                        "required": ["id", "name", "category"],
+                        "additionalProperties": false
+                      }
+                    },
+                    "images": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": ["id", "title", "description", "link", "technologies", "images"],
+                  "additionalProperties": false
+                }
+              },
+              "program": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string",
+                    "enum": [
+                      "SOFTWARE_DEVELOPMENT",
+                      "CLOUD_DEVOPS",
+                      "CYBERSECURITY",
+                      "AI_DATA",
+                      "BUSINESS_MARKETING",
+                      "DESIGN_MEDIA",
+                      "OFFICE_PROFESSIONAL",
+                      "ACCOUNTING_FINANCE",
+                      "LANGUAGES_EXAMS",
+                      "ACADEMIC_INTERNSHIP"
+                    ]
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": ["ACTIVE", "COMPLETED", "WITHDRAWN"]
+                  },
+                  "completedOn": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "nullable": true
+                  }
+                },
+                "required": ["name", "category", "status", "completedOn"],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "rating": {
+                "type": "object",
+                "properties": {
+                  "average": {
+                    "type": "number"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["average", "count"],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "completedTasks": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "string"
+                    },
+                    "employer": {
+                      "type": "string"
+                    },
+                    "completedOn": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "rating": {
+                      "type": "number",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["title", "employer", "completedOn", "rating"],
+                  "additionalProperties": false
+                }
+              },
+              "reviews": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "employer": {
+                      "type": "string"
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "stars": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "comment": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": ["employer", "date", "stars", "comment"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "slug",
+              "fullName",
+              "kind",
+              "photoUrl",
+              "headline",
+              "district",
+              "bio",
+              "skills",
+              "projects",
+              "program",
+              "rating",
+              "completedTasks",
+              "reviews"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["profile"],
+        "additionalProperties": false
       },
       "ProgramListResponseDto_Output": {
         "type": "object",
