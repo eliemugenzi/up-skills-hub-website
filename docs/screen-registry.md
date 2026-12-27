@@ -123,10 +123,10 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | AD6 | Payments (simulated) | `/admin/payments` | FR-ADM-05 | 3 (built) |
 | M3 | Browse jobs | `/jobs` | FR-JOB-01, 02 | 3 (built) |
 | M4 | Task details and apply | `/jobs/[id]` | FR-JOB-03, 04 | 3 (built; trainees and interns apply) |
-| E2 | My jobs | `/employer/jobs` | FR-EMP-02, 03 | 3 (built; reviewing applicants in 4) |
+| E2 | My jobs | `/employer/jobs` | FR-EMP-02, 03 | 3 (built; applicant counts open E3) |
 | E7 | Company profile | `/employer/company` | FR-EMP-07 | 3 (built) |
-| T3 | My jobs (applications) | `/trainee/jobs` | FR-TRN-04, 05 | 4 |
-| E3 | Applicants for a task | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
+| T3 | My jobs (applications) | `/trainee/jobs` | FR-TRN-04, 05 | 4 (built; payment and rating actions in PR 3) |
+| E3 | Applicants for a task | `/employer/jobs/[id]/applicants`, index `/employer/applicants` | FR-EMP-03, FR-HIR-01 | 4 (built) |
 | T4 / E4 | Messages | `/trainee/messages`, `/employer/messages` | FR-HIR-02 | 4 |
 | E5 | Complete a task and rate | `/employer/jobs/[id]/complete` | FR-HIR-04, 05 | 4 |
 | T5 | Ratings | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
