@@ -127,7 +127,7 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | E7 | Company profile | `/employer/company` | FR-EMP-07 | 3 (built) |
 | T3 | My jobs (applications) | `/trainee/jobs` | FR-TRN-04, 05 | 4 (built; payment and rating actions in PR 3) |
 | E3 | Applicants for a task | `/employer/jobs/[id]/applicants`, index `/employer/applicants` | FR-EMP-03, FR-HIR-01 | 4 (built) |
-| T4 / E4 | Messages | `/trainee/messages`, `/employer/messages` | FR-HIR-02 | 4 |
+| T4 / E4 | Messages | `/trainee/messages`, `/employer/messages` | FR-HIR-02 | 4 (built; live over WebSockets; confirm and dispute actions in PRs 3–4) |
 | E5 | Complete a task and rate | `/employer/jobs/[id]/complete` | FR-HIR-04, 05 | 4 |
 | T5 | Ratings | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
 | E6 | Payments | `/employer/payments` | FR-EMP-04 | 4 |
