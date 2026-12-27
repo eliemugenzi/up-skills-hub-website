@@ -37,8 +37,8 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | --- | --- | --- | --- | --- | --- |
 | M1 | `/talent` | FR-TAL-01–03 | API: public trainee profiles | 3 | Filters and page in URL params; 12 per page. |
 | M2 | `/talent/[slug]` | FR-PRF-01–04, FR-PRF-02 | API: public profile (never phone or email) | 3 | Hire Now: visitors sign in as an employer and return; the invite dialog comes with PR 4. |
-| M3 | `/jobs` | FR-JOB-01, 02 | API: open tasks | 3 | |
-| M4 | `/jobs/[id]` | FR-JOB-03, 04 | API: task; apply creates an Application | 3 | Apply drawer for logged-in trainees; banner for others. |
+| M3 | `/jobs` | FR-JOB-01, 02 | API: open tasks | 3 (built) | Budget as ranges, not a slider. |
+| M4 | `/jobs/[id]` | FR-JOB-03, 04 | API: task; apply creates an Application | 3 (built) | Apply drawer for trainees and interns; withdraw and apply again; banner for others. |
 | M5 | `/jobs/new`, `/jobs/new/[id]` | FR-PST-01, 02, 05 | API: skills list, fee settings | 3 (built) | Fee preview uses fee settings from the API (never constants). Plain textarea, not rich text. |
 | M6 | `/jobs/new/[id]/pay`, `/pay/simulated/[ref]` | FR-PST-03, NFR-05 | Payments API | 3 (built) | Simulated provider in every environment (labelled; never asks for a PIN or card number). Status changes only from signed webhooks; the page polls. |
 | M7 | `/jobs/new/[id]/done`, `/receipts/[paymentId]` | FR-PST-03, 04, FR-EMP-04 | Payments API | 3 (built) | Printable receipt page. |
@@ -58,7 +58,7 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
 | E1 | `/employer` (home) | FR-EMP-01 | built |
 | E7 | `/employer/company` | FR-EMP-07 | 3 (built) |
-| E2 | `/employer/jobs` | FR-EMP-02 | 4 |
+| E2 | `/employer/jobs` | FR-EMP-02, 03 | 3 (built; applicants in 4) |
 | E3 | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
 | E4 | `/employer/messages` | FR-EMP-05, FR-HIR-02 | 4 |
 | E5 | `/employer/jobs/[id]/complete` *(proposed)* | FR-HIR-04, 05 | 4 |

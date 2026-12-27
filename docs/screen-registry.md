@@ -121,9 +121,9 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | M7 | Payment received, awaiting approval | `/jobs/new/[id]/done`, receipt `/receipts/[paymentId]` | FR-PST-03, 04, FR-EMP-04 | 3 (built) |
 | AD4 | Task approvals | `/admin/tasks`, `/admin/tasks/[id]` | FR-ADM-04 | 3 (built) |
 | AD6 | Payments (simulated) | `/admin/payments` | FR-ADM-05 | 3 (built) |
-| M3 | Browse jobs | `/jobs` | FR-JOB-01, 02 | 3 |
-| M4 | Task details and apply | `/jobs/[id]` | FR-JOB-03, 04 | 3 |
-| E2 | My jobs | `/employer/jobs` | FR-EMP-02 | 3–4 |
+| M3 | Browse jobs | `/jobs` | FR-JOB-01, 02 | 3 (built) |
+| M4 | Task details and apply | `/jobs/[id]` | FR-JOB-03, 04 | 3 (built; trainees and interns apply) |
+| E2 | My jobs | `/employer/jobs` | FR-EMP-02, 03 | 3 (built; reviewing applicants in 4) |
 | E7 | Company profile | `/employer/company` | FR-EMP-07 | 3 (built) |
 | T3 | My jobs (applications) | `/trainee/jobs` | FR-TRN-04, 05 | 4 |
 | E3 | Applicants for a task | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
