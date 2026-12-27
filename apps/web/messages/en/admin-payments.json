@@ -1,0 +1,83 @@
+{
+  "AdminPayments": {
+    "metaTitle": "Payments",
+    "title": "Payments",
+    "intro": "Posting fee transactions across MTN MoMo, Airtel Money and Card.",
+    "simulated": "Payments are simulated: no money is charged.",
+    "exportCsv": "Export CSV",
+    "totals": {
+      "label": "Totals for the selected period",
+      "collected": "Fees collected",
+      "collectedText": "Paid and not refunded",
+      "pending": "Pending",
+      "pendingText": "Awaiting the payer's approval",
+      "failed": "Failed",
+      "failedText": "Timed out, declined or cancelled",
+      "refunded": "Refunded",
+      "refundedText": "Returned to the employer"
+    },
+    "filters": {
+      "label": "Filter payments",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "method": "Method",
+      "allMethods": "All methods",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply dates",
+      "clear": "Clear dates"
+    },
+    "statuses": {
+      "PENDING": "Pending",
+      "PAID": "Paid",
+      "FAILED": "Failed",
+      "REFUNDED": "Refunded"
+    },
+    "failures": { "DECLINED": "Declined", "TIMED_OUT": "Timed out", "CANCELLED": "Cancelled" },
+    "methods": { "MTN_MOMO": "MTN MoMo", "AIRTEL_MONEY": "Airtel Money", "CARD": "Card" },
+    "refundReasons": {
+      "TASK_REJECTED": "Task rejected",
+      "DUPLICATE": "Duplicate payment",
+      "OTHER": "Other"
+    },
+    "showing": "Showing {from}–{to} of {total}",
+    "table": {
+      "label": "Payments",
+      "date": "Date",
+      "employer": "Employer",
+      "task": "Task",
+      "amount": "Amount",
+      "method": "Method",
+      "reference": "Reference",
+      "status": "Status",
+      "action": "Action"
+    },
+    "empty": {
+      "title": "No payments found",
+      "text": "Posting fee payments appear here when employers pay.",
+      "filtered": "No payment matches these filters.",
+      "clear": "Clear filters"
+    },
+    "pagination": {
+      "nav": "Payment pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    },
+    "refund": {
+      "button": "Refund",
+      "buttonLabel": "Refund {reference}",
+      "title": "Refund {amount}?",
+      "text": "{employer} gets the {amount} fee for “{task}” back. A task still waiting for approval is cancelled. Simulated: no money moves.",
+      "reason": "Reason",
+      "note": "Note",
+      "noteHelp": "Optional, unless the reason is Other. Kept in the audit log.",
+      "confirm": "Refund",
+      "working": "Refunding…",
+      "done": "{reference} was refunded."
+    },
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}

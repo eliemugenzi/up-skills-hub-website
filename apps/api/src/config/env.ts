@@ -80,6 +80,15 @@ export const envSchema = z
     RESEND_API_KEY: z.string().trim().optional(),
     /** Brevo API key (not its SMTP key); needed when sending through Brevo. */
     BREVO_API_KEY: z.string().trim().optional(),
+    /**
+     * Signs the simulated payment provider's webhook events (no real provider
+     * exists, PR 3 decision). Optional: without it a random secret is used,
+     * which works as long as one API process answers the webhooks.
+     */
+    SIMULATED_PAYMENTS_SECRET: z.preprocess(
+      (value) => (value === '' ? undefined : value),
+      z.string().trim().min(32).optional(),
+    ),
     /** SMTP server: Mailpit from docker-compose.yml in development. */
     SMTP_HOST: z.string().min(1).default('localhost'),
     SMTP_PORT: z.coerce.number().int().positive().default(1025),

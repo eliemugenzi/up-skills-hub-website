@@ -11,7 +11,8 @@ const port = Number(process.env.E2E_WEB_PORT ?? 3100);
 const apiPort = Number(process.env.E2E_API_PORT ?? 4100);
 
 /** Specs that change the published catalogue; see the `catalogue` project. */
-const CATALOGUE_WRITES = /admin-programs\.spec\.ts/;
+// admin-marketplace changes the posting fee for a moment, which other specs read.
+const CATALOGUE_WRITES = /(admin-programs|admin-marketplace)\.spec\.ts/;
 // `test:e2e:headed` (E2E_WATCH=1): the user watches a few specs in a visible
 // browser. Then the desktop project runs the catalogue specs as well, so a
 // watched spec doesn't wait for the whole suite to run first.

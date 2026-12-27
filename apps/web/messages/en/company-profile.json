@@ -1,0 +1,84 @@
+{
+  "CompanyProfile": {
+    "metaTitle": "Company profile",
+    "title": "Company profile",
+    "intro": "Complete the public details trainees and interns see when they view your tasks and decide to apply.",
+    "optional": "(optional)",
+    "types": {
+      "COMPANY": "Company",
+      "INDIVIDUAL": "Individual"
+    },
+    "industries": {
+      "INFORMATION_TECHNOLOGY": "Information Technology & Software",
+      "FINANCIAL_SERVICES": "Banking & Financial Services",
+      "RETAIL_ECOMMERCE": "Retail & E-commerce",
+      "HOSPITALITY_TOURISM": "Hospitality & Tourism",
+      "AGRICULTURE": "Agriculture & Agribusiness",
+      "EDUCATION": "Education & Training",
+      "CREATIVE_MEDIA": "Creative, Media & Marketing",
+      "LOGISTICS": "Transport & Logistics",
+      "HEALTHCARE": "Health & Wellness",
+      "NGO_PUBLIC": "NGO & Public Sector",
+      "OTHER": "Other"
+    },
+    "details": {
+      "title": "Company details",
+      "intro": "Shown on every task you post.",
+      "name": "Company or display name",
+      "type": "Account type",
+      "readOnly": "Read-only",
+      "industry": "Industry",
+      "industryPlaceholder": "Choose an industry",
+      "district": "District",
+      "districtPlaceholder": "Choose a district",
+      "description": "Short description",
+      "descriptionHelper": "Keep it concise: trainees see this beside your tasks. {count} / {max}",
+      "website": "Website",
+      "websitePlaceholder": "https://example.rw",
+      "tin": "TIN",
+      "tinPlaceholder": "9 digits"
+    },
+    "logo": {
+      "title": "Company logo",
+      "helper": "Square PNG, JPG or WebP, at most 2 MB. 400 × 400 px works best.",
+      "add": "Upload logo",
+      "change": "Replace logo",
+      "remove": "Remove",
+      "uploading": "Uploading…",
+      "saved": "Logo saved.",
+      "removed": "Logo removed.",
+      "type": "Choose a PNG, JPG or WebP image.",
+      "size": "The logo is larger than 2 MB."
+    },
+    "contact": {
+      "title": "Contact details",
+      "intro": "Only Up Skills Hub sees these, to reach you about your tasks.",
+      "person": "Contact person",
+      "phone": "Contact phone",
+      "phonePlaceholder": "788 123 456",
+      "private": "Only Up Skills Hub sees this.",
+      "email": "Work email",
+      "emailHelper": "Used to sign in. Contact Up Skills Hub to change it."
+    },
+    "preview": {
+      "label": "Preview and checklist",
+      "title": "How trainees see you",
+      "approved": "Approved"
+    },
+    "checklist": {
+      "title": "Profile checklist",
+      "progress": "{done} of {total} complete",
+      "logo": "Logo",
+      "description": "Description",
+      "phone": "Contact phone",
+      "done": "Done",
+      "todo": "To do"
+    },
+    "save": {
+      "unsaved": "Unsaved changes",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "saved": "Company profile saved."
+    }
+  }
+}

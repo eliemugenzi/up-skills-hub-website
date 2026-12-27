@@ -1,0 +1,87 @@
+import { RejectReason, type TaskAttachmentType, TaskStatus } from '@up-skills-hub/shared';
+import { Column, Entity, JoinColumn, JoinTable, ManyToMany, ManyToOne } from 'typeorm';
+import { BaseEntity } from '../../database/base.entity';
+import { EmployerProfile } from '../employers/employer-profile.entity';
+import { Skill } from '../skills/skill.entity';
+
+/** A file attached to a task, kept in storage under `tasks/<key>`. */
+export interface StoredAttachment {
+  key: string;
+  name: string;
+  size: number;
+  type: TaskAttachmentType;
+}
+
+/** SRD §9 Task (FR-PST-01). Status changes go through task-status.ts only. */
+@Entity('tasks')
+export class Task extends BaseEntity {
+  /** "TSK-2026-0041". */
+  @Column({ type: 'varchar', length: 20, unique: true })
+  reference: string;
+
+  @Column({ name: 'employer_profile_id', type: 'uuid' })
+  employerProfileId: string;
+
+  @ManyToOne(() => EmployerProfile, { onDelete: 'RESTRICT' })
+  @JoinColumn({ name: 'employer_profile_id' })
+  employer?: EmployerProfile;
+
+  @Column({ type: 'varchar', length: 100 })
+  title: string;
+
+  @Column({ type: 'text' })
+  description: string;
+
+  @Column({ name: 'budget_rwf', type: 'integer' })
+  budgetRwf: number;
+
+  /** The posting fee at the settings in force when the task was saved. */
+  @Column({ name: 'fee_rwf', type: 'integer' })
+  feeRwf: number;
+
+  /** Days after approval; the deadline date is set when the task goes live. */
+  @Column({ name: 'deadline_days', type: 'integer', nullable: true })
+  deadlineDays: number | null;
+
+  @Column({ name: 'deadline_on', type: 'date', nullable: true })
+  deadlineOn: string | null;
+
+  @Column({ type: 'enum', enum: Object.values(TaskStatus), enumName: 'task_status' })
+  status: TaskStatus;
+
+  @Column({ type: 'jsonb', default: () => "'[]'" })
+  attachments: StoredAttachment[];
+
+  @ManyToMany(() => Skill)
+  @JoinTable({
+    name: 'task_skills',
+    joinColumn: { name: 'task_id' },
+    inverseJoinColumn: { name: 'skill_id' },
+  })
+  skills?: Skill[];
+
+  /** When the fee was paid and the task went to approval. */
+  @Column({ name: 'submitted_at', type: 'timestamptz', nullable: true })
+  submittedAt: Date | null;
+
+  @Column({ name: 'approved_at', type: 'timestamptz', nullable: true })
+  approvedAt: Date | null;
+
+  @Column({ name: 'reviewed_at', type: 'timestamptz', nullable: true })
+  reviewedAt: Date | null;
+
+  @Column({ name: 'reviewed_by', type: 'uuid', nullable: true })
+  reviewedBy: string | null;
+
+  @Column({
+    name: 'reject_reason',
+    type: 'enum',
+    enum: Object.values(RejectReason),
+    enumName: 'task_reject_reason',
+    nullable: true,
+  })
+  rejectReason: RejectReason | null;
+
+  @Column({ name: 'reject_message', type: 'text', nullable: true })
+  rejectMessage: string | null;
+}

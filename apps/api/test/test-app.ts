@@ -96,7 +96,7 @@ export async function createTestApp(): Promise<TestApp> {
     .overrideProvider(StorageService)
     .useValue(storage)
     .compile();
-  const app = moduleRef.createNestApplication<INestApplication<App>>();
+  const app = moduleRef.createNestApplication<INestApplication<App>>({ rawBody: true });
   configureApp(app);
   await app.init();
   const db = app.get(DataSource);
@@ -105,6 +105,10 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'payment_events',
+  'payments',
+  'task_skills',
+  'tasks',
   'portfolio_project_skills',
   'portfolio_projects',
   'trainee_skills',
@@ -133,6 +137,9 @@ const TABLES = [
 /** Empties every table except the program catalogue (see seedPrograms). */
 export async function resetDatabase(db: DataSource): Promise<void> {
   await db.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(', ')} CASCADE`);
+  await db.query(
+    `UPDATE marketplace_settings SET fee_percent = 1, minimum_fee_rwf = 500, minimum_budget_rwf = 10000`,
+  );
 }
 
 /**

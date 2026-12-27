@@ -104,16 +104,40 @@
     "fees": {
       "title": "Fees & payments",
       "intro": "Registration fee, Mobile Money pay code and the Talent Marketplace posting fee.",
-      "later": "Fee settings will be editable in a later release.",
       "listLabel": "Fees",
       "registrationFee": "Registration fee",
       "momo": "MoMo pay code",
       "momoValue": "{code} ({name})",
-      "postingFee": "Task posting fee",
-      "postingFeeValue": "{percent}% of the budget",
-      "minimumFee": "Minimum posting fee",
-      "minimumBudget": "Minimum task budget",
-      "example": "Example: a {budget} task pays a {fee} posting fee."
+      "postingTitle": "Task posting",
+      "postingIntro": "What employers pay to post a task on the Talent Marketplace.",
+      "feePercentLabel": "Posting fee (%)",
+      "feePercentHelp": "Of the task budget, to one decimal place.",
+      "minimumFeeLabel": "Minimum posting fee (RWF)",
+      "minimumBudgetLabel": "Minimum task budget (RWF)",
+      "preview": "A {budget} task costs {fee} to post.",
+      "applyNote": "Changes apply to new tasks only. Tasks already posted keep their fee.",
+      "save": "Save changes",
+      "saved": "Fee settings saved.",
+      "noChanges": "Nothing has changed yet.",
+      "confirmTitle": "Save these changes?",
+      "confirmText": "They apply to tasks posted from now on.",
+      "confirm": "Confirm change",
+      "registrationTitle": "Registration",
+      "registrationNote": "The registration fee and MoMo pay code are set in the site content for now.",
+      "historyTitle": "Change history",
+      "historyLabel": "Fee setting changes",
+      "historyEmpty": "No changes yet. The SRD defaults are in use.",
+      "historyDate": "Date",
+      "historyAdmin": "Admin",
+      "historyField": "Setting",
+      "historyChange": "Old → new",
+      "unknownAdmin": "Former admin",
+      "fields": {
+        "FEE_PERCENT": "Posting fee",
+        "MINIMUM_FEE": "Minimum posting fee",
+        "MINIMUM_BUDGET": "Minimum task budget"
+      },
+      "percentValue": "{value}%"
     }
   }
 }

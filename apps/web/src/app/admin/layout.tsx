@@ -7,6 +7,7 @@ import { requireRole } from '@/lib/auth/session';
 import { getPendingEmployerCount } from '@/lib/data/admin-employers';
 import { getInboxCounts } from '@/lib/data/admin-inbox';
 import { getRegistrationCounts } from '@/lib/data/admin-registrations';
+import { getPendingTaskCount } from '@/lib/data/admin-tasks';
 
 /**
  * FR-AUTH-08: every page under /admin is for admins, in the dashboard frame.
@@ -14,10 +15,11 @@ import { getRegistrationCounts } from '@/lib/data/admin-registrations';
  */
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const user = await requireRole(Role.ADMIN);
-  const [counts, pendingEmployers, inbox, t] = await Promise.all([
+  const [counts, pendingEmployers, inbox, pendingTasks, t] = await Promise.all([
     getRegistrationCounts(),
     getPendingEmployerCount(),
     getInboxCounts(),
+    getPendingTaskCount(),
     getTranslations('Common'),
   ]);
   return (
@@ -28,6 +30,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
         pendingEmployers,
         newContactMessages: inbox?.CONTACT.NEW ?? 0,
         newServiceRequests: inbox?.SERVICE_REQUEST.NEW ?? 0,
+        pendingTasks,
       }}
     >
       <ToastProvider closeLabel={t('close')}>{children}</ToastProvider>

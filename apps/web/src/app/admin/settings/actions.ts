@@ -3,6 +3,7 @@
 import {
   changePasswordSchema,
   inviteAdminSchema,
+  marketplaceFeesSchema,
   updateAdminAccountSchema,
 } from '@up-skills-hub/shared';
 import { cookies } from 'next/headers';
@@ -64,4 +65,11 @@ export async function changePasswordAction(input: unknown) {
     }
     return result;
   });
+}
+
+/** AD11 Fees (FR-ADM-05): the posting fee rules, recorded in the change history. */
+export async function saveFeesAction(input: unknown) {
+  const parsed = marketplaceFeesSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) => api.PUT('/api/admin/settings/fees', { body: parsed.data }));
 }

@@ -34,7 +34,12 @@ export type DashboardNavItem = {
   /** Pages not built yet have no href and show a "Soon" tag. */
   href?: string;
   /** Shows a count badge, e.g. new registrations. */
-  count?: 'newRegistrations' | 'pendingEmployers' | 'newContactMessages' | 'newServiceRequests';
+  count?:
+    | 'newRegistrations'
+    | 'pendingEmployers'
+    | 'newContactMessages'
+    | 'newServiceRequests'
+    | 'pendingTasks';
 };
 
 export type DashboardNavGroup = { key?: string; items: DashboardNavItem[] };
@@ -95,8 +100,8 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
     {
       key: 'marketplace',
       items: [
-        { key: 'tasks', icon: CheckSquare },
-        { key: 'payments', icon: CreditCard },
+        { key: 'tasks', icon: CheckSquare, href: '/admin/tasks', count: 'pendingTasks' },
+        { key: 'payments', icon: CreditCard, href: '/admin/payments' },
         { key: 'disputes', icon: ShieldAlert },
       ],
     },
@@ -113,7 +118,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
     {
       items: [
         { key: 'overview', icon: LayoutDashboard, href: '/employer' },
-        { key: 'companyProfile', icon: Building2 },
+        { key: 'companyProfile', icon: Building2, href: '/employer/company' },
         { key: 'settings', icon: Settings },
       ],
     },

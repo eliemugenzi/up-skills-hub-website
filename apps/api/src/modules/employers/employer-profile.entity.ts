@@ -1,4 +1,4 @@
-import { EmployerType } from '@up-skills-hub/shared';
+import { type District, EmployerType, INDUSTRIES, type Industry } from '@up-skills-hub/shared';
 import { Column, Entity, JoinColumn, OneToOne } from 'typeorm';
 import { BaseEntity } from '../../database/base.entity';
 import { User } from '../users/user.entity';
@@ -32,6 +32,16 @@ export class EmployerProfile extends BaseEntity {
 
   @Column({ type: 'text' })
   description: string;
+
+  /** E7: the logo's file name in storage (`company/<uuid>.<ext>`). */
+  @Column({ name: 'logo_url', type: 'varchar', length: 80, nullable: true })
+  logoUrl: string | null;
+
+  @Column({ type: 'enum', enum: INDUSTRIES, enumName: 'industry', nullable: true })
+  industry: Industry | null;
+
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  district: District | null;
 
   @Column({ name: 'approved_by', type: 'uuid', nullable: true })
   approvedBy: string | null;

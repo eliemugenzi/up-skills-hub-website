@@ -740,6 +740,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/employer/company": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CompanyProfileController_get"];
+        put: operations["CompanyProfileController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/company/logo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["CompanyProfileController_setLogo"];
+        post?: never;
+        delete: operations["CompanyProfileController_removeLogo"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employers/logos/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EmployerLogoController_logo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/auth/login/trainee": {
         parameters: {
             query?: never;
@@ -1742,6 +1790,310 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["AdminSkillsController_merge"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/settings/fees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminSettingsFeesController_get"];
+        put: operations["AdminSettingsFeesController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/tasks/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmployerPaymentsController_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/payments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EmployerPaymentsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/payments/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmployerPaymentsController_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/payments/{id}/simulate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmployerPaymentsController_simulate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/checkout/{ref}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EmployerPaymentsController_checkout"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/payments/{id}/receipt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EmployerPaymentsController_receipt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payments/webhooks/simulated": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["PaymentWebhooksController_simulated"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPaymentsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payments/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminPaymentsController_export"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payments/{id}/refund": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminPaymentsController_refund"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/posting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EmployerTasksController_posting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["EmployerTasksController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/employer/tasks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["EmployerTasksController_get"];
+        put: operations["EmployerTasksController_update"];
+        post?: never;
+        delete: operations["EmployerTasksController_discard"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tasks/{id}/attachments/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TaskFilesController_attachment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTasksController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tasks/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTasksController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tasks/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminTasksController_approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tasks/{id}/reject": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminTasksController_reject"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2753,6 +3105,36 @@ export interface components {
         RejectEmployerDto: {
             reason: string;
         };
+        CompanyProfileResponseDto_Output: {
+            profile: {
+                /** @enum {string} */
+                type: "COMPANY" | "INDIVIDUAL";
+                name: string;
+                logoUrl: string | null;
+                /** @enum {string|null} */
+                industry: "INFORMATION_TECHNOLOGY" | "FINANCIAL_SERVICES" | "RETAIL_ECOMMERCE" | "HOSPITALITY_TOURISM" | "AGRICULTURE" | "EDUCATION" | "CREATIVE_MEDIA" | "LOGISTICS" | "HEALTHCARE" | "NGO_PUBLIC" | "OTHER" | null;
+                /** @enum {string|null} */
+                district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
+                description: string;
+                website: string | null;
+                tin: string | null;
+                contactPerson: string;
+                phone: string | null;
+                email: string;
+            };
+        };
+        UpdateCompanyProfileDto: {
+            name: string;
+            /** @enum {string|null} */
+            industry: "INFORMATION_TECHNOLOGY" | "FINANCIAL_SERVICES" | "RETAIL_ECOMMERCE" | "HOSPITALITY_TOURISM" | "AGRICULTURE" | "EDUCATION" | "CREATIVE_MEDIA" | "LOGISTICS" | "HEALTHCARE" | "NGO_PUBLIC" | "OTHER" | null;
+            /** @enum {string|null} */
+            district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
+            description: string;
+            website: string | null;
+            tin: string | null;
+            contactPerson: string;
+            phone: string;
+        };
         TraineeLoginDto: {
             memberId: string;
             password: string;
@@ -3490,6 +3872,433 @@ export interface components {
         MergeSkillDto: {
             /** Format: uuid */
             intoId: string;
+        };
+        MarketplaceFeesResponseDto_Output: {
+            fees: {
+                feePercent: number;
+                minimumFeeRwf: number;
+                minimumBudgetRwf: number;
+            };
+            history: {
+                /** Format: date-time */
+                at: string;
+                admin: string | null;
+                /** @enum {string} */
+                field: "FEE_PERCENT" | "MINIMUM_FEE" | "MINIMUM_BUDGET";
+                from: number;
+                to: number;
+            }[];
+        };
+        MarketplaceFeesDto: {
+            feePercent: number;
+            minimumFeeRwf: number;
+            minimumBudgetRwf: number;
+        };
+        StartPaymentDto: {
+            /** @enum {string} */
+            method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+            phone?: string;
+        };
+        StartedPaymentResponseDto_Output: {
+            payment: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                amountRwf: number;
+                /** @enum {string} */
+                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                phone: string | null;
+                /** @enum {string} */
+                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                /** @enum {string|null} */
+                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                simulated: boolean;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                expiresAt: string | null;
+                /** Format: date-time */
+                paidAt: string | null;
+                /** Format: date-time */
+                refundedAt: string | null;
+            };
+            checkoutUrl: string | null;
+        };
+        PaymentResponseDto_Output: {
+            payment: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                amountRwf: number;
+                /** @enum {string} */
+                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                phone: string | null;
+                /** @enum {string} */
+                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                /** @enum {string|null} */
+                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                simulated: boolean;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                expiresAt: string | null;
+                /** Format: date-time */
+                paidAt: string | null;
+                /** Format: date-time */
+                refundedAt: string | null;
+            };
+        };
+        SimulatedAnswerDto: {
+            /** @enum {string} */
+            answer: "APPROVE" | "DECLINE";
+        };
+        CheckoutResponseDto_Output: {
+            payment: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                amountRwf: number;
+                /** @enum {string} */
+                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                phone: string | null;
+                /** @enum {string} */
+                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                /** @enum {string|null} */
+                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                simulated: boolean;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                expiresAt: string | null;
+                /** Format: date-time */
+                paidAt: string | null;
+                /** Format: date-time */
+                refundedAt: string | null;
+            };
+            task: {
+                /** Format: uuid */
+                id: string;
+                title: string;
+            };
+        };
+        ReceiptResponseDto_Output: {
+            receipt: {
+                payment: {
+                    /** Format: uuid */
+                    id: string;
+                    reference: string;
+                    amountRwf: number;
+                    /** @enum {string} */
+                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                    phone: string | null;
+                    /** @enum {string} */
+                    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                    /** @enum {string|null} */
+                    failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                    simulated: boolean;
+                    /** Format: date-time */
+                    createdAt: string;
+                    /** Format: date-time */
+                    expiresAt: string | null;
+                    /** Format: date-time */
+                    paidAt: string | null;
+                    /** Format: date-time */
+                    refundedAt: string | null;
+                };
+                task: {
+                    reference: string;
+                    title: string;
+                    budgetRwf: number;
+                };
+                employer: {
+                    name: string;
+                    tin: string | null;
+                };
+            };
+        };
+        AdminPaymentListResponseDto_Output: {
+            payments: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                amountRwf: number;
+                /** @enum {string} */
+                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                phone: string | null;
+                /** @enum {string} */
+                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                /** @enum {string|null} */
+                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                simulated: boolean;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                expiresAt: string | null;
+                /** Format: date-time */
+                paidAt: string | null;
+                /** Format: date-time */
+                refundedAt: string | null;
+                employer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                };
+                task: {
+                    /** Format: uuid */
+                    id: string;
+                    reference: string;
+                    title: string;
+                    /** @enum {string} */
+                    status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
+                };
+                /** @enum {string|null} */
+                refundReason: "TASK_REJECTED" | "DUPLICATE" | "OTHER" | null;
+                refundNote: string | null;
+                refundable: boolean;
+            }[];
+            total: number;
+            page: number;
+            pageSize: number;
+            totals: {
+                collectedRwf: number;
+                pendingRwf: number;
+                failedCount: number;
+                refundedCount: number;
+            };
+        };
+        RefundPaymentDto: {
+            /** @enum {string} */
+            reason: "TASK_REJECTED" | "DUPLICATE" | "OTHER";
+            /** @default  */
+            note: string;
+        };
+        AdminPaymentResponseDto_Output: {
+            payment: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                amountRwf: number;
+                /** @enum {string} */
+                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                phone: string | null;
+                /** @enum {string} */
+                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                /** @enum {string|null} */
+                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                simulated: boolean;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                expiresAt: string | null;
+                /** Format: date-time */
+                paidAt: string | null;
+                /** Format: date-time */
+                refundedAt: string | null;
+                employer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                };
+                task: {
+                    /** Format: uuid */
+                    id: string;
+                    reference: string;
+                    title: string;
+                    /** @enum {string} */
+                    status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
+                };
+                /** @enum {string|null} */
+                refundReason: "TASK_REJECTED" | "DUPLICATE" | "OTHER" | null;
+                refundNote: string | null;
+                refundable: boolean;
+            };
+        };
+        PostingInfoResponseDto_Output: {
+            fees: {
+                feePercent: number;
+                minimumFeeRwf: number;
+                minimumBudgetRwf: number;
+            };
+            employer: {
+                name: string;
+                logoUrl: string | null;
+            };
+        };
+        EmployerTaskResponseDto_Output: {
+            task: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                title: string;
+                description: string;
+                skills: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
+                }[];
+                budgetRwf: number;
+                feeRwf: number;
+                deadlineDays: number | null;
+                /** Format: date */
+                deadlineOn: string | null;
+                attachments: {
+                    name: string;
+                    url: string;
+                    size: number;
+                }[];
+                /** @enum {string} */
+                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
+                /** @enum {string|null} */
+                rejectReason: "UNCLEAR_DESCRIPTION" | "BUDGET_TOO_LOW" | "NOT_ALLOWED" | "OTHER" | null;
+                rejectMessage: string | null;
+                /** Format: date-time */
+                createdAt: string;
+                /** Format: date-time */
+                submittedAt: string | null;
+                /** Format: date-time */
+                approvedAt: string | null;
+                payment: {
+                    /** Format: uuid */
+                    id: string;
+                    reference: string;
+                    amountRwf: number;
+                    /** @enum {string} */
+                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                    phone: string | null;
+                    /** @enum {string} */
+                    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                    /** @enum {string|null} */
+                    failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                    simulated: boolean;
+                    /** Format: date-time */
+                    createdAt: string;
+                    /** Format: date-time */
+                    expiresAt: string | null;
+                    /** Format: date-time */
+                    paidAt: string | null;
+                    /** Format: date-time */
+                    refundedAt: string | null;
+                } | null;
+            };
+        };
+        AdminTaskListResponseDto_Output: {
+            tasks: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                title: string;
+                employer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    logoUrl: string | null;
+                };
+                budgetRwf: number;
+                feeRwf: number;
+                feePaid: boolean;
+                skills: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
+                }[];
+                /** @enum {string} */
+                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
+                /** Format: date-time */
+                submittedAt: string | null;
+                /** Format: date-time */
+                reviewedAt: string | null;
+            }[];
+            total: number;
+            page: number;
+            pageSize: number;
+            counts: {
+                PENDING: number;
+                APPROVED: number;
+                REJECTED: number;
+            };
+        };
+        AdminTaskDetailResponseDto_Output: {
+            task: {
+                /** Format: uuid */
+                id: string;
+                reference: string;
+                title: string;
+                employer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    logoUrl: string | null;
+                };
+                budgetRwf: number;
+                feeRwf: number;
+                feePaid: boolean;
+                skills: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                    /** @enum {string} */
+                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
+                }[];
+                /** @enum {string} */
+                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
+                /** Format: date-time */
+                submittedAt: string | null;
+                /** Format: date-time */
+                reviewedAt: string | null;
+                description: string;
+                deadlineDays: number | null;
+                /** Format: date */
+                deadlineOn: string | null;
+                attachments: {
+                    name: string;
+                    url: string;
+                    size: number;
+                }[];
+                /** @enum {string|null} */
+                rejectReason: "UNCLEAR_DESCRIPTION" | "BUDGET_TOO_LOW" | "NOT_ALLOWED" | "OTHER" | null;
+                rejectMessage: string | null;
+                reviewedBy: string | null;
+                payment: {
+                    /** Format: uuid */
+                    id: string;
+                    reference: string;
+                    amountRwf: number;
+                    /** @enum {string} */
+                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                    phone: string | null;
+                    /** @enum {string} */
+                    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                    /** @enum {string|null} */
+                    failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
+                    simulated: boolean;
+                    /** Format: date-time */
+                    createdAt: string;
+                    /** Format: date-time */
+                    expiresAt: string | null;
+                    /** Format: date-time */
+                    paidAt: string | null;
+                    /** Format: date-time */
+                    refundedAt: string | null;
+                } | null;
+                employerDetails: {
+                    contactPerson: string;
+                    email: string;
+                    phone: string | null;
+                    /** Format: date-time */
+                    approvedAt: string | null;
+                    tasksPosted: number;
+                };
+            };
+        };
+        RejectTaskDto: {
+            /** @enum {string} */
+            reason: "UNCLEAR_DESCRIPTION" | "BUDGET_TOO_LOW" | "NOT_ALLOWED" | "OTHER";
+            /** @default  */
+            message: string;
         };
         ContactMessageDto: {
             fullName: string;
@@ -4974,6 +5783,120 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
+                };
+            };
+        };
+    };
+    CompanyProfileController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
+                };
+            };
+        };
+    };
+    CompanyProfileController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCompanyProfileDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
+                };
+            };
+        };
+    };
+    CompanyProfileController_setLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /**
+                     * Format: binary
+                     * @description PNG, JPG or WebP, 2 MB.
+                     */
+                    logo: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
+                };
+            };
+        };
+    };
+    CompanyProfileController_removeLogo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerLogoController_logo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The logo */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                    "image/jpeg": string;
+                    "image/webp": string;
                 };
             };
         };
@@ -6665,6 +7588,509 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminSkillListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminSettingsFeesController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketplaceFeesResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminSettingsFeesController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarketplaceFeesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MarketplaceFeesResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerPaymentsController_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartedPaymentResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerPaymentsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerPaymentsController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerPaymentsController_simulate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimulatedAnswerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerPaymentsController_checkout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ref: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerPaymentsController_receipt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReceiptResponseDto_Output"];
+                };
+            };
+        };
+    };
+    PaymentWebhooksController_simulated: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Received. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    AdminPaymentsController_list: {
+        parameters: {
+            query?: {
+                status?: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                method?: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                from?: string;
+                to?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminPaymentsController_export: {
+        parameters: {
+            query?: {
+                status?: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
+                method?: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
+                from?: string;
+                to?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description CSV file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    AdminPaymentsController_refund: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RefundPaymentDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminPaymentResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerTasksController_posting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PostingInfoResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerTasksController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** @description The task form as JSON. */
+                    data: string;
+                    /** @description Up to 3 PDF, PNG, JPG or DOCX files, 10 MB each. */
+                    attachments?: string[];
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployerTaskResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerTasksController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployerTaskResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerTasksController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** @description The task form as JSON. */
+                    data: string;
+                    /** @description Up to 3 PDF, PNG, JPG or DOCX files, 10 MB each. */
+                    attachments?: string[];
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EmployerTaskResponseDto_Output"];
+                };
+            };
+        };
+    };
+    EmployerTasksController_discard: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TaskFilesController_attachment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                    "image/png": string;
+                    "image/jpeg": string;
+                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": string;
+                };
+            };
+        };
+    };
+    AdminTasksController_list: {
+        parameters: {
+            query?: {
+                tab?: "PENDING" | "APPROVED" | "REJECTED";
+                q?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTaskListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTasksController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTaskDetailResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTasksController_approve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTaskDetailResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTasksController_reject: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RejectTaskDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminTaskDetailResponseDto_Output"];
                 };
             };
         };

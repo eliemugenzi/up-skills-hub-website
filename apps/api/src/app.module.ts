@@ -9,7 +9,10 @@ import { DatabaseModule } from './database/database.module';
 import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { ContentModule } from './modules/content/content.module';
+import { PaymentsModule } from './modules/payments/payments.module';
+import { SettingsModule } from './modules/settings/settings.module';
 import { SkillsModule } from './modules/skills/skills.module';
+import { TasksModule } from './modules/tasks/tasks.module';
 import { EmployersModule } from './modules/employers/employers.module';
 import { HealthModule } from './modules/health/health.module';
 import { LeadsModule } from './modules/leads/leads.module';
@@ -46,6 +49,9 @@ import { UsersModule } from './modules/users/users.module';
     RegistrationsModule,
     ContentModule,
     SkillsModule,
+    SettingsModule,
+    PaymentsModule,
+    TasksModule,
     LeadsModule,
     ReportsModule,
   ],

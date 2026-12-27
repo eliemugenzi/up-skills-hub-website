@@ -12,8 +12,8 @@ export type AdminActionResult<T = undefined> =
 /**
  * Calls the API with the signed-in user's cookies (the API checks the role
  * and every rule again), refreshes the dashboard on success (`/admin`, or the
- * `refresh` path given, e.g. `/trainee`), and turns API errors into a message
- * plus errors per field.
+ * `refresh` path given, e.g. `/trainee`; `false` for reads such as polling),
+ * and turns API errors into a message plus errors per field.
  */
 export async function adminCall<T>(
   run: (api: Awaited<ReturnType<typeof serverApi>>) => Promise<{
@@ -21,13 +21,13 @@ export async function adminCall<T>(
     error?: { message?: string; details?: unknown };
     response: Response;
   }>,
-  refresh = '/admin',
+  refresh: string | false = '/admin',
 ): Promise<AdminActionResult<T>> {
   const t = await getTranslations('AdminErrors');
   try {
     const { data, error, response } = await run(await serverApi());
     if (response.ok && data !== undefined) {
-      revalidatePath(refresh, 'layout');
+      if (refresh) revalidatePath(refresh, 'layout');
       return { ok: true, data } as AdminActionResult<T>;
     }
     if (response.status === 401) return { ok: false, message: t('expired') };

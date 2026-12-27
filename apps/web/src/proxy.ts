@@ -89,6 +89,10 @@ export const config = {
     '/trainee/:path*',
     '/employer/:path*',
     '/admin/:path*',
+    // Posting and paying (M5–M7): refreshed here so server actions don't meet an expired token.
+    '/jobs/new/:path*',
+    '/pay/:path*',
+    '/receipts/:path*',
     '/login',
     '/first-login',
     '/register/employer',
