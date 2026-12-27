@@ -18,7 +18,9 @@ export function nextMemberId(kind: MemberKind, year: number, last: string | null
 /**
  * FR-AUTH-01: generates Trainee IDs (USH-YYYY-NNNN) and Intern IDs
  * (USH-INT-YYYY-NNNN), numbered per year. Call inside the transaction that
- * creates the profile; the unique index on member_id rejects a race.
+ * creates the profile: it takes a transaction-scoped advisory lock per
+ * series, so two accounts created at once get consecutive IDs instead of
+ * the same one (which the unique index would reject).
  */
 @Injectable()
 export class MemberIdService {
@@ -29,10 +31,13 @@ export class MemberIdService {
   async next(kind: MemberKind, now = new Date(), manager?: EntityManager): Promise<string> {
     const year = now.getFullYear();
     const repo = manager ? manager.getRepository(TraineeProfile) : this.profiles;
+    const prefix = memberIdPrefix(kind, year);
+    // Held until the caller's transaction ends; a no-op outside one.
+    if (manager) await manager.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [prefix]);
     const latest = await repo
       .createQueryBuilder('profile')
       .select('profile.member_id', 'memberId')
-      .where('profile.member_id LIKE :prefix', { prefix: `${memberIdPrefix(kind, year)}%` })
+      .where('profile.member_id LIKE :prefix', { prefix: `${prefix}%` })
       .orderBy('profile.member_id', 'DESC')
       .limit(1)
       .getRawOne<{ memberId: string }>();
