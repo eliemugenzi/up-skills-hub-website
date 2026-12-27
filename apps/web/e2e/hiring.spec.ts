@@ -36,6 +36,8 @@ test('an employer reviews applicants and hires one, who marks the work done', as
   browser,
   baseURL,
 }) => {
+  // Sets up a live task and a hired trainee, like completion and disputes.
+  test.setTimeout(150_000);
   const admin = await request.newContext({ baseURL, storageState: ADMIN_STATE });
   await signInAsNewEmployer(page, { name: `E3 Employer ${tag}`, email: `e3-${tag}@example.com` });
   const taskId = await liveTask(page.request, admin, TITLE);

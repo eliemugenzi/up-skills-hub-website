@@ -37,6 +37,8 @@ test('the employer and the hired trainee message each other live', async ({
   browser,
   baseURL,
 }) => {
+  // Sets up a live task and a hired trainee, like completion and disputes.
+  test.setTimeout(150_000);
   const admin = await request.newContext({ baseURL, storageState: ADMIN_STATE });
   await signInAsNewEmployer(page, { name: COMPANY, email: `e4-${tag}@example.com` });
   const taskId = await liveTask(page.request, admin, TITLE);
