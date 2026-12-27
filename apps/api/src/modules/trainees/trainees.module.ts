@@ -12,6 +12,8 @@ import { Enrolment } from './enrolment.entity';
 import { MemberIdService } from './member-id.service';
 import { TraineeAccountsService } from './trainee-accounts.service';
 import { PortfolioProject } from './portfolio-project.entity';
+import { TalentController } from './talent.controller';
+import { TalentService } from './talent.service';
 import { TraineeProfileController } from './trainee-profile.controller';
 import { TraineeProfile } from './trainee-profile.entity';
 import { TraineeProfileService } from './trainee-profile.service';
@@ -34,13 +36,19 @@ import { TraineeSkill } from './trainee-skill.entity';
     ]),
     ProgramsModule,
   ],
-  controllers: [AdminTraineesController, TraineeHomeController, TraineeProfileController],
+  controllers: [
+    AdminTraineesController,
+    TraineeHomeController,
+    TraineeProfileController,
+    TalentController,
+  ],
   providers: [
     MemberIdService,
     TraineeAccountsService,
     AdminTraineesService,
     TraineeHomeService,
     TraineeProfileService,
+    TalentService,
   ],
   exports: [MemberIdService, TraineeAccountsService, TypeOrmModule],
 })

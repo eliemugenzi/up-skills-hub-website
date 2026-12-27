@@ -439,4 +439,166 @@ describe('Trainee profiles and skills (e2e, T6, T2, AD9 skills)', () => {
         .expect(400);
     });
   });
+
+  describe('browse talent and public profiles (M1, M2)', () => {
+    /** Makes the signed-in trainee's profile public: photo, bio, a skill, the switch on. */
+    const goPublic = async (cookie: string, skill = 'React') => {
+      const [id] = await skillIds(skill);
+      await request(server)
+        .put('/api/trainee/profile/photo')
+        .set('Cookie', cookie)
+        .attach('photo', PNG, 'me.png')
+        .expect(200);
+      await request(server)
+        .put('/api/trainee/profile/skills')
+        .set('Cookie', cookie)
+        .send({ skills: [{ skillId: id, level: 'ADVANCED' }] })
+        .expect(200);
+      const { body } = await request(server)
+        .put('/api/trainee/profile')
+        .set('Cookie', cookie)
+        .send(profileBody({ showPublicly: true }))
+        .expect(200);
+      return body.profile as { slug: string; photoUrl: string };
+    };
+    const second = async (memberId = 'USH-2026-0002', email = 'two@example.com') => {
+      const user = await createTrainee(ctx.db, { memberId, email });
+      return { user, cookie: await login(memberId) };
+    };
+
+    it('lists only public profiles, without contact details or member IDs', async () => {
+      let res = await request(server).get('/api/talent').expect(200);
+      expect(res.body).toMatchObject({ talent: [], total: 0, page: 1, pageSize: 12 });
+
+      await goPublic(trainee);
+      await second(); // has no profile content: stays hidden
+      res = await request(server).get('/api/talent').expect(200);
+      expect(res.body.total).toBe(1);
+      const [card] = res.body.talent;
+      expect(card).toMatchObject({
+        slug: 'test-trainee',
+        fullName: 'Test Trainee',
+        headline: 'Frontend developer',
+        district: 'GASABO',
+        rating: null,
+        completedTasks: 0,
+        skillCount: 1,
+      });
+      expect(card.photoUrl).toMatch(/^\/api\/talent\/files\//);
+      const text = JSON.stringify(res.body);
+      expect(text).not.toContain('trainee@example.com');
+      expect(text).not.toContain('USH-2026-0001');
+      expect(res.body.skillCounts).toEqual([expect.objectContaining({ name: 'React', count: 1 })]);
+    });
+
+    it('filters by skill, search and program category, and by rating (none yet)', async () => {
+      await goPublic(trainee, 'React');
+      const other = await second();
+      await goPublic(other.cookie, 'Figma');
+      const [react, figma] = await skillIds('React', 'Figma');
+
+      const names = async (query: string) =>
+        (await request(server).get(`/api/talent?${query}`).expect(200)).body.talent.map(
+          (card: { slug: string }) => card.slug,
+        );
+      expect(await names(`skill=${react}`)).toEqual(['test-trainee']);
+      expect((await names(`skill=${react}&skill=${figma}`)).sort()).toEqual([
+        'test-trainee',
+        'test-trainee-2',
+      ]);
+      expect(await names('q=figm')).toEqual(['test-trainee-2']);
+      expect(await names('minRating=4')).toEqual([]);
+
+      const [program] = (await ctx.db.query(
+        `SELECT id FROM programs WHERE category = 'DESIGN_MEDIA' LIMIT 1`,
+      )) as { id: string }[];
+      const [profile] = (await ctx.db.query(`SELECT id FROM trainee_profiles WHERE user_id = $1`, [
+        other.user.id,
+      ])) as { id: string }[];
+      await ctx.db.query(
+        `INSERT INTO enrolments (trainee_profile_id, program_id, status) VALUES ($1, $2, 'ACTIVE')`,
+        [profile!.id, program!.id],
+      );
+      expect(await names('category=DESIGN_MEDIA')).toEqual(['test-trainee-2']);
+      expect(await names('category=CYBERSECURITY')).toEqual([]);
+      await request(server).get('/api/talent?category=NOPE').expect(400);
+    });
+
+    it('pages 12 at a time', async () => {
+      for (let n = 2; n <= 14; n += 1) {
+        const id = `USH-2026-${String(n).padStart(4, '0')}`;
+        const other = await second(id, `t${n}@example.com`);
+        await goPublic(other.cookie);
+      }
+      const first = await request(server).get('/api/talent').expect(200);
+      expect(first.body).toMatchObject({ total: 13, page: 1 });
+      expect(first.body.talent).toHaveLength(12);
+      const last = await request(server).get('/api/talent?page=9').expect(200);
+      expect(last.body.page).toBe(2);
+      expect(last.body.talent).toHaveLength(1);
+    });
+
+    it('shows a public profile by slug, and hides it when switched off or deactivated', async () => {
+      const mine = await goPublic(trainee);
+      await request(server)
+        .post('/api/trainee/profile/projects')
+        .set('Cookie', trainee)
+        .field(
+          'data',
+          JSON.stringify({
+            title: 'App',
+            description: 'An app.',
+            link: 'https://example.com',
+            technologyIds: [],
+            keepImages: [],
+          }),
+        )
+        .attach('images', PNG, 'shot.png')
+        .expect(201);
+
+      const res = await request(server).get(`/api/talent/${mine.slug}`).expect(200);
+      expect(res.body.profile).toMatchObject({
+        fullName: 'Test Trainee',
+        bio: 'I build accessible web apps.',
+        skills: [expect.objectContaining({ name: 'React', level: 'ADVANCED' })],
+        completedTasks: [],
+        reviews: [],
+      });
+      const image = res.body.profile.projects[0].images[0] as string;
+      expect(image).toMatch(/^\/api\/talent\/files\//);
+      expect(JSON.stringify(res.body)).not.toMatch(/trainee@example\.com|USH-2026/);
+
+      // Public files are served while the profile is public, to anyone.
+      await request(server).get(res.body.profile.photoUrl).expect(200);
+      await request(server).get(image).expect(200);
+
+      await request(server)
+        .put('/api/trainee/profile')
+        .set('Cookie', trainee)
+        .send(profileBody({ showPublicly: false }))
+        .expect(200);
+      await request(server).get(`/api/talent/${mine.slug}`).expect(404);
+      await request(server).get(res.body.profile.photoUrl).expect(404);
+
+      await request(server)
+        .put('/api/trainee/profile')
+        .set('Cookie', trainee)
+        .send(profileBody({ showPublicly: true }))
+        .expect(200);
+      await ctx.db.query(
+        `UPDATE users SET status = 'DEACTIVATED' WHERE id = (
+           SELECT user_id FROM trainee_profiles WHERE slug = $1)`,
+        [mine.slug],
+      );
+      await request(server).get(`/api/talent/${mine.slug}`).expect(404);
+      expect((await request(server).get('/api/talent')).body.total).toBe(0);
+    });
+
+    it('never serves files by guessing names', async () => {
+      await request(server).get('/api/talent/files/../../etc/passwd').expect(404);
+      await request(server)
+        .get('/api/talent/files/00000000-0000-4000-8000-000000000000.png')
+        .expect(404);
+    });
+  });
 });
