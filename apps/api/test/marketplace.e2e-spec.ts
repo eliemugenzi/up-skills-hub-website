@@ -95,24 +95,35 @@ describe('Posting and paying (e2e, E7, M5–M7, AD4, AD6, AD11 fees)', () => {
         .set('Cookie', admin)
         .expect(200);
       expect(res.body).toEqual({
-        fees: { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000 },
+        fees: { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000, trainingFeeDueDay: 5 },
         history: [],
       });
 
       await request(server)
         .put('/api/admin/settings/fees')
         .set('Cookie', admin)
-        .send({ feePercent: 1.25, minimumFeeRwf: 500, minimumBudgetRwf: 10_000 })
+        .send({
+          feePercent: 1.25,
+          minimumFeeRwf: 500,
+          minimumBudgetRwf: 10_000,
+          trainingFeeDueDay: 5,
+        })
         .expect(400);
       const saved = await request(server)
         .put('/api/admin/settings/fees')
         .set('Cookie', admin)
-        .send({ feePercent: 1.5, minimumFeeRwf: 500, minimumBudgetRwf: 20_000 })
+        .send({
+          feePercent: 1.5,
+          minimumFeeRwf: 500,
+          minimumBudgetRwf: 20_000,
+          trainingFeeDueDay: 5,
+        })
         .expect(200);
       expect(saved.body.fees).toEqual({
         feePercent: 1.5,
         minimumFeeRwf: 500,
         minimumBudgetRwf: 20_000,
+        trainingFeeDueDay: 5,
       });
       expect(saved.body.history).toEqual([
         expect.objectContaining({ field: 'FEE_PERCENT', from: 1, to: 1.5 }),
@@ -201,7 +212,7 @@ describe('Posting and paying (e2e, E7, M5–M7, AD4, AD6, AD11 fees)', () => {
         .set('Cookie', employer)
         .expect(200);
       expect(info.body).toEqual({
-        fees: { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000 },
+        fees: { feePercent: 1, minimumFeeRwf: 500, minimumBudgetRwf: 10_000, trainingFeeDueDay: 5 },
         employer: { name: 'Test Employer Ltd', logoUrl: null },
       });
     });

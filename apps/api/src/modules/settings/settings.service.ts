@@ -13,6 +13,7 @@ const FIELDS: { field: MarketplaceFeeField; key: keyof MarketplaceFees }[] = [
   { field: MarketplaceFeeField.FEE_PERCENT, key: 'feePercent' },
   { field: MarketplaceFeeField.MINIMUM_FEE, key: 'minimumFeeRwf' },
   { field: MarketplaceFeeField.MINIMUM_BUDGET, key: 'minimumBudgetRwf' },
+  { field: MarketplaceFeeField.TRAINING_FEE_DUE_DAY, key: 'trainingFeeDueDay' },
 ];
 const HISTORY_SIZE = 10;
 const AUDIT_ACTION = 'settings.fees.update';
@@ -35,6 +36,7 @@ export class SettingsService {
       feePercent: row.feePercent,
       minimumFeeRwf: row.minimumFeeRwf,
       minimumBudgetRwf: row.minimumBudgetRwf,
+      trainingFeeDueDay: row.trainingFeeDueDay,
     };
   }
 

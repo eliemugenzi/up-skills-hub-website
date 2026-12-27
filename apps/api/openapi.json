@@ -1169,6 +1169,206 @@
         "tags": ["talent"]
       }
     },
+    "/api/trainee/program": {
+      "get": {
+        "operationId": "MyProgramController_get",
+        "parameters": [
+          {
+            "name": "enrolment",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MyProgramsResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["trainee"]
+      }
+    },
+    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/progress": {
+      "get": {
+        "operationId": "AdminEnrolmentProgressController_progress",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEnrolmentProgressResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "put": {
+        "operationId": "AdminEnrolmentProgressController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnrolmentProgressDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEnrolmentProgressResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/fee-payments": {
+      "post": {
+        "operationId": "AdminEnrolmentProgressController_recordFee",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordFeePaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEnrolmentProgressResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/fee-payments/{paymentId}": {
+      "delete": {
+        "operationId": "AdminEnrolmentProgressController_deleteFee",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enrolmentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminEnrolmentProgressResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
     "/api/programs": {
       "get": {
         "operationId": "ProgramsController_list",
@@ -1612,6 +1812,145 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AdminProgramResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/programs/{id}/announcements": {
+      "get": {
+        "operationId": "ProgramAnnouncementsController_list",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAnnouncementsResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "post": {
+        "operationId": "ProgramAnnouncementsController_create",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnouncementInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminAnnouncementResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/programs/{id}/announcements/{announcementId}": {
+      "delete": {
+        "operationId": "ProgramAnnouncementsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "announcementId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "tags": ["admin"]
+      }
+    },
+    "/api/admin/settings/fees": {
+      "get": {
+        "operationId": "AdminSettingsFeesController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketplaceFeesResponseDto_Output"
+                }
+              }
+            }
+          }
+        },
+        "tags": ["admin"]
+      },
+      "put": {
+        "operationId": "AdminSettingsFeesController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarketplaceFeesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketplaceFeesResponseDto_Output"
                 }
               }
             }
@@ -4328,52 +4667,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AdminSkillListResponseDto_Output"
-                }
-              }
-            }
-          }
-        },
-        "tags": ["admin"]
-      }
-    },
-    "/api/admin/settings/fees": {
-      "get": {
-        "operationId": "AdminSettingsFeesController_get",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketplaceFeesResponseDto_Output"
-                }
-              }
-            }
-          }
-        },
-        "tags": ["admin"]
-      },
-      "put": {
-        "operationId": "AdminSettingsFeesController_update",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MarketplaceFeesDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MarketplaceFeesResponseDto_Output"
                 }
               }
             }
@@ -8634,6 +8927,471 @@
         "required": ["profile"],
         "additionalProperties": false
       },
+      "MyProgramsResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "enrolments": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "enrolmentId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": ["enrolmentId", "name"],
+              "additionalProperties": false
+            }
+          },
+          "program": {
+            "type": "object",
+            "properties": {
+              "enrolmentId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "program": {
+                "type": "object",
+                "properties": {
+                  "slug": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "type": "string"
+                  }
+                },
+                "required": ["slug", "name", "category"],
+                "additionalProperties": false
+              },
+              "mode": {
+                "type": "string",
+                "enum": ["ONLINE", "ONSITE", null],
+                "nullable": true
+              },
+              "location": {
+                "type": "string",
+                "nullable": true
+              },
+              "schedule": {
+                "type": "string",
+                "nullable": true
+              },
+              "startedOn": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "status": {
+                "type": "string",
+                "enum": ["ACTIVE", "COMPLETED", "WITHDRAWN"]
+              },
+              "completedOn": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                "nullable": true
+              },
+              "durationMonths": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991,
+                "nullable": true
+              },
+              "currentMonth": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "topics": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": ["COVERED", "CURRENT", "UPCOMING"]
+                    }
+                  },
+                  "required": ["name", "state"],
+                  "additionalProperties": false
+                }
+              },
+              "outline": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "sizeBytes": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "nullable": true
+                  },
+                  "uploadedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                    "nullable": true
+                  }
+                },
+                "required": ["url", "name", "sizeBytes", "uploadedAt"],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "announcements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "publishedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                    }
+                  },
+                  "required": ["id", "title", "body", "publishedAt"],
+                  "additionalProperties": false
+                }
+              },
+              "fees": {
+                "type": "object",
+                "properties": {
+                  "amountRwf": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "nullable": true
+                  },
+                  "frequency": {
+                    "type": "string",
+                    "enum": ["MONTHLY", "ONCE", null],
+                    "nullable": true
+                  },
+                  "months": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "month": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "amountRwf": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": ["PAID", "DUE", "OVERDUE", "UPCOMING"]
+                        },
+                        "dueOn": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "payment": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "amountRwf": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "BANK"]
+                            },
+                            "reference": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "paidOn": {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            }
+                          },
+                          "required": ["id", "amountRwf", "method", "reference", "paidOn"],
+                          "additionalProperties": false,
+                          "nullable": true
+                        }
+                      },
+                      "required": ["month", "amountRwf", "status", "dueOn", "payment"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "registrationFee": {
+                    "type": "object",
+                    "properties": {
+                      "amountRwf": {
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
+                      "paidOn": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      }
+                    },
+                    "required": ["amountRwf", "paidOn"],
+                    "additionalProperties": false,
+                    "nullable": true
+                  }
+                },
+                "required": ["amountRwf", "frequency", "months", "registrationFee"],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "enrolmentId",
+              "program",
+              "mode",
+              "location",
+              "schedule",
+              "startedOn",
+              "status",
+              "completedOn",
+              "durationMonths",
+              "currentMonth",
+              "topics",
+              "outline",
+              "announcements",
+              "fees"
+            ],
+            "additionalProperties": false,
+            "nullable": true
+          }
+        },
+        "required": ["enrolments", "program"],
+        "additionalProperties": false
+      },
+      "AdminEnrolmentProgressResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "progress": {
+            "type": "object",
+            "properties": {
+              "enrolmentId": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "startedOn": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "schedule": {
+                "type": "string",
+                "nullable": true
+              },
+              "topics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "topicsCovered": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "currentTopic": {
+                "type": "string",
+                "nullable": true
+              },
+              "fees": {
+                "type": "object",
+                "properties": {
+                  "amountRwf": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991,
+                    "nullable": true
+                  },
+                  "frequency": {
+                    "type": "string",
+                    "enum": ["MONTHLY", "ONCE", null],
+                    "nullable": true
+                  },
+                  "months": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "month": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "amountRwf": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": ["PAID", "DUE", "OVERDUE", "UPCOMING"]
+                        },
+                        "dueOn": {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        "payment": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "format": "uuid",
+                              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                            },
+                            "amountRwf": {
+                              "type": "integer",
+                              "minimum": -9007199254740991,
+                              "maximum": 9007199254740991
+                            },
+                            "method": {
+                              "type": "string",
+                              "enum": ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "BANK"]
+                            },
+                            "reference": {
+                              "type": "string",
+                              "nullable": true
+                            },
+                            "paidOn": {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                            }
+                          },
+                          "required": ["id", "amountRwf", "method", "reference", "paidOn"],
+                          "additionalProperties": false,
+                          "nullable": true
+                        }
+                      },
+                      "required": ["month", "amountRwf", "status", "dueOn", "payment"],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": ["amountRwf", "frequency", "months"],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "enrolmentId",
+              "startedOn",
+              "schedule",
+              "topics",
+              "topicsCovered",
+              "currentTopic",
+              "fees"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["progress"],
+        "additionalProperties": false
+      },
+      "EnrolmentProgressDto": {
+        "type": "object",
+        "properties": {
+          "startedOn": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "schedule": {
+            "type": "string",
+            "maxLength": 120,
+            "nullable": true
+          },
+          "topicsCovered": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "currentTopic": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "nullable": true
+          }
+        },
+        "required": ["startedOn", "schedule", "topicsCovered", "currentTopic"]
+      },
+      "RecordFeePaymentDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          },
+          "amountRwf": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000000
+          },
+          "method": {
+            "type": "string",
+            "enum": ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "BANK"]
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 60,
+            "nullable": true
+          },
+          "paidOn": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+          }
+        },
+        "required": ["month", "amountRwf", "method", "reference", "paidOn"]
+      },
       "ProgramListResponseDto_Output": {
         "type": "object",
         "properties": {
@@ -10403,6 +11161,174 @@
         },
         "required": ["ok"],
         "additionalProperties": false
+      },
+      "AdminAnnouncementsResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "announcements": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "publishedAt": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                }
+              },
+              "required": ["id", "title", "body", "publishedAt"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["announcements"],
+        "additionalProperties": false
+      },
+      "AnnouncementInputDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 120
+          },
+          "body": {
+            "type": "string",
+            "minLength": 10,
+            "maxLength": 1000
+          }
+        },
+        "required": ["title", "body"]
+      },
+      "AdminAnnouncementResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "announcement": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "title": {
+                "type": "string"
+              },
+              "body": {
+                "type": "string"
+              },
+              "publishedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+              }
+            },
+            "required": ["id", "title", "body", "publishedAt"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["announcement"],
+        "additionalProperties": false
+      },
+      "MarketplaceFeesResponseDto_Output": {
+        "type": "object",
+        "properties": {
+          "fees": {
+            "type": "object",
+            "properties": {
+              "feePercent": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 20
+              },
+              "minimumFeeRwf": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000
+              },
+              "minimumBudgetRwf": {
+                "type": "integer",
+                "minimum": 1000,
+                "maximum": 100000000
+              },
+              "trainingFeeDueDay": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 28
+              }
+            },
+            "required": ["feePercent", "minimumFeeRwf", "minimumBudgetRwf", "trainingFeeDueDay"],
+            "additionalProperties": false
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                },
+                "admin": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "field": {
+                  "type": "string",
+                  "enum": ["FEE_PERCENT", "MINIMUM_FEE", "MINIMUM_BUDGET", "TRAINING_FEE_DUE_DAY"]
+                },
+                "from": {
+                  "type": "number"
+                },
+                "to": {
+                  "type": "number"
+                }
+              },
+              "required": ["at", "admin", "field", "from", "to"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["fees", "history"],
+        "additionalProperties": false
+      },
+      "MarketplaceFeesDto": {
+        "type": "object",
+        "properties": {
+          "feePercent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 20
+          },
+          "minimumFeeRwf": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "minimumBudgetRwf": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 100000000
+          },
+          "trainingFeeDueDay": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 28
+          }
+        },
+        "required": ["feePercent", "minimumFeeRwf", "minimumBudgetRwf", "trainingFeeDueDay"]
       },
       "EmployerRegistrationDto": {
         "type": "object",
@@ -14235,85 +15161,6 @@
         },
         "required": ["intoId"]
       },
-      "MarketplaceFeesResponseDto_Output": {
-        "type": "object",
-        "properties": {
-          "fees": {
-            "type": "object",
-            "properties": {
-              "feePercent": {
-                "type": "number",
-                "minimum": 0,
-                "maximum": 20
-              },
-              "minimumFeeRwf": {
-                "type": "integer",
-                "minimum": 0,
-                "maximum": 1000000
-              },
-              "minimumBudgetRwf": {
-                "type": "integer",
-                "minimum": 1000,
-                "maximum": 100000000
-              }
-            },
-            "required": ["feePercent", "minimumFeeRwf", "minimumBudgetRwf"],
-            "additionalProperties": false
-          },
-          "history": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "at": {
-                  "type": "string",
-                  "format": "date-time",
-                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
-                },
-                "admin": {
-                  "type": "string",
-                  "nullable": true
-                },
-                "field": {
-                  "type": "string",
-                  "enum": ["FEE_PERCENT", "MINIMUM_FEE", "MINIMUM_BUDGET"]
-                },
-                "from": {
-                  "type": "number"
-                },
-                "to": {
-                  "type": "number"
-                }
-              },
-              "required": ["at", "admin", "field", "from", "to"],
-              "additionalProperties": false
-            }
-          }
-        },
-        "required": ["fees", "history"],
-        "additionalProperties": false
-      },
-      "MarketplaceFeesDto": {
-        "type": "object",
-        "properties": {
-          "feePercent": {
-            "type": "number",
-            "minimum": 0,
-            "maximum": 20
-          },
-          "minimumFeeRwf": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 1000000
-          },
-          "minimumBudgetRwf": {
-            "type": "integer",
-            "minimum": 1000,
-            "maximum": 100000000
-          }
-        },
-        "required": ["feePercent", "minimumFeeRwf", "minimumBudgetRwf"]
-      },
       "StartPaymentDto": {
         "type": "object",
         "properties": {
@@ -15101,9 +15948,14 @@
                 "type": "integer",
                 "minimum": 1000,
                 "maximum": 100000000
+              },
+              "trainingFeeDueDay": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 28
               }
             },
-            "required": ["feePercent", "minimumFeeRwf", "minimumBudgetRwf"],
+            "required": ["feePercent", "minimumFeeRwf", "minimumBudgetRwf", "trainingFeeDueDay"],
             "additionalProperties": false
           },
           "employer": {

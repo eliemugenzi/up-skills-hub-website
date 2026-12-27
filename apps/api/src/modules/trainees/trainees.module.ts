@@ -1,7 +1,9 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Session } from '../auth/session.entity';
+import { ProgramAnnouncement } from '../programs/program-announcement.entity';
 import { ProgramsModule } from '../programs/programs.module';
+import { SettingsModule } from '../settings/settings.module';
 import { Registration } from '../registrations/registration.entity';
 import { User } from '../users/user.entity';
 import { AdminTraineesController } from './admin-trainees.controller';
@@ -9,6 +11,9 @@ import { TraineeHomeController } from './trainee-home.controller';
 import { TraineeHomeService } from './trainee-home.service';
 import { AdminTraineesService } from './admin-trainees.service';
 import { Enrolment } from './enrolment.entity';
+import { EnrolmentFeePayment } from './enrolment-fee-payment.entity';
+import { AdminEnrolmentProgressController, MyProgramController } from './my-program.controller';
+import { MyProgramService } from './my-program.service';
 import { MemberIdService } from './member-id.service';
 import { TraineeAccountsService } from './trainee-accounts.service';
 import { PortfolioProject } from './portfolio-project.entity';
@@ -33,14 +38,19 @@ import { TraineeSkill } from './trainee-skill.entity';
       Session,
       TraineeSkill,
       PortfolioProject,
+      EnrolmentFeePayment,
+      ProgramAnnouncement,
     ]),
     ProgramsModule,
+    SettingsModule,
   ],
   controllers: [
     AdminTraineesController,
     TraineeHomeController,
     TraineeProfileController,
     TalentController,
+    MyProgramController,
+    AdminEnrolmentProgressController,
   ],
   providers: [
     MemberIdService,
@@ -49,6 +59,7 @@ import { TraineeSkill } from './trainee-skill.entity';
     TraineeHomeService,
     TraineeProfileService,
     TalentService,
+    MyProgramService,
   ],
   exports: [MemberIdService, TraineeAccountsService, TypeOrmModule],
 })

@@ -6,10 +6,6 @@ import { Registration } from '../registrations/registration.entity';
 import { Enrolment } from './enrolment.entity';
 import { TraineeProfile } from './trainee-profile.entity';
 
-/** The Kigali date (UTC+2) of an instant, YYYY-MM-DD. */
-const kigaliDate = (at: Date) =>
-  new Date(at.getTime() + 2 * 60 * 60 * 1000).toISOString().slice(0, 10);
-
 /**
  * AD3/AD4: what a trainee or intern sees on their home: their programs with
  * fees and progress, completion badges, the internship stage and whether
@@ -59,7 +55,7 @@ export class TraineeHomeService {
           mode: enrolment.mode,
           status: enrolment.status,
           completedOn: enrolment.completedOn,
-          startedOn: kigaliDate(enrolment.createdAt),
+          startedOn: enrolment.startedOn,
           durationValue: program.durationValue,
           durationUnit: program.durationUnit,
           fee: program.fee,

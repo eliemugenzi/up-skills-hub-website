@@ -23,4 +23,8 @@ export class MarketplaceSettings {
 
   @Column({ name: 'minimum_budget_rwf', type: 'integer' })
   minimumBudgetRwf: number;
+
+  /** T7 (FR-TRN-01): monthly training fees are due by this day of each month. */
+  @Column({ name: 'training_fee_due_day', type: 'smallint', default: 5 })
+  trainingFeeDueDay: number;
 }
