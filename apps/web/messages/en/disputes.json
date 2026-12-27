@@ -1,0 +1,32 @@
+{
+  "Disputes": {
+    "open": "Open a dispute",
+    "dialogTitle": "Open a dispute",
+    "dialogIntro": "Up Skills Hub will read your messages on this task and help you both reach an outcome. Until it's resolved, completing and rating the task are paused; you can keep messaging.",
+    "reason": "Reason",
+    "reasons": {
+      "WORK_NOT_DELIVERED": "Work not delivered",
+      "PAYMENT_NOT_RECEIVED": "Payment not received",
+      "QUALITY": "Quality of the work",
+      "OTHER": "Something else"
+    },
+    "description": "What happened?",
+    "descriptionHelp": "At least 20 characters. Up Skills Hub and the other person will see this.",
+    "submit": "Open dispute",
+    "working": "Opening…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "opened": "Dispute opened. Up Skills Hub will be in touch.",
+    "status": {
+      "OPEN": "Dispute {reference} is open. Up Skills Hub is reviewing it; completing and rating are paused.",
+      "RESOLVED": "Dispute {reference} was resolved: {outcome}."
+    },
+    "outcomes": {
+      "EMPLOYER": "in favour of the employer",
+      "TRAINEE": "in favour of the trainee",
+      "SHARED": "shared outcome",
+      "WITHDRAWN": "withdrawn"
+    },
+    "noteFrom": "Note from Up Skills Hub: {note}"
+  }
+}

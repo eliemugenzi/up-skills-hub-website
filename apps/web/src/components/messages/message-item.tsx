@@ -1,5 +1,5 @@
 import { type Message } from '@up-skills-hub/shared';
-import { CheckCircle2, Download, FileText, UserCheck } from 'lucide-react';
+import { CheckCircle2, Download, FileText, Scale, ShieldAlert, UserCheck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/cn';
 import { eventWhen, fileSize, messageTime } from './messages-format';
@@ -21,21 +21,37 @@ export function MessageItem({
 
   if (message.event) {
     const done = message.event === 'MARKED_DONE' || message.event === 'COMPLETED';
-    const Icon = done ? CheckCircle2 : UserCheck;
+    const disputed = message.event === 'DISPUTE_OPENED';
+    const resolved = message.event === 'DISPUTE_RESOLVED';
+    const Icon = done ? CheckCircle2 : disputed ? ShieldAlert : resolved ? Scale : UserCheck;
+    // Dispute lines say who opened it; a resolution is the same for both sides.
+    const variant = disputed ? (message.fromMe ? 'ME' : 'OTHER') : resolved ? 'ALL' : viewerRole;
     return (
-      <li className="flex justify-center">
+      <li className="flex flex-col items-center gap-xs">
         <p
           className={cn(
             'inline-flex items-center gap-xs rounded-full px-md py-xs text-caption',
-            done ? 'bg-success-container text-success' : 'bg-surface text-on-surface-variant',
+            done
+              ? 'bg-success-container text-success'
+              : disputed
+                ? 'bg-error-container text-error'
+                : 'bg-surface text-on-surface-variant',
           )}
         >
           <Icon className="size-4 shrink-0" strokeWidth={1.75} aria-hidden />
-          {t(`eventLine.${message.event}.${viewerRole}`, {
+          {t(`eventLine.${message.event}.${variant}`, {
             name: otherName,
             when: eventWhen(message.createdAt),
           })}
         </p>
+        {resolved && message.body ? (
+          <p className="max-w-prose rounded-lg border border-outline bg-surface px-lg py-md text-body-sm break-words whitespace-pre-wrap text-on-surface">
+            <span className="block text-caption font-semibold text-on-surface-variant">
+              {t('resolutionNote')}
+            </span>
+            {message.body}
+          </p>
+        ) : null}
       </li>
     );
   }

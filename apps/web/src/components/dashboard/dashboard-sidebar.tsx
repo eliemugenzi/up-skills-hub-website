@@ -19,6 +19,7 @@ export type DashboardCounts = {
   newContactMessages?: number;
   newServiceRequests?: number;
   pendingTasks?: number;
+  openDisputes?: number;
   newApplicants?: number;
   unreadMessages?: number;
 };

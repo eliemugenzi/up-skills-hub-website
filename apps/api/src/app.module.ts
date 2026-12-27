@@ -20,6 +20,7 @@ import { LeadsModule } from './modules/leads/leads.module';
 import { MailerModule } from './modules/mailer/mailer.module';
 import { MessagesModule } from './modules/messages/messages.module';
 import { ProgramsModule } from './modules/programs/programs.module';
+import { DisputesModule } from './modules/disputes/disputes.module';
 import { RatingsModule } from './modules/ratings/ratings.module';
 import { RegistrationsModule } from './modules/registrations/registrations.module';
 import { ReportsModule } from './modules/reports/reports.module';
@@ -59,6 +60,7 @@ import { UsersModule } from './modules/users/users.module';
     TasksModule,
     MessagesModule,
     RatingsModule,
+    DisputesModule,
     LeadsModule,
     ReportsModule,
   ],

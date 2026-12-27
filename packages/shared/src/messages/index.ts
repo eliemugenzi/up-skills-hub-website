@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { taskDisputeSchema } from '../disputes/task-dispute.js';
 import { TaskStatus } from '../enums/index.js';
 
 /*
@@ -65,6 +66,8 @@ export const MessageEvent = {
   HIRED: 'HIRED',
   MARKED_DONE: 'MARKED_DONE',
   COMPLETED: 'COMPLETED',
+  DISPUTE_OPENED: 'DISPUTE_OPENED',
+  DISPUTE_RESOLVED: 'DISPUTE_RESOLVED',
 } as const;
 export type MessageEvent = (typeof MessageEvent)[keyof typeof MessageEvent];
 
@@ -131,6 +134,10 @@ export const threadDetailSchema = z.object({
   /** When the other person last read the thread ("Seen"). */
   otherReadAt: z.iso.datetime().nullable(),
   canSend: z.boolean(),
+  /** FR-HIR-07: the viewer can open a dispute now (in progress, or within 14 days of completion). */
+  canDispute: z.boolean(),
+  /** The task's latest dispute, if any. */
+  dispute: taskDisputeSchema.nullable(),
   /** Oldest first. */
   messages: z.array(messageSchema),
   hasEarlier: z.boolean(),

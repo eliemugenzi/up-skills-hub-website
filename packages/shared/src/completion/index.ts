@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { PaymentStatus, TaskStatus } from '../enums/index.js';
 import { FeePaymentMethod, kigaliToday } from '../marketplace/index.js';
+import { taskDisputeSchema } from '../disputes/task-dispute.js';
 
 /*
  * Phase 4, PR 3: completing a task and rating each other (E5, T5, E6;
@@ -129,6 +130,8 @@ export const taskCompletionSchema = z.object({
   rateUntil: z.iso.datetime().nullable(),
   canComplete: z.boolean(),
   canRate: z.boolean(),
+  canDispute: z.boolean(),
+  dispute: taskDisputeSchema.nullable(),
 });
 export type TaskCompletion = z.infer<typeof taskCompletionSchema>;
 export const taskCompletionResponseSchema = z.object({ completion: taskCompletionSchema });

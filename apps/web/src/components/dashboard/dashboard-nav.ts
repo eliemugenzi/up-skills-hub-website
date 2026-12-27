@@ -41,6 +41,7 @@ export type DashboardNavItem = {
     | 'newContactMessages'
     | 'newServiceRequests'
     | 'pendingTasks'
+    | 'openDisputes'
     | 'newApplicants'
     | 'unreadMessages';
 };
@@ -105,12 +106,12 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
       items: [
         { key: 'tasks', icon: CheckSquare, href: '/admin/tasks', count: 'pendingTasks' },
         { key: 'payments', icon: CreditCard, href: '/admin/payments' },
-        { key: 'disputes', icon: ShieldAlert },
+        { key: 'disputes', icon: ShieldAlert, href: '/admin/disputes', count: 'openDisputes' },
       ],
     },
     {
       items: [
-        { key: 'reports', icon: BarChart2 },
+        { key: 'reports', icon: BarChart2, href: '/admin/reports' },
         { key: 'settings', icon: Settings, href: '/admin/settings' },
       ],
     },

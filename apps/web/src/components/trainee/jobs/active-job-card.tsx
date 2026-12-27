@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
+import { OpenDisputeButton } from '@/components/disputes/open-dispute-button';
 import { MarkDoneButton } from './mark-done-button';
 
 /**
@@ -80,6 +81,11 @@ export async function ActiveJobCard({ job }: { job: TraineeActiveJob }) {
           <MarkDoneButton taskId={job.taskId} title={job.title} employerName={job.employer.name} />
         ) : null}
       </div>
+      {job.canDispute ? (
+        <div className="flex justify-end">
+          <OpenDisputeButton taskId={job.taskId} side="trainee" />
+        </div>
+      ) : null}
     </article>
   );
 }

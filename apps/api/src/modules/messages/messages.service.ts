@@ -1,3 +1,4 @@
+import { canOpenDispute, latestDispute } from '../disputes/dispute-view';
 import { randomUUID } from 'node:crypto';
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -60,6 +61,7 @@ interface ThreadRow {
   agreed_budget_rwf: number;
   due_on: string;
   done_marked_at: Date | null;
+  completed_at: Date | null;
 }
 
 /** Where the two people in a thread (and admins) download an attachment. */
@@ -105,9 +107,10 @@ export class MessagesService {
     manager: EntityManager,
     taskId: string,
     event: MessageEvent,
+    extra: { senderUserId?: string; body?: string } = {},
   ): Promise<() => void> {
     const thread = await manager.getRepository(MessageThread).findOneBy({ taskId });
-    return thread ? this.postEvent(manager, thread, event) : () => undefined;
+    return thread ? this.postEvent(manager, thread, event, extra) : () => undefined;
   }
 
   // E4 / T4
@@ -215,6 +218,8 @@ export class MessagesService {
       otherReadAt:
         (side === 'EMPLOYER' ? row.trainee_read_at : row.employer_read_at)?.toISOString() ?? null,
       canSend: OPEN_FOR_MESSAGES.includes(row.status),
+      canDispute: canOpenDispute(row.status, row.completed_at),
+      dispute: await latestDispute(this.dataSource, row.task_id, userId),
       messages: page.map((message) => toDto(fromRaw(message), userId, names)),
       hasEarlier,
     };
@@ -382,16 +387,24 @@ export class MessagesService {
     }
   }
 
+  /**
+   * A platform line. A dispute being opened names who opened it (as the
+   * sender); a resolution carries the admin's note as its body.
+   */
   private async postEvent(
     manager: EntityManager,
     thread: MessageThread,
     event: MessageEvent,
+    extra: { senderUserId?: string; body?: string } = {},
   ): Promise<() => void> {
-    const message = await manager
-      .getRepository(Message)
-      .save(
-        manager.getRepository(Message).create({ threadId: thread.id, event, senderUserId: null }),
-      );
+    const message = await manager.getRepository(Message).save(
+      manager.getRepository(Message).create({
+        threadId: thread.id,
+        event,
+        senderUserId: extra.senderUserId ?? null,
+        body: extra.body ?? null,
+      }),
+    );
     await manager.update(MessageThread, { id: thread.id }, { lastMessageAt: message.createdAt });
     return () =>
       void this.threadRowById(thread.id).then((row) => row && this.publish(row, message));
@@ -413,7 +426,7 @@ export class MessagesService {
                    th.employer_read_at, th.trainee_read_at,
                    e.name AS employer_name, e.logo_url AS employer_logo,
                    p.full_name AS trainee_name, p.photo_url AS trainee_photo,
-                   t.agreed_budget_rwf, t.due_on::text AS due_on, t.done_marked_at
+                   t.agreed_budget_rwf, t.due_on::text AS due_on, t.done_marked_at, t.completed_at
             FROM message_threads th
             JOIN tasks t ON t.id = th.task_id
             JOIN employer_profiles e ON e.user_id = th.employer_user_id

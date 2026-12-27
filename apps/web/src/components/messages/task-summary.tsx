@@ -1,5 +1,7 @@
 import { formatDate, formatRwf, TaskStatus, type ThreadDetail } from '@up-skills-hub/shared';
 import { useTranslations } from 'next-intl';
+import { DisputeNote } from '@/components/disputes/dispute-note';
+import { OpenDisputeButton } from '@/components/disputes/open-dispute-button';
 import { MY_JOB_STATUS_TONES } from '@/components/employer/jobs/my-jobs-format';
 import { MarkDoneButton } from '@/components/trainee/jobs/mark-done-button';
 import { Badge } from '@/components/ui/badge';
@@ -7,8 +9,8 @@ import { ButtonLink } from '@/components/ui/button';
 
 /**
  * E4 / T4 right column: the hired task's terms. The trainee can mark the
- * work done here, and the employer opens E5 to confirm completion and rate;
- * both sides' "Open a dispute" comes with the disputes screen.
+ * work done here, and the employer opens E5 to confirm completion and rate.
+ * Either side can open a dispute (FR-HIR-07) while the API allows it.
  */
 export function TaskSummary({ thread }: { thread: ThreadDetail }) {
   const t = useTranslations('Messages.summary');
@@ -48,6 +50,7 @@ export function TaskSummary({ thread }: { thread: ThreadDetail }) {
           {t('doneOn', { date: formatDate(thread.doneMarkedAt) })}
         </p>
       ) : null}
+      {thread.dispute ? <DisputeNote dispute={thread.dispute} /> : null}
       <div className="flex flex-col gap-md">
         {canMarkDone ? (
           <MarkDoneButton
@@ -92,6 +95,13 @@ export function TaskSummary({ thread }: { thread: ThreadDetail }) {
             </ButtonLink>
           </>
         )}
+        {thread.canDispute ? (
+          <OpenDisputeButton
+            taskId={thread.taskId}
+            side={trainee ? 'trainee' : 'employer'}
+            fullWidth
+          />
+        ) : null}
       </div>
     </aside>
   );

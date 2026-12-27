@@ -1,3 +1,4 @@
+import { CAN_DISPUTE_SQL } from '../disputes/dispute-view';
 import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {
@@ -537,13 +538,15 @@ export class HiringService {
         dueOn: row.due_on,
         daysLeft: Number(row.days_left),
         doneMarkedAt: row.done_marked_at?.toISOString() ?? null,
+        canDispute: row.status === TaskStatus.IN_PROGRESS,
       }));
     } else {
       const rows = (await this.dataSource.query(
         `SELECT t.id, t.title, e.name, t.agreed_budget_rwf, coalesce(t.completed_at, t.updated_at) AS completed_at,
                 dp.amount_rwf, dp.method, dp.paid_on::text AS paid_on, dp.confirmed_at,
                 r.stars AS my_stars,
-                (r.id IS NULL AND t.completed_at > now() - interval '${RATING_WINDOW_DAYS} days') AS can_rate
+                (r.id IS NULL AND t.completed_at > now() - interval '${RATING_WINDOW_DAYS} days') AS can_rate,
+                ${CAN_DISPUTE_SQL} AS can_dispute
          FROM applications a JOIN tasks t ON t.id = a.task_id
          JOIN employer_profiles e ON e.id = t.employer_profile_id
          LEFT JOIN direct_payments dp ON dp.task_id = t.id
@@ -563,6 +566,7 @@ export class HiringService {
         confirmed_at: Date | null;
         my_stars: number | null;
         can_rate: boolean;
+        can_dispute: boolean;
       }[];
       result.completed = rows.map((row) => ({
         taskId: row.id,
@@ -581,6 +585,7 @@ export class HiringService {
             : null,
         myStars: row.my_stars,
         canRate: row.can_rate,
+        canDispute: row.can_dispute,
       }));
     }
     return result;

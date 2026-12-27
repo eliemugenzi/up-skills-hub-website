@@ -803,3 +803,56 @@ export function ratingReminderEmail(
     ],
   );
 }
+
+/** FR-HIR-07: the other person opened a dispute. */
+export function disputeOpenedEmail(
+  task: { title: string },
+  openerName: string,
+  recipientName: string,
+  messagesUrl: string,
+): EmailMessage {
+  return email(
+    `Dispute opened: ${task.title}`,
+    `${openerName} opened a dispute. Up Skills Hub will review it.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'A dispute was opened' },
+      { type: 'paragraph', text: `Hello ${recipientName},` },
+      {
+        type: 'paragraph',
+        text: `${openerName} opened a dispute about “${task.title}”. Up Skills Hub will read your messages and may contact you. Until it is resolved, completing and rating the task are paused; you can keep messaging each other.`,
+      },
+      { type: 'button', label: 'Open messages', url: messagesUrl },
+    ],
+  );
+}
+
+const OUTCOME_TEXT: Record<string, string> = {
+  EMPLOYER: 'in favour of the employer',
+  TRAINEE: 'in favour of the trainee',
+  SHARED: 'with a shared outcome',
+  WITHDRAWN: 'as withdrawn, and the task continues where it was',
+};
+
+/** FR-HIR-07: an admin resolved the dispute; the note goes to both people. */
+export function disputeResolvedEmail(
+  task: { title: string },
+  recipientName: string,
+  outcome: string,
+  note: string,
+  messagesUrl: string,
+): EmailMessage {
+  return email(
+    `Dispute resolved: ${task.title}`,
+    `Up Skills Hub resolved the dispute ${OUTCOME_TEXT[outcome] ?? ''}.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'Dispute resolved' },
+      { type: 'paragraph', text: `Hello ${recipientName},` },
+      {
+        type: 'paragraph',
+        text: `Up Skills Hub resolved the dispute about “${task.title}” ${OUTCOME_TEXT[outcome] ?? ''}.`,
+      },
+      { type: 'paragraph', text: `Note from Up Skills Hub: ${note}` },
+      { type: 'button', label: 'Open messages', url: messagesUrl },
+    ],
+  );
+}

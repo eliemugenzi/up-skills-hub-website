@@ -22,6 +22,8 @@ describe('task status machine (FR-HIR-03)', () => {
     [TaskStatus.OPEN, TaskStatus.EXPIRED],
     [TaskStatus.IN_PROGRESS, TaskStatus.DISPUTED],
     [TaskStatus.COMPLETED, TaskStatus.DISPUTED],
+    [TaskStatus.DISPUTED, TaskStatus.IN_PROGRESS],
+    [TaskStatus.DISPUTED, TaskStatus.COMPLETED],
   ])('allows %s → %s', (from, to) => {
     expect(canTransition(from, to)).toBe(true);
   });
@@ -32,18 +34,15 @@ describe('task status machine (FR-HIR-03)', () => {
     [TaskStatus.IN_PROGRESS, TaskStatus.CANCELLED],
     [TaskStatus.PENDING_APPROVAL, TaskStatus.DISPUTED],
     [TaskStatus.COMPLETED, TaskStatus.OPEN],
+    [TaskStatus.DISPUTED, TaskStatus.OPEN],
+    [TaskStatus.DISPUTED, TaskStatus.CANCELLED],
   ])('refuses %s → %s with a 409', (from, to) => {
     expect(canTransition(from, to)).toBe(false);
     expect(() => assertTransition(from, to)).toThrow(/cannot become/);
   });
 
-  it('ends at REJECTED, CANCELLED, EXPIRED and DISPUTED', () => {
-    for (const status of [
-      TaskStatus.REJECTED,
-      TaskStatus.CANCELLED,
-      TaskStatus.EXPIRED,
-      TaskStatus.DISPUTED,
-    ]) {
+  it('ends at REJECTED, CANCELLED and EXPIRED', () => {
+    for (const status of [TaskStatus.REJECTED, TaskStatus.CANCELLED, TaskStatus.EXPIRED]) {
       expect(TASK_TRANSITIONS[status]).toEqual([]);
     }
   });
