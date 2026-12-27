@@ -80,6 +80,7 @@
       "hireNow": "Hire Now",
       "hireTitle": "Hire {name}",
       "hireBody": "Sign in as an employer to invite {name} to one of your open tasks.",
+      "hireBodyEmployer": "Invite {name} to one of your open tasks. We email them a link, and they apply the usual way.",
       "share": "Share profile",
       "shared": "Profile link copied",
       "about": "About",
@@ -97,6 +98,25 @@
         "INTERMEDIATE": "Intermediate",
         "ADVANCED": "Advanced"
       }
+    },
+    "hire": {
+      "button": "Hire Now",
+      "title": "Invite {name} to a task",
+      "text": "Choose one of your open tasks. We'll email {name} a link to it, and they apply the usual way.",
+      "choose": "Your open tasks",
+      "closes": "Applications close {date}",
+      "invited": "Already invited",
+      "applied": "Already applied",
+      "allTaken": "{name} has already been invited to, or applied to, all your open tasks.",
+      "noTasks": "You have no open tasks to invite {name} to. Post a task first; once Up Skills Hub approves it, you can invite them.",
+      "postJob": "Post a job",
+      "loading": "Loading your open tasks…",
+      "send": "Send invitation",
+      "sending": "Sending…",
+      "sent": "We emailed {name} a link to “{task}”.",
+      "cancel": "Cancel",
+      "done": "Done",
+      "close": "Close"
     }
   }
 }

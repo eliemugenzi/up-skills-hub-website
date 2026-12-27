@@ -116,7 +116,7 @@ export async function PaymentReceived({ task, payment }: { task: EmployerTask; p
 
       <p className="text-body-sm text-on-surface-variant">{t('done.email')}</p>
       <div className="flex flex-col gap-sm sm:flex-row">
-        <ButtonLink href="/employer">{t('done.dashboard')}</ButtonLink>
+        <ButtonLink href="/employer/jobs">{t('done.myJobs')}</ButtonLink>
         <ButtonLink href={`/receipts/${payment.id}`} variant="secondary">
           <Download className="size-4" strokeWidth={1.75} aria-hidden />
           {t('done.receipt')}
