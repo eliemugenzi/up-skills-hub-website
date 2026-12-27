@@ -59,7 +59,7 @@ Every export in this table has been built. Six folders were exported under a wro
 | I1 | Intern home | `/trainee` (intern account) | `AD4-intern-dashboard` | **exported as AD4** |
 | E1 | Employer home | `/employer` | `AD5-employer-dashboard` | **exported as AD5.** The pending-review and approved states come from `AD3-employer-approvals` |
 | AD3 | Employer approvals | `/admin/employers`, `/admin/employers/[id]` | `AD3-employer-approvals` | PR #17 |
-| AD11 | Settings: admin users, my account, security, fees | `/admin/settings` | `AD11-settings` | PR #18. The fees tab is read-only until Phase 3 |
+| AD11 | Settings: admin users, my account, security, fees | `/admin/settings` | `AD11-settings` | PR #18; posting fees editable with history in Phase 3 PR 3 |
 | AD10 | Inbox: contact messages and service requests | `/admin/inbox` | `AD10-inbox` | PR #19 |
 | AD13 | Services and partners | `/admin/services` | `AD13-services-partners` | PR #20 |
 | AD9 | Site content and team | `/admin/content` | `AD9-site-content` | PR #21. Skills list tab added in Phase 3 (batch 2, PR 1) |
@@ -116,15 +116,15 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | T2 | Skills and portfolio | `/trainee/skills` | FR-TRN-02, 03 | 3 (built) |
 | M1 | Browse talent | `/talent` | FR-TAL-01–03 | 3 (built) |
 | M2 | Public trainee profile | `/talent/[slug]` | FR-PRF-01–04 | 3 (built; Hire Now for visitors, invites in PR 4) |
-| M5 | Post a job | `/jobs/new` | FR-PST-01, 02, 05 | 3 |
-| M6 | Pay the posting fee | `/jobs/[id]/pay` | FR-PST-03 | 3 |
-| M7 | Payment received, awaiting approval | `/jobs/[id]/payment-received` | FR-PST-03, 04 | 3 |
-| AD4 | Task approvals | `/admin/tasks` | FR-ADM-04 | 3 |
-| AD6 | Payments | `/admin/payments` | FR-ADM-05 | 3 |
+| M5 | Post a job | `/jobs/new`, `/jobs/new/[id]` | FR-PST-01, 02, 05 | 3 (built) |
+| M6 | Pay the posting fee (simulated) | `/jobs/new/[id]/pay`, `/pay/simulated/[ref]` | FR-PST-03 | 3 (built) |
+| M7 | Payment received, awaiting approval | `/jobs/new/[id]/done`, receipt `/receipts/[paymentId]` | FR-PST-03, 04, FR-EMP-04 | 3 (built) |
+| AD4 | Task approvals | `/admin/tasks`, `/admin/tasks/[id]` | FR-ADM-04 | 3 (built) |
+| AD6 | Payments (simulated) | `/admin/payments` | FR-ADM-05 | 3 (built) |
 | M3 | Browse jobs | `/jobs` | FR-JOB-01, 02 | 3 |
 | M4 | Task details and apply | `/jobs/[id]` | FR-JOB-03, 04 | 3 |
 | E2 | My jobs | `/employer/jobs` | FR-EMP-02 | 3–4 |
-| E7 | Company profile | `/employer/profile` | FR-EMP-01 | 3 |
+| E7 | Company profile | `/employer/company` | FR-EMP-07 | 3 (built) |
 | T3 | My jobs (applications) | `/trainee/jobs` | FR-TRN-04, 05 | 4 |
 | E3 | Applicants for a task | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
 | T4 / E4 | Messages | `/trainee/messages`, `/employer/messages` | FR-HIR-02 | 4 |

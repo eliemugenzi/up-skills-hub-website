@@ -39,9 +39,9 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | M2 | `/talent/[slug]` | FR-PRF-01–04, FR-PRF-02 | API: public profile (never phone or email) | 3 | Hire Now: visitors sign in as an employer and return; the invite dialog comes with PR 4. |
 | M3 | `/jobs` | FR-JOB-01, 02 | API: open tasks | 3 | |
 | M4 | `/jobs/[id]` | FR-JOB-03, 04 | API: task; apply creates an Application | 3 | Apply drawer for logged-in trainees; banner for others. |
-| M5 | `/jobs/new` | FR-PST-01, 02, 05 | API: skills list, fee settings | 3 | Fee preview must use fee settings from the API (never constants). |
-| M6 | `/jobs/[id]/pay` *(proposed)* | FR-PST-03, NFR-05 | Payments API | 3 | Status changes only from webhooks: the page polls, the browser never confirms. |
-| M7 | `/jobs/[id]/payment-received` *(proposed)* | FR-PST-03, 04 | Payments API | 3 | |
+| M5 | `/jobs/new`, `/jobs/new/[id]` | FR-PST-01, 02, 05 | API: skills list, fee settings | 3 (built) | Fee preview uses fee settings from the API (never constants). Plain textarea, not rich text. |
+| M6 | `/jobs/new/[id]/pay`, `/pay/simulated/[ref]` | FR-PST-03, NFR-05 | Payments API | 3 (built) | Simulated provider in every environment (labelled; never asks for a PIN or card number). Status changes only from signed webhooks; the page polls. |
+| M7 | `/jobs/new/[id]/done`, `/receipts/[paymentId]` | FR-PST-03, 04, FR-EMP-04 | Payments API | 3 (built) | Printable receipt page. |
 
 ## Dashboards (`src/app/trainee/`, `src/app/employer/`, `src/app/admin/`, shared sidebar layout per role)
 
@@ -57,7 +57,7 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | T4 | `/trainee/messages` | FR-TRN-07, FR-HIR-02 | 4 |
 | T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
 | E1 | `/employer` (home) | FR-EMP-01 | built |
-| E7 | `/employer/profile` | FR-EMP-01 | 3 |
+| E7 | `/employer/company` | FR-EMP-07 | 3 (built) |
 | E2 | `/employer/jobs` | FR-EMP-02 | 4 |
 | E3 | `/employer/jobs/[id]/applicants` | FR-EMP-03, FR-HIR-01 | 4 |
 | E4 | `/employer/messages` | FR-EMP-05, FR-HIR-02 | 4 |
@@ -66,14 +66,14 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | AD1 | `/admin` | — | built |
 | AD2 | `/admin/trainees`, `/admin/trainees/[id]` | FR-ADM-01 | built |
 | AD3 | `/admin/employers`, `/admin/employers/[id]` | FR-ADM-02 | built |
-| AD4 | `/admin/tasks` | FR-ADM-04 | 3 |
+| AD4 | `/admin/tasks`, `/admin/tasks/[id]` | FR-ADM-04 | 3 (built) |
 | AD5 | `/admin/programs`, `/admin/programs/[id]`, `/admin/programs/internship` | FR-ADM-03 | built |
-| AD6 | `/admin/payments` | FR-ADM-05 | 3 |
+| AD6 | `/admin/payments` | FR-ADM-05 | 3 (built) |
 | AD7 | `/admin/registrations` | FR-ADM-07 | built |
 | AD8 | `/admin/reports` | FR-ADM-09 | 4 |
 | AD9 | `/admin/content` | FR-ADM-08 | built |
 | AD10 | `/admin/inbox` (contact messages, service requests) | FR-ADM-07 | built |
-| AD11 | `/admin/settings` (admin users, fees, my account) | FR-ADM-10, FR-ADM-05 | built (fees editable in 3) |
+| AD11 | `/admin/settings` (admin users, fees, my account) | FR-ADM-10, FR-ADM-05 | built (posting fees editable) |
 | AD12 | `/admin/stories` | FR-ADM-08 | built |
 | AD13 | `/admin/services` (services, partners) | FR-ADM-08 | built |
 | AD14 | `/admin/disputes` | FR-ADM-06 | 4 |
