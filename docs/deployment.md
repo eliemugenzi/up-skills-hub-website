@@ -10,7 +10,7 @@ Up Skills Hub runs on Railway as three services built from this repository (web,
 | **storage** | SeaweedFS with its S3 API (`docker/seaweedfs`), files on a Railway volume | Only the api service; files are private |
 | **Email** | Resend or Brevo, through their HTTPS APIs (Railway blocks outgoing SMTP on lower plans) | n/a |
 
-Browsers only talk to the web service. It forwards `/api/*` to the api service, so login cookies stay first-party and no CORS is needed. The api service needs its own public domain only later, when payment providers have to call its webhooks.
+Browsers only talk to the web service. It forwards `/api/*` to the api service, so login cookies stay first-party and no CORS is needed. Live messages use the same route (Socket.IO at `/api/socket.io`, WebSocket upgrades included), so the api needs no public domain for them; keep the api at one instance until the Socket.IO Redis adapter is added. The api service needs its own public domain only later, when payment providers have to call its webhooks.
 
 ## What happens on each deploy
 

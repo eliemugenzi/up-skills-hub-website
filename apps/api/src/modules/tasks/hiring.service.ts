@@ -23,6 +23,7 @@ import {
   type TraineeJobsResponse,
   TRAINEE_JOBS_PAGE_SIZE,
   type District,
+  MessageEvent,
 } from '@up-skills-hub/shared';
 import { DataSource, type EntityManager } from 'typeorm';
 import { type z } from 'zod';
@@ -31,6 +32,7 @@ import { type Env } from '../../config/env';
 import { AuditService } from '../audit/audit.service';
 import { logoUrl } from '../employers/company-profile.service';
 import { MailerService } from '../mailer/mailer.service';
+import { MessagesService } from '../messages/messages.service';
 import { hiredEmail, taskFilledEmail, workMarkedDoneEmail } from '../mailer/templates';
 import { StorageService } from '../storage/storage.service';
 import { TALENT_FILE_NAME } from '../trainees/trainee-profile.service';
@@ -93,6 +95,7 @@ export class HiringService {
     private readonly mailer: MailerService,
     private readonly storage: StorageService,
     private readonly config: ConfigService<Env, true>,
+    private readonly messages: MessagesService,
   ) {}
 
   // E3
@@ -276,10 +279,10 @@ export class HiringService {
         );
       }
       const [trainee] = (await manager.query(
-        `SELECT p.full_name, u.email, u.status FROM trainee_profiles p JOIN users u ON u.id = p.user_id
+        `SELECT p.full_name, p.user_id, u.email, u.status FROM trainee_profiles p JOIN users u ON u.id = p.user_id
          WHERE p.id = $1`,
         [application.traineeProfileId],
-      )) as { full_name: string; email: string | null; status: string }[];
+      )) as { full_name: string; user_id: string; email: string | null; status: string }[];
       if (trainee?.status !== 'ACTIVE') throw conflict('This applicant can no longer be hired.');
 
       const now = new Date();
@@ -325,7 +328,10 @@ export class HiringService {
       const [employer] = (await manager.query(`SELECT name FROM employer_profiles WHERE id = $1`, [
         employerId,
       ])) as [{ name: string }];
+      // FR-HIR-02: the private thread opens with the hire.
+      const publish = await this.messages.openThread(manager, task.id, userId, trainee.user_id);
       return {
+        publish,
         summary: {
           applicationId: application.id,
           fullName: trainee.full_name,
@@ -341,6 +347,7 @@ export class HiringService {
       };
     });
 
+    outcome.publish();
     const web = this.web();
     if (outcome.trainee.email) {
       await this.trySend(
@@ -559,7 +566,9 @@ export class HiringService {
       if (task.status !== TaskStatus.IN_PROGRESS) {
         throw conflict('Only work in progress can be marked as done.');
       }
-      if (task.doneMarkedAt) return { doneMarkedAt: task.doneMarkedAt, notify: null };
+      if (task.doneMarkedAt) {
+        return { doneMarkedAt: task.doneMarkedAt, notify: null, publish: () => undefined };
+      }
       const now = new Date();
       await manager.update(Task, { id: task.id }, { doneMarkedAt: now, doneMarkedBy: userId });
       await this.audit.record(
@@ -572,8 +581,10 @@ export class HiringService {
          WHERE e.id = $1 AND p.id = $2`,
         [task.employerProfileId, profileId],
       )) as [{ contact_person: string; email: string; trainee_name: string }];
-      return { doneMarkedAt: now, notify: { ...row, title: task.title } };
+      const publish = await this.messages.postTaskEvent(manager, task.id, MessageEvent.MARKED_DONE);
+      return { doneMarkedAt: now, notify: { ...row, title: task.title }, publish };
     });
+    outcome.publish();
     if (outcome.notify) {
       await this.trySend(
         outcome.notify.email,

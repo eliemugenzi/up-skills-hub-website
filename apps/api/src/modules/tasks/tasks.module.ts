@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PaymentsModule } from '../payments/payments.module';
+import { MessagesModule } from '../messages/messages.module';
 import { SettingsModule } from '../settings/settings.module';
 import { AdminTasksController } from './admin-tasks.controller';
 import { AdminTasksService } from './admin-tasks.service';
@@ -28,6 +29,7 @@ import { TasksService } from './tasks.service';
     TypeOrmModule.forFeature([Task, Application, TaskInvite]),
     SettingsModule,
     PaymentsModule,
+    MessagesModule,
   ],
   controllers: [
     EmployerTasksController,

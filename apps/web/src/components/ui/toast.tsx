@@ -1,6 +1,6 @@
 'use client';
 
-import { CircleAlert, CircleCheck, X } from 'lucide-react';
+import { Bell, CircleAlert, CircleCheck, X } from 'lucide-react';
 import {
   createContext,
   type ReactNode,
@@ -13,7 +13,8 @@ import {
 } from 'react';
 import { cn } from '@/lib/cn';
 
-type Tone = 'success' | 'error';
+/** success and info fade after a few seconds; errors stay until closed. */
+type Tone = 'success' | 'info' | 'error';
 type Toast = { id: number; tone: Tone; text: string };
 type Show = (text: string, tone?: Tone) => void;
 
@@ -65,6 +66,12 @@ export function ToastProvider({
   );
 }
 
+const TONES = {
+  success: { icon: CircleCheck, border: 'border-success', text: 'text-success' },
+  info: { icon: Bell, border: 'border-primary', text: 'text-primary' },
+  error: { icon: CircleAlert, border: 'border-error', text: 'text-error' },
+} as const;
+
 function ToastItem({
   toast,
   closeLabel,
@@ -75,24 +82,21 @@ function ToastItem({
   onClose: (id: number) => void;
 }) {
   useEffect(() => {
-    if (toast.tone !== 'success') return;
+    if (toast.tone === 'error') return;
     const timer = setTimeout(() => onClose(toast.id), SUCCESS_MS);
     return () => clearTimeout(timer);
   }, [toast, onClose]);
-  const Icon = toast.tone === 'success' ? CircleCheck : CircleAlert;
+  const Icon = TONES[toast.tone].icon;
 
   return (
     <div
       className={cn(
         'pointer-events-auto flex w-full max-w-auth items-start gap-md rounded-md border bg-surface p-md shadow-overlay',
-        toast.tone === 'success' ? 'border-success' : 'border-error',
+        TONES[toast.tone].border,
       )}
     >
       <Icon
-        className={cn(
-          'mt-0.5 size-5 shrink-0',
-          toast.tone === 'success' ? 'text-success' : 'text-error',
-        )}
+        className={cn('mt-0.5 size-5 shrink-0', TONES[toast.tone].text)}
         strokeWidth={1.75}
         aria-hidden
       />

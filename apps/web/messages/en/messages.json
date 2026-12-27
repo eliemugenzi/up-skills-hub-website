@@ -1,0 +1,72 @@
+{
+  "Messages": {
+    "metaTitle": "Messages",
+    "title": "Messages",
+    "conversations": "Conversations",
+    "threadCount": "{count, plural, one {# thread} other {# threads}}",
+    "listLabel": "Your conversations",
+    "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+    "you": "You: {text}",
+    "sentFile": "Sent a file: {name}",
+    "events": {
+      "HIRED": "Hired for this task",
+      "MARKED_DONE": "Work marked as done"
+    },
+    "eventLine": {
+      "HIRED": {
+        "EMPLOYER": "You hired {name} · {when}",
+        "TRAINEE": "{name} hired you · {when}"
+      },
+      "MARKED_DONE": {
+        "EMPLOYER": "{name} marked the work as done · {when}",
+        "TRAINEE": "You marked the work as done · {when}"
+      }
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "protected": "Keep conversations and files on Up Skills Hub so both sides are protected.",
+    "seen": "Seen",
+    "sending": "Sending…",
+    "loadEarlier": "Load earlier messages",
+    "loadingEarlier": "Loading…",
+    "backToList": "All conversations",
+    "messageLog": "Messages with {name}",
+    "download": "Download {name}",
+    "composer": {
+      "label": "Message",
+      "placeholder": "Write a message…",
+      "attach": "Attach a file",
+      "removeFile": "Remove {name}",
+      "help": "Attach files up to 10 MB",
+      "send": "Send",
+      "tooBig": "Files can be up to 10 MB.",
+      "badType": "Attach a PDF, image (PNG, JPG, WebP), Word, Excel, PowerPoint or ZIP file.",
+      "failed": "Your message wasn't sent. Try again.",
+      "closed": "This conversation is closed, so new messages can't be sent."
+    },
+    "summary": {
+      "overline": "Task summary",
+      "label": "Task summary",
+      "status": "Status",
+      "agreedBudget": "Agreed budget",
+      "dueDate": "Due date",
+      "doneOn": "Marked done {date}",
+      "openApplicants": "View applicants",
+      "viewBrief": "View task brief",
+      "confirmSoon": "Once you've checked the work, you'll confirm completion and record your payment here."
+    },
+    "live": {
+      "offline": "Reconnecting… new messages will appear when you're back online."
+    },
+    "empty": {
+      "title": "No conversations yet",
+      "EMPLOYER": "A chat opens with the trainee you hire for a task.",
+      "TRAINEE": "A chat opens when an employer hires you.",
+      "employerAction": "Go to My Jobs",
+      "traineeAction": "Browse jobs"
+    },
+    "notFound": "That conversation isn't available. Choose one from the list.",
+    "summaryToggle": "Task summary",
+    "newMessageToast": "New message from {name}. Open Messages to reply."
+  }
+}
