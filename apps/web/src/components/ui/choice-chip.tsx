@@ -10,8 +10,14 @@ export function ChoiceChip({
   label,
   className,
   id,
+  type = 'radio',
   ...props
-}: Omit<ComponentProps<'input'>, 'type'> & { label: ReactNode; id: string }) {
+}: Omit<ComponentProps<'input'>, 'type'> & {
+  label: ReactNode;
+  id: string;
+  /** `checkbox` for chips where several can be picked. */
+  type?: 'radio' | 'checkbox';
+}) {
   return (
     <label
       htmlFor={id}
@@ -25,7 +31,7 @@ export function ChoiceChip({
     >
       <input
         id={id}
-        type="radio"
+        type={type}
         className="relative z-10 size-4 shrink-0 accent-primary"
         {...props}
       />

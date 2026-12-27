@@ -136,8 +136,8 @@ function learnerNav(programKey: string, programIcon: LucideIcon): DashboardNavGr
       items: [
         { key: 'overview', icon: LayoutDashboard, href: '/trainee' },
         { key: programKey, icon: programIcon },
-        { key: 'myProfile', icon: User },
-        { key: 'skills', icon: Layers },
+        { key: 'myProfile', icon: User, href: '/trainee/profile' },
+        { key: 'skills', icon: Layers, href: '/trainee/skills' },
         { key: 'settings', icon: Settings },
       ],
     },

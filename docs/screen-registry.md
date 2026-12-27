@@ -62,7 +62,7 @@ Every export in this table has been built. Six folders were exported under a wro
 | AD11 | Settings: admin users, my account, security, fees | `/admin/settings` | `AD11-settings` | PR #18. The fees tab is read-only until Phase 3 |
 | AD10 | Inbox: contact messages and service requests | `/admin/inbox` | `AD10-inbox` | PR #19 |
 | AD13 | Services and partners | `/admin/services` | `AD13-services-partners` | PR #20 |
-| AD9 | Site content and team | `/admin/content` | `AD9-site-content` | PR #21 |
+| AD9 | Site content and team | `/admin/content` | `AD9-site-content` | PR #21. Skills list tab added in Phase 3 (batch 2, PR 1) |
 | AD12 | Success stories | `/admin/stories` | `AD12-success-stories` | PR #22. The "Submissions" tab stays greyed out ("Soon") |
 | AD5 | Programs and Academic Internship | `/admin/programs`, `/admin/programs/[id]`, `/admin/programs/internship` | `AD5-programs` | PR #23 |
 
@@ -74,11 +74,22 @@ The SRD (section 12.1) builds in five phases:
 | --- | --- | --- |
 | 1. Foundation | Setup, design system, database, sign-in for all roles, admin user management | **Done** (25 Dec 2026). Every role signs in on Railway, which runs `main`. Employer approvals (AD3) and admin users (AD11) are built. |
 | 2. Public site | All public pages and forms, **admin content management** | **Done** (25 Dec 2026). The site text, team, services, partners, stories, programs and internship are edited in the admin, and the contact and service-request forms reach the admin inbox (AD10) with an email alert to the admins. Two items stay in code on purpose: the registration fee and Mobile Money details, and the language-package notes on the Programs page. Senders of contact and service forms get an on-screen confirmation, not a receipt email (protects the sender reputation and the email quota until there is a verified domain). |
-| 3. Marketplace | Trainee profiles, browse talent, post a job and pay the fee, task approval, browse jobs, applications | **Next.** No designs yet; codes are reserved in section 5. |
+| 3. Marketplace | Trainee profiles, browse talent, post a job and pay the fee, task approval, browse jobs, applications | **In progress.** Batch 2's 13 designs were exported on 27 Dec 2026 (section 5). Built in 4 pull requests: profiles and skills → browse talent → post and pay → jobs and applying. |
 | 4. Hiring and dashboards | Selection, messaging, completion, ratings, disputes, the rest of both dashboards, reports | Not started |
 | 5. Launch | Content loading, QA, security, go-live | Not started |
 
-**Next stage: Phase 3, the marketplace.** Its screens become batch 2: their briefs are written into this file (as batch 1's were), then exported from Stitch under the reserved codes. The API work that needs no design (tasks and their status machine, posting fees from the settings, payments with a fake provider, applications) can start before the exports arrive.
+**Current stage: Phase 3, the marketplace (batch 2).** Build order, one pull request each:
+1. **T6, T2 and the AD9 Skills tab:** trainee profiles, skills and portfolios. *Built (this PR).*
+2. **M1, M2:** Browse talent and the public profile.
+3. **E7, M5, M6, M7, AD4, AD6** and the editable AD11 fees: post a task, pay the fee, admin approval, payments.
+4. **M3, M4, E2** and M2's "Hire Now" invite: browse jobs, apply, my jobs.
+
+**Decisions for batch 2 (27 Dec 2026):**
+- **Payments:** a fake provider behind the provider interface until Up Skills Hub has a merchant account (SRD Q2); production keeps posting off until then.
+- **Refunds:** rejecting a task requests a refund at once; AD6 shows pending, refunded or failed, with Retry and "Mark refunded manually" (SRD Q3).
+- **AD11 Fees:** only the posting fee %, minimum fee and minimum budget become editable. The registration fee and MoMo details stay in code.
+- **T6/T2:** interns get the same profile and appear in Browse Talent as "Intern". The name and member ID are read-only (admins correct them). A profile is public once it has a photo, a bio and a skill and the switch is on (FR-TAL-03); its address (`/talent/<name-slug>`) is fixed the first time it goes public. Up to 10 skills; projects are reordered with Move up/down; project images up to 5, 5 MB each. Profile files are private: served to the owner now, and to the public only while the profile is public (PR 2).
+- **Skills list:** seeded once with 70 skills in the 9 training categories, drawn from the programs taught; admins add, rename, move, hide and merge. Hidden skills stay on profiles but can't be added again; merging moves every profile and project to the target.
 
 ## 4. Batch 1: built (23–25 Dec 2026)
 
@@ -101,8 +112,8 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 
 | Code | Screen | Route | Requirements | Phase |
 | --- | --- | --- | --- | --- |
-| T6 | My profile: photo, bio, contact details, public profile switch | `/trainee/profile` | FR-TRN-01, FR-PRF-01 | 3 |
-| T2 | Skills and portfolio | `/trainee/skills` | FR-TRN-02, 03 | 3 |
+| T6 | My profile: photo, bio, location, public profile switch | `/trainee/profile` | FR-TRN-01, FR-PRF-01 | 3 (built) |
+| T2 | Skills and portfolio | `/trainee/skills` | FR-TRN-02, 03 | 3 (built) |
 | M1 | Browse talent | `/talent` | FR-TAL-01–03 | 3 |
 | M2 | Public trainee profile | `/talent/[slug]` | FR-PRF-01–04 | 3 |
 | M5 | Post a job | `/jobs/new` | FR-PST-01, 02, 05 | 3 |

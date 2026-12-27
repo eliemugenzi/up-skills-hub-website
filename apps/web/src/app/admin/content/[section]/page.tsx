@@ -7,9 +7,11 @@ import { ContactForm, SocialForm } from '@/components/admin/site/contact-forms';
 import { HeroForm, IntroForm, StatsForm } from '@/components/admin/site/home-forms';
 import { SectionNav } from '@/components/admin/site/section-nav';
 import { siteContentPage, type SiteContentSlug } from '@/components/admin/site/sections';
+import { SkillsAdmin } from '@/components/admin/site/skills-admin';
 import { TeamAdmin } from '@/components/admin/site/team-admin';
 import { buttonVariants } from '@/components/ui/button';
 import { getAdminSiteContent } from '@/lib/data/admin-content';
+import { getAdminSkills } from '@/lib/data/talent';
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -30,7 +32,7 @@ const FORMS = {
   approach: ApproachForm,
   contact: ContactForm,
   social: SocialForm,
-} as const satisfies Record<Exclude<SiteContentSlug, 'team'>, unknown>;
+} as const satisfies Record<Exclude<SiteContentSlug, 'team' | 'skills'>, unknown>;
 
 /**
  * AD9 Site content (FR-ADM-08): the public site's sections, one per address.
@@ -40,12 +42,16 @@ const FORMS = {
 export default async function AdminSiteContentPage({ params }: Props) {
   const page = siteContentPage((await params).section);
   if (!page) notFound();
-  const [t, site] = await Promise.all([getTranslations('AdminSite'), getAdminSiteContent()]);
+  const t = await getTranslations('AdminSite');
 
   let editor;
-  if (page.slug === 'team') {
+  if (page.slug === 'skills') {
+    editor = <SkillsAdmin skills={await getAdminSkills()} />;
+  } else if (page.slug === 'team') {
+    const site = await getAdminSiteContent();
     editor = <TeamAdmin team={site.team} published={site.teamPublished} />;
   } else {
+    const site = await getAdminSiteContent();
     const Form = FORMS[page.slug];
     // A fresh form per section, so switching sections never keeps another's edits.
     editor = <Form key={page.slug} content={site.content} published={site.published} />;
@@ -58,16 +64,18 @@ export default async function AdminSiteContentPage({ params }: Props) {
           <h1 className="text-h2-mobile text-on-surface lg:text-h1">{t('title')}</h1>
           <p className="text-body-md text-on-surface-variant">{t('pageIntro')}</p>
         </div>
-        <a
-          href={page.view}
-          target="_blank"
-          rel="noopener"
-          className={buttonVariants({ variant: 'secondary', className: 'shrink-0' })}
-        >
-          <ExternalLink className="size-5" strokeWidth={1.75} aria-hidden />
-          {t('viewPage')}
-          <span className="sr-only"> {t('opensInNewTab')}</span>
-        </a>
+        {page.view ? (
+          <a
+            href={page.view}
+            target="_blank"
+            rel="noopener"
+            className={buttonVariants({ variant: 'secondary', className: 'shrink-0' })}
+          >
+            <ExternalLink className="size-5" strokeWidth={1.75} aria-hidden />
+            {t('viewPage')}
+            <span className="sr-only"> {t('opensInNewTab')}</span>
+          </a>
+        ) : null}
       </div>
       <div className="grid items-start gap-xl lg:grid-cols-[16rem_minmax(0,1fr)]">
         <SectionNav active={page.slug} />

@@ -7,9 +7,12 @@ import { FileUpload } from '@/components/ui/file-upload';
 import { cn } from '@/lib/cn';
 
 /** A chosen image's problem, checked before upload (the API checks the bytes again). */
-export function imageProblem(file: File): 'type' | 'size' | null {
+export function imageProblem(
+  file: File,
+  maxBytes: number = CONTENT_IMAGE_UPLOAD.maxBytes,
+): 'type' | 'size' | null {
   if (!(CONTENT_IMAGE_UPLOAD.mimeTypes as readonly string[]).includes(file.type)) return 'type';
-  if (file.size > CONTENT_IMAGE_UPLOAD.maxBytes) return 'size';
+  if (file.size > maxBytes) return 'size';
   return null;
 }
 

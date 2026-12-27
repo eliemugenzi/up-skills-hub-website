@@ -1,4 +1,4 @@
-import { MemberKind } from '@up-skills-hub/shared';
+import { MemberKind, type District } from '@up-skills-hub/shared';
 import { Column, Entity, Index, JoinColumn, OneToOne } from 'typeorm';
 import { BaseEntity } from '../../database/base.entity';
 import { User } from '../users/user.entity';
@@ -6,7 +6,8 @@ import { User } from '../users/user.entity';
 /**
  * SRD §9 TraineeProfile. Holds the member ID trainees and interns log in
  * with (FR-AUTH-01). The ID is private: public profile URLs use a name slug
- * (SRD Q8). Profile fields (photo, bio, skills…) arrive with the marketplace.
+ * (SRD Q8). The public profile (T6, FR-PRF-01) shows only when it has a
+ * photo, a bio and a skill and the trainee switched it on (FR-TAL-03).
  */
 @Entity('trainee_profiles')
 export class TraineeProfile extends BaseEntity {
@@ -32,4 +33,26 @@ export class TraineeProfile extends BaseEntity {
   /** Program or internship track shown on the first-login screen, e.g. "Frontend Development". */
   @Column({ type: 'varchar', length: 120, nullable: true })
   program: string | null;
+
+  /** The stored file name (talent/<name> in the bucket); views turn it into an address. */
+  @Column({ name: 'photo_url', type: 'varchar', length: 300, nullable: true })
+  photoUrl: string | null;
+
+  @Column({ type: 'varchar', length: 60, nullable: true })
+  headline: string | null;
+
+  @Column({ type: 'varchar', length: 500, nullable: true })
+  bio: string | null;
+
+  @Column({ type: 'varchar', length: 20, nullable: true })
+  district: District | null;
+
+  /** The trainee's switch; the profile is public only when it is also complete. */
+  @Column({ name: 'show_publicly', type: 'boolean', default: false })
+  showPublicly: boolean;
+
+  /** /talent/<slug>, set the first time the profile goes public and then fixed. */
+  @Index('UQ_trainee_profiles_slug', { unique: true })
+  @Column({ type: 'varchar', length: 140, nullable: true })
+  slug: string | null;
 }

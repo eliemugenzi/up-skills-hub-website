@@ -10,9 +10,10 @@ export type AdminActionResult<T = undefined> =
   | { ok: false; message: string; fieldErrors?: Record<string, string> };
 
 /**
- * Calls the API with the signed-in admin's cookies (the API checks the role
- * and every rule again), refreshes the dashboard on success, and turns API
- * errors into a message plus errors per field.
+ * Calls the API with the signed-in user's cookies (the API checks the role
+ * and every rule again), refreshes the dashboard on success (`/admin`, or the
+ * `refresh` path given, e.g. `/trainee`), and turns API errors into a message
+ * plus errors per field.
  */
 export async function adminCall<T>(
   run: (api: Awaited<ReturnType<typeof serverApi>>) => Promise<{
@@ -20,12 +21,13 @@ export async function adminCall<T>(
     error?: { message?: string; details?: unknown };
     response: Response;
   }>,
+  refresh = '/admin',
 ): Promise<AdminActionResult<T>> {
   const t = await getTranslations('AdminErrors');
   try {
     const { data, error, response } = await run(await serverApi());
     if (response.ok && data !== undefined) {
-      revalidatePath('/admin', 'layout');
+      revalidatePath(refresh, 'layout');
       return { ok: true, data } as AdminActionResult<T>;
     }
     if (response.status === 401) return { ok: false, message: t('expired') };

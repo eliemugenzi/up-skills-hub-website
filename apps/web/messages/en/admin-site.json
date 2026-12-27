@@ -15,7 +15,8 @@
       "approach": "About: training approach",
       "team": "Team members",
       "contact": "Contact details",
-      "social": "Footer & social links"
+      "social": "Footer & social links",
+      "skills": "Skills list"
     },
     "publishedBy": "Last published {date} by {name}",
     "publishedOn": "Last published {date}",
@@ -123,6 +124,60 @@
       "listLabel": "Team members in website order",
       "emptyTitle": "No team members yet",
       "emptyText": "Add the people visitors should meet. The team section appears on About Us once someone is added."
+    },
+    "skills": {
+      "title": "Skills list",
+      "summary": "{skills, plural, one {# skill} other {# skills}} in {categories, plural, one {# category} other {# categories}}",
+      "add": "Add skill",
+      "addTitle": "Add skill",
+      "addConfirm": "Add skill",
+      "editTitle": "Edit skill",
+      "howItWorks": "Trainees choose skills from this list for their profiles, and employers will use it to find talent on the Talent Marketplace. Hidden skills stay on the profiles that list them but can't be added again.",
+      "search": "Search skills or categories…",
+      "columns": {
+        "name": "Skill name",
+        "usedBy": "Used by",
+        "tasks": "Tasks",
+        "visible": "Visible",
+        "actions": "Actions"
+      },
+      "trainees": "{count, plural, one {# trainee} other {# trainees}}",
+      "visibleFor": "Offer {name} to trainees",
+      "actionsFor": "More actions for {name}",
+      "edit": "Rename or move",
+      "merge": "Merge into…",
+      "hidden": "{name} is hidden: trainees can no longer add it.",
+      "shown": "{name} is offered to trainees again.",
+      "noMatch": "No skill matches “{query}”.",
+      "empty": "The skills list is empty. Add the first skill.",
+      "name": "Skill name",
+      "category": "Category",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "added": "{name} added to the skills list.",
+      "saved": "{name} saved.",
+      "mergeTitle": "Merge “{name}”",
+      "mergeText": "Every profile and project that lists {name} moves to the skill you choose, and {name} leaves the list. {count, plural, =0 {No trainee lists it yet.} one {# trainee profile will be updated.} other {# trainee profiles will be updated.}} This cannot be undone.",
+      "mergeInto": "Merge into",
+      "mergePlaceholder": "Choose a skill",
+      "mergeChoose": "Choose the skill to merge into.",
+      "mergeOption": "{name} ({category} · {count, plural, one {# trainee} other {# trainees}})",
+      "mergeConfirm": "Merge",
+      "merging": "Merging…",
+      "merged": "{from} merged into {into}.",
+      "categories": {
+        "SOFTWARE_DEVELOPMENT": "Software Development",
+        "CLOUD_DEVOPS": "Cloud & DevOps",
+        "CYBERSECURITY": "Cybersecurity",
+        "AI_DATA": "AI & Data",
+        "BUSINESS_MARKETING": "Business & Marketing",
+        "DESIGN_MEDIA": "Design & Media",
+        "OFFICE_PROFESSIONAL": "Office & Professional Skills",
+        "ACCOUNTING_FINANCE": "Accounting & Finance",
+        "LANGUAGES_EXAMS": "Languages"
+      }
     }
   }
 }
