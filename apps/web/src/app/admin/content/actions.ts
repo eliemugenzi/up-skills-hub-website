@@ -1,12 +1,15 @@
 'use server';
 
 import {
+  createSkillSchema,
+  mergeSkillSchema,
   type MoveDirection,
   moveSchema,
   SiteImageSection,
   SiteSection,
   teamMemberInputSchema,
   updateSiteSectionSchema,
+  updateSkillSchema,
   visibilitySchema,
 } from '@up-skills-hub/shared';
 import { updateTag } from 'next/cache';
@@ -123,5 +126,32 @@ export async function deleteTeamMemberAction(id: string) {
   if (!idSchema.safeParse(id).success) return notFoundResult();
   return refreshed(
     await adminCall((api) => api.DELETE('/api/admin/team/{id}', { params: { path: { id } } })),
+  );
+}
+
+// Skills list (AD9). Only dashboards read it for now, so no public cache to refresh.
+
+export async function createSkillAction(input: unknown) {
+  const parsed = createSkillSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) => api.POST('/api/admin/skills', { body: parsed.data }));
+}
+
+/** Rename, move to another category, hide or show. */
+export async function updateSkillAction(id: string, input: unknown) {
+  const parsed = updateSkillSchema.safeParse(input);
+  if (!idSchema.safeParse(id).success) return notFoundResult();
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.PATCH('/api/admin/skills/{id}', { params: { path: { id } }, body: parsed.data }),
+  );
+}
+
+export async function mergeSkillAction(id: string, intoId: string) {
+  const parsed = mergeSkillSchema.safeParse({ intoId });
+  if (!idSchema.safeParse(id).success) return notFoundResult();
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.POST('/api/admin/skills/{id}/merge', { params: { path: { id } }, body: parsed.data }),
   );
 }
