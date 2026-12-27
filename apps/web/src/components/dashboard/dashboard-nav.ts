@@ -16,6 +16,7 @@ import {
   Mail,
   MessageSquare,
   Quote,
+  Search,
   Settings,
   ShieldAlert,
   Star,
@@ -39,7 +40,8 @@ export type DashboardNavItem = {
     | 'pendingEmployers'
     | 'newContactMessages'
     | 'newServiceRequests'
-    | 'pendingTasks';
+    | 'pendingTasks'
+    | 'newApplicants';
 };
 
 export type DashboardNavGroup = { key?: string; items: DashboardNavItem[] };
@@ -126,7 +128,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
       key: 'hiring',
       items: [
         { key: 'myJobs', icon: Briefcase, href: '/employer/jobs' },
-        { key: 'applicants', icon: Users },
+        { key: 'applicants', icon: Users, href: '/employer/applicants', count: 'newApplicants' },
         { key: 'messages', icon: MessageSquare },
         { key: 'payments', icon: CreditCard },
         { key: 'ratings', icon: Star },
@@ -146,7 +148,13 @@ function learnerNav(programKey: string, programIcon: LucideIcon): DashboardNavGr
         { key: 'settings', icon: Settings },
       ],
     },
-    { key: 'marketplace', items: [{ key: 'jobs', icon: Briefcase, href: '/jobs' }] },
+    {
+      key: 'marketplace',
+      items: [
+        { key: 'myJobs', icon: Briefcase, href: '/trainee/jobs' },
+        { key: 'jobs', icon: Search, href: '/jobs' },
+      ],
+    },
     {
       key: 'comingSoon',
       items: [

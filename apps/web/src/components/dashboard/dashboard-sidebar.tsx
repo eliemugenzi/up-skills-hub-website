@@ -18,6 +18,7 @@ export type DashboardCounts = {
   newContactMessages?: number;
   newServiceRequests?: number;
   pendingTasks?: number;
+  newApplicants?: number;
 };
 export type DashboardPerson = { name: string; detail: string };
 

@@ -546,11 +546,7 @@ export function newApplicationEmail(
     { type: 'paragraph', text: `Hello ${contactPerson},` },
     { type: 'paragraph', text: `${applicant.name} applied to “${task.title}”.` },
     { type: 'details', rows },
-    {
-      type: 'note',
-      text: 'Reviewing applicants and choosing one opens soon. We will email you when it does.',
-    },
-    { type: 'button', label: 'Open My Jobs', url: dashboardUrl },
+    { type: 'button', label: 'Review applicants', url: dashboardUrl },
   ]);
 }
 
@@ -624,4 +620,74 @@ export function taskExpiredEmail(
     { type: 'paragraph', text: 'You can post it again with a new deadline from My Jobs.' },
     { type: 'button', label: 'Open My Jobs', url: dashboardUrl },
   ]);
+}
+
+/** FR-HIR-01: the employer hired the trainee. */
+export function hiredEmail(
+  task: { title: string; agreedBudgetRwf: number; due: string },
+  employerName: string,
+  traineeName: string,
+  jobsUrl: string,
+): EmailMessage {
+  return email(`You're hired: ${task.title}`, `${employerName} hired you for “${task.title}”.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'You are hired' },
+    { type: 'paragraph', text: `Hello ${traineeName},` },
+    {
+      type: 'status',
+      tone: 'success',
+      label: 'Hired',
+      text: `${employerName} chose you for “${task.title}”. Congratulations!`,
+    },
+    {
+      type: 'details',
+      rows: [
+        { label: 'Agreed budget', value: rwf(task.agreedBudgetRwf) },
+        { label: 'Due', value: task.due },
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: `${employerName} pays the budget to you directly when the work is done; Up Skills Hub doesn't hold it. Mark the work as done in My Jobs when you deliver.`,
+    },
+    { type: 'button', label: 'Open My Jobs', url: jobsUrl },
+  ]);
+}
+
+/** FR-HIR-01: someone else was hired, so the other applicants are told. */
+export function taskFilledEmail(
+  task: { title: string },
+  traineeName: string,
+  jobsUrl: string,
+): EmailMessage {
+  return email(`Task filled: ${task.title}`, `“${task.title}” has been filled.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'Task filled' },
+    { type: 'paragraph', text: `Hello ${traineeName},` },
+    {
+      type: 'paragraph',
+      text: `The employer chose another applicant for “${task.title}”. Thank you for applying; keep your profile up to date and try the next one.`,
+    },
+    { type: 'button', label: 'Browse open tasks', url: jobsUrl },
+  ]);
+}
+
+/** FR-HIR-04: the hired trainee said the work is done; the employer confirms. */
+export function workMarkedDoneEmail(
+  task: { title: string },
+  traineeName: string,
+  contactPerson: string,
+  taskUrl: string,
+): EmailMessage {
+  return email(
+    `Work marked done: ${task.title}`,
+    `${traineeName} marked “${task.title}” as done.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'Work marked as done' },
+      { type: 'paragraph', text: `Hello ${contactPerson},` },
+      {
+        type: 'paragraph',
+        text: `${traineeName} says the work on “${task.title}” is done. Check what they delivered, then confirm completion and record your payment to them.`,
+      },
+      { type: 'button', label: 'Open the task', url: taskUrl },
+    ],
+  );
 }

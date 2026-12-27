@@ -1,0 +1,84 @@
+{
+  "TraineeJobs": {
+    "metaTitle": "My Jobs",
+    "title": "My Jobs",
+    "intro": "Track your applications, active tasks and completed work.",
+    "browse": "Browse jobs",
+    "tabsLabel": "My jobs",
+    "tabs": {
+      "APPLIED": "Applied",
+      "ACTIVE": "Active",
+      "COMPLETED": "Completed"
+    },
+    "statuses": {
+      "PENDING": "Pending",
+      "HIRED": "Hired",
+      "NOT_SELECTED": "Not selected",
+      "WITHDRAWN": "Withdrawn",
+      "TASK_CANCELLED": "Task cancelled",
+      "TASK_CLOSED": "Task closed"
+    },
+    "applied": {
+      "label": "Your applications",
+      "task": "Task",
+      "employer": "Employer",
+      "budget": "Budget",
+      "appliedOn": "Applied on",
+      "status": "Status",
+      "action": "Action"
+    },
+    "active": {
+      "budget": "Agreed budget",
+      "due": "Due date",
+      "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+      "dueToday": "Due today",
+      "overdue": "{count, plural, one {# day overdue} other {# days overdue}}",
+      "paidDirectly": "{employer} pays you directly when the work is done.",
+      "markedDone": "Marked done on {date}. Waiting for {employer} to confirm."
+    },
+    "completed": {
+      "amount": "Agreed budget",
+      "completedOn": "Completed {date}"
+    },
+    "empty": {
+      "APPLIED": {
+        "title": "You haven't applied to any tasks yet",
+        "text": "Explore open paid tasks from approved employers and start building your experience."
+      },
+      "ACTIVE": {
+        "title": "No active tasks",
+        "text": "When an employer hires you, the task appears here with its due date."
+      },
+      "COMPLETED": {
+        "title": "No completed tasks yet",
+        "text": "Tasks you finish appear here, with the payment you received."
+      }
+    },
+    "withdraw": {
+      "button": "Withdraw",
+      "labelFor": "Withdraw your application to {title}",
+      "title": "Withdraw from {title}?",
+      "text": "The employer won't see your application any more. You can apply again while the task is open.",
+      "keep": "Keep my application",
+      "confirm": "Withdraw",
+      "working": "Withdrawing…",
+      "done": "You withdrew from {title}."
+    },
+    "markDone": {
+      "button": "Mark work as done",
+      "title": "Mark {title} as done?",
+      "text": "We'll tell {employer}. They check your work, confirm completion and record their payment to you.",
+      "cancel": "Not yet",
+      "confirm": "Mark as done",
+      "working": "Saving…",
+      "done": "Marked as done. We told {employer}."
+    },
+    "pagination": {
+      "nav": "Pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    }
+  }
+}

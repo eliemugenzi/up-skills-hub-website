@@ -1,0 +1,98 @@
+{
+  "Applicants": {
+    "metaTitle": "Applicants",
+    "title": "Applicants",
+    "breadcrumb": "Breadcrumb",
+    "deadline": "Deadline {date}",
+    "applicantCount": "{count, plural, =0 {No applicants} one {# applicant} other {# applicants}}",
+    "tabsLabel": "Filter applicants",
+    "tabs": {
+      "ALL": "All",
+      "SHORTLISTED": "Shortlisted",
+      "DECLINED": "Declined"
+    },
+    "sortBy": "Sort by",
+    "sorts": {
+      "RATING": "Rating",
+      "PRICE": "Proposed price",
+      "NEWEST": "Newest"
+    },
+    "listLabel": "Applicants",
+    "backToList": "All applicants",
+    "newTalent": "New talent",
+    "tasks": "{count, plural, one {# task} other {# tasks}}",
+    "rating": "{average} ({count})",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "intern": "Intern",
+    "status": {
+      "SELECTED": "Hired",
+      "NOT_SELECTED": "Not selected",
+      "DECLINED": "Declined"
+    },
+    "proposedTerms": "Proposed terms",
+    "postedBudget": "Your posted budget",
+    "viewProfile": "View full profile",
+    "newTab": "(opens in a new tab)",
+    "noPublicProfile": "This applicant's profile isn't public yet.",
+    "cover": "Cover message",
+    "skills": "Skills",
+    "portfolio": "Portfolio",
+    "projectImage": "Screenshot of {title}",
+    "hiredBanner": {
+      "title": "You hired {name} · {budget} · due {due}",
+      "text": "Up Skills Hub doesn't hold the budget: you pay them directly once the work is done. The other applicants were told the task is filled.",
+      "done": "{name} marked the work as done on {date}. Confirming completion and recording your payment opens soon."
+    },
+    "empty": {
+      "none": {
+        "title": "No applications yet",
+        "text": "Trainees are reviewing open tasks. You'll get an email as soon as someone applies."
+      },
+      "tab": {
+        "title": "Nobody here",
+        "ALL": "No applicants to show.",
+        "SHORTLISTED": "Tap the star on an applicant to shortlist them.",
+        "DECLINED": "Applicants you decline appear here. You can move them back while the task is open."
+      }
+    },
+    "shortlist": {
+      "add": "Shortlist {name}",
+      "remove": "Remove {name} from the shortlist"
+    },
+    "actions": {
+      "hire": "Hire {name}",
+      "decline": "Decline",
+      "restore": "Move back to applicants",
+      "declined": "{name} was declined.",
+      "restored": "{name} is back with the applicants."
+    },
+    "hire": {
+      "title": "Hire {name} for {title}?",
+      "budget": "Agreed budget",
+      "budgetHelper": "Change it if you agreed another price with {name}.",
+      "days": "Delivery time",
+      "daysHelper": "Sets the due date.",
+      "daysSuffix": "days",
+      "note": "{count, plural, =0 {We'll email {name} that they're hired.} one {We'll email {name}, and tell the other applicant the task is filled.} other {We'll email {name}, and tell the # other applicants the task is filled.}}",
+      "cancel": "Cancel",
+      "confirm": "Confirm hire",
+      "working": "Hiring…",
+      "done": "You hired {name}. We emailed them."
+    },
+    "index": {
+      "metaTitle": "Applicants",
+      "title": "Applicants",
+      "intro": "Your live tasks and the people who applied. Open a task to review and hire.",
+      "applicants": "{count, plural, =0 {No applicants yet} one {# applicant} other {# applicants}}",
+      "toReview": "{count, plural, one {# to review} other {# to review}}",
+      "closes": "Closes {date}",
+      "hired": "Hired: {name}",
+      "newBadge": "{count} new",
+      "empty": {
+        "title": "No live tasks",
+        "text": "Once an admin approves one of your tasks, its applicants appear here.",
+        "post": "Post a Job"
+      }
+    }
+  }
+}

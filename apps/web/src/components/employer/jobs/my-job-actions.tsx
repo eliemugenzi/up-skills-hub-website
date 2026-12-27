@@ -5,8 +5,9 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Menu, type MenuItem } from '@/components/ui/menu';
 import { CancelTaskDialog, type CancelTarget } from './cancel-task-dialog';
+import { WENT_LIVE } from './my-jobs-format';
 
-/** E2 row actions: view the task, pay, edit, or cancel it. */
+/** E2 row actions: view the task, its applicants, pay, edit, or cancel it. */
 export function MyJobActions({ job }: { job: Pick<MyJob, 'id' | 'title' | 'status' | 'cancel'> }) {
   const t = useTranslations('MyJobs.actions');
   const [cancelling, setCancelling] = useState<CancelTarget | null>(null);
@@ -16,6 +17,9 @@ export function MyJobActions({ job }: { job: Pick<MyJob, 'id' | 'title' | 'statu
     items.push({ label: t('edit'), href: `/jobs/new/${job.id}` });
   }
   items.push({ label: t('view'), href: `/jobs/${job.id}` });
+  if (WENT_LIVE.includes(job.status)) {
+    items.push({ label: t('applicants'), href: `/employer/jobs/${job.id}/applicants` });
+  }
   const cancel = job.cancel;
   if (cancel) {
     items.push({

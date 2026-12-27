@@ -14,12 +14,14 @@ import { JobsService } from './jobs.service';
 import { Task } from './task.entity';
 import { TaskExpiryService } from './task-expiry.service';
 import { TaskInvite } from './task-invite.entity';
+import { EmployerHiringController, TraineeJobsController } from './hiring.controller';
+import { HiringService } from './hiring.service';
 import { EmployerTasksController, TaskFilesController } from './tasks.controller';
 import { TasksService } from './tasks.service';
 
 /**
  * Marketplace tasks: posting (M5), AD4 approvals, browsing and applying
- * (M3, M4), My Jobs (E2) and the daily expiry. Status rules live in task-status.ts.
+ * (M3, M4), My Jobs (E2), hiring (E3, T3) and the daily expiry. Status rules live in task-status.ts.
  */
 @Module({
   imports: [
@@ -34,7 +36,9 @@ import { TasksService } from './tasks.service';
     JobsController,
     TraineeApplicationsController,
     EmployerJobsController,
+    EmployerHiringController,
+    TraineeJobsController,
   ],
-  providers: [TasksService, AdminTasksService, JobsService, TaskExpiryService],
+  providers: [TasksService, AdminTasksService, JobsService, HiringService, TaskExpiryService],
 })
 export class TasksModule {}
