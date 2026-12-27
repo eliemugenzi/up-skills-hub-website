@@ -52,7 +52,7 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | T7 | `/trainee/program` | FR-TRN-01 | 4 |
 | I1 | `/trainee` (intern home) | FR-INT-01 | built |
 | I2 | `/trainee/internship` | FR-INT-01 | 4 |
-| T2 | `/trainee/skills`, `/trainee/portfolio` | FR-TRN-02, 03 | 4 |
+| T2 | `/trainee/skills` (skills and portfolio on one page) | FR-TRN-02, 03 | 3 |
 | T3 | `/trainee/jobs` | FR-TRN-04, 05 | 4 |
 | T4 | `/trainee/messages` | FR-TRN-07, FR-HIR-02 | 4 |
 | T5 | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 |
