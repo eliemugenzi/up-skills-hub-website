@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { ButtonLink } from '@/components/ui/button';
 import { Stars } from '@/components/ui/stars';
+import { OpenDisputeButton } from '@/components/disputes/open-dispute-button';
 import { ConfirmPaymentButton } from './confirm-payment-button';
 
 /**
@@ -77,6 +78,7 @@ export async function CompletedJobsTable({ jobs }: { jobs: TraineeCompletedJob[]
                   {t('rate', { employer: job.employerName })}
                 </ButtonLink>
               ) : null}
+              {job.canDispute ? <OpenDisputeButton taskId={job.taskId} side="trainee" /> : null}
             </div>
           </li>
         );

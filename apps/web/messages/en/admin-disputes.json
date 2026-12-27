@@ -1,0 +1,175 @@
+{
+  "AdminDisputes": {
+    "metaTitle": "Disputes & reviews",
+    "title": "Disputes & reviews",
+    "introDisputes": "Mediate task disputes between employers and trainees using their recorded messages and payment history.",
+    "introReviews": "Hide ratings that break the guidelines or relate to a resolved dispute.",
+    "sectionsLabel": "Disputes and reviews",
+    "sections": {
+      "disputes": "Disputes",
+      "reviews": "Reviews"
+    },
+    "tabsLabel": "Dispute status",
+    "tabs": {
+      "ALL": "All ({count})",
+      "OPEN": "Open ({count})",
+      "RESOLVED": "Resolved ({count})"
+    },
+    "reasonLabel": "Filter by reason",
+    "allReasons": "All reasons",
+    "reasons": {
+      "WORK_NOT_DELIVERED": "Work not delivered",
+      "PAYMENT_NOT_RECEIVED": "Payment not received",
+      "QUALITY": "Quality",
+      "OTHER": "Other"
+    },
+    "roles": {
+      "EMPLOYER": "Employer",
+      "TRAINEE": "Trainee"
+    },
+    "statuses": {
+      "OPEN": "Open",
+      "RESOLVED": "Resolved"
+    },
+    "table": {
+      "label": "Disputes",
+      "task": "Task",
+      "openedBy": "Opened by",
+      "against": "Against",
+      "reason": "Reason",
+      "openedOn": "Opened on",
+      "status": "Status",
+      "action": "Action",
+      "review": "Review",
+      "reviewDispute": "Review the dispute about {title}"
+    },
+    "empty": {
+      "ALL": {
+        "title": "No disputes",
+        "text": "When an employer or trainee opens a dispute on a task, it appears here."
+      },
+      "OPEN": {
+        "title": "No open disputes",
+        "text": "Nothing needs mediating right now."
+      },
+      "RESOLVED": {
+        "title": "No resolved disputes yet",
+        "text": "Disputes you resolve are kept here."
+      },
+      "reason": "No disputes with this reason.",
+      "clear": "Show all reasons"
+    },
+    "showing": "Showing {from}–{to} of {total}",
+    "pagination": {
+      "nav": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    },
+    "detail": {
+      "back": "Disputes",
+      "metaTitle": "Dispute: {title}",
+      "openBadge": "Open dispute",
+      "resolvedBadge": "Resolved",
+      "caseLine": "Case {reference} · Opened {date}",
+      "history": "Message history",
+      "readOnly": "Read-only transcript",
+      "noMessages": "No messages on this task.",
+      "platform": "Up Skills Hub",
+      "summary": "Dispute summary",
+      "description": "Description",
+      "openedBy": "Opened by {name} ({role})",
+      "agreedBudget": "Agreed budget",
+      "recordedPaid": "Recorded paid",
+      "notRecorded": "Not recorded",
+      "staffOnly": "Staff only: direct contact",
+      "contact": "Contact {name}",
+      "noContact": "No contact details",
+      "resolution": "Resolution",
+      "resolvedBy": "Resolved by {name} on {date}",
+      "ratingsHidden": "Related ratings were hidden.",
+      "taskStatus": "Task status now: {status}"
+    },
+    "events": {
+      "HIRED": "{trainee} was hired",
+      "MARKED_DONE": "{trainee} marked the work as done",
+      "COMPLETED": "{employer} confirmed the task is complete",
+      "DISPUTE_OPENED": "{name} opened a dispute",
+      "DISPUTE_RESOLVED": "Up Skills Hub resolved the dispute"
+    },
+    "resolve": {
+      "outcome": "Outcome",
+      "outcomes": {
+        "EMPLOYER": "In favour of employer",
+        "TRAINEE": "In favour of trainee",
+        "SHARED": "Shared",
+        "WITHDRAWN": "Withdrawn"
+      },
+      "outcomeHelp": {
+        "EMPLOYER": "Closes the task as completed.",
+        "TRAINEE": "Closes the task as completed.",
+        "SHARED": "Closes the task as completed.",
+        "WITHDRAWN": "Returns the task to where it was ({status})."
+      },
+      "note": "Resolution note",
+      "noteHelp": "Shown to both people, in their messages and by email.",
+      "hideRatings": "Hide related ratings",
+      "submit": "Resolve dispute",
+      "working": "Resolving…",
+      "done": "Dispute resolved. Both people were emailed."
+    },
+    "taskStatuses": {
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "DISPUTED": "Disputed",
+      "OPEN": "Open",
+      "PENDING_PAYMENT": "Awaiting payment",
+      "PENDING_APPROVAL": "Pending approval",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired"
+    },
+    "reviews": {
+      "tabsLabel": "Review visibility",
+      "tabs": {
+        "ALL": "All ({count})",
+        "VISIBLE": "Visible ({count})",
+        "HIDDEN": "Hidden ({count})"
+      },
+      "notice": "Admins can hide a review but can't change its stars.",
+      "listLabel": "Reviews",
+      "stars": "{stars} out of 5 stars",
+      "rated": "{rater} rated {ratee}",
+      "task": "Task: {title}",
+      "hiddenBadge": "Hidden by admin",
+      "hiddenReason": "Reason: {reason}",
+      "reasonLabel": "Reason for hiding the review by {rater}",
+      "reasonPlaceholder": "Select reason…",
+      "reasons": {
+        "RESOLVED_DISPUTE": "Related to a resolved dispute",
+        "ABUSIVE": "Abusive or off-topic language",
+        "CONTACT_INFO": "Contains personal contact details"
+      },
+      "hide": "Hide review",
+      "restore": "Restore",
+      "chooseReason": "Choose a reason first.",
+      "hidden": "Review hidden.",
+      "restored": "Review restored.",
+      "empty": {
+        "ALL": {
+          "title": "No reviews yet",
+          "text": "Ratings appear here once employers and trainees rate completed tasks."
+        },
+        "VISIBLE": {
+          "title": "No visible reviews",
+          "text": "Every review is hidden right now."
+        },
+        "HIDDEN": {
+          "title": "No hidden reviews",
+          "text": "Reviews you hide are kept here, and can be restored."
+        }
+      }
+    }
+  }
+}

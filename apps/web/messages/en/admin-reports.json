@@ -1,0 +1,75 @@
+{
+  "AdminReports": {
+    "metaTitle": "Reports",
+    "title": "Reports",
+    "intro": "Training, internship and marketplace figures for {from} – {to}.",
+    "periodLabel": "Period",
+    "periods": {
+      "THIS_MONTH": "This month",
+      "LAST_MONTH": "Last month",
+      "THIS_YEAR": "This year",
+      "CUSTOM": "Custom"
+    },
+    "custom": {
+      "from": "From",
+      "to": "To",
+      "apply": "Show",
+      "invalid": "Choose a start and end date, at most a year apart."
+    },
+    "exportAll": "Export (CSV)",
+    "download": "Download {report} as CSV",
+    "delta": {
+      "up": "+{value}% vs previous period",
+      "down": "−{value}% vs previous period",
+      "same": "Same as previous period",
+      "new": "New this period",
+      "upPoints": "+{value} vs previous period",
+      "downPoints": "−{value} vs previous period"
+    },
+    "cards": {
+      "REGISTRATIONS": "Registrations",
+      "PROGRAMS": "Registrations by program",
+      "ACCOUNTS": "New accounts",
+      "REGISTRATION_FEES": "Registration fees recorded",
+      "TASKS": "Tasks posted, approved and completed",
+      "POSTING_FEES": "Posting fees collected",
+      "TRAINEE_RATING": "Average rating given to trainees",
+      "SKILLS": "Most requested skills in tasks"
+    },
+    "programsTop": "Top {shown} of {count}",
+    "tasksCompleted": "{count} completed",
+    "skillsTasks": "{count, plural, one {# task} other {# tasks}}",
+    "noRating": "No ratings",
+    "series": {
+      "registrations": "Registrations",
+      "trainees": "Trainees",
+      "interns": "Interns",
+      "employers": "Employers",
+      "posted": "Posted",
+      "approved": "Approved",
+      "completed": "Completed",
+      "amount": "Amount (RWF)",
+      "average": "Average stars",
+      "count": "Count",
+      "program": "Program",
+      "skill": "Skill"
+    },
+    "bucket": {
+      "WEEK": "Week of",
+      "MONTH": "Month"
+    },
+    "legend": "{name} ({count})",
+    "empty": "Nothing recorded in this period.",
+    "exportDialog": {
+      "title": "Export reports",
+      "reports": "Reports",
+      "all": "Select all",
+      "period": "Period: {from} – {to}",
+      "format": "CSV file, one section per report.",
+      "cancel": "Cancel",
+      "submit": "Download",
+      "none": "Choose at least one report.",
+      "close": "Close"
+    }
+  }
+}

@@ -70,13 +70,13 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | AD5 | `/admin/programs`, `/admin/programs/[id]`, `/admin/programs/internship` | FR-ADM-03 | built |
 | AD6 | `/admin/payments` | FR-ADM-05 | 3 (built) |
 | AD7 | `/admin/registrations` | FR-ADM-07 | built |
-| AD8 | `/admin/reports` | FR-ADM-09 | 4 |
+| AD8 | `/admin/reports` | FR-ADM-09 | 4 (built) |
 | AD9 | `/admin/content` | FR-ADM-08 | built |
 | AD10 | `/admin/inbox` (contact messages, service requests) | FR-ADM-07 | built |
 | AD11 | `/admin/settings` (admin users, fees, my account) | FR-ADM-10, FR-ADM-05 | built (posting fees editable) |
 | AD12 | `/admin/stories` | FR-ADM-08 | built |
 | AD13 | `/admin/services` (services, partners) | FR-ADM-08 | built |
-| AD14 | `/admin/disputes` | FR-ADM-06 | 4 |
+| AD14 | `/admin/disputes`, `/admin/disputes/[id]`, `/admin/disputes/reviews` | FR-ADM-06, FR-HIR-07 | 4 (built) |
 
 All dashboard data comes from the API behind the role's login. Tables follow DESIGN.md §6 (Tables) and every list needs empty, loading and error states.
 

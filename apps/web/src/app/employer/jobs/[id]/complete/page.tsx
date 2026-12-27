@@ -1,3 +1,5 @@
+import { DisputeNote } from '@/components/disputes/dispute-note';
+import { OpenDisputeButton } from '@/components/disputes/open-dispute-button';
 import { formatDate, formatRwf, TaskStatus } from '@up-skills-hub/shared';
 import { CircleCheck } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -208,6 +210,13 @@ export default async function CompleteTaskPage({
           ) : null}
         </>
       )}
+
+      {completion.dispute ? <DisputeNote dispute={completion.dispute} /> : null}
+      {completion.canDispute ? (
+        <div className="flex justify-center">
+          <OpenDisputeButton taskId={completion.taskId} side="employer" />
+        </div>
+      ) : null}
     </div>
   );
 }

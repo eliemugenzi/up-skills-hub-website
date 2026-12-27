@@ -11,7 +11,9 @@
     "events": {
       "HIRED": "Hired for this task",
       "MARKED_DONE": "Work marked as done",
-      "COMPLETED": "Task completed"
+      "COMPLETED": "Task completed",
+      "DISPUTE_OPENED": "Dispute opened",
+      "DISPUTE_RESOLVED": "Dispute resolved"
     },
     "eventLine": {
       "HIRED": {
@@ -25,6 +27,13 @@
       "COMPLETED": {
         "EMPLOYER": "You confirmed the task is complete · {when}",
         "TRAINEE": "{name} confirmed the task is complete · {when}"
+      },
+      "DISPUTE_OPENED": {
+        "ME": "You opened a dispute · {when}",
+        "OTHER": "{name} opened a dispute · {when}"
+      },
+      "DISPUTE_RESOLVED": {
+        "ALL": "Up Skills Hub resolved the dispute · {when}"
       }
     },
     "today": "Today",
@@ -75,6 +84,7 @@
     },
     "notFound": "That conversation isn't available. Choose one from the list.",
     "summaryToggle": "Task summary",
-    "newMessageToast": "New message from {name}. Open Messages to reply."
+    "newMessageToast": "New message from {name}. Open Messages to reply.",
+    "resolutionNote": "Note from Up Skills Hub"
   }
 }
