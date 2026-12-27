@@ -23,6 +23,14 @@ describe('safeNext (FR-AUTH-08)', () => {
     expect(safeNext('/employer/tasks?tab=open', user())).toBe('/employer/tasks?tab=open');
   });
 
+  it('brings employers back to the marketplace page that sent them', () => {
+    expect(safeNext('/jobs/new', user())).toBe('/jobs/new');
+    expect(safeNext('/talent/aline-u', user())).toBe('/talent/aline-u');
+    expect(safeNext('/receipts/abc', user())).toBe('/receipts/abc');
+    expect(safeNext('/jobsx', user())).toBe('/employer');
+    expect(safeNext('/jobs/new', user({ role: 'TRAINEE' }))).toBe('/trainee');
+  });
+
   it('refuses other sites and other roles’ pages', () => {
     expect(safeNext('//evil.example.com', user())).toBe('/employer');
     expect(safeNext('https://evil.example.com', user())).toBe('/employer');

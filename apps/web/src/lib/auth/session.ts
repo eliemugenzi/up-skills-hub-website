@@ -41,7 +41,12 @@ export function safeNext(next: unknown, user: SessionUser): string {
   const home = DASHBOARD_PATHS[user.role];
   if (user.mustChangePassword) return '/first-login';
   if (typeof next !== 'string' || !next.startsWith('/') || next.startsWith('//')) return home;
-  return next === home || next.startsWith(`${home}/`) ? next : home;
+  if (next === home || next.startsWith(`${home}/`)) return next;
+  // Employers also come back to the marketplace pages that sent them to log in
+  // (M2 Hire Now, M5–M7 posting and paying, receipts).
+  const marketplace =
+    user.role === Role.EMPLOYER && /^\/(jobs|talent|pay|receipts)(\/|$|\?)/.test(next);
+  return marketplace && !next.includes('\\') ? next : home;
 }
 
 /**
