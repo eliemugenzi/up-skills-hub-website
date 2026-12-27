@@ -3,6 +3,7 @@
 import { LogOut, Menu } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useMessagesLive } from '@/components/messages/messages-live';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Logo } from '@/components/brand/logo';
@@ -19,6 +20,7 @@ export type DashboardCounts = {
   newServiceRequests?: number;
   pendingTasks?: number;
   newApplicants?: number;
+  unreadMessages?: number;
 };
 export type DashboardPerson = { name: string; detail: string };
 
@@ -113,6 +115,8 @@ function NavLinks({
 }) {
   const t = useTranslations('DashboardShell');
   const active = activeNavItem(kind, pathname);
+  // Employers and trainees get the unread-message badge live over the socket.
+  const live = useMessagesLive();
   return (
     <nav aria-label={t('navLabel')}>
       <ul className="flex flex-col gap-lg">
@@ -130,7 +134,12 @@ function NavLinks({
               {group.items.map((item) => {
                 const Icon = item.icon;
                 const label = t(`items.${item.key}`);
-                const count = item.count ? (counts[item.count] ?? 0) : 0;
+                const count =
+                  item.count === 'unreadMessages' && live
+                    ? live.unread
+                    : item.count
+                      ? (counts[item.count] ?? 0)
+                      : 0;
                 if (!item.href) {
                   return (
                     <li key={item.key}>
