@@ -19,5 +19,6 @@ export * from './talent/index.js';
 export * from './marketplace/index.js';
 export * from './jobs/index.js';
 export * from './hiring/index.js';
+export * from './messages/index.js';
 export * from './program-admin/index.js';
 export * from './trainees/index.js';

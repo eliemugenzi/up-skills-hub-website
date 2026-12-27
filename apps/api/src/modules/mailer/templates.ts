@@ -691,3 +691,23 @@ export function workMarkedDoneEmail(
     ],
   );
 }
+
+/** FR-HIR-02: messages that stayed unread for a few minutes (at most one email per 15 minutes per thread). */
+export function unreadMessagesEmail(
+  task: { title: string },
+  senderName: string,
+  recipientName: string,
+  unread: number,
+  threadUrl: string,
+): EmailMessage {
+  const count = unread === 1 ? 'a new message' : `${unread} new messages`;
+  return email(`New message about ${task.title}`, `${senderName} sent you ${count}.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'You have a new message' },
+    { type: 'paragraph', text: `Hello ${recipientName},` },
+    {
+      type: 'paragraph',
+      text: `${senderName} sent you ${count} about “${task.title}”. Reply on Up Skills Hub so both sides stay protected.`,
+    },
+    { type: 'button', label: 'Read and reply', url: threadUrl },
+  ]);
+}
