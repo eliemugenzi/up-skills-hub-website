@@ -81,6 +81,8 @@
       "saved": "Profile saved."
     },
     "preview": {
+      "viewPublic": "View public profile",
+      "newTab": "(opens in a new tab)",
       "title": "How employers see you",
       "public": "Public",
       "hidden": "Hidden",

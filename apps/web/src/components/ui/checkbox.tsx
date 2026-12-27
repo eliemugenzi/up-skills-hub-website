@@ -23,6 +23,28 @@ export function Checkbox({
   );
 }
 
+/** Radio button with its label to the right; group several in a <fieldset> with a <legend>. */
+export function Radio({
+  label,
+  className,
+  id,
+  ...props
+}: Omit<ComponentProps<'input'>, 'type'> & { label: ReactNode; id: string }) {
+  return (
+    <div className={cn('flex min-h-11 items-center gap-md', className)}>
+      <input
+        id={id}
+        type="radio"
+        className="size-5 shrink-0 cursor-pointer accent-primary focus-ring"
+        {...props}
+      />
+      <label htmlFor={id} className="cursor-pointer text-body-sm text-on-surface">
+        {label}
+      </label>
+    </div>
+  );
+}
+
 /**
  * A radio option shown as a card (e.g. Online / Onsite). Group several inside
  * a <fieldset> with a <legend>. The card highlights when selected.

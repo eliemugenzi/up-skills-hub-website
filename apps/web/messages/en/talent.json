@@ -1,0 +1,102 @@
+{
+  "Talent": {
+    "meta": {
+      "title": "Browse Talent | Up Skills Hub Talent Marketplace",
+      "description": "Find trained Up Skills Hub trainees and interns in Kigali for paid tasks: developers, designers, data analysts, marketers and more."
+    },
+    "header": {
+      "title": "Talent Marketplace",
+      "intro": "Hire trained Up Skills Hub talent for real tasks.",
+      "tabsLabel": "Talent Marketplace",
+      "browseTalent": "Browse Talent",
+      "browseJobs": "Browse Jobs",
+      "postJob": "Post a Job",
+      "soon": "Soon"
+    },
+    "filters": {
+      "title": "Filters",
+      "open": "Filters",
+      "clear": "Clear filters",
+      "search": "Search",
+      "searchPlaceholder": "Name or skill",
+      "skills": "Skills",
+      "noSkills": "Skills appear here once trainees list them.",
+      "category": "Program category",
+      "allCategories": "All categories",
+      "rating": "Minimum rating",
+      "anyRating": "Any rating",
+      "ratingAtLeast": "{rating} & up",
+      "ratingStars": "{rating} stars and up",
+      "sortLabel": "Sort by",
+      "sort": {
+        "TOP_RATED": "Top rated",
+        "MOST_TASKS": "Most tasks completed",
+        "NEWEST": "Newest"
+      },
+      "updating": "Updating results…"
+    },
+    "results": {
+      "count": "{count, plural, =0 {No trainees or interns} one {# trainee or intern} other {# trainees and interns}}",
+      "showing": "Showing {from}–{to} of {total} ({pageSize} per page)",
+      "emptyTitle": "No trainees match these filters",
+      "emptyBody": "Try removing one or more filters or clearing your search to browse all available talent.",
+      "noneYetTitle": "No public profiles yet",
+      "noneYetBody": "Trainees and interns appear here once they complete their profiles. Check back soon, or tell us what you need.",
+      "noneYetAction": "Contact us",
+      "pagination": {
+        "nav": "Talent pages",
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page}",
+        "pageOf": "Page {page} of {count}"
+      }
+    },
+    "card": {
+      "intern": "Intern",
+      "tasks": "{count, plural, one {# task completed} other {# tasks completed}}",
+      "newTalent": "New talent",
+      "rating": "{average} ({count})",
+      "ratingLabel": "Rated {average} out of 5 from {count, plural, one {# review} other {# reviews}}",
+      "moreSkills": "+{count}",
+      "viewProfile": "View profile",
+      "viewProfileOf": "View {name}'s profile"
+    },
+    "program": {
+      "ACTIVE": "{program} trainee",
+      "COMPLETED": "{program} graduate",
+      "WITHDRAWN": "{program}",
+      "INTERN_ACTIVE": "{program} intern",
+      "INTERN_COMPLETED": "{program} internship completed",
+      "INTERN_WITHDRAWN": "{program}"
+    },
+    "profile": {
+      "metaTitle": "{name} | {headline} | Up Skills Hub Talent",
+      "metaTitleNoHeadline": "{name} | Up Skills Hub Talent",
+      "metaDescription": "{name}, {headline}, trained at Up Skills Hub in Kigali. See their skills and portfolio on the Talent Marketplace.",
+      "back": "Back to Talent Marketplace",
+      "reviews": "{average} ({count, plural, one {# review} other {# reviews}})",
+      "noReviews": "No reviews yet",
+      "tasks": "{count, plural, =0 {No tasks completed yet} one {# task completed} other {# tasks completed}}",
+      "hireNow": "Hire Now",
+      "hireTitle": "Hire {name}",
+      "hireBody": "Sign in as an employer to invite {name} to one of your open tasks.",
+      "share": "Share profile",
+      "shared": "Profile link copied",
+      "about": "About",
+      "skills": "Skills",
+      "portfolio": "Portfolio projects",
+      "noPortfolio": "No portfolio projects yet.",
+      "liveSite": "Live site",
+      "liveSiteOf": "Live site of {title} (opens in a new tab)",
+      "projectImage": "Screenshot of {title}",
+      "projectImageN": "Screenshot {n} of {title}",
+      "completedTasks": "Completed tasks",
+      "reviewsTitle": "Reviews",
+      "level": {
+        "BEGINNER": "Beginner",
+        "INTERMEDIATE": "Intermediate",
+        "ADVANCED": "Advanced"
+      }
+    }
+  }
+}
