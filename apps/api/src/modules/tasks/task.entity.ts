@@ -102,4 +102,14 @@ export class Task extends BaseEntity {
 
   @Column({ name: 'done_marked_by', type: 'uuid', nullable: true })
   doneMarkedBy: string | null;
+
+  /** FR-HIR-04: when the employer confirmed completion; ratings open for 14 days. */
+  @Column({ name: 'completed_at', type: 'timestamptz', nullable: true })
+  completedAt: Date | null;
+
+  @Column({ name: 'employer_rating_reminded_at', type: 'timestamptz', nullable: true })
+  employerRatingRemindedAt: Date | null;
+
+  @Column({ name: 'trainee_rating_reminded_at', type: 'timestamptz', nullable: true })
+  traineeRatingRemindedAt: Date | null;
 }

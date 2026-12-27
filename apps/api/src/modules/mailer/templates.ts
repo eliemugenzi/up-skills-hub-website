@@ -1,4 +1,9 @@
-import { ADMIN_CODE_MINUTES, MemberKind, PASSWORD_RESET_MINUTES } from '@up-skills-hub/shared';
+import {
+  ADMIN_CODE_MINUTES,
+  formatRwf,
+  MemberKind,
+  PASSWORD_RESET_MINUTES,
+} from '@up-skills-hub/shared';
 import { type ChoiceLine, email, type EmailMessage } from './email-layout';
 
 export { type ChoiceLine, describeChoice, type EmailMessage } from './email-layout';
@@ -710,4 +715,91 @@ export function unreadMessagesEmail(
     },
     { type: 'button', label: 'Read and reply', url: threadUrl },
   ]);
+}
+
+/** FR-HIR-04: the employer confirmed completion; the trainee confirms the payment and rates. */
+export function taskCompletedEmail(
+  task: { title: string },
+  employerName: string,
+  traineeName: string,
+  payment: { amountRwf: number; method: string },
+  jobsUrl: string,
+): EmailMessage {
+  return email(`Task completed: ${task.title}`, `${employerName} confirmed the work is complete.`, [
+    { type: 'heading', overline: 'Talent Marketplace', text: 'Task completed' },
+    { type: 'paragraph', text: `Hello ${traineeName},` },
+    {
+      type: 'paragraph',
+      text: `${employerName} confirmed “${task.title}” is complete and recorded paying you ${formatRwf(payment.amountRwf)} by ${payment.method}. Once the money arrives, confirm it in My Jobs, then rate ${employerName}. Ratings close after 14 days.`,
+    },
+    { type: 'button', label: 'Confirm and rate', url: jobsUrl },
+  ]);
+}
+
+/** FR-HIR-04: the trainee confirmed receiving the employer's direct payment. */
+export function paymentConfirmedEmail(
+  task: { title: string },
+  traineeName: string,
+  contactPerson: string,
+  paymentsUrl: string,
+): EmailMessage {
+  return email(
+    `Payment confirmed: ${task.title}`,
+    `${traineeName} confirmed receiving your payment.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'Payment confirmed' },
+      { type: 'paragraph', text: `Hello ${contactPerson},` },
+      {
+        type: 'paragraph',
+        text: `${traineeName} confirmed receiving your payment for “${task.title}”.`,
+      },
+      { type: 'button', label: 'See your payments', url: paymentsUrl },
+    ],
+  );
+}
+
+/** FR-HIR-05: someone rated you. */
+export function ratedEmail(
+  task: { title: string },
+  raterName: string,
+  recipientName: string,
+  stars: number,
+  url: string,
+): EmailMessage {
+  return email(
+    `${raterName} rated you`,
+    `${raterName} gave you ${stars} of 5 stars for “${task.title}”.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: 'You have a new rating' },
+      { type: 'paragraph', text: `Hello ${recipientName},` },
+      {
+        type: 'paragraph',
+        text: `${raterName} gave you ${stars} of 5 stars for “${task.title}”.`,
+      },
+      { type: 'button', label: 'See your rating', url },
+    ],
+  );
+}
+
+/** FR-HIR-05: a few days are left to rate. */
+export function ratingReminderEmail(
+  task: { title: string },
+  recipientName: string,
+  otherName: string,
+  daysLeft: number,
+  url: string,
+): EmailMessage {
+  return email(
+    `${daysLeft} days left to rate ${otherName}`,
+    `Share how “${task.title}” went before ratings close.`,
+    [
+      { type: 'heading', overline: 'Talent Marketplace', text: `Rate ${otherName}` },
+      { type: 'paragraph', text: `Hello ${recipientName},` },
+      {
+        type: 'paragraph',
+        text: `You have ${daysLeft} days left to rate ${otherName} for “${task.title}”. Ratings help others choose who to work with.`,
+      },
+      { type: 'button', label: 'Rate now', url },
+    ],
+  );
 }

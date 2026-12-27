@@ -24,6 +24,7 @@ import {
   TRAINEE_JOBS_PAGE_SIZE,
   type District,
   MessageEvent,
+  RATING_WINDOW_DAYS,
 } from '@up-skills-hub/shared';
 import { DataSource, type EntityManager } from 'typeorm';
 import { type z } from 'zod';
@@ -37,7 +38,7 @@ import { hiredEmail, taskFilledEmail, workMarkedDoneEmail } from '../mailer/temp
 import { StorageService } from '../storage/storage.service';
 import { TALENT_FILE_NAME } from '../trainees/trainee-profile.service';
 import { Application } from './application.entity';
-import { KIGALI_TODAY, longDate } from './jobs.service';
+import { EMPLOYER_RATING, employerRating, KIGALI_TODAY, longDate } from './jobs.service';
 import { Task } from './task.entity';
 import { assertTransition } from './task-status';
 
@@ -127,7 +128,11 @@ export class HiringService {
                    THEN p.slug END AS slug,
               (SELECT count(*)::int FROM applications x JOIN tasks xt ON xt.id = x.task_id
                WHERE x.trainee_profile_id = p.id AND x.status = 'SELECTED'
-                 AND xt.status = 'COMPLETED') AS completed_tasks
+                 AND xt.status = 'COMPLETED') AS completed_tasks,
+              (SELECT round(avg(r.stars)::numeric, 1)::float FROM ratings r
+               WHERE r.ratee_user_id = p.user_id AND NOT r.hidden) AS rating_average,
+              (SELECT count(*)::int FROM ratings r
+               WHERE r.ratee_user_id = p.user_id AND NOT r.hidden) AS rating_count
        FROM applications a JOIN trainee_profiles p ON p.id = a.trainee_profile_id
        WHERE a.task_id = $1 AND a.status <> 'WITHDRAWN'`,
       [taskId],
@@ -146,6 +151,8 @@ export class HiringService {
       district: District | null;
       slug: string | null;
       completed_tasks: number;
+      rating_average: number | null;
+      rating_count: number;
     }[];
 
     const counts: Record<ApplicantsTab, number> = {
@@ -162,7 +169,7 @@ export class HiringService {
     );
     const newest = (a: (typeof rows)[number], b: (typeof rows)[number]) =>
       b.applied_at.getTime() - a.applied_at.getTime();
-    // Ratings arrive with Phase 4, PR 3; until then "rating" ranks by tasks completed.
+    // Unrated applicants sort after rated ones, then by tasks completed.
     inTab.sort((a, b) => {
       if (query.sort === ApplicantSort.PRICE) {
         const pa = a.proposed_price_rwf ?? task.budget_rwf;
@@ -170,7 +177,11 @@ export class HiringService {
         return pa - pb || newest(a, b);
       }
       if (query.sort === ApplicantSort.RATING) {
-        return b.completed_tasks - a.completed_tasks || newest(a, b);
+        return (
+          (b.rating_average ?? 0) - (a.rating_average ?? 0) ||
+          b.completed_tasks - a.completed_tasks ||
+          newest(a, b)
+        );
       }
       return newest(a, b);
     });
@@ -206,7 +217,10 @@ export class HiringService {
           headline: row.headline,
           district: row.district,
           slug: row.slug,
-          rating: null,
+          rating:
+            row.rating_average !== null
+              ? { average: row.rating_average, count: row.rating_count }
+              : null,
           completedTasks: row.completed_tasks,
           skills: skills.get(row.profile_id) ?? [],
           portfolio: portfolio.get(row.profile_id) ?? [],
@@ -496,7 +510,7 @@ export class HiringService {
       });
     } else if (query.tab === TraineeJobsTab.ACTIVE) {
       const rows = (await this.dataSource.query(
-        `SELECT t.id, t.title, e.name, e.logo_url, t.status, t.agreed_budget_rwf,
+        `SELECT t.id, t.title, e.name, e.logo_url, ${EMPLOYER_RATING}, t.status, t.agreed_budget_rwf,
                 t.due_on::text AS due_on, (t.due_on - ${KIGALI_TODAY}) AS days_left, t.done_marked_at
          ${from} AND a.status = 'SELECTED' AND t.status IN ('IN_PROGRESS', 'DISPUTED')
          ORDER BY t.due_on ASC, t.id ${limit}`,
@@ -506,6 +520,8 @@ export class HiringService {
         title: string;
         name: string;
         logo_url: string | null;
+        employer_rating: number | null;
+        employer_rating_count: number;
         status: TaskStatus;
         agreed_budget_rwf: number;
         due_on: string;
@@ -515,7 +531,7 @@ export class HiringService {
       result.active = rows.map((row) => ({
         taskId: row.id,
         title: row.title,
-        employer: { name: row.name, logoUrl: logoUrl(row.logo_url) },
+        employer: { name: row.name, logoUrl: logoUrl(row.logo_url), rating: employerRating(row) },
         status: row.status,
         agreedBudgetRwf: row.agreed_budget_rwf,
         dueOn: row.due_on,
@@ -523,25 +539,48 @@ export class HiringService {
         doneMarkedAt: row.done_marked_at?.toISOString() ?? null,
       }));
     } else {
-      // Completed tasks get their payment and rating actions in Phase 4, PR 3.
       const rows = (await this.dataSource.query(
-        `SELECT t.id, t.title, e.name, t.agreed_budget_rwf, t.updated_at
-         ${from} AND a.status = 'SELECTED' AND t.status = 'COMPLETED'
-         ORDER BY t.updated_at DESC, t.id ${limit}`,
+        `SELECT t.id, t.title, e.name, t.agreed_budget_rwf, coalesce(t.completed_at, t.updated_at) AS completed_at,
+                dp.amount_rwf, dp.method, dp.paid_on::text AS paid_on, dp.confirmed_at,
+                r.stars AS my_stars,
+                (r.id IS NULL AND t.completed_at > now() - interval '${RATING_WINDOW_DAYS} days') AS can_rate
+         FROM applications a JOIN tasks t ON t.id = a.task_id
+         JOIN employer_profiles e ON e.id = t.employer_profile_id
+         LEFT JOIN direct_payments dp ON dp.task_id = t.id
+         LEFT JOIN ratings r ON r.task_id = t.id AND r.direction = 'TRAINEE_TO_EMPLOYER'
+         WHERE a.trainee_profile_id = $1 AND a.status = 'SELECTED' AND t.status = 'COMPLETED'
+         ORDER BY t.completed_at DESC NULLS LAST, t.id ${limit}`,
         [profileId],
       )) as {
         id: string;
         title: string;
         name: string;
         agreed_budget_rwf: number;
-        updated_at: Date;
+        completed_at: Date;
+        amount_rwf: number | null;
+        method: string | null;
+        paid_on: string | null;
+        confirmed_at: Date | null;
+        my_stars: number | null;
+        can_rate: boolean;
       }[];
       result.completed = rows.map((row) => ({
         taskId: row.id,
         title: row.title,
         employerName: row.name,
         agreedBudgetRwf: row.agreed_budget_rwf,
-        completedAt: row.updated_at.toISOString(),
+        completedAt: row.completed_at.toISOString(),
+        payment:
+          row.amount_rwf !== null && row.method && row.paid_on
+            ? {
+                amountRwf: row.amount_rwf,
+                method: row.method,
+                paidOn: row.paid_on,
+                confirmedAt: row.confirmed_at?.toISOString() ?? null,
+              }
+            : null,
+        myStars: row.my_stars,
+        canRate: row.can_rate,
       }));
     }
     return result;

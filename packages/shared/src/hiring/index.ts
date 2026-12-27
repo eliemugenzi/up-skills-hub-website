@@ -204,6 +204,19 @@ export const traineeCompletedJobSchema = z.object({
   employerName: z.string(),
   agreedBudgetRwf: z.number().int(),
   completedAt: z.iso.datetime(),
+  /** What the employer recorded paying, directly (FR-HIR-04). */
+  payment: z
+    .object({
+      amountRwf: z.number().int(),
+      method: z.string(),
+      paidOn: z.iso.date(),
+      confirmedAt: z.iso.datetime().nullable(),
+    })
+    .nullable(),
+  /** The trainee's own stars for the employer, once given. */
+  myStars: z.number().int().nullable(),
+  /** The trainee can still rate (within 14 days, not yet rated). */
+  canRate: z.boolean(),
 });
 export type TraineeCompletedJob = z.infer<typeof traineeCompletedJobSchema>;
 

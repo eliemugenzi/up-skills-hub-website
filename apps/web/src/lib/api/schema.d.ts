@@ -4,9581 +4,11384 @@
  */
 
 export interface paths {
-    "/api/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["HealthController_check"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminUsersController_list"];
-        put?: never;
-        post: operations["AdminUsersController_invite"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users/{id}/resend-login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminUsersController_resendLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users/{id}/deactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminUsersController_deactivate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/users/{id}/reactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminUsersController_reactivate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/account": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["AdminUsersController_updateAccount"];
-        trace?: never;
-    };
-    "/api/admin/settings/security": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminUsersController_security"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTraineesController_list"];
-        put?: never;
-        post: operations["AdminTraineesController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/bulk": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTraineesController_bulk"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/import": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTraineesController_import"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTraineesController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["AdminTraineesController_update"];
-        trace?: never;
-    };
-    "/api/admin/trainees/{id}/reset-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTraineesController_resetPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/{id}/deactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTraineesController_deactivate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/{id}/reactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTraineesController_reactivate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/complete": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTraineesController_complete"];
-        delete: operations["AdminTraineesController_uncomplete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/trainees/{id}/enrolments/{enrolmentId}/stage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminTraineesController_setStage"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/home": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TraineeHomeController_getHome"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TraineeProfileController_mine"];
-        put: operations["TraineeProfileController_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile/photo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["TraineeProfileController_setPhoto"];
-        post?: never;
-        delete: operations["TraineeProfileController_removePhoto"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile/skills": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["TraineeProfileController_setSkills"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile/projects": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TraineeProfileController_createProject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile/projects/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["TraineeProfileController_updateProject"];
-        post?: never;
-        delete: operations["TraineeProfileController_deleteProject"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile/projects/{id}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TraineeProfileController_moveProject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/profile/files/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TraineeProfileController_file"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/talent": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TalentController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/talent/files/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TalentController_file"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/talent/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TalentController_profile"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/programs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ProgramsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/programs/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ProgramsController_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminProgramsController_list"];
-        put?: never;
-        post: operations["AdminProgramsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/internship": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminProgramsController_internship"];
-        put: operations["AdminProgramsController_updateInternship"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminProgramsController_get"];
-        put: operations["AdminProgramsController_update"];
-        post?: never;
-        delete: operations["AdminProgramsController_delete"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/{id}/duplicate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminProgramsController_duplicate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/{id}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminProgramsController_visibility"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/{id}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminProgramsController_move"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/{id}/outline": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminProgramsController_outline"];
-        post?: never;
-        delete: operations["AdminProgramsController_removeOutline"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/programs/{id}/image": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminProgramsController_image"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employers/register": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployersController_register"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/home": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerHomeController_getHome"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEmployersController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminEmployersController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers/{id}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEmployersController_approve"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers/{id}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEmployersController_reject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers/{id}/deactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEmployersController_deactivate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers/{id}/reactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEmployersController_reactivate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/employers/{id}/resend-login": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminEmployersController_resendLogin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/company": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["CompanyProfileController_get"];
-        put: operations["CompanyProfileController_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/company/logo": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["CompanyProfileController_setLogo"];
-        post?: never;
-        delete: operations["CompanyProfileController_removeLogo"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employers/logos/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerLogoController_logo"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/login/trainee": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_loginTrainee"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/login/employer": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_loginEmployer"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/login/admin": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_loginAdmin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/login/admin/verify": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_verifyAdmin"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/refresh": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_refresh"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/logout": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_logout"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/me": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AuthController_me"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/password/change": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_changePassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_setPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/forgot-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_forgotPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/reset-password/check": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_checkResetToken"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/auth/reset-password": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AuthController_resetPassword"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/registrations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["RegistrationsController_submit"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRegistrationsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRegistrationsController_counts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRegistrationsController_export"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRegistrationsController_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}/files/{field}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminRegistrationsController_file"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}/payment": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRegistrationsController_recordPayment"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}/confirm": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRegistrationsController_confirm"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRegistrationsController_cancel"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminRegistrationsController_notes"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/registrations/{id}/trainee": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminRegistrationsController_enrol"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/services": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ContentController_services"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/partners": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ContentController_partners"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/content/files/{folder}/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ContentController_file"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/services": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminContentController_services"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/services/{slug}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminContentController_updateService"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/services/{slug}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminContentController_serviceVisibility"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/services/{slug}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminContentController_moveService"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/services/{slug}/image": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminContentController_serviceImage"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/partners": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminContentController_partners"];
-        put?: never;
-        post: operations["AdminContentController_createPartner"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/partners/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminContentController_updatePartner"];
-        post?: never;
-        delete: operations["AdminContentController_deletePartner"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/partners/{id}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminContentController_partnerVisibility"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/partners/{id}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminContentController_movePartner"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/site-content": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["SiteContentController_content"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminSiteContentController_content"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/hero": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_hero"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/stats": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_stats"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/intro": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_intro"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/about": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_about"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/approach": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_approach"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/contact": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_contact"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/social": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_social"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/site-content/{section}/image": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_image"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/team": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminSiteContentController_createMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/team/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_updateMember"];
-        post?: never;
-        delete: operations["AdminSiteContentController_deleteMember"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/team/{id}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminSiteContentController_memberVisibility"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/team/{id}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminSiteContentController_moveMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/stories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["StoriesController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminStoriesController_list"];
-        put?: never;
-        post: operations["AdminStoriesController_createStory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stories/leadership": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminStoriesController_leadership"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stories/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminStoriesController_updateStory"];
-        post?: never;
-        delete: operations["AdminStoriesController_deleteStory"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stories/{id}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminStoriesController_storyVisibility"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/stories/{id}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminStoriesController_moveStory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/projects": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminStoriesController_createProject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/projects/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminStoriesController_updateProject"];
-        post?: never;
-        delete: operations["AdminStoriesController_deleteProject"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/projects/{id}/visibility": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminStoriesController_projectVisibility"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/projects/{id}/move": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminStoriesController_moveProject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/skills": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["SkillsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/skills": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminSkillsController_list"];
-        put?: never;
-        post: operations["AdminSkillsController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/skills/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["AdminSkillsController_update"];
-        trace?: never;
-    };
-    "/api/admin/skills/{id}/merge": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminSkillsController_merge"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/settings/fees": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminSettingsFeesController_get"];
-        put: operations["AdminSettingsFeesController_update"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/tasks/{id}/payments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerPaymentsController_start"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/payments/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerPaymentsController_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/payments/{id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerPaymentsController_cancel"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/payments/{id}/simulate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerPaymentsController_simulate"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/checkout/{ref}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerPaymentsController_checkout"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/payments/{id}/receipt": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerPaymentsController_receipt"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/payments/webhooks/simulated": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["PaymentWebhooksController_simulated"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/payments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminPaymentsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/payments/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminPaymentsController_export"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/payments/{id}/refund": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminPaymentsController_refund"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/posting": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerTasksController_posting"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerTasksController_create"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/tasks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerTasksController_get"];
-        put: operations["EmployerTasksController_update"];
-        post?: never;
-        delete: operations["EmployerTasksController_discard"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/tasks/{id}/attachments/{key}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TaskFilesController_attachment"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTasksController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/tasks/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminTasksController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/tasks/{id}/approve": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTasksController_approve"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/tasks/{id}/reject": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminTasksController_reject"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["JobsController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/jobs/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["JobsController_detail"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/applicant-card": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TraineeApplicationsController_card"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/jobs/{id}/application": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TraineeApplicationsController_apply"];
-        delete: operations["TraineeApplicationsController_withdraw"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerJobsController_myJobs"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/tasks/{id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerJobsController_cancel"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/invitable-tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerJobsController_invitable"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/tasks/{id}/invites": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerJobsController_invite"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/tasks/{id}/applicants": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerHiringController_applicants"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/applications/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch: operations["EmployerHiringController_review"];
-        trace?: never;
-    };
-    "/api/employer/applications/{id}/hire": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["EmployerHiringController_hire"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/applicant-tasks": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerHiringController_applicantTasks"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/nav-counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerHiringController_navCounts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/employer/applicant-files/{name}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["EmployerHiringController_file"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/jobs": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["TraineeJobsController_jobs"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/trainee/jobs/{id}/done": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["TraineeJobsController_markDone"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/messages/threads": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MessagesController_threads"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/messages/unread": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MessagesController_unread"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/messages/threads/{taskId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MessagesController_thread"];
-        put?: never;
-        post: operations["MessagesController_send"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/messages/threads/{taskId}/read": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["MessagesController_read"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/messages/files/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["MessageFilesController_file"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/contact-messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["LeadsController_contact"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/service-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["LeadsController_serviceRequest"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/inbox": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminInboxController_list"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/inbox/counts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminInboxController_counts"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/inbox/export": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminInboxController_export"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/inbox/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["AdminInboxController_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/inbox/{id}/status": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put: operations["AdminInboxController_status"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/inbox/{id}/notes": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["AdminInboxController_note"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/admin/overview": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["ReportsController_getOverview"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
+  '/api/health': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['HealthController_check'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminUsersController_list'];
+    put?: never;
+    post: operations['AdminUsersController_invite'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users/{id}/resend-login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminUsersController_resendLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users/{id}/deactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminUsersController_deactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/users/{id}/reactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminUsersController_reactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/account': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminUsersController_updateAccount'];
+    trace?: never;
+  };
+  '/api/admin/settings/security': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminUsersController_security'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminTraineesController_list'];
+    put?: never;
+    post: operations['AdminTraineesController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/bulk': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTraineesController_bulk'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/import': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTraineesController_import'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminTraineesController_detail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminTraineesController_update'];
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/reset-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTraineesController_resetPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/deactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTraineesController_deactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/reactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTraineesController_reactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/complete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTraineesController_complete'];
+    delete: operations['AdminTraineesController_uncomplete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/stage': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminTraineesController_setStage'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/home': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeHomeController_getHome'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeProfileController_mine'];
+    put: operations['TraineeProfileController_update'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/photo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['TraineeProfileController_setPhoto'];
+    post?: never;
+    delete: operations['TraineeProfileController_removePhoto'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['TraineeProfileController_setSkills'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/projects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeProfileController_createProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/projects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['TraineeProfileController_updateProject'];
+    post?: never;
+    delete: operations['TraineeProfileController_deleteProject'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/projects/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeProfileController_moveProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/profile/files/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeProfileController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/talent': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TalentController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/talent/files/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TalentController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/talent/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TalentController_profile'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ProgramsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/programs/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ProgramsController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminProgramsController_list'];
+    put?: never;
+    post: operations['AdminProgramsController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/internship': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminProgramsController_internship'];
+    put: operations['AdminProgramsController_updateInternship'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminProgramsController_get'];
+    put: operations['AdminProgramsController_update'];
+    post?: never;
+    delete: operations['AdminProgramsController_delete'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/duplicate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminProgramsController_duplicate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminProgramsController_visibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminProgramsController_move'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/outline': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminProgramsController_outline'];
+    post?: never;
+    delete: operations['AdminProgramsController_removeOutline'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/programs/{id}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminProgramsController_image'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employers/register': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployersController_register'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/home': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHomeController_getHome'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminEmployersController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminEmployersController_detail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_approve'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_reject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/deactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_deactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/reactivate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_reactivate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/employers/{id}/resend-login': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminEmployersController_resendLogin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/company': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['CompanyProfileController_get'];
+    put: operations['CompanyProfileController_update'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/company/logo': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['CompanyProfileController_setLogo'];
+    post?: never;
+    delete: operations['CompanyProfileController_removeLogo'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employers/logos/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerLogoController_logo'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/trainee': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_loginTrainee'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/employer': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_loginEmployer'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/admin': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_loginAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/login/admin/verify': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_verifyAdmin'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/refresh': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_refresh'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/logout': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_logout'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/me': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AuthController_me'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/password/change': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_changePassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_setPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/forgot-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_forgotPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/reset-password/check': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_checkResetToken'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/auth/reset-password': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AuthController_resetPassword'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/registrations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RegistrationsController_submit'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_counts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_export'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/files/{field}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminRegistrationsController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/payment': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRegistrationsController_recordPayment'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/confirm': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRegistrationsController_confirm'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRegistrationsController_cancel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/notes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminRegistrationsController_notes'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/registrations/{id}/trainee': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminRegistrationsController_enrol'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/services': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ContentController_services'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/partners': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ContentController_partners'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/content/files/{folder}/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ContentController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminContentController_services'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_updateService'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_serviceVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminContentController_moveService'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/services/{slug}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_serviceImage'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminContentController_partners'];
+    put?: never;
+    post: operations['AdminContentController_createPartner'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_updatePartner'];
+    post?: never;
+    delete: operations['AdminContentController_deletePartner'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminContentController_partnerVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/partners/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminContentController_movePartner'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/site-content': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['SiteContentController_content'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminSiteContentController_content'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/hero': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_hero'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/stats': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_stats'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/intro': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_intro'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/about': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_about'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/approach': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_approach'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/contact': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_contact'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/social': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_social'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/site-content/{section}/image': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_image'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminSiteContentController_createMember'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_updateMember'];
+    post?: never;
+    delete: operations['AdminSiteContentController_deleteMember'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminSiteContentController_memberVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/team/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminSiteContentController_moveMember'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/stories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['StoriesController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminStoriesController_list'];
+    put?: never;
+    post: operations['AdminStoriesController_createStory'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/leadership': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_leadership'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_updateStory'];
+    post?: never;
+    delete: operations['AdminStoriesController_deleteStory'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_storyVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/stories/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminStoriesController_moveStory'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminStoriesController_createProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_updateProject'];
+    post?: never;
+    delete: operations['AdminStoriesController_deleteProject'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects/{id}/visibility': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminStoriesController_projectVisibility'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/projects/{id}/move': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminStoriesController_moveProject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['SkillsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/skills': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminSkillsController_list'];
+    put?: never;
+    post: operations['AdminSkillsController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/skills/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['AdminSkillsController_update'];
+    trace?: never;
+  };
+  '/api/admin/skills/{id}/merge': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminSkillsController_merge'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/settings/fees': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminSettingsFeesController_get'];
+    put: operations['AdminSettingsFeesController_update'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}/payments': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerPaymentsController_start'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/payments/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerPaymentsController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/payments/{id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerPaymentsController_cancel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/payments/{id}/simulate': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerPaymentsController_simulate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/checkout/{ref}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerPaymentsController_checkout'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/payments/{id}/receipt': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerPaymentsController_receipt'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/payments/webhooks/simulated': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['PaymentWebhooksController_simulated'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/payments': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPaymentsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/payments/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminPaymentsController_export'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/payments/{id}/refund': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminPaymentsController_refund'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/posting': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerTasksController_posting'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerTasksController_create'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerTasksController_get'];
+    put: operations['EmployerTasksController_update'];
+    post?: never;
+    delete: operations['EmployerTasksController_discard'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/tasks/{id}/attachments/{key}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TaskFilesController_attachment'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/tasks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminTasksController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/tasks/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminTasksController_detail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/tasks/{id}/approve': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTasksController_approve'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/tasks/{id}/reject': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminTasksController_reject'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/jobs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['JobsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/jobs/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['JobsController_detail'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/applicant-card': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeApplicationsController_card'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/jobs/{id}/application': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeApplicationsController_apply'];
+    delete: operations['TraineeApplicationsController_withdraw'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/jobs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerJobsController_myJobs'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}/cancel': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerJobsController_cancel'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/invitable-tasks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerJobsController_invitable'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}/invites': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerJobsController_invite'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}/applicants': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_applicants'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/applications/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['EmployerHiringController_review'];
+    trace?: never;
+  };
+  '/api/employer/applications/{id}/hire': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerHiringController_hire'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/applicant-tasks': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_applicantTasks'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/nav-counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_navCounts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/applicant-files/{name}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerHiringController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/jobs': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeJobsController_jobs'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/jobs/{id}/done': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeJobsController_markDone'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}/completion': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerCompletionController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/tasks/{id}/complete': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['EmployerCompletionController_complete'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/payment-history': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerCompletionController_payments'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/employer/payment-history/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['EmployerCompletionController_export'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/jobs/{id}/payment-received': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['TraineeCompletionController_confirm'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/messages/threads': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['MessagesController_threads'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/messages/unread': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['MessagesController_unread'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/messages/threads/{taskId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['MessagesController_thread'];
+    put?: never;
+    post: operations['MessagesController_send'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/messages/threads/{taskId}/read': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['MessagesController_read'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/messages/files/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['MessageFilesController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/ratings/tasks/{taskId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['RatingsController_rate'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch: operations['RatingsController_edit'];
+    trace?: never;
+  };
+  '/api/trainee/ratings': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['TraineeRatingsController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/contact-messages': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['LeadsController_contact'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/service-requests': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['LeadsController_serviceRequest'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_list'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/counts': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_counts'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/export': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_export'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/{id}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInboxController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/{id}/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminInboxController_status'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/inbox/{id}/notes': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminInboxController_note'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/overview': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['ReportsController_getOverview'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-    schemas: {
-        HealthResponseDto_Output: {
+  schemas: {
+    HealthResponseDto_Output: {
+      /** @enum {string} */
+      status: 'OK' | 'ERROR';
+      /** @enum {string} */
+      database: 'UP' | 'DOWN';
+      uptimeSeconds: number;
+    };
+    HealthResponseDto: {
+      /** @enum {string} */
+      status: 'OK' | 'ERROR';
+      /** @enum {string} */
+      database: 'UP' | 'DOWN';
+      uptimeSeconds: number;
+    };
+    AdminUserListResponseDto_Output: {
+      users: {
+        /** Format: uuid */
+        id: string;
+        name: string | null;
+        email: string;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'INVITED' | 'DEACTIVATED';
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        /** Format: date-time */
+        createdAt: string;
+        isYou: boolean;
+      }[];
+    };
+    InviteAdminDto: {
+      name: string;
+      email: string;
+    };
+    AdminUserResponseDto_Output: {
+      user: {
+        /** Format: uuid */
+        id: string;
+        name: string | null;
+        email: string;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'INVITED' | 'DEACTIVATED';
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        /** Format: date-time */
+        createdAt: string;
+        isYou: boolean;
+      };
+    };
+    UpdateAdminAccountDto: {
+      name: string;
+    };
+    SecuritySettingsDto_Output: {
+      adminLoginCode: boolean;
+      idleMinutes: number;
+      rememberDays: number;
+      lockAfterAttempts: number;
+      lockMinutes: number;
+    };
+    TraineeListResponseDto_Output: {
+      trainees: {
+        /** Format: uuid */
+        id: string;
+        memberId: string;
+        /** @enum {string} */
+        kind: 'TRAINEE' | 'INTERN';
+        fullName: string;
+        email: string | null;
+        phone: string | null;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'MUST_CHANGE_PASSWORD' | 'DEACTIVATED';
+        programs: string[];
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        lastLoginAt: string | null;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      activeCount: number;
+    };
+    CreateTraineeDto: {
+      fullName: string;
+      /** Format: email */
+      email: string;
+      phone: string;
+      programs: {
+        slug: string;
+        /** @enum {string} */
+        mode: 'ONLINE' | 'ONSITE';
+      }[];
+      languageSlug?: string | '';
+      /** @enum {string} */
+      languageMode?: 'ONLINE' | 'ONSITE';
+      academicInternship: boolean;
+    };
+    CreateTraineeResponseDto_Output: {
+      /** Format: uuid */
+      id: string;
+      memberId: string;
+    };
+    TraineeBulkDto: {
+      /** @enum {string} */
+      action: 'DEACTIVATE' | 'REACTIVATE' | 'RESEND_LOGIN';
+      ids: string[];
+    };
+    TraineeBulkResponseDto_Output: {
+      done: number;
+      skipped: number;
+    };
+    TraineeImportResponseDto_Output: {
+      dryRun: boolean;
+      rows: {
+        line: number;
+        fullName: string;
+        email: string;
+        /** @enum {string|null} */
+        kind: 'TRAINEE' | 'INTERN' | null;
+        programs: string[];
+        errors: string[];
+        memberId: string | null;
+      }[];
+      fileErrors: string[];
+      created: number;
+    };
+    TraineeDetailResponseDto_Output: {
+      trainee: {
+        /** Format: uuid */
+        id: string;
+        memberId: string;
+        /** @enum {string} */
+        kind: 'TRAINEE' | 'INTERN';
+        fullName: string;
+        email: string | null;
+        phone: string | null;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'MUST_CHANGE_PASSWORD' | 'DEACTIVATED';
+        programs: string[];
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        enrolments: {
+          /** Format: uuid */
+          id: string;
+          programSlug: string;
+          programName: string;
+          optionLabel: string | null;
+          /** @enum {string|null} */
+          mode: 'ONLINE' | 'ONSITE' | null;
+          /** @enum {string} */
+          status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+          /** Format: date */
+          completedOn: string | null;
+          internship: boolean;
+          stage: number | null;
+          /** Format: date-time */
+          createdAt: string;
+        }[];
+        registrations: {
+          /** Format: uuid */
+          id: string;
+          /** @enum {string} */
+          status: 'NEW' | 'PAYMENT_RECEIVED' | 'CONFIRMED' | 'ACCOUNT_CREATED' | 'CANCELLED';
+          /** Format: date-time */
+          createdAt: string;
+          choices: string[];
+          payment: {
+            amount: number;
             /** @enum {string} */
-            status: "OK" | "ERROR";
-            /** @enum {string} */
-            database: "UP" | "DOWN";
-            uptimeSeconds: number;
-        };
-        HealthResponseDto: {
-            /** @enum {string} */
-            status: "OK" | "ERROR";
-            /** @enum {string} */
-            database: "UP" | "DOWN";
-            uptimeSeconds: number;
-        };
-        AdminUserListResponseDto_Output: {
-            users: {
-                /** Format: uuid */
-                id: string;
-                name: string | null;
-                email: string;
-                /** @enum {string} */
-                status: "ACTIVE" | "INVITED" | "DEACTIVATED";
-                /** Format: date-time */
-                lastLoginAt: string | null;
-                /** Format: date-time */
-                createdAt: string;
-                isYou: boolean;
-            }[];
-        };
-        InviteAdminDto: {
-            name: string;
-            email: string;
-        };
-        AdminUserResponseDto_Output: {
-            user: {
-                /** Format: uuid */
-                id: string;
-                name: string | null;
-                email: string;
-                /** @enum {string} */
-                status: "ACTIVE" | "INVITED" | "DEACTIVATED";
-                /** Format: date-time */
-                lastLoginAt: string | null;
-                /** Format: date-time */
-                createdAt: string;
-                isYou: boolean;
-            };
-        };
-        UpdateAdminAccountDto: {
-            name: string;
-        };
-        SecuritySettingsDto_Output: {
-            adminLoginCode: boolean;
-            idleMinutes: number;
-            rememberDays: number;
-            lockAfterAttempts: number;
-            lockMinutes: number;
-        };
-        TraineeListResponseDto_Output: {
-            trainees: {
-                /** Format: uuid */
-                id: string;
-                memberId: string;
-                /** @enum {string} */
-                kind: "TRAINEE" | "INTERN";
-                fullName: string;
-                email: string | null;
-                phone: string | null;
-                /** @enum {string} */
-                status: "ACTIVE" | "MUST_CHANGE_PASSWORD" | "DEACTIVATED";
-                programs: string[];
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                lastLoginAt: string | null;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            activeCount: number;
-        };
-        CreateTraineeDto: {
-            fullName: string;
-            /** Format: email */
-            email: string;
-            phone: string;
-            programs: {
-                slug: string;
-                /** @enum {string} */
-                mode: "ONLINE" | "ONSITE";
-            }[];
-            languageSlug?: string | "";
-            /** @enum {string} */
-            languageMode?: "ONLINE" | "ONSITE";
-            academicInternship: boolean;
-        };
-        CreateTraineeResponseDto_Output: {
+            method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CASH' | 'BANK';
+            reference: string | null;
+            /** Format: date */
+            paidOn: string;
+            /** Format: date-time */
+            recordedAt: string;
+            recordedBy: string;
+          } | null;
+        }[];
+        activity: {
+          id: string;
+          action: string;
+          /** Format: date-time */
+          at: string;
+          actor: string | null;
+          detail: string | null;
+        }[];
+      };
+    };
+    UpdateTraineeDto: {
+      fullName: string;
+      /** Format: email */
+      email: string;
+      phone: string;
+    };
+    CompleteEnrolmentDto: {
+      /** Format: date */
+      completedOn: string;
+    };
+    SetInternshipStageDto: {
+      stage: number | null;
+    };
+    TraineeHomeResponseDto_Output: {
+      memberId: string;
+      /** @enum {string} */
+      kind: 'TRAINEE' | 'INTERN';
+      fullName: string;
+      email: string | null;
+      programs: {
+        /** Format: uuid */
+        enrolmentId: string;
+        slug: string;
+        name: string;
+        internship: boolean;
+        /** @enum {string|null} */
+        mode: 'ONLINE' | 'ONSITE' | null;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+        /** Format: date */
+        completedOn: string | null;
+        /** Format: date */
+        startedOn: string;
+        durationValue: number | null;
+        /** @enum {string|null} */
+        durationUnit: 'WEEKS' | 'MONTHS' | null;
+        fee: number | null;
+        /** @enum {string|null} */
+        paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        stage: number | null;
+      }[];
+      recommendationLetter: boolean;
+    };
+    MyProfileResponseDto_Output: {
+      profile: {
+        memberId: string;
+        /** @enum {string} */
+        kind: 'TRAINEE' | 'INTERN';
+        fullName: string;
+        photoUrl: string | null;
+        headline: string | null;
+        bio: string | null;
+        /** @enum {string|null} */
+        district:
+          | 'GASABO'
+          | 'KICUKIRO'
+          | 'NYARUGENGE'
+          | 'BUGESERA'
+          | 'GATSIBO'
+          | 'KAYONZA'
+          | 'KIREHE'
+          | 'NGOMA'
+          | 'NYAGATARE'
+          | 'RWAMAGANA'
+          | 'BURERA'
+          | 'GAKENKE'
+          | 'GICUMBI'
+          | 'MUSANZE'
+          | 'RULINDO'
+          | 'GISAGARA'
+          | 'HUYE'
+          | 'KAMONYI'
+          | 'MUHANGA'
+          | 'NYAMAGABE'
+          | 'NYANZA'
+          | 'NYARUGURU'
+          | 'RUHANGO'
+          | 'KARONGI'
+          | 'NGORORERO'
+          | 'NYABIHU'
+          | 'NYAMASHEKE'
+          | 'RUBAVU'
+          | 'RUSIZI'
+          | 'RUTSIRO'
+          | null;
+        program: {
+          name: string;
+          /** @enum {string} */
+          status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+          /** Format: date */
+          completedOn: string | null;
+        } | null;
+        showPublicly: boolean;
+        slug: string | null;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+          /** @enum {string} */
+          level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+        }[];
+        projects: {
+          /** Format: uuid */
+          id: string;
+          title: string;
+          description: string;
+          link: string | null;
+          technologies: {
             /** Format: uuid */
             id: string;
-            memberId: string;
-        };
-        TraineeBulkDto: {
-            /** @enum {string} */
-            action: "DEACTIVATE" | "REACTIVATE" | "RESEND_LOGIN";
-            ids: string[];
-        };
-        TraineeBulkResponseDto_Output: {
-            done: number;
-            skipped: number;
-        };
-        TraineeImportResponseDto_Output: {
-            dryRun: boolean;
-            rows: {
-                line: number;
-                fullName: string;
-                email: string;
-                /** @enum {string|null} */
-                kind: "TRAINEE" | "INTERN" | null;
-                programs: string[];
-                errors: string[];
-                memberId: string | null;
-            }[];
-            fileErrors: string[];
-            created: number;
-        };
-        TraineeDetailResponseDto_Output: {
-            trainee: {
-                /** Format: uuid */
-                id: string;
-                memberId: string;
-                /** @enum {string} */
-                kind: "TRAINEE" | "INTERN";
-                fullName: string;
-                email: string | null;
-                phone: string | null;
-                /** @enum {string} */
-                status: "ACTIVE" | "MUST_CHANGE_PASSWORD" | "DEACTIVATED";
-                programs: string[];
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                lastLoginAt: string | null;
-                enrolments: {
-                    /** Format: uuid */
-                    id: string;
-                    programSlug: string;
-                    programName: string;
-                    optionLabel: string | null;
-                    /** @enum {string|null} */
-                    mode: "ONLINE" | "ONSITE" | null;
-                    /** @enum {string} */
-                    status: "ACTIVE" | "COMPLETED" | "WITHDRAWN";
-                    /** Format: date */
-                    completedOn: string | null;
-                    internship: boolean;
-                    stage: number | null;
-                    /** Format: date-time */
-                    createdAt: string;
-                }[];
-                registrations: {
-                    /** Format: uuid */
-                    id: string;
-                    /** @enum {string} */
-                    status: "NEW" | "PAYMENT_RECEIVED" | "CONFIRMED" | "ACCOUNT_CREATED" | "CANCELLED";
-                    /** Format: date-time */
-                    createdAt: string;
-                    choices: string[];
-                    payment: {
-                        amount: number;
-                        /** @enum {string} */
-                        method: "MTN_MOMO" | "AIRTEL_MONEY" | "CASH" | "BANK";
-                        reference: string | null;
-                        /** Format: date */
-                        paidOn: string;
-                        /** Format: date-time */
-                        recordedAt: string;
-                        recordedBy: string;
-                    } | null;
-                }[];
-                activity: {
-                    id: string;
-                    action: string;
-                    /** Format: date-time */
-                    at: string;
-                    actor: string | null;
-                    detail: string | null;
-                }[];
-            };
-        };
-        UpdateTraineeDto: {
-            fullName: string;
-            /** Format: email */
-            email: string;
-            phone: string;
-        };
-        CompleteEnrolmentDto: {
-            /** Format: date */
-            completedOn: string;
-        };
-        SetInternshipStageDto: {
-            stage: number | null;
-        };
-        TraineeHomeResponseDto_Output: {
-            memberId: string;
-            /** @enum {string} */
-            kind: "TRAINEE" | "INTERN";
-            fullName: string;
-            email: string | null;
-            programs: {
-                /** Format: uuid */
-                enrolmentId: string;
-                slug: string;
-                name: string;
-                internship: boolean;
-                /** @enum {string|null} */
-                mode: "ONLINE" | "ONSITE" | null;
-                /** @enum {string} */
-                status: "ACTIVE" | "COMPLETED" | "WITHDRAWN";
-                /** Format: date */
-                completedOn: string | null;
-                /** Format: date */
-                startedOn: string;
-                durationValue: number | null;
-                /** @enum {string|null} */
-                durationUnit: "WEEKS" | "MONTHS" | null;
-                fee: number | null;
-                /** @enum {string|null} */
-                paymentFrequency: "MONTHLY" | "ONCE" | null;
-                stage: number | null;
-            }[];
-            recommendationLetter: boolean;
-        };
-        MyProfileResponseDto_Output: {
-            profile: {
-                memberId: string;
-                /** @enum {string} */
-                kind: "TRAINEE" | "INTERN";
-                fullName: string;
-                photoUrl: string | null;
-                headline: string | null;
-                bio: string | null;
-                /** @enum {string|null} */
-                district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-                program: {
-                    name: string;
-                    /** @enum {string} */
-                    status: "ACTIVE" | "COMPLETED" | "WITHDRAWN";
-                    /** Format: date */
-                    completedOn: string | null;
-                } | null;
-                showPublicly: boolean;
-                slug: string | null;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                    /** @enum {string} */
-                    level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
-                }[];
-                projects: {
-                    /** Format: uuid */
-                    id: string;
-                    title: string;
-                    description: string;
-                    link: string | null;
-                    technologies: {
-                        /** Format: uuid */
-                        id: string;
-                        name: string;
-                        /** @enum {string} */
-                        category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                    }[];
-                    images: string[];
-                }[];
-                checklist: {
-                    photo: boolean;
-                    headline: boolean;
-                    bio: boolean;
-                    threeSkills: boolean;
-                    project: boolean;
-                };
-                strength: number;
-                canPublish: boolean;
-                isPublic: boolean;
-            };
-        };
-        UpdateMyProfileDto: {
-            headline: string | null;
-            bio: string | null;
-            /** @enum {string|null} */
-            district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-            showPublicly: boolean;
-        };
-        UpdateMySkillsDto: {
-            skills: {
-                /** Format: uuid */
-                skillId: string;
-                /** @enum {string} */
-                level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
-            }[];
-        };
-        MoveProjectDto: {
-            /** @enum {string} */
-            direction: "UP" | "DOWN";
-        };
-        TalentListResponseDto_Output: {
-            talent: {
-                slug: string;
-                fullName: string;
-                /** @enum {string} */
-                kind: "TRAINEE" | "INTERN";
-                photoUrl: string | null;
-                headline: string | null;
-                /** @enum {string|null} */
-                district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                skillCount: number;
-                program: {
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS" | "ACADEMIC_INTERNSHIP";
-                    /** @enum {string} */
-                    status: "ACTIVE" | "COMPLETED" | "WITHDRAWN";
-                    /** Format: date */
-                    completedOn: string | null;
-                } | null;
-                rating: {
-                    average: number;
-                    count: number;
-                } | null;
-                completedTasks: number;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            skillCounts: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                count: number;
-            }[];
-        };
-        PublicProfileResponseDto_Output: {
-            profile: {
-                slug: string;
-                fullName: string;
-                /** @enum {string} */
-                kind: "TRAINEE" | "INTERN";
-                photoUrl: string | null;
-                headline: string | null;
-                /** @enum {string|null} */
-                district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-                bio: string;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                    /** @enum {string} */
-                    level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
-                }[];
-                projects: {
-                    /** Format: uuid */
-                    id: string;
-                    title: string;
-                    description: string;
-                    link: string | null;
-                    technologies: {
-                        /** Format: uuid */
-                        id: string;
-                        name: string;
-                        /** @enum {string} */
-                        category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                    }[];
-                    images: string[];
-                }[];
-                program: {
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS" | "ACADEMIC_INTERNSHIP";
-                    /** @enum {string} */
-                    status: "ACTIVE" | "COMPLETED" | "WITHDRAWN";
-                    /** Format: date */
-                    completedOn: string | null;
-                } | null;
-                rating: {
-                    average: number;
-                    count: number;
-                } | null;
-                completedTasks: {
-                    title: string;
-                    employer: string;
-                    /** Format: date */
-                    completedOn: string;
-                    rating: number | null;
-                }[];
-                reviews: {
-                    employer: string;
-                    /** Format: date */
-                    date: string;
-                    stars: number;
-                    comment: string | null;
-                }[];
-            };
-        };
-        ProgramListResponseDto_Output: {
-            programs: ({
-                /** @enum {string} */
-                kind: "TRAINING";
-                number: number;
-                slug: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                shortDescription: string;
-                overview: string;
-                skillsLearned: string[];
-                jobs: string[];
-                tools: string[];
-                businessIdeas: string[];
-                duration: {
-                    value: number;
-                    /** @enum {string} */
-                    unit: "MONTHS" | "WEEKS";
-                } | null;
-                fee: number | null;
-                /** @enum {string} */
-                paymentFrequency: "MONTHLY" | "ONCE";
-                options: {
-                    /** @enum {string} */
-                    kind: "LEVELS" | "EXAMS";
-                    items: {
-                        slug: string;
-                        label: string;
-                    }[];
-                } | null;
-                level: string;
-                modes: ("ONLINE" | "ONSITE")[];
-                schedule: {
-                    /** @enum {string} */
-                    mode: "ONLINE" | "ONSITE";
-                    days: string;
-                    time: string;
-                    location: string | null;
-                }[];
-                requirements: string[];
-                faqs: {
-                    question: string;
-                    answer: string;
-                }[];
-                outlinePdfUrl: string | null;
-                imageUrl: string | null;
-                startAnytime: boolean;
-            } | {
-                /** @enum {string} */
-                kind: "INTERNSHIP";
-                number: number;
-                slug: string;
-                name: string;
-                /** @enum {string} */
-                category: "ACADEMIC_INTERNSHIP";
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                shortDescription: string;
-                durationNote: string;
-                levels: {
-                    level: string;
-                    duration: string;
-                    programFee: number;
-                    mentorshipFee: number;
-                    requirements: string;
-                }[];
-            })[];
-        };
-        ProgramResponseDto_Output: {
-            program: {
-                /** @enum {string} */
-                kind: "TRAINING";
-                number: number;
-                slug: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                shortDescription: string;
-                overview: string;
-                skillsLearned: string[];
-                jobs: string[];
-                tools: string[];
-                businessIdeas: string[];
-                duration: {
-                    value: number;
-                    /** @enum {string} */
-                    unit: "MONTHS" | "WEEKS";
-                } | null;
-                fee: number | null;
-                /** @enum {string} */
-                paymentFrequency: "MONTHLY" | "ONCE";
-                options: {
-                    /** @enum {string} */
-                    kind: "LEVELS" | "EXAMS";
-                    items: {
-                        slug: string;
-                        label: string;
-                    }[];
-                } | null;
-                level: string;
-                modes: ("ONLINE" | "ONSITE")[];
-                schedule: {
-                    /** @enum {string} */
-                    mode: "ONLINE" | "ONSITE";
-                    days: string;
-                    time: string;
-                    location: string | null;
-                }[];
-                requirements: string[];
-                faqs: {
-                    question: string;
-                    answer: string;
-                }[];
-                outlinePdfUrl: string | null;
-                imageUrl: string | null;
-                startAnytime: boolean;
-            } | {
-                /** @enum {string} */
-                kind: "INTERNSHIP";
-                number: number;
-                slug: string;
-                name: string;
-                /** @enum {string} */
-                category: "ACADEMIC_INTERNSHIP";
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                shortDescription: string;
-                durationNote: string;
-                levels: {
-                    level: string;
-                    duration: string;
-                    programFee: number;
-                    mentorshipFee: number;
-                    requirements: string;
-                }[];
-            };
-        };
-        AdminProgramListResponseDto_Output: {
-            programs: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                kind: "TRAINING" | "INTERNSHIP";
-                number: number;
-                slug: string;
-                name: string;
-                category: string;
-                fee: number | null;
-                /** @enum {string|null} */
-                paymentFrequency: "MONTHLY" | "ONCE" | null;
-                duration: {
-                    value: number;
-                    /** @enum {string} */
-                    unit: "MONTHS" | "WEEKS";
-                } | null;
-                modes: ("ONLINE" | "ONSITE")[];
-                published: boolean;
-                enrolled: number;
-                deletable: boolean;
-            }[];
-        };
-        ProgramInputDto: {
             name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+          }[];
+          images: string[];
+        }[];
+        checklist: {
+          photo: boolean;
+          headline: boolean;
+          bio: boolean;
+          threeSkills: boolean;
+          project: boolean;
+        };
+        strength: number;
+        canPublish: boolean;
+        isPublic: boolean;
+      };
+    };
+    UpdateMyProfileDto: {
+      headline: string | null;
+      bio: string | null;
+      /** @enum {string|null} */
+      district:
+        | 'GASABO'
+        | 'KICUKIRO'
+        | 'NYARUGENGE'
+        | 'BUGESERA'
+        | 'GATSIBO'
+        | 'KAYONZA'
+        | 'KIREHE'
+        | 'NGOMA'
+        | 'NYAGATARE'
+        | 'RWAMAGANA'
+        | 'BURERA'
+        | 'GAKENKE'
+        | 'GICUMBI'
+        | 'MUSANZE'
+        | 'RULINDO'
+        | 'GISAGARA'
+        | 'HUYE'
+        | 'KAMONYI'
+        | 'MUHANGA'
+        | 'NYAMAGABE'
+        | 'NYANZA'
+        | 'NYARUGURU'
+        | 'RUHANGO'
+        | 'KARONGI'
+        | 'NGORORERO'
+        | 'NYABIHU'
+        | 'NYAMASHEKE'
+        | 'RUBAVU'
+        | 'RUSIZI'
+        | 'RUTSIRO'
+        | null;
+      showPublicly: boolean;
+    };
+    UpdateMySkillsDto: {
+      skills: {
+        /** Format: uuid */
+        skillId: string;
+        /** @enum {string} */
+        level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+      }[];
+    };
+    MoveProjectDto: {
+      /** @enum {string} */
+      direction: 'UP' | 'DOWN';
+    };
+    TalentListResponseDto_Output: {
+      talent: {
+        slug: string;
+        fullName: string;
+        /** @enum {string} */
+        kind: 'TRAINEE' | 'INTERN';
+        photoUrl: string | null;
+        headline: string | null;
+        /** @enum {string|null} */
+        district:
+          | 'GASABO'
+          | 'KICUKIRO'
+          | 'NYARUGENGE'
+          | 'BUGESERA'
+          | 'GATSIBO'
+          | 'KAYONZA'
+          | 'KIREHE'
+          | 'NGOMA'
+          | 'NYAGATARE'
+          | 'RWAMAGANA'
+          | 'BURERA'
+          | 'GAKENKE'
+          | 'GICUMBI'
+          | 'MUSANZE'
+          | 'RULINDO'
+          | 'GISAGARA'
+          | 'HUYE'
+          | 'KAMONYI'
+          | 'MUHANGA'
+          | 'NYAMAGABE'
+          | 'NYANZA'
+          | 'NYARUGURU'
+          | 'RUHANGO'
+          | 'KARONGI'
+          | 'NGORORERO'
+          | 'NYABIHU'
+          | 'NYAMASHEKE'
+          | 'RUBAVU'
+          | 'RUSIZI'
+          | 'RUTSIRO'
+          | null;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        skillCount: number;
+        program: {
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS'
+            | 'ACADEMIC_INTERNSHIP';
+          /** @enum {string} */
+          status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+          /** Format: date */
+          completedOn: string | null;
+        } | null;
+        rating: {
+          average: number;
+          count: number;
+        } | null;
+        completedTasks: number;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      skillCounts: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        count: number;
+      }[];
+    };
+    PublicProfileResponseDto_Output: {
+      profile: {
+        slug: string;
+        fullName: string;
+        /** @enum {string} */
+        kind: 'TRAINEE' | 'INTERN';
+        photoUrl: string | null;
+        headline: string | null;
+        /** @enum {string|null} */
+        district:
+          | 'GASABO'
+          | 'KICUKIRO'
+          | 'NYARUGENGE'
+          | 'BUGESERA'
+          | 'GATSIBO'
+          | 'KAYONZA'
+          | 'KIREHE'
+          | 'NGOMA'
+          | 'NYAGATARE'
+          | 'RWAMAGANA'
+          | 'BURERA'
+          | 'GAKENKE'
+          | 'GICUMBI'
+          | 'MUSANZE'
+          | 'RULINDO'
+          | 'GISAGARA'
+          | 'HUYE'
+          | 'KAMONYI'
+          | 'MUHANGA'
+          | 'NYAMAGABE'
+          | 'NYANZA'
+          | 'NYARUGURU'
+          | 'RUHANGO'
+          | 'KARONGI'
+          | 'NGORORERO'
+          | 'NYABIHU'
+          | 'NYAMASHEKE'
+          | 'RUBAVU'
+          | 'RUSIZI'
+          | 'RUTSIRO'
+          | null;
+        bio: string;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+          /** @enum {string} */
+          level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+        }[];
+        projects: {
+          /** Format: uuid */
+          id: string;
+          title: string;
+          description: string;
+          link: string | null;
+          technologies: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+          }[];
+          images: string[];
+        }[];
+        program: {
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS'
+            | 'ACADEMIC_INTERNSHIP';
+          /** @enum {string} */
+          status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+          /** Format: date */
+          completedOn: string | null;
+        } | null;
+        rating: {
+          average: number;
+          count: number;
+        } | null;
+        completedTasks: {
+          title: string;
+          employer: string;
+          /** Format: date */
+          completedOn: string;
+          rating: number | null;
+        }[];
+        reviews: {
+          employer: string;
+          /** Format: date */
+          date: string;
+          stars: number;
+          comment: string | null;
+          tags: string[];
+        }[];
+      };
+    };
+    ProgramListResponseDto_Output: {
+      programs: (
+        | {
+            /** @enum {string} */
+            kind: 'TRAINING';
+            number: number;
             slug: string;
+            name: string;
             /** @enum {string} */
-            category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
             /** @enum {string} */
-            icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
             shortDescription: string;
             overview: string;
-            level: string;
-            toBeConfirmed: boolean;
-            fee: number | null;
-            /** @enum {string} */
-            paymentFrequency: "MONTHLY" | "ONCE";
-            duration: {
-                value: number;
-                /** @enum {string} */
-                unit: "MONTHS" | "WEEKS";
-            } | null;
-            modes: ("ONLINE" | "ONSITE")[];
-            schedule: {
-                /** @enum {string} */
-                mode: "ONLINE" | "ONSITE";
-                days: string;
-                time: string;
-                location: string;
-            }[];
-            startAnytime: boolean;
             skillsLearned: string[];
             jobs: string[];
             tools: string[];
             businessIdeas: string[];
+            duration: {
+              value: number;
+              /** @enum {string} */
+              unit: 'MONTHS' | 'WEEKS';
+            } | null;
+            fee: number | null;
+            /** @enum {string} */
+            paymentFrequency: 'MONTHLY' | 'ONCE';
+            options: {
+              /** @enum {string} */
+              kind: 'LEVELS' | 'EXAMS';
+              items: {
+                slug: string;
+                label: string;
+              }[];
+            } | null;
+            level: string;
+            modes: ('ONLINE' | 'ONSITE')[];
+            schedule: {
+              /** @enum {string} */
+              mode: 'ONLINE' | 'ONSITE';
+              days: string;
+              time: string;
+              location: string | null;
+            }[];
             requirements: string[];
             faqs: {
-                question: string;
-                answer: string;
+              question: string;
+              answer: string;
             }[];
-            options: {
-                /** @enum {string} */
-                kind: "LEVELS" | "EXAMS";
-                items: {
-                    /** Format: uuid */
-                    id: string | null;
-                    label: string;
-                    visible: boolean;
-                }[];
-            } | null;
-        };
-        AdminProgramResponseDto_Output: {
-            program: {
-                /** Format: uuid */
-                id: string;
-                number: number;
-                slug: string;
-                slugLocked: boolean;
-                published: boolean;
-                deletable: boolean;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                shortDescription: string;
-                overview: string;
-                level: string;
-                fee: number | null;
-                /** @enum {string} */
-                paymentFrequency: "MONTHLY" | "ONCE";
-                duration: {
-                    value: number;
-                    /** @enum {string} */
-                    unit: "MONTHS" | "WEEKS";
-                } | null;
-                modes: ("ONLINE" | "ONSITE")[];
-                schedule: {
-                    /** @enum {string} */
-                    mode: "ONLINE" | "ONSITE";
-                    days: string;
-                    time: string;
-                    location: string;
-                }[];
-                startAnytime: boolean;
-                skillsLearned: string[];
-                jobs: string[];
-                tools: string[];
-                businessIdeas: string[];
-                requirements: string[];
-                faqs: {
-                    question: string;
-                    answer: string;
-                }[];
-                options: {
-                    /** @enum {string} */
-                    kind: "LEVELS" | "EXAMS";
-                    items: {
-                        /** Format: uuid */
-                        id: string;
-                        slug: string;
-                        label: string;
-                        visible: boolean;
-                        inUse: boolean;
-                    }[];
-                } | null;
-                outline: {
-                    url: string;
-                    name: string;
-                    size: number;
-                    uploadedAt: string;
-                } | null;
-                imageUrl: string | null;
-            };
-        };
-        AdminInternshipResponseDto_Output: {
-            internship: {
-                /** Format: uuid */
-                id: string;
-                slug: string;
-                published: boolean;
-                name: string;
-                shortDescription: string;
-                durationNote: string;
-                levels: {
-                    level: string;
-                    duration: string;
-                    programFee: number;
-                    mentorshipFee: number;
-                    requirements: string;
-                }[];
-                intro: string;
-                steps: {
-                    title: string;
-                    text: string;
-                }[];
-                areas: {
-                    /** @enum {string} */
-                    icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                    title: string;
-                    fields: string[];
-                }[];
-                registrationFee: number;
-                highestStage: number | null;
-            };
-        };
-        InternshipInputDto: {
+            outlinePdfUrl: string | null;
+            imageUrl: string | null;
+            startAnytime: boolean;
+          }
+        | {
+            /** @enum {string} */
+            kind: 'INTERNSHIP';
+            number: number;
+            slug: string;
             name: string;
+            /** @enum {string} */
+            category: 'ACADEMIC_INTERNSHIP';
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
             shortDescription: string;
             durationNote: string;
             levels: {
-                level: string;
-                duration: string;
-                programFee: number;
-                mentorshipFee: number;
-                requirements: string;
+              level: string;
+              duration: string;
+              programFee: number;
+              mentorshipFee: number;
+              requirements: string;
             }[];
-            intro: string;
-            steps: {
-                title: string;
-                text: string;
-            }[];
-            areas: {
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                title: string;
-                fields: string[];
-            }[];
-        };
-        VisibilityDto: {
-            visible: boolean;
-        };
-        MoveDto: {
+          }
+      )[];
+    };
+    ProgramResponseDto_Output: {
+      program:
+        | {
             /** @enum {string} */
-            direction: "UP" | "DOWN";
-        };
-        OkResponseDto_Output: {
-            /** @enum {boolean} */
-            ok: true;
-        };
-        EmployerRegistrationDto: {
-            /** @enum {string} */
-            accountType: "COMPANY" | "INDIVIDUAL";
-            name: string;
-            contactPerson: string;
-            email: string;
-            phone: string;
-            tin?: string;
-            companyWebsite?: string;
-            description: string;
-            /** @enum {boolean} */
-            consent: true;
-        };
-        EmployerHomeResponseDto_Output: {
+            kind: 'TRAINING';
+            number: number;
+            slug: string;
             name: string;
             /** @enum {string} */
-            type: "COMPANY" | "INDIVIDUAL";
-            contactPerson: string;
-            email: string | null;
-            phone: string | null;
-            website: string | null;
-            /** Format: date-time */
-            approvedAt: string | null;
-        };
-        EmployerListResponseDto_Output: {
-            employers: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                type: "COMPANY" | "INDIVIDUAL";
-                contactPerson: string;
-                email: string | null;
-                phone: string | null;
-                tin: string | null;
-                website: string | null;
-                description: string;
-                /** @enum {string} */
-                status: "PENDING" | "APPROVED" | "REJECTED" | "DEACTIVATED";
-                /** Format: date-time */
-                requestedAt: string;
-                /** Format: date-time */
-                approvedAt: string | null;
-                approvedBy: string | null;
-                /** Format: date-time */
-                rejectedAt: string | null;
-                rejectionReason: string | null;
-                /** Format: date-time */
-                lastLoginAt: string | null;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            counts: {
-                PENDING: number;
-                APPROVED: number;
-                REJECTED: number;
-                DEACTIVATED: number;
-            };
-        };
-        EmployerDetailResponseDto_Output: {
-            employer: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                type: "COMPANY" | "INDIVIDUAL";
-                contactPerson: string;
-                email: string | null;
-                phone: string | null;
-                tin: string | null;
-                website: string | null;
-                description: string;
-                /** @enum {string} */
-                status: "PENDING" | "APPROVED" | "REJECTED" | "DEACTIVATED";
-                /** Format: date-time */
-                requestedAt: string;
-                /** Format: date-time */
-                approvedAt: string | null;
-                approvedBy: string | null;
-                /** Format: date-time */
-                rejectedAt: string | null;
-                rejectionReason: string | null;
-                /** Format: date-time */
-                lastLoginAt: string | null;
-                activity: {
-                    id: string;
-                    action: string;
-                    /** Format: date-time */
-                    at: string;
-                    actor: string | null;
-                    detail: string | null;
-                }[];
-            };
-        };
-        RejectEmployerDto: {
-            reason: string;
-        };
-        CompanyProfileResponseDto_Output: {
-            profile: {
-                /** @enum {string} */
-                type: "COMPANY" | "INDIVIDUAL";
-                name: string;
-                logoUrl: string | null;
-                /** @enum {string|null} */
-                industry: "INFORMATION_TECHNOLOGY" | "FINANCIAL_SERVICES" | "RETAIL_ECOMMERCE" | "HOSPITALITY_TOURISM" | "AGRICULTURE" | "EDUCATION" | "CREATIVE_MEDIA" | "LOGISTICS" | "HEALTHCARE" | "NGO_PUBLIC" | "OTHER" | null;
-                /** @enum {string|null} */
-                district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-                description: string;
-                website: string | null;
-                tin: string | null;
-                contactPerson: string;
-                phone: string | null;
-                email: string;
-            };
-        };
-        UpdateCompanyProfileDto: {
-            name: string;
-            /** @enum {string|null} */
-            industry: "INFORMATION_TECHNOLOGY" | "FINANCIAL_SERVICES" | "RETAIL_ECOMMERCE" | "HOSPITALITY_TOURISM" | "AGRICULTURE" | "EDUCATION" | "CREATIVE_MEDIA" | "LOGISTICS" | "HEALTHCARE" | "NGO_PUBLIC" | "OTHER" | null;
-            /** @enum {string|null} */
-            district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-            description: string;
-            website: string | null;
-            tin: string | null;
-            contactPerson: string;
-            phone: string;
-        };
-        TraineeLoginDto: {
-            memberId: string;
-            password: string;
-            /** @default false */
-            remember: boolean;
-        };
-        SessionResponseDto_Output: {
-            user: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                role: "TRAINEE" | "EMPLOYER" | "ADMIN";
-                displayName: string;
-                email: string | null;
-                mustChangePassword: boolean;
-                memberId: string | null;
-                /** @enum {string|null} */
-                memberKind: "TRAINEE" | "INTERN" | null;
-                program: string | null;
-            };
-        };
-        EmployerLoginDto: {
-            email: string;
-            password: string;
-            /** @default false */
-            remember: boolean;
-        };
-        AdminLoginDto: {
-            email: string;
-            password: string;
-        };
-        AdminLoginResponseDto_Output: {
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
             /** @enum {string} */
-            step: "CODE_SENT" | "SIGNED_IN";
-            challenge: {
-                /** Format: uuid */
-                challengeId: string;
-                maskedEmail: string;
-                expiresInMinutes: number;
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            shortDescription: string;
+            overview: string;
+            skillsLearned: string[];
+            jobs: string[];
+            tools: string[];
+            businessIdeas: string[];
+            duration: {
+              value: number;
+              /** @enum {string} */
+              unit: 'MONTHS' | 'WEEKS';
             } | null;
-            user: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                role: "TRAINEE" | "EMPLOYER" | "ADMIN";
-                displayName: string;
-                email: string | null;
-                mustChangePassword: boolean;
-                memberId: string | null;
-                /** @enum {string|null} */
-                memberKind: "TRAINEE" | "INTERN" | null;
-                program: string | null;
-            } | null;
-        };
-        AdminVerifyDto: {
-            /** Format: uuid */
-            challengeId: string;
-            code: string;
-        };
-        ChangePasswordDto: {
-            currentPassword: string;
-            newPassword: string;
-        };
-        SetPasswordDto: {
-            newPassword: string;
-        };
-        ForgotPasswordDto: {
+            fee: number | null;
             /** @enum {string} */
-            as: "TRAINEE" | "EMPLOYER" | "ADMIN";
-            identifier: string;
-        };
-        CheckResetTokenDto: {
-            token: string;
-        };
-        ResetTokenStatusDto_Output: {
-            /** @enum {string} */
-            status: "VALID" | "EXPIRED" | "INVALID";
-        };
-        ResetPasswordDto: {
-            token: string;
-            newPassword: string;
-        };
-        RegistrationListResponseDto_Output: {
-            registrations: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                status: "NEW" | "PAYMENT_RECEIVED" | "CONFIRMED" | "ACCOUNT_CREATED" | "CANCELLED";
-                /** Format: date-time */
-                createdAt: string;
-                fullName: string;
-                email: string;
-                phone: string;
-                /** @enum {string} */
-                track: "TRAINEE" | "INTERN";
-                choices: {
-                    programSlug: string;
-                    programName: string;
-                    optionSlug: string | null;
-                    optionLabel: string | null;
-                    /** @enum {string|null} */
-                    mode: "ONLINE" | "ONSITE" | null;
-                    fee: number | null;
-                    /** @enum {string|null} */
-                    paymentFrequency: "MONTHLY" | "ONCE" | null;
-                }[];
-                memberId: string | null;
-                hasPaymentProof: boolean;
-            }[];
-            counts: {
-                NEW: number;
-                PAYMENT_RECEIVED: number;
-                CONFIRMED: number;
-                ACCOUNT_CREATED: number;
-                CANCELLED: number;
-            };
-        };
-        RegistrationCountsResponseDto_Output: {
-            counts: {
-                NEW: number;
-                PAYMENT_RECEIVED: number;
-                CONFIRMED: number;
-                ACCOUNT_CREATED: number;
-                CANCELLED: number;
-            };
-        };
-        RegistrationDetailResponseDto_Output: {
-            registration: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                status: "NEW" | "PAYMENT_RECEIVED" | "CONFIRMED" | "ACCOUNT_CREATED" | "CANCELLED";
-                /** Format: date-time */
-                createdAt: string;
-                fullName: string;
-                email: string;
-                phone: string;
-                /** @enum {string} */
-                track: "TRAINEE" | "INTERN";
-                choices: {
-                    programSlug: string;
-                    programName: string;
-                    optionSlug: string | null;
-                    optionLabel: string | null;
-                    /** @enum {string|null} */
-                    mode: "ONLINE" | "ONSITE" | null;
-                    fee: number | null;
-                    /** @enum {string|null} */
-                    paymentFrequency: "MONTHLY" | "ONCE" | null;
-                }[];
-                memberId: string | null;
-                hasPaymentProof: boolean;
-                /** @enum {string} */
-                gender: "FEMALE" | "MALE";
-                country: string;
-                homeAddress: string;
-                institution: string;
-                fieldOfStudy: string;
-                /** @enum {string} */
-                educationLevel: "SECONDARY" | "UNIVERSITY" | "GRADUATE" | "OTHER";
-                hasLaptop: boolean;
-                /** @enum {string|null} */
-                referralSource: "WHATSAPP" | "SOCIAL" | "FLYER" | "WEBSITE" | "ADS" | null;
-                message: string | null;
-                /** Format: date-time */
-                consentAt: string;
-                files: {
-                    paymentProof: {
-                        /** @enum {string} */
-                        contentType: "image/png" | "image/jpeg" | "application/pdf";
-                    } | null;
-                    recommendationLetter: {
-                        /** @enum {string} */
-                        contentType: "image/png" | "image/jpeg" | "application/pdf";
-                    } | null;
-                };
-                payment: {
-                    amount: number;
-                    /** @enum {string} */
-                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CASH" | "BANK";
-                    reference: string | null;
-                    /** Format: date */
-                    paidOn: string;
-                    /** Format: date-time */
-                    recordedAt: string;
-                    recordedBy: string;
-                } | null;
-                internalNotes: string | null;
-            };
-        };
-        RecordRegistrationPaymentDto: {
-            amount: number;
-            /** @enum {string} */
-            method: "MTN_MOMO" | "AIRTEL_MONEY" | "CASH" | "BANK";
-            reference?: string | null;
-            /** Format: date */
-            paidOn: string;
-        };
-        CancelRegistrationDto: {
-            reason?: string | null;
-        };
-        RegistrationNotesDto: {
-            notes: string;
-        };
-        EnrolFromRegistrationResponseDto_Output: {
-            memberId: string;
-            created: boolean;
-            enrolments: number;
-        };
-        ServiceListResponseDto_Output: {
-            services: {
+            paymentFrequency: 'MONTHLY' | 'ONCE';
+            options: {
+              /** @enum {string} */
+              kind: 'LEVELS' | 'EXAMS';
+              items: {
                 slug: string;
-                name: string;
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                summary: string;
-                description: string;
-                benefits: string[];
-                imageUrl: string | null;
-                sortOrder: number;
-            }[];
-        };
-        PartnerListResponseDto_Output: {
-            partners: {
-                id: string;
-                name: string;
-                logoUrl: string;
-                /** Format: uri */
-                websiteUrl: string | null;
-            }[];
-        };
-        AdminServiceListResponseDto_Output: {
-            services: {
-                slug: string;
-                name: string;
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                summary: string;
-                description: string;
-                benefits: string[];
-                imageUrl: string | null;
-                sortOrder: number;
-                visible: boolean;
-                requestsThisMonth: number;
-            }[];
-        };
-        UpdateServiceDto: {
-            name: string;
-            /** @enum {string} */
-            icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-            summary: string;
-            description: string;
-            benefits: string[];
-        };
-        AdminServiceResponseDto_Output: {
-            service: {
-                slug: string;
-                name: string;
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                summary: string;
-                description: string;
-                benefits: string[];
-                imageUrl: string | null;
-                sortOrder: number;
-                visible: boolean;
-                requestsThisMonth: number;
-            };
-        };
-        AdminPartnerListResponseDto_Output: {
-            partners: {
-                id: string;
-                name: string;
-                logoUrl: string;
-                /** Format: uri */
-                websiteUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            }[];
-        };
-        AdminPartnerResponseDto_Output: {
-            partner: {
-                id: string;
-                name: string;
-                logoUrl: string;
-                /** Format: uri */
-                websiteUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            };
-        };
-        PublicSiteContentResponseDto_Output: {
-            content: {
-                hero: {
-                    overline: string;
-                    headline: string;
-                    highlight: string;
-                    subtext: string;
-                    imageUrl: string | null;
-                    imageAlt: string;
-                };
-                intro: {
-                    heading: string;
-                    pillars: {
-                        /** @enum {string} */
-                        icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                        title: string;
-                        text: string;
-                    }[];
-                };
-                achievements: {
-                    /** @enum {string} */
-                    icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                    value: string;
-                    label: string;
-                    description?: string;
-                }[];
-                internship: {
-                    intro: string;
-                    registrationFee: number;
-                    flexibleIntake: boolean;
-                    steps: {
-                        title: string;
-                        text: string;
-                    }[];
-                    benefits: {
-                        /** @enum {string} */
-                        icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                        title: string;
-                        text: string;
-                    }[];
-                    areas: {
-                        /** @enum {string} */
-                        icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                        title: string;
-                        fields: string[];
-                    }[];
-                    journey: string[];
-                    imageUrl: string | null;
-                    imageAlt: string;
-                };
-                about: {
-                    intro: string[];
-                    imageUrl: string | null;
-                    imageAlt: string;
-                    mission: string;
-                    vision: string;
-                    approach: {
-                        title: string;
-                        text: string;
-                    }[];
-                };
-                contact: {
-                    phone: string;
-                    /** Format: email */
-                    email: string;
-                    address: string;
-                    openingHours: string;
-                    mapQuery: string;
-                    area?: string;
-                    whatsapp: string | null;
-                };
-                social: {
-                    /** @enum {string} */
-                    network: "LINKEDIN" | "INSTAGRAM" | "YOUTUBE" | "FACEBOOK" | "X";
-                    /** Format: uri */
-                    url: string;
-                }[];
-                team: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    role: string;
-                    linkedinUrl: string | null;
-                    photoUrl: string | null;
-                }[];
-            };
-        };
-        AdminSiteContentResponseDto_Output: {
-            content: {
-                hero: {
-                    overline: string;
-                    headline: string;
-                    highlight: string;
-                    subtext: string;
-                    imageUrl: string | null;
-                    imageAlt: string;
-                };
-                intro: {
-                    heading: string;
-                    pillars: {
-                        /** @enum {string} */
-                        icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                        title: string;
-                        text: string;
-                    }[];
-                };
-                achievements: {
-                    /** @enum {string} */
-                    icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                    value: string;
-                    label: string;
-                    description?: string;
-                }[];
-                about: {
-                    intro: string[];
-                    imageUrl: string | null;
-                    imageAlt: string;
-                    mission: string;
-                    vision: string;
-                    approach: {
-                        title: string;
-                        text: string;
-                    }[];
-                };
-                contact: {
-                    phone: string;
-                    /** Format: email */
-                    email: string;
-                    address: string;
-                    openingHours: string;
-                    mapQuery: string;
-                    area?: string;
-                    whatsapp: string | null;
-                };
-                social: {
-                    /** @enum {string} */
-                    network: "LINKEDIN" | "INSTAGRAM" | "YOUTUBE" | "FACEBOOK" | "X";
-                    /** Format: uri */
-                    url: string;
-                }[];
-            };
-            published: {
-                [key: string]: {
-                    /** Format: date-time */
-                    at: string | null;
-                    by: string | null;
-                };
-            };
-            team: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                role: string;
-                linkedinUrl: string | null;
-                photoUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            }[];
-            teamPublished: {
-                /** Format: date-time */
-                at: string | null;
-                by: string | null;
-            };
-        };
-        HeroSectionDto: {
-            overline: string;
-            headline: string;
-            highlight: string;
-            subtext: string;
-            imageAlt: string;
-        };
-        StatsSectionDto: {
-            achievements: {
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                value: string;
                 label: string;
-                description: string;
-            }[];
-        };
-        IntroSectionDto: {
-            heading: string;
-            pillars: {
-                /** @enum {string} */
-                icon: "award" | "bar-chart" | "briefcase" | "building" | "calculator" | "cloud" | "code" | "compass" | "cpu" | "file-spreadsheet" | "folder-check" | "folder-kanban" | "globe" | "graduation-cap" | "handshake" | "languages" | "laptop" | "layers" | "layout" | "lightbulb" | "megaphone" | "palette" | "pen-tool" | "rocket" | "server" | "shield-check" | "smartphone" | "target" | "trending-up" | "users" | "wrench";
-                title: string;
-                text: string;
-            }[];
-        };
-        AboutSectionDto: {
-            intro: string[];
-            mission: string;
-            vision: string;
-            imageAlt: string;
-        };
-        ApproachSectionDto: {
-            approach: {
-                title: string;
-                text: string;
-            }[];
-        };
-        ContactSectionDto: {
-            address: string;
-            area: string;
-            email: string;
-            phone: string;
-            whatsapp: "" | string;
-            openingHours: string;
-            mapQuery: string;
-        };
-        SocialSectionDto: {
-            links: {
-                LINKEDIN: string;
-                INSTAGRAM: string;
-                YOUTUBE: string;
-                FACEBOOK: string;
-                X: string;
-            };
-        };
-        AdminTeamMemberResponseDto_Output: {
-            member: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                role: string;
-                linkedinUrl: string | null;
-                photoUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            };
-        };
-        AdminTeamListResponseDto_Output: {
-            team: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                role: string;
-                linkedinUrl: string | null;
-                photoUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            }[];
-        };
-        PublicStoriesResponseDto_Output: {
-            testimonials: {
-                id: string;
-                /** @enum {string} */
-                type: "TESTIMONIAL" | "INTERNSHIP";
-                name: string;
-                course: string;
-                currentRole: string | null;
-                quote: string;
-                photoUrl: string | null;
-                cohort?: string | null;
-                tag?: string | null;
-                imageUrl?: string | null;
-                featured: boolean;
-            }[];
-            projects: {
-                id: string;
-                title: string;
-                description: string;
-                imageUrl: string | null;
-                technologies: string[];
-                trainees: {
-                    name: string;
-                    profileSlug: string | null;
-                }[];
-                liveUrl: string | null;
-            }[];
-            leadership: {
-                id: string;
-                name: string;
-                role: string;
-                quote: string;
-                photoUrl: string | null;
+              }[];
             } | null;
-        };
-        AdminStoriesResponseDto_Output: {
-            testimonials: {
-                id: string;
-                /** @enum {string} */
-                type: "TESTIMONIAL" | "INTERNSHIP";
-                name: string;
-                course: string;
-                currentRole: string | null;
-                quote: string;
-                photoUrl: string | null;
-                cohort?: string | null;
-                tag?: string | null;
-                imageUrl?: string | null;
-                featured: boolean;
-                visible: boolean;
-                sortOrder: number;
-                /** Format: date-time */
-                consentAt: string | null;
-                consentBy: string | null;
+            level: string;
+            modes: ('ONLINE' | 'ONSITE')[];
+            schedule: {
+              /** @enum {string} */
+              mode: 'ONLINE' | 'ONSITE';
+              days: string;
+              time: string;
+              location: string | null;
             }[];
-            projects: {
-                id: string;
-                title: string;
-                description: string;
-                imageUrl: string | null;
-                technologies: string[];
-                trainees: {
-                    name: string;
-                    profileSlug: string | null;
-                }[];
-                liveUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
+            requirements: string[];
+            faqs: {
+              question: string;
+              answer: string;
             }[];
-            leadership: {
-                name: string;
-                role: string;
-                quote: string;
-                photoUrl: string | null;
-                visible: boolean;
-            };
-            leadershipPublished: {
-                /** Format: date-time */
-                at: string | null;
-                by: string | null;
-            };
-        };
-        AdminStoryResponseDto_Output: {
-            story: {
-                id: string;
-                /** @enum {string} */
-                type: "TESTIMONIAL" | "INTERNSHIP";
-                name: string;
-                course: string;
-                currentRole: string | null;
-                quote: string;
-                photoUrl: string | null;
-                cohort?: string | null;
-                tag?: string | null;
-                imageUrl?: string | null;
-                featured: boolean;
-                visible: boolean;
-                sortOrder: number;
-                /** Format: date-time */
-                consentAt: string | null;
-                consentBy: string | null;
-            };
-        };
-        AdminStoryListResponseDto_Output: {
-            testimonials: {
-                id: string;
-                /** @enum {string} */
-                type: "TESTIMONIAL" | "INTERNSHIP";
-                name: string;
-                course: string;
-                currentRole: string | null;
-                quote: string;
-                photoUrl: string | null;
-                cohort?: string | null;
-                tag?: string | null;
-                imageUrl?: string | null;
-                featured: boolean;
-                visible: boolean;
-                sortOrder: number;
-                /** Format: date-time */
-                consentAt: string | null;
-                consentBy: string | null;
-            }[];
-        };
-        AdminProjectResponseDto_Output: {
-            project: {
-                id: string;
-                title: string;
-                description: string;
-                imageUrl: string | null;
-                technologies: string[];
-                trainees: {
-                    name: string;
-                    profileSlug: string | null;
-                }[];
-                liveUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            };
-        };
-        AdminProjectListResponseDto_Output: {
-            projects: {
-                id: string;
-                title: string;
-                description: string;
-                imageUrl: string | null;
-                technologies: string[];
-                trainees: {
-                    name: string;
-                    profileSlug: string | null;
-                }[];
-                liveUrl: string | null;
-                visible: boolean;
-                sortOrder: number;
-            }[];
-        };
-        SkillListResponseDto_Output: {
-            skills: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-            }[];
-        };
-        AdminSkillListResponseDto_Output: {
-            skills: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                visible: boolean;
-                traineeCount: number;
-                taskCount: number;
-            }[];
-        };
-        CreateSkillDto: {
+            outlinePdfUrl: string | null;
+            imageUrl: string | null;
+            startAnytime: boolean;
+          }
+        | {
+            /** @enum {string} */
+            kind: 'INTERNSHIP';
+            number: number;
+            slug: string;
             name: string;
             /** @enum {string} */
-            category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-        };
-        AdminSkillResponseDto_Output: {
-            skill: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                visible: boolean;
-                traineeCount: number;
-                taskCount: number;
-            };
-        };
-        UpdateSkillDto: {
-            name?: string;
+            category: 'ACADEMIC_INTERNSHIP';
             /** @enum {string} */
-            category?: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-            visible?: boolean;
-        };
-        MergeSkillDto: {
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            shortDescription: string;
+            durationNote: string;
+            levels: {
+              level: string;
+              duration: string;
+              programFee: number;
+              mentorshipFee: number;
+              requirements: string;
+            }[];
+          };
+    };
+    AdminProgramListResponseDto_Output: {
+      programs: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        kind: 'TRAINING' | 'INTERNSHIP';
+        number: number;
+        slug: string;
+        name: string;
+        category: string;
+        fee: number | null;
+        /** @enum {string|null} */
+        paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        duration: {
+          value: number;
+          /** @enum {string} */
+          unit: 'MONTHS' | 'WEEKS';
+        } | null;
+        modes: ('ONLINE' | 'ONSITE')[];
+        published: boolean;
+        enrolled: number;
+        deletable: boolean;
+      }[];
+    };
+    ProgramInputDto: {
+      name: string;
+      slug: string;
+      /** @enum {string} */
+      category:
+        | 'SOFTWARE_DEVELOPMENT'
+        | 'CLOUD_DEVOPS'
+        | 'CYBERSECURITY'
+        | 'AI_DATA'
+        | 'BUSINESS_MARKETING'
+        | 'DESIGN_MEDIA'
+        | 'OFFICE_PROFESSIONAL'
+        | 'ACCOUNTING_FINANCE'
+        | 'LANGUAGES_EXAMS';
+      /** @enum {string} */
+      icon:
+        | 'award'
+        | 'bar-chart'
+        | 'briefcase'
+        | 'building'
+        | 'calculator'
+        | 'cloud'
+        | 'code'
+        | 'compass'
+        | 'cpu'
+        | 'file-spreadsheet'
+        | 'folder-check'
+        | 'folder-kanban'
+        | 'globe'
+        | 'graduation-cap'
+        | 'handshake'
+        | 'languages'
+        | 'laptop'
+        | 'layers'
+        | 'layout'
+        | 'lightbulb'
+        | 'megaphone'
+        | 'palette'
+        | 'pen-tool'
+        | 'rocket'
+        | 'server'
+        | 'shield-check'
+        | 'smartphone'
+        | 'target'
+        | 'trending-up'
+        | 'users'
+        | 'wrench';
+      shortDescription: string;
+      overview: string;
+      level: string;
+      toBeConfirmed: boolean;
+      fee: number | null;
+      /** @enum {string} */
+      paymentFrequency: 'MONTHLY' | 'ONCE';
+      duration: {
+        value: number;
+        /** @enum {string} */
+        unit: 'MONTHS' | 'WEEKS';
+      } | null;
+      modes: ('ONLINE' | 'ONSITE')[];
+      schedule: {
+        /** @enum {string} */
+        mode: 'ONLINE' | 'ONSITE';
+        days: string;
+        time: string;
+        location: string;
+      }[];
+      startAnytime: boolean;
+      skillsLearned: string[];
+      jobs: string[];
+      tools: string[];
+      businessIdeas: string[];
+      requirements: string[];
+      faqs: {
+        question: string;
+        answer: string;
+      }[];
+      options: {
+        /** @enum {string} */
+        kind: 'LEVELS' | 'EXAMS';
+        items: {
+          /** Format: uuid */
+          id: string | null;
+          label: string;
+          visible: boolean;
+        }[];
+      } | null;
+    };
+    AdminProgramResponseDto_Output: {
+      program: {
+        /** Format: uuid */
+        id: string;
+        number: number;
+        slug: string;
+        slugLocked: boolean;
+        published: boolean;
+        deletable: boolean;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        shortDescription: string;
+        overview: string;
+        level: string;
+        fee: number | null;
+        /** @enum {string} */
+        paymentFrequency: 'MONTHLY' | 'ONCE';
+        duration: {
+          value: number;
+          /** @enum {string} */
+          unit: 'MONTHS' | 'WEEKS';
+        } | null;
+        modes: ('ONLINE' | 'ONSITE')[];
+        schedule: {
+          /** @enum {string} */
+          mode: 'ONLINE' | 'ONSITE';
+          days: string;
+          time: string;
+          location: string;
+        }[];
+        startAnytime: boolean;
+        skillsLearned: string[];
+        jobs: string[];
+        tools: string[];
+        businessIdeas: string[];
+        requirements: string[];
+        faqs: {
+          question: string;
+          answer: string;
+        }[];
+        options: {
+          /** @enum {string} */
+          kind: 'LEVELS' | 'EXAMS';
+          items: {
             /** Format: uuid */
-            intoId: string;
-        };
-        MarketplaceFeesResponseDto_Output: {
-            fees: {
-                feePercent: number;
-                minimumFeeRwf: number;
-                minimumBudgetRwf: number;
-            };
-            history: {
-                /** Format: date-time */
-                at: string;
-                admin: string | null;
-                /** @enum {string} */
-                field: "FEE_PERCENT" | "MINIMUM_FEE" | "MINIMUM_BUDGET";
-                from: number;
-                to: number;
-            }[];
-        };
-        MarketplaceFeesDto: {
-            feePercent: number;
-            minimumFeeRwf: number;
-            minimumBudgetRwf: number;
-        };
-        StartPaymentDto: {
+            id: string;
+            slug: string;
+            label: string;
+            visible: boolean;
+            inUse: boolean;
+          }[];
+        } | null;
+        outline: {
+          url: string;
+          name: string;
+          size: number;
+          uploadedAt: string;
+        } | null;
+        imageUrl: string | null;
+      };
+    };
+    AdminInternshipResponseDto_Output: {
+      internship: {
+        /** Format: uuid */
+        id: string;
+        slug: string;
+        published: boolean;
+        name: string;
+        shortDescription: string;
+        durationNote: string;
+        levels: {
+          level: string;
+          duration: string;
+          programFee: number;
+          mentorshipFee: number;
+          requirements: string;
+        }[];
+        intro: string;
+        steps: {
+          title: string;
+          text: string;
+        }[];
+        areas: {
+          /** @enum {string} */
+          icon:
+            | 'award'
+            | 'bar-chart'
+            | 'briefcase'
+            | 'building'
+            | 'calculator'
+            | 'cloud'
+            | 'code'
+            | 'compass'
+            | 'cpu'
+            | 'file-spreadsheet'
+            | 'folder-check'
+            | 'folder-kanban'
+            | 'globe'
+            | 'graduation-cap'
+            | 'handshake'
+            | 'languages'
+            | 'laptop'
+            | 'layers'
+            | 'layout'
+            | 'lightbulb'
+            | 'megaphone'
+            | 'palette'
+            | 'pen-tool'
+            | 'rocket'
+            | 'server'
+            | 'shield-check'
+            | 'smartphone'
+            | 'target'
+            | 'trending-up'
+            | 'users'
+            | 'wrench';
+          title: string;
+          fields: string[];
+        }[];
+        registrationFee: number;
+        highestStage: number | null;
+      };
+    };
+    InternshipInputDto: {
+      name: string;
+      shortDescription: string;
+      durationNote: string;
+      levels: {
+        level: string;
+        duration: string;
+        programFee: number;
+        mentorshipFee: number;
+        requirements: string;
+      }[];
+      intro: string;
+      steps: {
+        title: string;
+        text: string;
+      }[];
+      areas: {
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        title: string;
+        fields: string[];
+      }[];
+    };
+    VisibilityDto: {
+      visible: boolean;
+    };
+    MoveDto: {
+      /** @enum {string} */
+      direction: 'UP' | 'DOWN';
+    };
+    OkResponseDto_Output: {
+      /** @enum {boolean} */
+      ok: true;
+    };
+    EmployerRegistrationDto: {
+      /** @enum {string} */
+      accountType: 'COMPANY' | 'INDIVIDUAL';
+      name: string;
+      contactPerson: string;
+      email: string;
+      phone: string;
+      tin?: string;
+      companyWebsite?: string;
+      description: string;
+      /** @enum {boolean} */
+      consent: true;
+    };
+    EmployerHomeResponseDto_Output: {
+      name: string;
+      /** @enum {string} */
+      type: 'COMPANY' | 'INDIVIDUAL';
+      contactPerson: string;
+      email: string | null;
+      phone: string | null;
+      website: string | null;
+      /** Format: date-time */
+      approvedAt: string | null;
+    };
+    EmployerListResponseDto_Output: {
+      employers: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        type: 'COMPANY' | 'INDIVIDUAL';
+        contactPerson: string;
+        email: string | null;
+        phone: string | null;
+        tin: string | null;
+        website: string | null;
+        description: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'DEACTIVATED';
+        /** Format: date-time */
+        requestedAt: string;
+        /** Format: date-time */
+        approvedAt: string | null;
+        approvedBy: string | null;
+        /** Format: date-time */
+        rejectedAt: string | null;
+        rejectionReason: string | null;
+        /** Format: date-time */
+        lastLoginAt: string | null;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      counts: {
+        PENDING: number;
+        APPROVED: number;
+        REJECTED: number;
+        DEACTIVATED: number;
+      };
+    };
+    EmployerDetailResponseDto_Output: {
+      employer: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        type: 'COMPANY' | 'INDIVIDUAL';
+        contactPerson: string;
+        email: string | null;
+        phone: string | null;
+        tin: string | null;
+        website: string | null;
+        description: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'APPROVED' | 'REJECTED' | 'DEACTIVATED';
+        /** Format: date-time */
+        requestedAt: string;
+        /** Format: date-time */
+        approvedAt: string | null;
+        approvedBy: string | null;
+        /** Format: date-time */
+        rejectedAt: string | null;
+        rejectionReason: string | null;
+        /** Format: date-time */
+        lastLoginAt: string | null;
+        activity: {
+          id: string;
+          action: string;
+          /** Format: date-time */
+          at: string;
+          actor: string | null;
+          detail: string | null;
+        }[];
+      };
+    };
+    RejectEmployerDto: {
+      reason: string;
+    };
+    CompanyProfileResponseDto_Output: {
+      profile: {
+        /** @enum {string} */
+        type: 'COMPANY' | 'INDIVIDUAL';
+        name: string;
+        logoUrl: string | null;
+        /** @enum {string|null} */
+        industry:
+          | 'INFORMATION_TECHNOLOGY'
+          | 'FINANCIAL_SERVICES'
+          | 'RETAIL_ECOMMERCE'
+          | 'HOSPITALITY_TOURISM'
+          | 'AGRICULTURE'
+          | 'EDUCATION'
+          | 'CREATIVE_MEDIA'
+          | 'LOGISTICS'
+          | 'HEALTHCARE'
+          | 'NGO_PUBLIC'
+          | 'OTHER'
+          | null;
+        /** @enum {string|null} */
+        district:
+          | 'GASABO'
+          | 'KICUKIRO'
+          | 'NYARUGENGE'
+          | 'BUGESERA'
+          | 'GATSIBO'
+          | 'KAYONZA'
+          | 'KIREHE'
+          | 'NGOMA'
+          | 'NYAGATARE'
+          | 'RWAMAGANA'
+          | 'BURERA'
+          | 'GAKENKE'
+          | 'GICUMBI'
+          | 'MUSANZE'
+          | 'RULINDO'
+          | 'GISAGARA'
+          | 'HUYE'
+          | 'KAMONYI'
+          | 'MUHANGA'
+          | 'NYAMAGABE'
+          | 'NYANZA'
+          | 'NYARUGURU'
+          | 'RUHANGO'
+          | 'KARONGI'
+          | 'NGORORERO'
+          | 'NYABIHU'
+          | 'NYAMASHEKE'
+          | 'RUBAVU'
+          | 'RUSIZI'
+          | 'RUTSIRO'
+          | null;
+        description: string;
+        website: string | null;
+        tin: string | null;
+        contactPerson: string;
+        phone: string | null;
+        email: string;
+      };
+    };
+    UpdateCompanyProfileDto: {
+      name: string;
+      /** @enum {string|null} */
+      industry:
+        | 'INFORMATION_TECHNOLOGY'
+        | 'FINANCIAL_SERVICES'
+        | 'RETAIL_ECOMMERCE'
+        | 'HOSPITALITY_TOURISM'
+        | 'AGRICULTURE'
+        | 'EDUCATION'
+        | 'CREATIVE_MEDIA'
+        | 'LOGISTICS'
+        | 'HEALTHCARE'
+        | 'NGO_PUBLIC'
+        | 'OTHER'
+        | null;
+      /** @enum {string|null} */
+      district:
+        | 'GASABO'
+        | 'KICUKIRO'
+        | 'NYARUGENGE'
+        | 'BUGESERA'
+        | 'GATSIBO'
+        | 'KAYONZA'
+        | 'KIREHE'
+        | 'NGOMA'
+        | 'NYAGATARE'
+        | 'RWAMAGANA'
+        | 'BURERA'
+        | 'GAKENKE'
+        | 'GICUMBI'
+        | 'MUSANZE'
+        | 'RULINDO'
+        | 'GISAGARA'
+        | 'HUYE'
+        | 'KAMONYI'
+        | 'MUHANGA'
+        | 'NYAMAGABE'
+        | 'NYANZA'
+        | 'NYARUGURU'
+        | 'RUHANGO'
+        | 'KARONGI'
+        | 'NGORORERO'
+        | 'NYABIHU'
+        | 'NYAMASHEKE'
+        | 'RUBAVU'
+        | 'RUSIZI'
+        | 'RUTSIRO'
+        | null;
+      description: string;
+      website: string | null;
+      tin: string | null;
+      contactPerson: string;
+      phone: string;
+    };
+    TraineeLoginDto: {
+      memberId: string;
+      password: string;
+      /** @default false */
+      remember: boolean;
+    };
+    SessionResponseDto_Output: {
+      user: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        role: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
+        displayName: string;
+        email: string | null;
+        mustChangePassword: boolean;
+        memberId: string | null;
+        /** @enum {string|null} */
+        memberKind: 'TRAINEE' | 'INTERN' | null;
+        program: string | null;
+      };
+    };
+    EmployerLoginDto: {
+      email: string;
+      password: string;
+      /** @default false */
+      remember: boolean;
+    };
+    AdminLoginDto: {
+      email: string;
+      password: string;
+    };
+    AdminLoginResponseDto_Output: {
+      /** @enum {string} */
+      step: 'CODE_SENT' | 'SIGNED_IN';
+      challenge: {
+        /** Format: uuid */
+        challengeId: string;
+        maskedEmail: string;
+        expiresInMinutes: number;
+      } | null;
+      user: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        role: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
+        displayName: string;
+        email: string | null;
+        mustChangePassword: boolean;
+        memberId: string | null;
+        /** @enum {string|null} */
+        memberKind: 'TRAINEE' | 'INTERN' | null;
+        program: string | null;
+      } | null;
+    };
+    AdminVerifyDto: {
+      /** Format: uuid */
+      challengeId: string;
+      code: string;
+    };
+    ChangePasswordDto: {
+      currentPassword: string;
+      newPassword: string;
+    };
+    SetPasswordDto: {
+      newPassword: string;
+    };
+    ForgotPasswordDto: {
+      /** @enum {string} */
+      as: 'TRAINEE' | 'EMPLOYER' | 'ADMIN';
+      identifier: string;
+    };
+    CheckResetTokenDto: {
+      token: string;
+    };
+    ResetTokenStatusDto_Output: {
+      /** @enum {string} */
+      status: 'VALID' | 'EXPIRED' | 'INVALID';
+    };
+    ResetPasswordDto: {
+      token: string;
+      newPassword: string;
+    };
+    RegistrationListResponseDto_Output: {
+      registrations: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'NEW' | 'PAYMENT_RECEIVED' | 'CONFIRMED' | 'ACCOUNT_CREATED' | 'CANCELLED';
+        /** Format: date-time */
+        createdAt: string;
+        fullName: string;
+        email: string;
+        phone: string;
+        /** @enum {string} */
+        track: 'TRAINEE' | 'INTERN';
+        choices: {
+          programSlug: string;
+          programName: string;
+          optionSlug: string | null;
+          optionLabel: string | null;
+          /** @enum {string|null} */
+          mode: 'ONLINE' | 'ONSITE' | null;
+          fee: number | null;
+          /** @enum {string|null} */
+          paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        }[];
+        memberId: string | null;
+        hasPaymentProof: boolean;
+      }[];
+      counts: {
+        NEW: number;
+        PAYMENT_RECEIVED: number;
+        CONFIRMED: number;
+        ACCOUNT_CREATED: number;
+        CANCELLED: number;
+      };
+    };
+    RegistrationCountsResponseDto_Output: {
+      counts: {
+        NEW: number;
+        PAYMENT_RECEIVED: number;
+        CONFIRMED: number;
+        ACCOUNT_CREATED: number;
+        CANCELLED: number;
+      };
+    };
+    RegistrationDetailResponseDto_Output: {
+      registration: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'NEW' | 'PAYMENT_RECEIVED' | 'CONFIRMED' | 'ACCOUNT_CREATED' | 'CANCELLED';
+        /** Format: date-time */
+        createdAt: string;
+        fullName: string;
+        email: string;
+        phone: string;
+        /** @enum {string} */
+        track: 'TRAINEE' | 'INTERN';
+        choices: {
+          programSlug: string;
+          programName: string;
+          optionSlug: string | null;
+          optionLabel: string | null;
+          /** @enum {string|null} */
+          mode: 'ONLINE' | 'ONSITE' | null;
+          fee: number | null;
+          /** @enum {string|null} */
+          paymentFrequency: 'MONTHLY' | 'ONCE' | null;
+        }[];
+        memberId: string | null;
+        hasPaymentProof: boolean;
+        /** @enum {string} */
+        gender: 'FEMALE' | 'MALE';
+        country: string;
+        homeAddress: string;
+        institution: string;
+        fieldOfStudy: string;
+        /** @enum {string} */
+        educationLevel: 'SECONDARY' | 'UNIVERSITY' | 'GRADUATE' | 'OTHER';
+        hasLaptop: boolean;
+        /** @enum {string|null} */
+        referralSource: 'WHATSAPP' | 'SOCIAL' | 'FLYER' | 'WEBSITE' | 'ADS' | null;
+        message: string | null;
+        /** Format: date-time */
+        consentAt: string;
+        files: {
+          paymentProof: {
             /** @enum {string} */
-            method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-            phone?: string;
-        };
-        StartedPaymentResponseDto_Output: {
-            payment: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                amountRwf: number;
-                /** @enum {string} */
-                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                phone: string | null;
-                /** @enum {string} */
-                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                /** @enum {string|null} */
-                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                simulated: boolean;
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                expiresAt: string | null;
-                /** Format: date-time */
-                paidAt: string | null;
-                /** Format: date-time */
-                refundedAt: string | null;
-            };
-            checkoutUrl: string | null;
-        };
-        PaymentResponseDto_Output: {
-            payment: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                amountRwf: number;
-                /** @enum {string} */
-                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                phone: string | null;
-                /** @enum {string} */
-                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                /** @enum {string|null} */
-                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                simulated: boolean;
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                expiresAt: string | null;
-                /** Format: date-time */
-                paidAt: string | null;
-                /** Format: date-time */
-                refundedAt: string | null;
-            };
-        };
-        SimulatedAnswerDto: {
+            contentType: 'image/png' | 'image/jpeg' | 'application/pdf';
+          } | null;
+          recommendationLetter: {
             /** @enum {string} */
-            answer: "APPROVE" | "DECLINE";
+            contentType: 'image/png' | 'image/jpeg' | 'application/pdf';
+          } | null;
         };
-        CheckoutResponseDto_Output: {
-            payment: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                amountRwf: number;
-                /** @enum {string} */
-                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                phone: string | null;
-                /** @enum {string} */
-                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                /** @enum {string|null} */
-                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                simulated: boolean;
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                expiresAt: string | null;
-                /** Format: date-time */
-                paidAt: string | null;
-                /** Format: date-time */
-                refundedAt: string | null;
-            };
-            task: {
-                /** Format: uuid */
-                id: string;
-                title: string;
-            };
+        payment: {
+          amount: number;
+          /** @enum {string} */
+          method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CASH' | 'BANK';
+          reference: string | null;
+          /** Format: date */
+          paidOn: string;
+          /** Format: date-time */
+          recordedAt: string;
+          recordedBy: string;
+        } | null;
+        internalNotes: string | null;
+      };
+    };
+    RecordRegistrationPaymentDto: {
+      amount: number;
+      /** @enum {string} */
+      method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CASH' | 'BANK';
+      reference?: string | null;
+      /** Format: date */
+      paidOn: string;
+    };
+    CancelRegistrationDto: {
+      reason?: string | null;
+    };
+    RegistrationNotesDto: {
+      notes: string;
+    };
+    EnrolFromRegistrationResponseDto_Output: {
+      memberId: string;
+      created: boolean;
+      enrolments: number;
+    };
+    ServiceListResponseDto_Output: {
+      services: {
+        slug: string;
+        name: string;
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        summary: string;
+        description: string;
+        benefits: string[];
+        imageUrl: string | null;
+        sortOrder: number;
+      }[];
+    };
+    PartnerListResponseDto_Output: {
+      partners: {
+        id: string;
+        name: string;
+        logoUrl: string;
+        /** Format: uri */
+        websiteUrl: string | null;
+      }[];
+    };
+    AdminServiceListResponseDto_Output: {
+      services: {
+        slug: string;
+        name: string;
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        summary: string;
+        description: string;
+        benefits: string[];
+        imageUrl: string | null;
+        sortOrder: number;
+        visible: boolean;
+        requestsThisMonth: number;
+      }[];
+    };
+    UpdateServiceDto: {
+      name: string;
+      /** @enum {string} */
+      icon:
+        | 'award'
+        | 'bar-chart'
+        | 'briefcase'
+        | 'building'
+        | 'calculator'
+        | 'cloud'
+        | 'code'
+        | 'compass'
+        | 'cpu'
+        | 'file-spreadsheet'
+        | 'folder-check'
+        | 'folder-kanban'
+        | 'globe'
+        | 'graduation-cap'
+        | 'handshake'
+        | 'languages'
+        | 'laptop'
+        | 'layers'
+        | 'layout'
+        | 'lightbulb'
+        | 'megaphone'
+        | 'palette'
+        | 'pen-tool'
+        | 'rocket'
+        | 'server'
+        | 'shield-check'
+        | 'smartphone'
+        | 'target'
+        | 'trending-up'
+        | 'users'
+        | 'wrench';
+      summary: string;
+      description: string;
+      benefits: string[];
+    };
+    AdminServiceResponseDto_Output: {
+      service: {
+        slug: string;
+        name: string;
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        summary: string;
+        description: string;
+        benefits: string[];
+        imageUrl: string | null;
+        sortOrder: number;
+        visible: boolean;
+        requestsThisMonth: number;
+      };
+    };
+    AdminPartnerListResponseDto_Output: {
+      partners: {
+        id: string;
+        name: string;
+        logoUrl: string;
+        /** Format: uri */
+        websiteUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+    };
+    AdminPartnerResponseDto_Output: {
+      partner: {
+        id: string;
+        name: string;
+        logoUrl: string;
+        /** Format: uri */
+        websiteUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      };
+    };
+    PublicSiteContentResponseDto_Output: {
+      content: {
+        hero: {
+          overline: string;
+          headline: string;
+          highlight: string;
+          subtext: string;
+          imageUrl: string | null;
+          imageAlt: string;
         };
-        ReceiptResponseDto_Output: {
-            receipt: {
-                payment: {
-                    /** Format: uuid */
-                    id: string;
-                    reference: string;
-                    amountRwf: number;
-                    /** @enum {string} */
-                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                    phone: string | null;
-                    /** @enum {string} */
-                    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                    /** @enum {string|null} */
-                    failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                    simulated: boolean;
-                    /** Format: date-time */
-                    createdAt: string;
-                    /** Format: date-time */
-                    expiresAt: string | null;
-                    /** Format: date-time */
-                    paidAt: string | null;
-                    /** Format: date-time */
-                    refundedAt: string | null;
-                };
-                task: {
-                    reference: string;
-                    title: string;
-                    budgetRwf: number;
-                };
-                employer: {
-                    name: string;
-                    tin: string | null;
-                };
-            };
-        };
-        AdminPaymentListResponseDto_Output: {
-            payments: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                amountRwf: number;
-                /** @enum {string} */
-                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                phone: string | null;
-                /** @enum {string} */
-                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                /** @enum {string|null} */
-                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                simulated: boolean;
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                expiresAt: string | null;
-                /** Format: date-time */
-                paidAt: string | null;
-                /** Format: date-time */
-                refundedAt: string | null;
-                employer: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                };
-                task: {
-                    /** Format: uuid */
-                    id: string;
-                    reference: string;
-                    title: string;
-                    /** @enum {string} */
-                    status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                };
-                /** @enum {string|null} */
-                refundReason: "TASK_REJECTED" | "DUPLICATE" | "OTHER" | null;
-                refundNote: string | null;
-                refundable: boolean;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            totals: {
-                collectedRwf: number;
-                pendingRwf: number;
-                failedCount: number;
-                refundedCount: number;
-            };
-        };
-        RefundPaymentDto: {
+        intro: {
+          heading: string;
+          pillars: {
             /** @enum {string} */
-            reason: "TASK_REJECTED" | "DUPLICATE" | "OTHER";
-            /** @default  */
-            note: string;
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            text: string;
+          }[];
         };
-        AdminPaymentResponseDto_Output: {
-            payment: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                amountRwf: number;
-                /** @enum {string} */
-                method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                phone: string | null;
-                /** @enum {string} */
-                status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                /** @enum {string|null} */
-                failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                simulated: boolean;
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                expiresAt: string | null;
-                /** Format: date-time */
-                paidAt: string | null;
-                /** Format: date-time */
-                refundedAt: string | null;
-                employer: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                };
-                task: {
-                    /** Format: uuid */
-                    id: string;
-                    reference: string;
-                    title: string;
-                    /** @enum {string} */
-                    status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                };
-                /** @enum {string|null} */
-                refundReason: "TASK_REJECTED" | "DUPLICATE" | "OTHER" | null;
-                refundNote: string | null;
-                refundable: boolean;
-            };
-        };
-        PostingInfoResponseDto_Output: {
-            fees: {
-                feePercent: number;
-                minimumFeeRwf: number;
-                minimumBudgetRwf: number;
-            };
-            employer: {
-                name: string;
-                logoUrl: string | null;
-            };
-        };
-        EmployerTaskResponseDto_Output: {
-            task: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                title: string;
-                description: string;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                budgetRwf: number;
-                feeRwf: number;
-                deadlineDays: number | null;
-                /** Format: date */
-                deadlineOn: string | null;
-                attachments: {
-                    name: string;
-                    url: string;
-                    size: number;
-                }[];
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                /** @enum {string|null} */
-                rejectReason: "UNCLEAR_DESCRIPTION" | "BUDGET_TOO_LOW" | "NOT_ALLOWED" | "OTHER" | null;
-                rejectMessage: string | null;
-                /** Format: date-time */
-                createdAt: string;
-                /** Format: date-time */
-                submittedAt: string | null;
-                /** Format: date-time */
-                approvedAt: string | null;
-                payment: {
-                    /** Format: uuid */
-                    id: string;
-                    reference: string;
-                    amountRwf: number;
-                    /** @enum {string} */
-                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                    phone: string | null;
-                    /** @enum {string} */
-                    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                    /** @enum {string|null} */
-                    failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                    simulated: boolean;
-                    /** Format: date-time */
-                    createdAt: string;
-                    /** Format: date-time */
-                    expiresAt: string | null;
-                    /** Format: date-time */
-                    paidAt: string | null;
-                    /** Format: date-time */
-                    refundedAt: string | null;
-                } | null;
-            };
-        };
-        AdminTaskListResponseDto_Output: {
-            tasks: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                title: string;
-                employer: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    logoUrl: string | null;
-                };
-                budgetRwf: number;
-                feeRwf: number;
-                feePaid: boolean;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                /** Format: date-time */
-                submittedAt: string | null;
-                /** Format: date-time */
-                reviewedAt: string | null;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            counts: {
-                PENDING: number;
-                APPROVED: number;
-                REJECTED: number;
-            };
-        };
-        AdminTaskDetailResponseDto_Output: {
-            task: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                title: string;
-                employer: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    logoUrl: string | null;
-                };
-                budgetRwf: number;
-                feeRwf: number;
-                feePaid: boolean;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                /** Format: date-time */
-                submittedAt: string | null;
-                /** Format: date-time */
-                reviewedAt: string | null;
-                description: string;
-                deadlineDays: number | null;
-                /** Format: date */
-                deadlineOn: string | null;
-                attachments: {
-                    name: string;
-                    url: string;
-                    size: number;
-                }[];
-                /** @enum {string|null} */
-                rejectReason: "UNCLEAR_DESCRIPTION" | "BUDGET_TOO_LOW" | "NOT_ALLOWED" | "OTHER" | null;
-                rejectMessage: string | null;
-                reviewedBy: string | null;
-                payment: {
-                    /** Format: uuid */
-                    id: string;
-                    reference: string;
-                    amountRwf: number;
-                    /** @enum {string} */
-                    method: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                    phone: string | null;
-                    /** @enum {string} */
-                    status: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                    /** @enum {string|null} */
-                    failure: "DECLINED" | "TIMED_OUT" | "CANCELLED" | null;
-                    simulated: boolean;
-                    /** Format: date-time */
-                    createdAt: string;
-                    /** Format: date-time */
-                    expiresAt: string | null;
-                    /** Format: date-time */
-                    paidAt: string | null;
-                    /** Format: date-time */
-                    refundedAt: string | null;
-                } | null;
-                employerDetails: {
-                    contactPerson: string;
-                    email: string;
-                    phone: string | null;
-                    /** Format: date-time */
-                    approvedAt: string | null;
-                    tasksPosted: number;
-                };
-            };
-        };
-        RejectTaskDto: {
+        achievements: {
+          /** @enum {string} */
+          icon:
+            | 'award'
+            | 'bar-chart'
+            | 'briefcase'
+            | 'building'
+            | 'calculator'
+            | 'cloud'
+            | 'code'
+            | 'compass'
+            | 'cpu'
+            | 'file-spreadsheet'
+            | 'folder-check'
+            | 'folder-kanban'
+            | 'globe'
+            | 'graduation-cap'
+            | 'handshake'
+            | 'languages'
+            | 'laptop'
+            | 'layers'
+            | 'layout'
+            | 'lightbulb'
+            | 'megaphone'
+            | 'palette'
+            | 'pen-tool'
+            | 'rocket'
+            | 'server'
+            | 'shield-check'
+            | 'smartphone'
+            | 'target'
+            | 'trending-up'
+            | 'users'
+            | 'wrench';
+          value: string;
+          label: string;
+          description?: string;
+        }[];
+        internship: {
+          intro: string;
+          registrationFee: number;
+          flexibleIntake: boolean;
+          steps: {
+            title: string;
+            text: string;
+          }[];
+          benefits: {
             /** @enum {string} */
-            reason: "UNCLEAR_DESCRIPTION" | "BUDGET_TOO_LOW" | "NOT_ALLOWED" | "OTHER";
-            /** @default  */
-            message: string;
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            text: string;
+          }[];
+          areas: {
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            fields: string[];
+          }[];
+          journey: string[];
+          imageUrl: string | null;
+          imageAlt: string;
         };
-        JobListResponseDto_Output: {
-            jobs: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                title: string;
-                excerpt: string;
-                budgetRwf: number;
-                /** Format: date */
-                deadlineOn: string;
-                daysLeft: number;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                employer: {
-                    name: string;
-                    logoUrl: string | null;
-                };
-                /** Format: date-time */
-                postedAt: string;
-                applicantCount: number;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            skillCounts: {
-                /** Format: uuid */
-                id: string;
-                name: string;
-                /** @enum {string} */
-                category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                count: number;
-            }[];
+        about: {
+          intro: string[];
+          imageUrl: string | null;
+          imageAlt: string;
+          mission: string;
+          vision: string;
+          approach: {
+            title: string;
+            text: string;
+          }[];
         };
-        JobDetailResponseDto_Output: {
-            job: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                title: string;
-                excerpt: string;
-                budgetRwf: number;
-                /** Format: date */
-                deadlineOn: string | null;
-                daysLeft: number;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                employer: {
-                    name: string;
-                    logoUrl: string | null;
-                };
-                /** Format: date-time */
-                postedAt: string | null;
-                applicantCount: number;
-                rejectMessage: string | null;
-                description: string;
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                deadlineDays: number | null;
-                attachments: {
-                    name: string;
-                    url: string;
-                    size: number;
-                }[];
-                viewer: {
-                    canApply: boolean;
-                    /** @enum {string|null} */
-                    block: "SIGNED_OUT" | "NOT_TRAINEE" | "CLOSED" | null;
-                    application: {
-                        /** Format: uuid */
-                        id: string;
-                        /** @enum {string} */
-                        status: "PENDING" | "SHORTLISTED" | "SELECTED" | "NOT_SELECTED" | "DECLINED" | "WITHDRAWN";
-                        coverMessage: string;
-                        proposedPriceRwf: number | null;
-                        deliveryDays: number | null;
-                        /** Format: date-time */
-                        appliedAt: string;
-                    } | null;
-                    invited: boolean;
-                    isOwner: boolean;
-                };
-            };
+        contact: {
+          phone: string;
+          /** Format: email */
+          email: string;
+          address: string;
+          openingHours: string;
+          mapQuery: string;
+          area?: string;
+          whatsapp: string | null;
         };
-        ApplicantCardResponseDto_Output: {
-            card: {
-                fullName: string;
-                photoUrl: string | null;
-                headline: string | null;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                slug: string | null;
-            };
+        social: {
+          /** @enum {string} */
+          network: 'LINKEDIN' | 'INSTAGRAM' | 'YOUTUBE' | 'FACEBOOK' | 'X';
+          /** Format: uri */
+          url: string;
+        }[];
+        team: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          role: string;
+          linkedinUrl: string | null;
+          photoUrl: string | null;
+        }[];
+      };
+    };
+    AdminSiteContentResponseDto_Output: {
+      content: {
+        hero: {
+          overline: string;
+          headline: string;
+          highlight: string;
+          subtext: string;
+          imageUrl: string | null;
+          imageAlt: string;
         };
-        ApplyForTaskDto: {
+        intro: {
+          heading: string;
+          pillars: {
+            /** @enum {string} */
+            icon:
+              | 'award'
+              | 'bar-chart'
+              | 'briefcase'
+              | 'building'
+              | 'calculator'
+              | 'cloud'
+              | 'code'
+              | 'compass'
+              | 'cpu'
+              | 'file-spreadsheet'
+              | 'folder-check'
+              | 'folder-kanban'
+              | 'globe'
+              | 'graduation-cap'
+              | 'handshake'
+              | 'languages'
+              | 'laptop'
+              | 'layers'
+              | 'layout'
+              | 'lightbulb'
+              | 'megaphone'
+              | 'palette'
+              | 'pen-tool'
+              | 'rocket'
+              | 'server'
+              | 'shield-check'
+              | 'smartphone'
+              | 'target'
+              | 'trending-up'
+              | 'users'
+              | 'wrench';
+            title: string;
+            text: string;
+          }[];
+        };
+        achievements: {
+          /** @enum {string} */
+          icon:
+            | 'award'
+            | 'bar-chart'
+            | 'briefcase'
+            | 'building'
+            | 'calculator'
+            | 'cloud'
+            | 'code'
+            | 'compass'
+            | 'cpu'
+            | 'file-spreadsheet'
+            | 'folder-check'
+            | 'folder-kanban'
+            | 'globe'
+            | 'graduation-cap'
+            | 'handshake'
+            | 'languages'
+            | 'laptop'
+            | 'layers'
+            | 'layout'
+            | 'lightbulb'
+            | 'megaphone'
+            | 'palette'
+            | 'pen-tool'
+            | 'rocket'
+            | 'server'
+            | 'shield-check'
+            | 'smartphone'
+            | 'target'
+            | 'trending-up'
+            | 'users'
+            | 'wrench';
+          value: string;
+          label: string;
+          description?: string;
+        }[];
+        about: {
+          intro: string[];
+          imageUrl: string | null;
+          imageAlt: string;
+          mission: string;
+          vision: string;
+          approach: {
+            title: string;
+            text: string;
+          }[];
+        };
+        contact: {
+          phone: string;
+          /** Format: email */
+          email: string;
+          address: string;
+          openingHours: string;
+          mapQuery: string;
+          area?: string;
+          whatsapp: string | null;
+        };
+        social: {
+          /** @enum {string} */
+          network: 'LINKEDIN' | 'INSTAGRAM' | 'YOUTUBE' | 'FACEBOOK' | 'X';
+          /** Format: uri */
+          url: string;
+        }[];
+      };
+      published: {
+        [key: string]: {
+          /** Format: date-time */
+          at: string | null;
+          by: string | null;
+        };
+      };
+      team: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        role: string;
+        linkedinUrl: string | null;
+        photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+      teamPublished: {
+        /** Format: date-time */
+        at: string | null;
+        by: string | null;
+      };
+    };
+    HeroSectionDto: {
+      overline: string;
+      headline: string;
+      highlight: string;
+      subtext: string;
+      imageAlt: string;
+    };
+    StatsSectionDto: {
+      achievements: {
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        value: string;
+        label: string;
+        description: string;
+      }[];
+    };
+    IntroSectionDto: {
+      heading: string;
+      pillars: {
+        /** @enum {string} */
+        icon:
+          | 'award'
+          | 'bar-chart'
+          | 'briefcase'
+          | 'building'
+          | 'calculator'
+          | 'cloud'
+          | 'code'
+          | 'compass'
+          | 'cpu'
+          | 'file-spreadsheet'
+          | 'folder-check'
+          | 'folder-kanban'
+          | 'globe'
+          | 'graduation-cap'
+          | 'handshake'
+          | 'languages'
+          | 'laptop'
+          | 'layers'
+          | 'layout'
+          | 'lightbulb'
+          | 'megaphone'
+          | 'palette'
+          | 'pen-tool'
+          | 'rocket'
+          | 'server'
+          | 'shield-check'
+          | 'smartphone'
+          | 'target'
+          | 'trending-up'
+          | 'users'
+          | 'wrench';
+        title: string;
+        text: string;
+      }[];
+    };
+    AboutSectionDto: {
+      intro: string[];
+      mission: string;
+      vision: string;
+      imageAlt: string;
+    };
+    ApproachSectionDto: {
+      approach: {
+        title: string;
+        text: string;
+      }[];
+    };
+    ContactSectionDto: {
+      address: string;
+      area: string;
+      email: string;
+      phone: string;
+      whatsapp: '' | string;
+      openingHours: string;
+      mapQuery: string;
+    };
+    SocialSectionDto: {
+      links: {
+        LINKEDIN: string;
+        INSTAGRAM: string;
+        YOUTUBE: string;
+        FACEBOOK: string;
+        X: string;
+      };
+    };
+    AdminTeamMemberResponseDto_Output: {
+      member: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        role: string;
+        linkedinUrl: string | null;
+        photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      };
+    };
+    AdminTeamListResponseDto_Output: {
+      team: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        role: string;
+        linkedinUrl: string | null;
+        photoUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+    };
+    PublicStoriesResponseDto_Output: {
+      testimonials: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+      }[];
+      projects: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+      }[];
+      leadership: {
+        id: string;
+        name: string;
+        role: string;
+        quote: string;
+        photoUrl: string | null;
+      } | null;
+    };
+    AdminStoriesResponseDto_Output: {
+      testimonials: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+        visible: boolean;
+        sortOrder: number;
+        /** Format: date-time */
+        consentAt: string | null;
+        consentBy: string | null;
+      }[];
+      projects: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+      leadership: {
+        name: string;
+        role: string;
+        quote: string;
+        photoUrl: string | null;
+        visible: boolean;
+      };
+      leadershipPublished: {
+        /** Format: date-time */
+        at: string | null;
+        by: string | null;
+      };
+    };
+    AdminStoryResponseDto_Output: {
+      story: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+        visible: boolean;
+        sortOrder: number;
+        /** Format: date-time */
+        consentAt: string | null;
+        consentBy: string | null;
+      };
+    };
+    AdminStoryListResponseDto_Output: {
+      testimonials: {
+        id: string;
+        /** @enum {string} */
+        type: 'TESTIMONIAL' | 'INTERNSHIP';
+        name: string;
+        course: string;
+        currentRole: string | null;
+        quote: string;
+        photoUrl: string | null;
+        cohort?: string | null;
+        tag?: string | null;
+        imageUrl?: string | null;
+        featured: boolean;
+        visible: boolean;
+        sortOrder: number;
+        /** Format: date-time */
+        consentAt: string | null;
+        consentBy: string | null;
+      }[];
+    };
+    AdminProjectResponseDto_Output: {
+      project: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      };
+    };
+    AdminProjectListResponseDto_Output: {
+      projects: {
+        id: string;
+        title: string;
+        description: string;
+        imageUrl: string | null;
+        technologies: string[];
+        trainees: {
+          name: string;
+          profileSlug: string | null;
+        }[];
+        liveUrl: string | null;
+        visible: boolean;
+        sortOrder: number;
+      }[];
+    };
+    SkillListResponseDto_Output: {
+      skills: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+      }[];
+    };
+    AdminSkillListResponseDto_Output: {
+      skills: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        visible: boolean;
+        traineeCount: number;
+        taskCount: number;
+      }[];
+    };
+    CreateSkillDto: {
+      name: string;
+      /** @enum {string} */
+      category:
+        | 'SOFTWARE_DEVELOPMENT'
+        | 'CLOUD_DEVOPS'
+        | 'CYBERSECURITY'
+        | 'AI_DATA'
+        | 'BUSINESS_MARKETING'
+        | 'DESIGN_MEDIA'
+        | 'OFFICE_PROFESSIONAL'
+        | 'ACCOUNTING_FINANCE'
+        | 'LANGUAGES_EXAMS';
+    };
+    AdminSkillResponseDto_Output: {
+      skill: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        visible: boolean;
+        traineeCount: number;
+        taskCount: number;
+      };
+    };
+    UpdateSkillDto: {
+      name?: string;
+      /** @enum {string} */
+      category?:
+        | 'SOFTWARE_DEVELOPMENT'
+        | 'CLOUD_DEVOPS'
+        | 'CYBERSECURITY'
+        | 'AI_DATA'
+        | 'BUSINESS_MARKETING'
+        | 'DESIGN_MEDIA'
+        | 'OFFICE_PROFESSIONAL'
+        | 'ACCOUNTING_FINANCE'
+        | 'LANGUAGES_EXAMS';
+      visible?: boolean;
+    };
+    MergeSkillDto: {
+      /** Format: uuid */
+      intoId: string;
+    };
+    MarketplaceFeesResponseDto_Output: {
+      fees: {
+        feePercent: number;
+        minimumFeeRwf: number;
+        minimumBudgetRwf: number;
+      };
+      history: {
+        /** Format: date-time */
+        at: string;
+        admin: string | null;
+        /** @enum {string} */
+        field: 'FEE_PERCENT' | 'MINIMUM_FEE' | 'MINIMUM_BUDGET';
+        from: number;
+        to: number;
+      }[];
+    };
+    MarketplaceFeesDto: {
+      feePercent: number;
+      minimumFeeRwf: number;
+      minimumBudgetRwf: number;
+    };
+    StartPaymentDto: {
+      /** @enum {string} */
+      method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+      phone?: string;
+    };
+    StartedPaymentResponseDto_Output: {
+      payment: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        phone: string | null;
+        /** @enum {string} */
+        status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        /** @enum {string|null} */
+        failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+        simulated: boolean;
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        expiresAt: string | null;
+        /** Format: date-time */
+        paidAt: string | null;
+        /** Format: date-time */
+        refundedAt: string | null;
+      };
+      checkoutUrl: string | null;
+    };
+    PaymentResponseDto_Output: {
+      payment: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        phone: string | null;
+        /** @enum {string} */
+        status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        /** @enum {string|null} */
+        failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+        simulated: boolean;
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        expiresAt: string | null;
+        /** Format: date-time */
+        paidAt: string | null;
+        /** Format: date-time */
+        refundedAt: string | null;
+      };
+    };
+    SimulatedAnswerDto: {
+      /** @enum {string} */
+      answer: 'APPROVE' | 'DECLINE';
+    };
+    CheckoutResponseDto_Output: {
+      payment: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        phone: string | null;
+        /** @enum {string} */
+        status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        /** @enum {string|null} */
+        failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+        simulated: boolean;
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        expiresAt: string | null;
+        /** Format: date-time */
+        paidAt: string | null;
+        /** Format: date-time */
+        refundedAt: string | null;
+      };
+      task: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+      };
+    };
+    ReceiptResponseDto_Output: {
+      receipt: {
+        payment: {
+          /** Format: uuid */
+          id: string;
+          reference: string;
+          amountRwf: number;
+          /** @enum {string} */
+          method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+          phone: string | null;
+          /** @enum {string} */
+          status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+          /** @enum {string|null} */
+          failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+          simulated: boolean;
+          /** Format: date-time */
+          createdAt: string;
+          /** Format: date-time */
+          expiresAt: string | null;
+          /** Format: date-time */
+          paidAt: string | null;
+          /** Format: date-time */
+          refundedAt: string | null;
+        };
+        task: {
+          reference: string;
+          title: string;
+          budgetRwf: number;
+        };
+        employer: {
+          name: string;
+          tin: string | null;
+        };
+      };
+    };
+    AdminPaymentListResponseDto_Output: {
+      payments: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        phone: string | null;
+        /** @enum {string} */
+        status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        /** @enum {string|null} */
+        failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+        simulated: boolean;
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        expiresAt: string | null;
+        /** Format: date-time */
+        paidAt: string | null;
+        /** Format: date-time */
+        refundedAt: string | null;
+        employer: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+        };
+        task: {
+          /** Format: uuid */
+          id: string;
+          reference: string;
+          title: string;
+          /** @enum {string} */
+          status:
+            | 'PENDING_PAYMENT'
+            | 'PENDING_APPROVAL'
+            | 'OPEN'
+            | 'IN_PROGRESS'
+            | 'COMPLETED'
+            | 'REJECTED'
+            | 'CANCELLED'
+            | 'EXPIRED'
+            | 'DISPUTED';
+        };
+        /** @enum {string|null} */
+        refundReason: 'TASK_REJECTED' | 'DUPLICATE' | 'OTHER' | null;
+        refundNote: string | null;
+        refundable: boolean;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      totals: {
+        collectedRwf: number;
+        pendingRwf: number;
+        failedCount: number;
+        refundedCount: number;
+      };
+    };
+    RefundPaymentDto: {
+      /** @enum {string} */
+      reason: 'TASK_REJECTED' | 'DUPLICATE' | 'OTHER';
+      /** @default  */
+      note: string;
+    };
+    AdminPaymentResponseDto_Output: {
+      payment: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        phone: string | null;
+        /** @enum {string} */
+        status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        /** @enum {string|null} */
+        failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+        simulated: boolean;
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        expiresAt: string | null;
+        /** Format: date-time */
+        paidAt: string | null;
+        /** Format: date-time */
+        refundedAt: string | null;
+        employer: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+        };
+        task: {
+          /** Format: uuid */
+          id: string;
+          reference: string;
+          title: string;
+          /** @enum {string} */
+          status:
+            | 'PENDING_PAYMENT'
+            | 'PENDING_APPROVAL'
+            | 'OPEN'
+            | 'IN_PROGRESS'
+            | 'COMPLETED'
+            | 'REJECTED'
+            | 'CANCELLED'
+            | 'EXPIRED'
+            | 'DISPUTED';
+        };
+        /** @enum {string|null} */
+        refundReason: 'TASK_REJECTED' | 'DUPLICATE' | 'OTHER' | null;
+        refundNote: string | null;
+        refundable: boolean;
+      };
+    };
+    PostingInfoResponseDto_Output: {
+      fees: {
+        feePercent: number;
+        minimumFeeRwf: number;
+        minimumBudgetRwf: number;
+      };
+      employer: {
+        name: string;
+        logoUrl: string | null;
+      };
+    };
+    EmployerTaskResponseDto_Output: {
+      task: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        title: string;
+        description: string;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        budgetRwf: number;
+        feeRwf: number;
+        deadlineDays: number | null;
+        /** Format: date */
+        deadlineOn: string | null;
+        attachments: {
+          name: string;
+          url: string;
+          size: number;
+        }[];
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        /** @enum {string|null} */
+        rejectReason: 'UNCLEAR_DESCRIPTION' | 'BUDGET_TOO_LOW' | 'NOT_ALLOWED' | 'OTHER' | null;
+        rejectMessage: string | null;
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        submittedAt: string | null;
+        /** Format: date-time */
+        approvedAt: string | null;
+        payment: {
+          /** Format: uuid */
+          id: string;
+          reference: string;
+          amountRwf: number;
+          /** @enum {string} */
+          method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+          phone: string | null;
+          /** @enum {string} */
+          status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+          /** @enum {string|null} */
+          failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+          simulated: boolean;
+          /** Format: date-time */
+          createdAt: string;
+          /** Format: date-time */
+          expiresAt: string | null;
+          /** Format: date-time */
+          paidAt: string | null;
+          /** Format: date-time */
+          refundedAt: string | null;
+        } | null;
+      };
+    };
+    AdminTaskListResponseDto_Output: {
+      tasks: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        title: string;
+        employer: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          logoUrl: string | null;
+        };
+        budgetRwf: number;
+        feeRwf: number;
+        feePaid: boolean;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        /** Format: date-time */
+        submittedAt: string | null;
+        /** Format: date-time */
+        reviewedAt: string | null;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      counts: {
+        PENDING: number;
+        APPROVED: number;
+        REJECTED: number;
+      };
+    };
+    AdminTaskDetailResponseDto_Output: {
+      task: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        title: string;
+        employer: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          logoUrl: string | null;
+        };
+        budgetRwf: number;
+        feeRwf: number;
+        feePaid: boolean;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        /** Format: date-time */
+        submittedAt: string | null;
+        /** Format: date-time */
+        reviewedAt: string | null;
+        description: string;
+        deadlineDays: number | null;
+        /** Format: date */
+        deadlineOn: string | null;
+        attachments: {
+          name: string;
+          url: string;
+          size: number;
+        }[];
+        /** @enum {string|null} */
+        rejectReason: 'UNCLEAR_DESCRIPTION' | 'BUDGET_TOO_LOW' | 'NOT_ALLOWED' | 'OTHER' | null;
+        rejectMessage: string | null;
+        reviewedBy: string | null;
+        payment: {
+          /** Format: uuid */
+          id: string;
+          reference: string;
+          amountRwf: number;
+          /** @enum {string} */
+          method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+          phone: string | null;
+          /** @enum {string} */
+          status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+          /** @enum {string|null} */
+          failure: 'DECLINED' | 'TIMED_OUT' | 'CANCELLED' | null;
+          simulated: boolean;
+          /** Format: date-time */
+          createdAt: string;
+          /** Format: date-time */
+          expiresAt: string | null;
+          /** Format: date-time */
+          paidAt: string | null;
+          /** Format: date-time */
+          refundedAt: string | null;
+        } | null;
+        employerDetails: {
+          contactPerson: string;
+          email: string;
+          phone: string | null;
+          /** Format: date-time */
+          approvedAt: string | null;
+          tasksPosted: number;
+        };
+      };
+    };
+    RejectTaskDto: {
+      /** @enum {string} */
+      reason: 'UNCLEAR_DESCRIPTION' | 'BUDGET_TOO_LOW' | 'NOT_ALLOWED' | 'OTHER';
+      /** @default  */
+      message: string;
+    };
+    JobListResponseDto_Output: {
+      jobs: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        title: string;
+        excerpt: string;
+        budgetRwf: number;
+        /** Format: date */
+        deadlineOn: string;
+        daysLeft: number;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        employer: {
+          name: string;
+          logoUrl: string | null;
+          rating: {
+            average: number;
+            count: number;
+          } | null;
+        };
+        /** Format: date-time */
+        postedAt: string;
+        applicantCount: number;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      skillCounts: {
+        /** Format: uuid */
+        id: string;
+        name: string;
+        /** @enum {string} */
+        category:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS';
+        count: number;
+      }[];
+    };
+    JobDetailResponseDto_Output: {
+      job: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        title: string;
+        excerpt: string;
+        budgetRwf: number;
+        /** Format: date */
+        deadlineOn: string | null;
+        daysLeft: number;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        employer: {
+          name: string;
+          logoUrl: string | null;
+          rating: {
+            average: number;
+            count: number;
+          } | null;
+        };
+        /** Format: date-time */
+        postedAt: string | null;
+        applicantCount: number;
+        rejectMessage: string | null;
+        description: string;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        deadlineDays: number | null;
+        attachments: {
+          name: string;
+          url: string;
+          size: number;
+        }[];
+        viewer: {
+          canApply: boolean;
+          /** @enum {string|null} */
+          block: 'SIGNED_OUT' | 'NOT_TRAINEE' | 'CLOSED' | null;
+          application: {
+            /** Format: uuid */
+            id: string;
+            /** @enum {string} */
+            status:
+              'PENDING' | 'SHORTLISTED' | 'SELECTED' | 'NOT_SELECTED' | 'DECLINED' | 'WITHDRAWN';
             coverMessage: string;
             proposedPriceRwf: number | null;
             deliveryDays: number | null;
-        };
-        ApplicationResponseDto_Output: {
-            application: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                status: "PENDING" | "SHORTLISTED" | "SELECTED" | "NOT_SELECTED" | "DECLINED" | "WITHDRAWN";
-                coverMessage: string;
-                proposedPriceRwf: number | null;
-                deliveryDays: number | null;
-                /** Format: date-time */
-                appliedAt: string;
-            };
-        };
-        MyJobsResponseDto_Output: {
-            jobs: {
-                /** Format: uuid */
-                id: string;
-                reference: string;
-                title: string;
-                skills: {
-                    /** Format: uuid */
-                    id: string;
-                    name: string;
-                    /** @enum {string} */
-                    category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                }[];
-                budgetRwf: number;
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                deadlineDays: number | null;
-                /** Format: date */
-                deadlineOn: string | null;
-                /** Format: date-time */
-                createdAt: string;
-                applicantCount: number;
-                rejectMessage: string | null;
-                /** @enum {string|null} */
-                cancel: "DISCARD" | "REFUND" | "NO_REFUND" | null;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            counts: {
-                [key: string]: number;
-            };
-        };
-        CancelTaskResponseDto_Output: {
-            refunded: boolean;
-        };
-        InvitableTasksResponseDto_Output: {
-            tasks: {
-                /** Format: uuid */
-                id: string;
-                title: string;
-                budgetRwf: number;
-                /** Format: date */
-                deadlineOn: string;
-                invited: boolean;
-                applied: boolean;
-            }[];
-        };
-        InviteTraineeDto: {
-            slug: string;
-        };
-        TaskApplicantsResponseDto_Output: {
-            task: {
-                /** Format: uuid */
-                id: string;
-                title: string;
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                budgetRwf: number;
-                /** Format: date */
-                deadlineOn: string | null;
-                applicantCount: number;
-                canHire: boolean;
-                hired: {
-                    /** Format: uuid */
-                    applicationId: string;
-                    fullName: string;
-                    agreedBudgetRwf: number;
-                    /** Format: date-time */
-                    hiredAt: string;
-                    /** Format: date */
-                    dueOn: string;
-                    /** Format: date-time */
-                    doneMarkedAt: string | null;
-                } | null;
-            };
-            applicants: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                status: "PENDING" | "SHORTLISTED" | "SELECTED" | "NOT_SELECTED" | "DECLINED" | "WITHDRAWN";
-                coverMessage: string;
-                proposedPriceRwf: number | null;
-                deliveryDays: number | null;
-                /** Format: date-time */
-                appliedAt: string;
-                trainee: {
-                    fullName: string;
-                    /** @enum {string} */
-                    kind: "TRAINEE" | "INTERN";
-                    photoUrl: string | null;
-                    headline: string | null;
-                    /** @enum {string|null} */
-                    district: "GASABO" | "KICUKIRO" | "NYARUGENGE" | "BUGESERA" | "GATSIBO" | "KAYONZA" | "KIREHE" | "NGOMA" | "NYAGATARE" | "RWAMAGANA" | "BURERA" | "GAKENKE" | "GICUMBI" | "MUSANZE" | "RULINDO" | "GISAGARA" | "HUYE" | "KAMONYI" | "MUHANGA" | "NYAMAGABE" | "NYANZA" | "NYARUGURU" | "RUHANGO" | "KARONGI" | "NGORORERO" | "NYABIHU" | "NYAMASHEKE" | "RUBAVU" | "RUSIZI" | "RUTSIRO" | null;
-                    slug: string | null;
-                    rating: {
-                        average: number;
-                        count: number;
-                    } | null;
-                    completedTasks: number;
-                    skills: {
-                        /** Format: uuid */
-                        id: string;
-                        name: string;
-                        /** @enum {string} */
-                        category: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS";
-                        /** @enum {string} */
-                        level: "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
-                    }[];
-                    portfolio: {
-                        title: string;
-                        imageUrl: string | null;
-                    }[];
-                };
-            }[];
-            counts: {
-                [key: string]: number;
-            };
-        };
-        ReviewApplicationDto: {
-            /** @enum {string} */
-            status: "PENDING" | "SHORTLISTED" | "DECLINED";
-        };
-        ReviewApplicationResponseDto_Output: {
-            application: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                status: "PENDING" | "SHORTLISTED" | "SELECTED" | "NOT_SELECTED" | "DECLINED" | "WITHDRAWN";
-            };
-        };
-        HireApplicantDto: {
-            agreedBudgetRwf: number;
-            deliveryDays: number;
-        };
-        HireApplicantResponseDto_Output: {
-            hired: {
-                /** Format: uuid */
-                applicationId: string;
-                fullName: string;
-                agreedBudgetRwf: number;
-                /** Format: date-time */
-                hiredAt: string;
-                /** Format: date */
-                dueOn: string;
-                /** Format: date-time */
-                doneMarkedAt: string | null;
-            };
-        };
-        ApplicantTasksResponseDto_Output: {
-            tasks: {
-                /** Format: uuid */
-                id: string;
-                title: string;
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                /** Format: date */
-                deadlineOn: string | null;
-                applicantCount: number;
-                toReview: number;
-                hiredName: string | null;
-            }[];
-        };
-        EmployerNavCountsResponseDto_Output: {
-            newApplicants: number;
-        };
-        TraineeJobsResponseDto_Output: {
-            counts: {
-                [key: string]: number;
-            };
-            page: number;
-            pageSize: number;
-            applied: {
-                /** Format: uuid */
-                taskId: string;
-                title: string;
-                employerName: string;
-                budgetRwf: number;
-                /** Format: date-time */
-                appliedAt: string;
-                /** @enum {string} */
-                status: "PENDING" | "HIRED" | "NOT_SELECTED" | "WITHDRAWN" | "TASK_CANCELLED" | "TASK_CLOSED";
-                canWithdraw: boolean;
-            }[];
-            active: {
-                /** Format: uuid */
-                taskId: string;
-                title: string;
-                employer: {
-                    name: string;
-                    logoUrl: string | null;
-                };
-                /** @enum {string} */
-                status: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                agreedBudgetRwf: number;
-                /** Format: date */
-                dueOn: string;
-                daysLeft: number;
-                /** Format: date-time */
-                doneMarkedAt: string | null;
-            }[];
-            completed: {
-                /** Format: uuid */
-                taskId: string;
-                title: string;
-                employerName: string;
-                agreedBudgetRwf: number;
-                /** Format: date-time */
-                completedAt: string;
-            }[];
-        };
-        MarkDoneResponseDto_Output: {
             /** Format: date-time */
-            doneMarkedAt: string;
+            appliedAt: string;
+          } | null;
+          invited: boolean;
+          isOwner: boolean;
         };
-        ThreadListResponseDto_Output: {
-            threads: {
-                /** Format: uuid */
-                taskId: string;
-                taskTitle: string;
-                /** @enum {string} */
-                taskStatus: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                other: {
-                    name: string;
-                    imageUrl: string | null;
-                };
-                lastMessage: {
-                    preview: string;
-                    fromMe: boolean | null;
-                    /** @enum {string|null} */
-                    event: "HIRED" | "MARKED_DONE" | null;
-                    /** Format: date-time */
-                    createdAt: string;
-                } | null;
-                unread: number;
-            }[];
-        };
-        UnreadCountResponseDto_Output: {
-            unread: number;
-        };
-        ThreadDetailResponseDto_Output: {
-            thread: {
-                /** Format: uuid */
-                taskId: string;
-                taskTitle: string;
-                /** @enum {string} */
-                taskStatus: "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "REJECTED" | "CANCELLED" | "EXPIRED" | "DISPUTED";
-                /** @enum {string} */
-                viewerRole: "EMPLOYER" | "TRAINEE";
-                other: {
-                    name: string;
-                    imageUrl: string | null;
-                };
-                agreedBudgetRwf: number;
-                /** Format: date */
-                dueOn: string;
-                /** Format: date-time */
-                doneMarkedAt: string | null;
-                /** Format: date-time */
-                otherReadAt: string | null;
-                canSend: boolean;
-                messages: {
-                    /** Format: uuid */
-                    id: string;
-                    fromMe: boolean | null;
-                    senderName: string | null;
-                    body: string | null;
-                    attachment: {
-                        name: string;
-                        size: number;
-                        type: string;
-                        url: string;
-                    } | null;
-                    /** @enum {string|null} */
-                    event: "HIRED" | "MARKED_DONE" | null;
-                    /** Format: date-time */
-                    createdAt: string;
-                }[];
-                hasEarlier: boolean;
-            };
-        };
-        MessageResponseDto_Output: {
-            message: {
-                /** Format: uuid */
-                id: string;
-                fromMe: boolean | null;
-                senderName: string | null;
-                body: string | null;
-                attachment: {
-                    name: string;
-                    size: number;
-                    type: string;
-                    url: string;
-                } | null;
-                /** @enum {string|null} */
-                event: "HIRED" | "MARKED_DONE" | null;
-                /** Format: date-time */
-                createdAt: string;
-            };
-        };
-        ReadResponseDto_Output: {
-            /** Format: date-time */
-            readAt: string;
-        };
-        ContactMessageDto: {
-            fullName: string;
-            /** Format: email */
-            email: string;
-            phone?: string;
-            subject: string;
-            message: string;
-            /** @enum {boolean} */
-            consent: true;
-        };
-        ServiceRequestDto: {
-            fullName: string;
-            organisation?: string;
-            phone: string;
-            /** Format: email */
-            email: string;
-            serviceSlug: string;
-            description: string;
-            budget?: number;
-            /** @enum {boolean} */
-            consent: true;
-        };
-        InboxListResponseDto_Output: {
-            items: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                kind: "CONTACT" | "SERVICE_REQUEST";
-                /** @enum {string} */
-                status: "NEW" | "IN_PROGRESS" | "CLOSED";
-                fullName: string;
-                email: string;
-                phone: string | null;
-                subject: string | null;
-                organisation: string | null;
-                serviceSlug: string | null;
-                budget: number | null;
-                preview: string;
-                /** Format: date-time */
-                createdAt: string;
-            }[];
-            total: number;
-            page: number;
-            pageSize: number;
-            counts: {
-                CONTACT: {
-                    NEW: number;
-                    IN_PROGRESS: number;
-                    CLOSED: number;
-                };
-                SERVICE_REQUEST: {
-                    NEW: number;
-                    IN_PROGRESS: number;
-                    CLOSED: number;
-                };
-            };
-        };
-        InboxCountsResponseDto_Output: {
-            counts: {
-                CONTACT: {
-                    NEW: number;
-                    IN_PROGRESS: number;
-                    CLOSED: number;
-                };
-                SERVICE_REQUEST: {
-                    NEW: number;
-                    IN_PROGRESS: number;
-                    CLOSED: number;
-                };
-            };
-        };
-        InboxItemResponseDto_Output: {
-            item: {
-                /** Format: uuid */
-                id: string;
-                /** @enum {string} */
-                kind: "CONTACT" | "SERVICE_REQUEST";
-                /** @enum {string} */
-                status: "NEW" | "IN_PROGRESS" | "CLOSED";
-                fullName: string;
-                email: string;
-                phone: string | null;
-                subject: string | null;
-                organisation: string | null;
-                serviceSlug: string | null;
-                budget: number | null;
-                preview: string;
-                /** Format: date-time */
-                createdAt: string;
-                message: string;
-                notes: {
-                    /** Format: uuid */
-                    id: string;
-                    body: string;
-                    author: string | null;
-                    /** Format: date-time */
-                    createdAt: string;
-                }[];
-                activity: {
-                    id: string;
-                    action: string;
-                    /** Format: date-time */
-                    at: string;
-                    actor: string | null;
-                    detail: string | null;
-                }[];
-            };
-        };
-        SetInboxStatusDto: {
-            /** @enum {string} */
-            status: "NEW" | "IN_PROGRESS" | "CLOSED";
-        };
-        AddInboxNoteDto: {
-            body: string;
-        };
-        AdminOverviewResponseDto_Output: {
-            queue: {
-                newRegistrations: number;
-                paymentsToConfirm: number;
-                readyForAccount: number;
-                employersToApprove: number;
-            };
-            month: {
-                month: string;
-                registrations: number;
-                registrationsLastMonth: number;
-                accountsCreated: number;
-                feesRecorded: number;
-                feesCount: number;
-                activeTrainees: number;
-                activeInterns: number;
-            };
-            weekly: {
-                weekStart: string;
-                count: number;
-            }[];
-            topPrograms: {
-                name: string;
-                count: number;
-            }[];
-            quarter: string;
-            activity: {
-                id: string;
-                at: string;
-                actor: string | null;
-                action: string;
-                subject: string | null;
-                detail: string | null;
-            }[];
-        };
+      };
     };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+    ApplicantCardResponseDto_Output: {
+      card: {
+        fullName: string;
+        photoUrl: string | null;
+        headline: string | null;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        slug: string | null;
+      };
+    };
+    ApplyForTaskDto: {
+      coverMessage: string;
+      proposedPriceRwf: number | null;
+      deliveryDays: number | null;
+    };
+    ApplicationResponseDto_Output: {
+      application: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'SHORTLISTED' | 'SELECTED' | 'NOT_SELECTED' | 'DECLINED' | 'WITHDRAWN';
+        coverMessage: string;
+        proposedPriceRwf: number | null;
+        deliveryDays: number | null;
+        /** Format: date-time */
+        appliedAt: string;
+      };
+    };
+    MyJobsResponseDto_Output: {
+      jobs: {
+        /** Format: uuid */
+        id: string;
+        reference: string;
+        title: string;
+        skills: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          /** @enum {string} */
+          category:
+            | 'SOFTWARE_DEVELOPMENT'
+            | 'CLOUD_DEVOPS'
+            | 'CYBERSECURITY'
+            | 'AI_DATA'
+            | 'BUSINESS_MARKETING'
+            | 'DESIGN_MEDIA'
+            | 'OFFICE_PROFESSIONAL'
+            | 'ACCOUNTING_FINANCE'
+            | 'LANGUAGES_EXAMS';
+        }[];
+        budgetRwf: number;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        deadlineDays: number | null;
+        /** Format: date */
+        deadlineOn: string | null;
+        /** Format: date-time */
+        createdAt: string;
+        applicantCount: number;
+        rejectMessage: string | null;
+        /** @enum {string|null} */
+        cancel: 'DISCARD' | 'REFUND' | 'NO_REFUND' | null;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      counts: {
+        [key: string]: number;
+      };
+    };
+    CancelTaskResponseDto_Output: {
+      refunded: boolean;
+    };
+    InvitableTasksResponseDto_Output: {
+      tasks: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+        budgetRwf: number;
+        /** Format: date */
+        deadlineOn: string;
+        invited: boolean;
+        applied: boolean;
+      }[];
+    };
+    InviteTraineeDto: {
+      slug: string;
+    };
+    TaskApplicantsResponseDto_Output: {
+      task: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        budgetRwf: number;
+        /** Format: date */
+        deadlineOn: string | null;
+        applicantCount: number;
+        canHire: boolean;
+        hired: {
+          /** Format: uuid */
+          applicationId: string;
+          fullName: string;
+          agreedBudgetRwf: number;
+          /** Format: date-time */
+          hiredAt: string;
+          /** Format: date */
+          dueOn: string;
+          /** Format: date-time */
+          doneMarkedAt: string | null;
+        } | null;
+      };
+      applicants: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'SHORTLISTED' | 'SELECTED' | 'NOT_SELECTED' | 'DECLINED' | 'WITHDRAWN';
+        coverMessage: string;
+        proposedPriceRwf: number | null;
+        deliveryDays: number | null;
+        /** Format: date-time */
+        appliedAt: string;
+        trainee: {
+          fullName: string;
+          /** @enum {string} */
+          kind: 'TRAINEE' | 'INTERN';
+          photoUrl: string | null;
+          headline: string | null;
+          /** @enum {string|null} */
+          district:
+            | 'GASABO'
+            | 'KICUKIRO'
+            | 'NYARUGENGE'
+            | 'BUGESERA'
+            | 'GATSIBO'
+            | 'KAYONZA'
+            | 'KIREHE'
+            | 'NGOMA'
+            | 'NYAGATARE'
+            | 'RWAMAGANA'
+            | 'BURERA'
+            | 'GAKENKE'
+            | 'GICUMBI'
+            | 'MUSANZE'
+            | 'RULINDO'
+            | 'GISAGARA'
+            | 'HUYE'
+            | 'KAMONYI'
+            | 'MUHANGA'
+            | 'NYAMAGABE'
+            | 'NYANZA'
+            | 'NYARUGURU'
+            | 'RUHANGO'
+            | 'KARONGI'
+            | 'NGORORERO'
+            | 'NYABIHU'
+            | 'NYAMASHEKE'
+            | 'RUBAVU'
+            | 'RUSIZI'
+            | 'RUTSIRO'
+            | null;
+          slug: string | null;
+          rating: {
+            average: number;
+            count: number;
+          } | null;
+          completedTasks: number;
+          skills: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** @enum {string} */
+            category:
+              | 'SOFTWARE_DEVELOPMENT'
+              | 'CLOUD_DEVOPS'
+              | 'CYBERSECURITY'
+              | 'AI_DATA'
+              | 'BUSINESS_MARKETING'
+              | 'DESIGN_MEDIA'
+              | 'OFFICE_PROFESSIONAL'
+              | 'ACCOUNTING_FINANCE'
+              | 'LANGUAGES_EXAMS';
+            /** @enum {string} */
+            level: 'BEGINNER' | 'INTERMEDIATE' | 'ADVANCED';
+          }[];
+          portfolio: {
+            title: string;
+            imageUrl: string | null;
+          }[];
+        };
+      }[];
+      counts: {
+        [key: string]: number;
+      };
+    };
+    ReviewApplicationDto: {
+      /** @enum {string} */
+      status: 'PENDING' | 'SHORTLISTED' | 'DECLINED';
+    };
+    ReviewApplicationResponseDto_Output: {
+      application: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'SHORTLISTED' | 'SELECTED' | 'NOT_SELECTED' | 'DECLINED' | 'WITHDRAWN';
+      };
+    };
+    HireApplicantDto: {
+      agreedBudgetRwf: number;
+      deliveryDays: number;
+    };
+    HireApplicantResponseDto_Output: {
+      hired: {
+        /** Format: uuid */
+        applicationId: string;
+        fullName: string;
+        agreedBudgetRwf: number;
+        /** Format: date-time */
+        hiredAt: string;
+        /** Format: date */
+        dueOn: string;
+        /** Format: date-time */
+        doneMarkedAt: string | null;
+      };
+    };
+    ApplicantTasksResponseDto_Output: {
+      tasks: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        /** Format: date */
+        deadlineOn: string | null;
+        applicantCount: number;
+        toReview: number;
+        hiredName: string | null;
+      }[];
+    };
+    EmployerNavCountsResponseDto_Output: {
+      newApplicants: number;
+    };
+    TraineeJobsResponseDto_Output: {
+      counts: {
+        [key: string]: number;
+      };
+      page: number;
+      pageSize: number;
+      applied: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        employerName: string;
+        budgetRwf: number;
+        /** Format: date-time */
+        appliedAt: string;
+        /** @enum {string} */
+        status:
+          'PENDING' | 'HIRED' | 'NOT_SELECTED' | 'WITHDRAWN' | 'TASK_CANCELLED' | 'TASK_CLOSED';
+        canWithdraw: boolean;
+      }[];
+      active: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        employer: {
+          name: string;
+          logoUrl: string | null;
+          rating: {
+            average: number;
+            count: number;
+          } | null;
+        };
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        agreedBudgetRwf: number;
+        /** Format: date */
+        dueOn: string;
+        daysLeft: number;
+        /** Format: date-time */
+        doneMarkedAt: string | null;
+      }[];
+      completed: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        employerName: string;
+        agreedBudgetRwf: number;
+        /** Format: date-time */
+        completedAt: string;
+        payment: {
+          amountRwf: number;
+          method: string;
+          /** Format: date */
+          paidOn: string;
+          /** Format: date-time */
+          confirmedAt: string | null;
+        } | null;
+        myStars: number | null;
+        canRate: boolean;
+      }[];
+    };
+    MarkDoneResponseDto_Output: {
+      /** Format: date-time */
+      doneMarkedAt: string;
+    };
+    TaskCompletionResponseDto_Output: {
+      completion: {
+        /** Format: uuid */
+        taskId: string;
+        title: string;
+        /** @enum {string} */
+        status:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        trainee: {
+          fullName: string;
+          photoUrl: string | null;
+        };
+        agreedBudgetRwf: number;
+        /** Format: date-time */
+        hiredAt: string;
+        /** Format: date-time */
+        doneMarkedAt: string | null;
+        /** Format: date-time */
+        completedAt: string | null;
+        payment: {
+          amountRwf: number;
+          /** @enum {string} */
+          method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'BANK_TRANSFER' | 'CASH';
+          /** Format: date */
+          paidOn: string;
+          reference: string | null;
+          /** Format: date-time */
+          confirmedAt: string | null;
+        } | null;
+        myRating: {
+          /** Format: uuid */
+          id: string;
+          /** @enum {string} */
+          direction: 'EMPLOYER_TO_TRAINEE' | 'TRAINEE_TO_EMPLOYER';
+          stars: number;
+          comment: string | null;
+          tags: (
+            | 'GREAT_COMMUNICATION'
+            | 'ON_TIME'
+            | 'HIGH_QUALITY'
+            | 'WOULD_HIRE_AGAIN'
+            | 'CLEAR_INSTRUCTIONS'
+            | 'PAID_ON_TIME'
+            | 'RESPECTFUL'
+            | 'WOULD_WORK_AGAIN'
+          )[];
+          /** Format: date-time */
+          createdAt: string;
+          /** Format: date-time */
+          editableUntil: string;
+          editable: boolean;
+        } | null;
+        theyRated: boolean;
+        /** Format: date-time */
+        rateUntil: string | null;
+        canComplete: boolean;
+        canRate: boolean;
+      };
+    };
+    CompleteTaskDto: {
+      /** @enum {boolean} */
+      delivered: true;
+      amountRwf: number;
+      /** @enum {string} */
+      method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'BANK_TRANSFER' | 'CASH';
+      /** Format: date */
+      paidOn: string;
+      reference?: string;
+    };
+    EmployerPaymentsResponseDto_Output: {
+      totals: {
+        feesPaidRwf: number;
+        tasksPosted: number;
+        refunded: number;
+        paidToTraineesRwf: number;
+        awaitingConfirmation: number;
+      };
+      fees: {
+        /** Format: uuid */
+        paymentId: string;
+        /** Format: date-time */
+        date: string;
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        reference: string;
+        /** @enum {string} */
+        status: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        hasReceipt: boolean;
+      }[];
+      trainees: {
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        traineeName: string;
+        traineePhotoUrl: string | null;
+        amountRwf: number;
+        /** @enum {string} */
+        method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'BANK_TRANSFER' | 'CASH';
+        /** Format: date */
+        paidOn: string;
+        reference: string | null;
+        /** Format: date-time */
+        confirmedAt: string | null;
+      }[];
+    };
+    ConfirmPaymentResponseDto_Output: {
+      /** Format: date-time */
+      confirmedAt: string;
+    };
+    ThreadListResponseDto_Output: {
+      threads: {
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        /** @enum {string} */
+        taskStatus:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        other: {
+          name: string;
+          imageUrl: string | null;
+        };
+        lastMessage: {
+          preview: string;
+          fromMe: boolean | null;
+          /** @enum {string|null} */
+          event: 'HIRED' | 'MARKED_DONE' | 'COMPLETED' | null;
+          /** Format: date-time */
+          createdAt: string;
+        } | null;
+        unread: number;
+      }[];
+    };
+    UnreadCountResponseDto_Output: {
+      unread: number;
+    };
+    ThreadDetailResponseDto_Output: {
+      thread: {
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        /** @enum {string} */
+        taskStatus:
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'REJECTED'
+          | 'CANCELLED'
+          | 'EXPIRED'
+          | 'DISPUTED';
+        /** @enum {string} */
+        viewerRole: 'EMPLOYER' | 'TRAINEE';
+        other: {
+          name: string;
+          imageUrl: string | null;
+        };
+        agreedBudgetRwf: number;
+        /** Format: date */
+        dueOn: string;
+        /** Format: date-time */
+        doneMarkedAt: string | null;
+        /** Format: date-time */
+        otherReadAt: string | null;
+        canSend: boolean;
+        messages: {
+          /** Format: uuid */
+          id: string;
+          fromMe: boolean | null;
+          senderName: string | null;
+          body: string | null;
+          attachment: {
+            name: string;
+            size: number;
+            type: string;
+            url: string;
+          } | null;
+          /** @enum {string|null} */
+          event: 'HIRED' | 'MARKED_DONE' | 'COMPLETED' | null;
+          /** Format: date-time */
+          createdAt: string;
+        }[];
+        hasEarlier: boolean;
+      };
+    };
+    MessageResponseDto_Output: {
+      message: {
+        /** Format: uuid */
+        id: string;
+        fromMe: boolean | null;
+        senderName: string | null;
+        body: string | null;
+        attachment: {
+          name: string;
+          size: number;
+          type: string;
+          url: string;
+        } | null;
+        /** @enum {string|null} */
+        event: 'HIRED' | 'MARKED_DONE' | 'COMPLETED' | null;
+        /** Format: date-time */
+        createdAt: string;
+      };
+    };
+    ReadResponseDto_Output: {
+      /** Format: date-time */
+      readAt: string;
+    };
+    RateDto: {
+      stars: number;
+      comment?: string;
+      /** @default [] */
+      tags: (
+        | 'GREAT_COMMUNICATION'
+        | 'ON_TIME'
+        | 'HIGH_QUALITY'
+        | 'WOULD_HIRE_AGAIN'
+        | 'CLEAR_INSTRUCTIONS'
+        | 'PAID_ON_TIME'
+        | 'RESPECTFUL'
+        | 'WOULD_WORK_AGAIN'
+      )[];
+    };
+    RatingResponseDto_Output: {
+      rating: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        direction: 'EMPLOYER_TO_TRAINEE' | 'TRAINEE_TO_EMPLOYER';
+        stars: number;
+        comment: string | null;
+        tags: (
+          | 'GREAT_COMMUNICATION'
+          | 'ON_TIME'
+          | 'HIGH_QUALITY'
+          | 'WOULD_HIRE_AGAIN'
+          | 'CLEAR_INSTRUCTIONS'
+          | 'PAID_ON_TIME'
+          | 'RESPECTFUL'
+          | 'WOULD_WORK_AGAIN'
+        )[];
+        /** Format: date-time */
+        createdAt: string;
+        /** Format: date-time */
+        editableUntil: string;
+        editable: boolean;
+      };
+    };
+    TraineeRatingsResponseDto_Output: {
+      summary: {
+        average: number | null;
+        count: number;
+        distribution: number[];
+        topTags: {
+          /** @enum {string} */
+          tag:
+            | 'GREAT_COMMUNICATION'
+            | 'ON_TIME'
+            | 'HIGH_QUALITY'
+            | 'WOULD_HIRE_AGAIN'
+            | 'CLEAR_INSTRUCTIONS'
+            | 'PAID_ON_TIME'
+            | 'RESPECTFUL'
+            | 'WOULD_WORK_AGAIN';
+          count: number;
+        }[];
+      };
+      counts: {
+        [key: string]: number;
+      };
+      received: {
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        name: string;
+        imageUrl: string | null;
+        rating: {
+          /** Format: uuid */
+          id: string;
+          /** @enum {string} */
+          direction: 'EMPLOYER_TO_TRAINEE' | 'TRAINEE_TO_EMPLOYER';
+          stars: number;
+          comment: string | null;
+          tags: (
+            | 'GREAT_COMMUNICATION'
+            | 'ON_TIME'
+            | 'HIGH_QUALITY'
+            | 'WOULD_HIRE_AGAIN'
+            | 'CLEAR_INSTRUCTIONS'
+            | 'PAID_ON_TIME'
+            | 'RESPECTFUL'
+            | 'WOULD_WORK_AGAIN'
+          )[];
+          /** Format: date-time */
+          createdAt: string;
+          /** Format: date-time */
+          editableUntil: string;
+          editable: boolean;
+        };
+      }[];
+      given: {
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        name: string;
+        imageUrl: string | null;
+        rating: {
+          /** Format: uuid */
+          id: string;
+          /** @enum {string} */
+          direction: 'EMPLOYER_TO_TRAINEE' | 'TRAINEE_TO_EMPLOYER';
+          stars: number;
+          comment: string | null;
+          tags: (
+            | 'GREAT_COMMUNICATION'
+            | 'ON_TIME'
+            | 'HIGH_QUALITY'
+            | 'WOULD_HIRE_AGAIN'
+            | 'CLEAR_INSTRUCTIONS'
+            | 'PAID_ON_TIME'
+            | 'RESPECTFUL'
+            | 'WOULD_WORK_AGAIN'
+          )[];
+          /** Format: date-time */
+          createdAt: string;
+          /** Format: date-time */
+          editableUntil: string;
+          editable: boolean;
+        };
+      }[];
+      toGive: {
+        /** Format: uuid */
+        taskId: string;
+        taskTitle: string;
+        employerName: string;
+        employerLogoUrl: string | null;
+        /** Format: date-time */
+        completedAt: string;
+        /** Format: date-time */
+        rateUntil: string;
+        daysLeft: number;
+      }[];
+    };
+    ContactMessageDto: {
+      fullName: string;
+      /** Format: email */
+      email: string;
+      phone?: string;
+      subject: string;
+      message: string;
+      /** @enum {boolean} */
+      consent: true;
+    };
+    ServiceRequestDto: {
+      fullName: string;
+      organisation?: string;
+      phone: string;
+      /** Format: email */
+      email: string;
+      serviceSlug: string;
+      description: string;
+      budget?: number;
+      /** @enum {boolean} */
+      consent: true;
+    };
+    InboxListResponseDto_Output: {
+      items: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        kind: 'CONTACT' | 'SERVICE_REQUEST';
+        /** @enum {string} */
+        status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        fullName: string;
+        email: string;
+        phone: string | null;
+        subject: string | null;
+        organisation: string | null;
+        serviceSlug: string | null;
+        budget: number | null;
+        preview: string;
+        /** Format: date-time */
+        createdAt: string;
+      }[];
+      total: number;
+      page: number;
+      pageSize: number;
+      counts: {
+        CONTACT: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+        SERVICE_REQUEST: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+      };
+    };
+    InboxCountsResponseDto_Output: {
+      counts: {
+        CONTACT: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+        SERVICE_REQUEST: {
+          NEW: number;
+          IN_PROGRESS: number;
+          CLOSED: number;
+        };
+      };
+    };
+    InboxItemResponseDto_Output: {
+      item: {
+        /** Format: uuid */
+        id: string;
+        /** @enum {string} */
+        kind: 'CONTACT' | 'SERVICE_REQUEST';
+        /** @enum {string} */
+        status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        fullName: string;
+        email: string;
+        phone: string | null;
+        subject: string | null;
+        organisation: string | null;
+        serviceSlug: string | null;
+        budget: number | null;
+        preview: string;
+        /** Format: date-time */
+        createdAt: string;
+        message: string;
+        notes: {
+          /** Format: uuid */
+          id: string;
+          body: string;
+          author: string | null;
+          /** Format: date-time */
+          createdAt: string;
+        }[];
+        activity: {
+          id: string;
+          action: string;
+          /** Format: date-time */
+          at: string;
+          actor: string | null;
+          detail: string | null;
+        }[];
+      };
+    };
+    SetInboxStatusDto: {
+      /** @enum {string} */
+      status: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+    };
+    AddInboxNoteDto: {
+      body: string;
+    };
+    AdminOverviewResponseDto_Output: {
+      queue: {
+        newRegistrations: number;
+        paymentsToConfirm: number;
+        readyForAccount: number;
+        employersToApprove: number;
+      };
+      month: {
+        month: string;
+        registrations: number;
+        registrationsLastMonth: number;
+        accountsCreated: number;
+        feesRecorded: number;
+        feesCount: number;
+        activeTrainees: number;
+        activeInterns: number;
+      };
+      weekly: {
+        weekStart: string;
+        count: number;
+      }[];
+      topPrograms: {
+        name: string;
+        count: number;
+      }[];
+      quarter: string;
+      activity: {
+        id: string;
+        at: string;
+        actor: string | null;
+        action: string;
+        subject: string | null;
+        detail: string | null;
+      }[];
+    };
+  };
+  responses: never;
+  parameters: never;
+  requestBodies: never;
+  headers: never;
+  pathItems: never;
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    HealthController_check: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponseDto_Output"];
-                };
-            };
-            /** @description The database is unreachable. */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponseDto"];
-                };
-            };
-        };
-    };
-    AdminUsersController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminUserListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminUsersController_invite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InviteAdminDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminUserResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminUsersController_resendLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminUserResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminUsersController_deactivate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminUserResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminUsersController_reactivate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminUserResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminUsersController_updateAccount: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateAdminAccountDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminUserResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminUsersController_security: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SecuritySettingsDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_list: {
-        parameters: {
-            query?: {
-                kind?: "TRAINEE" | "INTERN";
-                status?: "ACTIVE" | "MUST_CHANGE_PASSWORD" | "DEACTIVATED";
-                program?: string;
-                q?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateTraineeDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CreateTraineeResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_bulk: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraineeBulkDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeBulkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_import: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** Format: binary */
-                    file: string;
-                    /** @enum {string} */
-                    dryRun?: "true" | "false";
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeImportResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateTraineeDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_resetPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_deactivate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_reactivate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_complete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                enrolmentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CompleteEnrolmentDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_uncomplete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                enrolmentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTraineesController_setStage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                enrolmentId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetInternshipStageDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeHomeController_getHome: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeHomeResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_mine: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMyProfileDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_setPhoto: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    photo: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_removePhoto: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_setSkills: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateMySkillsDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_createProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The project form as JSON. */
-                    data: string;
-                    /** @description Up to 5 new images, 5 MB each. */
-                    images?: string[];
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_updateProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The project form as JSON. */
-                    data: string;
-                    /** @description Up to 5 new images, 5 MB each. */
-                    images?: string[];
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_deleteProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_moveProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveProjectDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeProfileController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The image */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "image/webp": string;
-                };
-            };
-        };
-    };
-    TalentController_list: {
-        parameters: {
-            query?: {
-                skill?: string | string[];
-                category?: "SOFTWARE_DEVELOPMENT" | "CLOUD_DEVOPS" | "CYBERSECURITY" | "AI_DATA" | "BUSINESS_MARKETING" | "DESIGN_MEDIA" | "OFFICE_PROFESSIONAL" | "ACCOUNTING_FINANCE" | "LANGUAGES_EXAMS" | "ACADEMIC_INTERNSHIP";
-                minRating?: number;
-                q?: string;
-                sort?: "TOP_RATED" | "MOST_TASKS" | "NEWEST";
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TalentListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TalentController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The image */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "image/webp": string;
-                };
-            };
-        };
-    };
-    TalentController_profile: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PublicProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    ProgramsController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProgramListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    ProgramsController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ProgramInputDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_internship: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminInternshipResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_updateInternship: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InternshipInputDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminInternshipResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ProgramInputDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_delete: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_duplicate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_visibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VisibilityDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_move: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_outline: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: binary
-                     * @description PDF, at most 5 MB.
-                     */
-                    outline: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_removeOutline: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminProgramsController_image: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProgramResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployersController_register: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EmployerRegistrationDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHomeController_getHome: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerHomeResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_list: {
-        parameters: {
-            query?: {
-                status?: "PENDING" | "APPROVED" | "REJECTED" | "DEACTIVATED";
-                q?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_approve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_reject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RejectEmployerDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_deactivate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_reactivate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminEmployersController_resendLogin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    CompanyProfileController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    CompanyProfileController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateCompanyProfileDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    CompanyProfileController_setLogo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, 2 MB.
-                     */
-                    logo: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    CompanyProfileController_removeLogo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CompanyProfileResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerLogoController_logo: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The logo */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "image/webp": string;
-                };
-            };
-        };
-    };
-    AuthController_loginTrainee: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["TraineeLoginDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_loginEmployer: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EmployerLoginDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_loginAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdminLoginDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminLoginResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_verifyAdmin: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AdminVerifyDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_refresh: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_logout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_me: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_changePassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ChangePasswordDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_setPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetPasswordDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SessionResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_forgotPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ForgotPasswordDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_checkResetToken: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CheckResetTokenDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ResetTokenStatusDto_Output"];
-                };
-            };
-        };
-    };
-    AuthController_resetPassword: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ResetPasswordDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    RegistrationsController_submit: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The registration as JSON (registrationSchema). */
-                    data: string;
-                    /** Format: binary */
-                    paymentProof?: string;
-                    /** Format: binary */
-                    recommendationLetter?: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_list: {
-        parameters: {
-            query?: {
-                status?: "NEW" | "PAYMENT_RECEIVED" | "CONFIRMED" | "ACCOUNT_CREATED" | "CANCELLED";
-                track?: "TRAINEE" | "INTERN";
-                q?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_counts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationCountsResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_export: {
-        parameters: {
-            query?: {
-                status?: "NEW" | "PAYMENT_RECEIVED" | "CONFIRMED" | "ACCOUNT_CREATED" | "CANCELLED";
-                track?: "TRAINEE" | "INTERN";
-                q?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description CSV file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/csv": string;
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                field: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "application/pdf": string;
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_recordPayment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RecordRegistrationPaymentDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_confirm: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_cancel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CancelRegistrationDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_notes: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RegistrationNotesDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["RegistrationDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminRegistrationsController_enrol: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EnrolFromRegistrationResponseDto_Output"];
-                };
-            };
-        };
-    };
-    ContentController_services: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ServiceListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    ContentController_partners: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PartnerListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    ContentController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                folder: string;
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The image */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "image/webp": string;
-                    "application/pdf": string;
-                };
-            };
-        };
-    };
-    AdminContentController_services: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminServiceListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_updateService: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateServiceDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminServiceResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_serviceVisibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VisibilityDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminServiceResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_moveService: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminServiceListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_serviceImage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                slug: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminServiceResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_partners: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPartnerListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_createPartner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The partner as JSON (partnerInputSchema). */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    logo?: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPartnerResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_updatePartner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The partner as JSON (partnerInputSchema). */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    logo?: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPartnerResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_deletePartner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_partnerVisibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VisibilityDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPartnerResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminContentController_movePartner: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPartnerListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    SiteContentController_content: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PublicSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_content: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_hero: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["HeroSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_stats: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StatsSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_intro: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["IntroSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_about: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AboutSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_approach: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ApproachSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_contact: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ContactSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_social: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SocialSectionDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_image: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                section: "HERO" | "ABOUT";
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSiteContentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_createMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The person as JSON (teamMemberInputSchema). */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    photo?: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeamMemberResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_updateMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The person as JSON (teamMemberInputSchema). */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    photo?: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeamMemberResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_deleteMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_memberVisibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VisibilityDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeamMemberResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSiteContentController_moveMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTeamListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    StoriesController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PublicStoriesResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStoriesResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_createStory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The story (storyInputSchema) as JSON. */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    photo?: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image?: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStoryResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_leadership: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The message (leadershipInputSchema) as JSON. */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    photo?: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStoriesResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_updateStory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The story (storyInputSchema) as JSON. */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    photo?: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image?: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStoryResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_deleteStory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_storyVisibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VisibilityDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStoryResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_moveStory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminStoryListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_createProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The project (projectInputSchema) as JSON. */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image?: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProjectResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_updateProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The project (projectInputSchema) as JSON. */
-                    data: string;
-                    /**
-                     * Format: binary
-                     * @description PNG, JPG or WebP, at most 2 MB.
-                     */
-                    image?: string;
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProjectResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_deleteProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_projectVisibility: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["VisibilityDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProjectResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminStoriesController_moveProject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MoveDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminProjectListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    SkillsController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["SkillListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSkillsController_list: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSkillListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSkillsController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CreateSkillDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSkillResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSkillsController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["UpdateSkillDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSkillResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSkillsController_merge: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MergeSkillDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminSkillListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSettingsFeesController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MarketplaceFeesResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminSettingsFeesController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MarketplaceFeesDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MarketplaceFeesResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerPaymentsController_start: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StartPaymentDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["StartedPaymentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerPaymentsController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaymentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerPaymentsController_cancel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaymentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerPaymentsController_simulate: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SimulatedAnswerDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PaymentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerPaymentsController_checkout: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                ref: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CheckoutResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerPaymentsController_receipt: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReceiptResponseDto_Output"];
-                };
-            };
-        };
-    };
-    PaymentWebhooksController_simulated: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Received. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    AdminPaymentsController_list: {
-        parameters: {
-            query?: {
-                status?: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                method?: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                from?: string;
-                to?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPaymentListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminPaymentsController_export: {
-        parameters: {
-            query?: {
-                status?: "PENDING" | "PAID" | "FAILED" | "REFUNDED";
-                method?: "MTN_MOMO" | "AIRTEL_MONEY" | "CARD";
-                from?: string;
-                to?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description CSV file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/csv": string;
-                };
-            };
-        };
-    };
-    AdminPaymentsController_refund: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RefundPaymentDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminPaymentResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerTasksController_posting: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["PostingInfoResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerTasksController_create: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The task form as JSON. */
-                    data: string;
-                    /** @description Up to 3 PDF, PNG, JPG or DOCX files, 10 MB each. */
-                    attachments?: string[];
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerTaskResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerTasksController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerTaskResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerTasksController_update: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    /** @description The task form as JSON. */
-                    data: string;
-                    /** @description Up to 3 PDF, PNG, JPG or DOCX files, 10 MB each. */
-                    attachments?: string[];
-                };
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerTaskResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerTasksController_discard: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    TaskFilesController_attachment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-                key: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/pdf": string;
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "application/vnd.openxmlformats-officedocument.wordprocessingml.document": string;
-                };
-            };
-        };
-    };
-    AdminTasksController_list: {
-        parameters: {
-            query?: {
-                tab?: "PENDING" | "APPROVED" | "REJECTED";
-                q?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTaskListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTasksController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTaskDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTasksController_approve: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTaskDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminTasksController_reject: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["RejectTaskDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminTaskDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    JobsController_list: {
-        parameters: {
-            query?: {
-                skill?: string | string[];
-                budget?: "UNDER_100K" | "FROM_100K_TO_300K" | "FROM_300K_TO_1M" | "OVER_1M";
-                deadline?: "WITHIN_7_DAYS" | "FROM_7_TO_30_DAYS" | "OVER_30_DAYS";
-                q?: string;
-                sort?: "NEWEST" | "BUDGET_HIGH" | "DEADLINE_SOON";
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["JobListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    JobsController_detail: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["JobDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeApplicationsController_card: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApplicantCardResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeApplicationsController_apply: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ApplyForTaskDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApplicationResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeApplicationsController_withdraw: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApplicationResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerJobsController_myJobs: {
-        parameters: {
-            query?: {
-                tab?: "ALL" | "PENDING_PAYMENT" | "PENDING_APPROVAL" | "OPEN" | "IN_PROGRESS" | "COMPLETED" | "CLOSED";
-                q?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MyJobsResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerJobsController_cancel: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["CancelTaskResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerJobsController_invitable: {
-        parameters: {
-            query: {
-                slug: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InvitableTasksResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerJobsController_invite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InviteTraineeDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InvitableTasksResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHiringController_applicants: {
-        parameters: {
-            query?: {
-                tab?: "ALL" | "SHORTLISTED" | "DECLINED";
-                sort?: "RATING" | "PRICE" | "NEWEST";
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TaskApplicantsResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHiringController_review: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReviewApplicationDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReviewApplicationResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHiringController_hire: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["HireApplicantDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HireApplicantResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHiringController_applicantTasks: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ApplicantTasksResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHiringController_navCounts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["EmployerNavCountsResponseDto_Output"];
-                };
-            };
-        };
-    };
-    EmployerHiringController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                name: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The image */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "image/png": string;
-                    "image/jpeg": string;
-                    "image/webp": string;
-                };
-            };
-        };
-    };
-    TraineeJobsController_jobs: {
-        parameters: {
-            query?: {
-                tab?: "APPLIED" | "ACTIVE" | "COMPLETED";
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["TraineeJobsResponseDto_Output"];
-                };
-            };
-        };
-    };
-    TraineeJobsController_markDone: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MarkDoneResponseDto_Output"];
-                };
-            };
-        };
-    };
-    MessagesController_threads: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ThreadListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    MessagesController_unread: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UnreadCountResponseDto_Output"];
-                };
-            };
-        };
-    };
-    MessagesController_thread: {
-        parameters: {
-            query?: {
-                before?: string;
-            };
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ThreadDetailResponseDto_Output"];
-                };
-            };
-        };
-    };
-    MessagesController_send: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "multipart/form-data": {
-                    body?: string;
-                    /**
-                     * Format: binary
-                     * @description One file, up to 10 MB.
-                     */
-                    file?: string;
-                };
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["MessageResponseDto_Output"];
-                };
-            };
-        };
-    };
-    MessagesController_read: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                taskId: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReadResponseDto_Output"];
-                };
-            };
-        };
-    };
-    MessageFilesController_file: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/octet-stream": string;
-                };
-            };
-        };
-    };
-    LeadsController_contact: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ContactMessageDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    LeadsController_serviceRequest: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ServiceRequestDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["OkResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminInboxController_list: {
-        parameters: {
-            query?: {
-                kind?: "CONTACT" | "SERVICE_REQUEST";
-                status?: "NEW" | "IN_PROGRESS" | "CLOSED";
-                q?: string;
-                page?: number;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InboxListResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminInboxController_counts: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InboxCountsResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminInboxController_export: {
-        parameters: {
-            query?: {
-                kind?: "CONTACT" | "SERVICE_REQUEST";
-                status?: "NEW" | "IN_PROGRESS" | "CLOSED";
-                q?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description CSV file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "text/csv": string;
-                };
-            };
-        };
-    };
-    AdminInboxController_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InboxItemResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminInboxController_status: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SetInboxStatusDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InboxItemResponseDto_Output"];
-                };
-            };
-        };
-    };
-    AdminInboxController_note: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AddInboxNoteDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["InboxItemResponseDto_Output"];
-                };
-            };
-        };
-    };
-    ReportsController_getOverview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["AdminOverviewResponseDto_Output"];
-                };
-            };
-        };
-    };
+  HealthController_check: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HealthResponseDto_Output'];
+        };
+      };
+      /** @description The database is unreachable. */
+      503: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HealthResponseDto'];
+        };
+      };
+    };
+  };
+  AdminUsersController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_invite: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InviteAdminDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_resendLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_deactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_reactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_updateAccount: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateAdminAccountDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminUserResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminUsersController_security: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SecuritySettingsDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_list: {
+    parameters: {
+      query?: {
+        kind?: 'TRAINEE' | 'INTERN';
+        status?: 'ACTIVE' | 'MUST_CHANGE_PASSWORD' | 'DEACTIVATED';
+        program?: string;
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateTraineeDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CreateTraineeResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_bulk: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TraineeBulkDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeBulkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_import: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** Format: binary */
+          file: string;
+          /** @enum {string} */
+          dryRun?: 'true' | 'false';
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeImportResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_detail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateTraineeDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_resetPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_deactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_reactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_complete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CompleteEnrolmentDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_uncomplete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTraineesController_setStage: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SetInternshipStageDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeHomeController_getHome: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeHomeResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_mine: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateMyProfileDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_setPhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_removePhoto: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_setSkills: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateMySkillsDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_createProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project form as JSON. */
+          data: string;
+          /** @description Up to 5 new images, 5 MB each. */
+          images?: string[];
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_updateProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project form as JSON. */
+          data: string;
+          /** @description Up to 5 new images, 5 MB each. */
+          images?: string[];
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_deleteProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_moveProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveProjectDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeProfileController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  TalentController_list: {
+    parameters: {
+      query?: {
+        skill?: string | string[];
+        category?:
+          | 'SOFTWARE_DEVELOPMENT'
+          | 'CLOUD_DEVOPS'
+          | 'CYBERSECURITY'
+          | 'AI_DATA'
+          | 'BUSINESS_MARKETING'
+          | 'DESIGN_MEDIA'
+          | 'OFFICE_PROFESSIONAL'
+          | 'ACCOUNTING_FINANCE'
+          | 'LANGUAGES_EXAMS'
+          | 'ACADEMIC_INTERNSHIP';
+        minRating?: number;
+        q?: string;
+        sort?: 'TOP_RATED' | 'MOST_TASKS' | 'NEWEST';
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TalentListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TalentController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  TalentController_profile: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ProgramsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ProgramsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramInputDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_internship: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternshipResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_updateInternship: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InternshipInputDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternshipResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ProgramInputDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_delete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_duplicate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_visibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_move: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_outline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PDF, at most 5 MB.
+           */
+          outline: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_removeOutline: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminProgramsController_image: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProgramResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployersController_register: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EmployerRegistrationDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHomeController_getHome: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerHomeResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_list: {
+    parameters: {
+      query?: {
+        status?: 'PENDING' | 'APPROVED' | 'REJECTED' | 'DEACTIVATED';
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_detail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_approve: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_reject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RejectEmployerDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_deactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_reactivate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminEmployersController_resendLogin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  CompanyProfileController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CompanyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  CompanyProfileController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateCompanyProfileDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CompanyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  CompanyProfileController_setLogo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, 2 MB.
+           */
+          logo: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CompanyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  CompanyProfileController_removeLogo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CompanyProfileResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerLogoController_logo: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The logo */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  AuthController_loginTrainee: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['TraineeLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_loginEmployer: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['EmployerLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_loginAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdminLoginDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminLoginResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_verifyAdmin: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AdminVerifyDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_refresh: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_logout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_me: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_changePassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChangePasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_setPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SetPasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SessionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_forgotPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ForgotPasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_checkResetToken: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CheckResetTokenDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ResetTokenStatusDto_Output'];
+        };
+      };
+    };
+  };
+  AuthController_resetPassword: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ResetPasswordDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  RegistrationsController_submit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The registration as JSON (registrationSchema). */
+          data: string;
+          /** Format: binary */
+          paymentProof?: string;
+          /** Format: binary */
+          recommendationLetter?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_list: {
+    parameters: {
+      query?: {
+        status?: 'NEW' | 'PAYMENT_RECEIVED' | 'CONFIRMED' | 'ACCOUNT_CREATED' | 'CANCELLED';
+        track?: 'TRAINEE' | 'INTERN';
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_counts: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationCountsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_export: {
+    parameters: {
+      query?: {
+        status?: 'NEW' | 'PAYMENT_RECEIVED' | 'CONFIRMED' | 'ACCOUNT_CREATED' | 'CANCELLED';
+        track?: 'TRAINEE' | 'INTERN';
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description CSV file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        field: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'application/pdf': string;
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_recordPayment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RecordRegistrationPaymentDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_confirm: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_cancel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CancelRegistrationDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_notes: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RegistrationNotesDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RegistrationDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminRegistrationsController_enrol: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EnrolFromRegistrationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ContentController_services: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ServiceListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ContentController_partners: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PartnerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ContentController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        folder: string;
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+          'application/pdf': string;
+        };
+      };
+    };
+  };
+  AdminContentController_services: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_updateService: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateServiceDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_serviceVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_moveService: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_serviceImage: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        slug: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminServiceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_partners: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_createPartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The partner as JSON (partnerInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          logo?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_updatePartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The partner as JSON (partnerInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          logo?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_deletePartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_partnerVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminContentController_movePartner: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPartnerListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  SiteContentController_content: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_content: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_hero: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HeroSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_stats: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StatsSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_intro: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['IntroSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_about: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AboutSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_approach: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApproachSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_contact: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ContactSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_social: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SocialSectionDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_image: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        section: 'HERO' | 'ABOUT';
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSiteContentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_createMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The person as JSON (teamMemberInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamMemberResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_updateMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The person as JSON (teamMemberInputSchema). */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamMemberResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_deleteMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_memberVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamMemberResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSiteContentController_moveMember: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTeamListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  StoriesController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PublicStoriesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoriesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_createStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The story (storyInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_leadership: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The message (leadershipInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoriesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_updateStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The story (storyInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          photo?: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_deleteStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_storyVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_moveStory: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminStoryListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_createProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project (projectInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_updateProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The project (projectInputSchema) as JSON. */
+          data: string;
+          /**
+           * Format: binary
+           * @description PNG, JPG or WebP, at most 2 MB.
+           */
+          image?: string;
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_deleteProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_projectVisibility: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['VisibilityDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminStoriesController_moveProject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MoveDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminProjectListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  SkillsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SkillListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CreateSkillDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['UpdateSkillDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSkillsController_merge: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MergeSkillDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminSkillListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSettingsFeesController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MarketplaceFeesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminSettingsFeesController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MarketplaceFeesDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MarketplaceFeesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerPaymentsController_start: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['StartPaymentDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['StartedPaymentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerPaymentsController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PaymentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerPaymentsController_cancel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PaymentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerPaymentsController_simulate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SimulatedAnswerDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PaymentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerPaymentsController_checkout: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        ref: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CheckoutResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerPaymentsController_receipt: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReceiptResponseDto_Output'];
+        };
+      };
+    };
+  };
+  PaymentWebhooksController_simulated: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Received. */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  AdminPaymentsController_list: {
+    parameters: {
+      query?: {
+        status?: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        method?: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        from?: string;
+        to?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPaymentListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminPaymentsController_export: {
+    parameters: {
+      query?: {
+        status?: 'PENDING' | 'PAID' | 'FAILED' | 'REFUNDED';
+        method?: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CARD';
+        from?: string;
+        to?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description CSV file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  AdminPaymentsController_refund: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RefundPaymentDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminPaymentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerTasksController_posting: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['PostingInfoResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerTasksController_create: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The task form as JSON. */
+          data: string;
+          /** @description Up to 3 PDF, PNG, JPG or DOCX files, 10 MB each. */
+          attachments?: string[];
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerTaskResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerTasksController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerTaskResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerTasksController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          /** @description The task form as JSON. */
+          data: string;
+          /** @description Up to 3 PDF, PNG, JPG or DOCX files, 10 MB each. */
+          attachments?: string[];
+        };
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerTaskResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerTasksController_discard: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      204: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content?: never;
+      };
+    };
+  };
+  TaskFilesController_attachment: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        key: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/pdf': string;
+          'image/png': string;
+          'image/jpeg': string;
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document': string;
+        };
+      };
+    };
+  };
+  AdminTasksController_list: {
+    parameters: {
+      query?: {
+        tab?: 'PENDING' | 'APPROVED' | 'REJECTED';
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTaskListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTasksController_detail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTaskDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTasksController_approve: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTaskDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminTasksController_reject: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RejectTaskDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminTaskDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  JobsController_list: {
+    parameters: {
+      query?: {
+        skill?: string | string[];
+        budget?: 'UNDER_100K' | 'FROM_100K_TO_300K' | 'FROM_300K_TO_1M' | 'OVER_1M';
+        deadline?: 'WITHIN_7_DAYS' | 'FROM_7_TO_30_DAYS' | 'OVER_30_DAYS';
+        q?: string;
+        sort?: 'NEWEST' | 'BUDGET_HIGH' | 'DEADLINE_SOON';
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  JobsController_detail: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['JobDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeApplicationsController_card: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApplicantCardResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeApplicationsController_apply: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApplyForTaskDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApplicationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeApplicationsController_withdraw: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApplicationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerJobsController_myJobs: {
+    parameters: {
+      query?: {
+        tab?:
+          | 'ALL'
+          | 'PENDING_PAYMENT'
+          | 'PENDING_APPROVAL'
+          | 'OPEN'
+          | 'IN_PROGRESS'
+          | 'COMPLETED'
+          | 'CLOSED';
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyJobsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerJobsController_cancel: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['CancelTaskResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerJobsController_invitable: {
+    parameters: {
+      query: {
+        slug: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InvitableTasksResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerJobsController_invite: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InviteTraineeDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InvitableTasksResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_applicants: {
+    parameters: {
+      query?: {
+        tab?: 'ALL' | 'SHORTLISTED' | 'DECLINED';
+        sort?: 'RATING' | 'PRICE' | 'NEWEST';
+      };
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TaskApplicantsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_review: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReviewApplicationDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReviewApplicationResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_hire: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['HireApplicantDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['HireApplicantResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_applicantTasks: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ApplicantTasksResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_navCounts: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerNavCountsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerHiringController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        name: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The image */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'image/png': string;
+          'image/jpeg': string;
+          'image/webp': string;
+        };
+      };
+    };
+  };
+  TraineeJobsController_jobs: {
+    parameters: {
+      query?: {
+        tab?: 'APPLIED' | 'ACTIVE' | 'COMPLETED';
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeJobsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeJobsController_markDone: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MarkDoneResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerCompletionController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TaskCompletionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerCompletionController_complete: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['CompleteTaskDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TaskCompletionResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerCompletionController_payments: {
+    parameters: {
+      query?: {
+        tab?: 'FEES' | 'TRAINEES';
+        from?: string;
+        to?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['EmployerPaymentsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  EmployerCompletionController_export: {
+    parameters: {
+      query?: {
+        tab?: 'FEES' | 'TRAINEES';
+        from?: string;
+        to?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description CSV file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  TraineeCompletionController_confirm: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ConfirmPaymentResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MessagesController_threads: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ThreadListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MessagesController_unread: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['UnreadCountResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MessagesController_thread: {
+    parameters: {
+      query?: {
+        before?: string;
+      };
+      header?: never;
+      path: {
+        taskId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ThreadDetailResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MessagesController_send: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        taskId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          body?: string;
+          /**
+           * Format: binary
+           * @description One file, up to 10 MB.
+           */
+          file?: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MessageResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MessagesController_read: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        taskId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['ReadResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MessageFilesController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/octet-stream': string;
+        };
+      };
+    };
+  };
+  RatingsController_rate: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        taskId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RateDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RatingResponseDto_Output'];
+        };
+      };
+    };
+  };
+  RatingsController_edit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        taskId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RateDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['RatingResponseDto_Output'];
+        };
+      };
+    };
+  };
+  TraineeRatingsController_list: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['TraineeRatingsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  LeadsController_contact: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ContactMessageDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  LeadsController_serviceRequest: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ServiceRequestDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['OkResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_list: {
+    parameters: {
+      query?: {
+        kind?: 'CONTACT' | 'SERVICE_REQUEST';
+        status?: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        q?: string;
+        page?: number;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxListResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_counts: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxCountsResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_export: {
+    parameters: {
+      query?: {
+        kind?: 'CONTACT' | 'SERVICE_REQUEST';
+        status?: 'NEW' | 'IN_PROGRESS' | 'CLOSED';
+        q?: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description CSV file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'text/csv': string;
+        };
+      };
+    };
+  };
+  AdminInboxController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxItemResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_status: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['SetInboxStatusDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxItemResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInboxController_note: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['AddInboxNoteDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['InboxItemResponseDto_Output'];
+        };
+      };
+    };
+  };
+  ReportsController_getOverview: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminOverviewResponseDto_Output'];
+        };
+      };
+    };
+  };
 }
