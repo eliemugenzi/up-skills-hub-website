@@ -1,5 +1,6 @@
 import 'server-only';
 import {
+  type AdminEnrolmentProgress,
   type TraineeDetail,
   type TraineeListQuery,
   type TraineeListResponse,
@@ -26,4 +27,18 @@ export async function getTrainee(id: string): Promise<TraineeDetail | null> {
   if (response.status === 404 || response.status === 400) return null;
   if (!data) throw new Error(`Could not load the account: ${JSON.stringify(error)}`);
   return data.trainee;
+}
+
+/** T7 (FR-TRN-01): one training enrolment's start date, schedule, topics and fee months. */
+export async function getEnrolmentProgress(
+  id: string,
+  enrolmentId: string,
+): Promise<AdminEnrolmentProgress> {
+  const { data, error } = await (
+    await serverApi()
+  ).GET('/api/admin/trainees/{id}/enrolments/{enrolmentId}/progress', {
+    params: { path: { id, enrolmentId } },
+  });
+  if (!data) throw new Error(`Could not load the program progress: ${JSON.stringify(error)}`);
+  return data.progress as AdminEnrolmentProgress;
 }

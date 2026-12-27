@@ -1,4 +1,4 @@
-import { formatDate, formatRwf, type TraineeDetail } from '@up-skills-hub/shared';
+import { EnrolmentStatus, formatDate, formatRwf, type TraineeDetail } from '@up-skills-hub/shared';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -11,12 +11,13 @@ import {
 import { AccountActions } from '@/components/admin/trainees/account-actions';
 import { EnrolmentBadges } from '@/components/admin/trainees/enrolment-badges';
 import { ACCOUNT_STATUS_TONES, KIND_TONES } from '@/components/admin/trainees/trainee-format';
+import { ProgramProgress } from '@/components/admin/trainees/program-progress';
 import { MemberId } from '@/components/admin/trainees/trainee-table';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { LinkTabs } from '@/components/ui/link-tabs';
-import { getTrainee } from '@/lib/data/admin-trainees';
+import { getEnrolmentProgress, getTrainee } from '@/lib/data/admin-trainees';
 import { getSiteContent } from '@/lib/data/content';
 import { toUrlValue } from '@/lib/url-enum';
 
@@ -25,7 +26,7 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-const TABS = ['profile', 'registrations', 'payments'] as const;
+const TABS = ['profile', 'program', 'registrations', 'payments'] as const;
 type Tab = (typeof TABS)[number];
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -113,6 +114,7 @@ export default async function TraineePage({ params, searchParams }: Props) {
       <div className="grid items-start gap-xl lg:grid-cols-3">
         <div className="flex flex-col gap-xl lg:col-span-2">
           {tab === 'profile' ? <Profile trainee={trainee} /> : null}
+          {tab === 'program' ? <ProgramTab trainee={trainee} /> : null}
           {tab === 'registrations' ? <Registrations trainee={trainee} /> : null}
           {tab === 'payments' ? (
             <Panel title={t('detail.payments')} intro={t('detail.paymentsHelp')}>
@@ -255,6 +257,32 @@ async function Profile({ trainee }: { trainee: TraineeDetail }) {
       </Panel>
     </>
   );
+}
+
+/** T7 staff side: progress and monthly fees for each training program (not the internship). */
+async function ProgramTab({ trainee }: { trainee: TraineeDetail }) {
+  const t = await getTranslations('AdminTrainees');
+  const training = trainee.enrolments.filter(
+    (enrolment) => !enrolment.internship && enrolment.status !== EnrolmentStatus.WITHDRAWN,
+  );
+  if (!training.length) {
+    return (
+      <Panel title={t('detail.tabs.program')}>
+        <p className="text-body-sm text-on-surface-variant">{t('detail.noTrainingPrograms')}</p>
+      </Panel>
+    );
+  }
+  const progress = await Promise.all(
+    training.map((enrolment) => getEnrolmentProgress(trainee.id, enrolment.id)),
+  );
+  return training.map((enrolment, index) => (
+    <ProgramProgress
+      key={enrolment.id}
+      traineeId={trainee.id}
+      name={enrolment.optionLabel ?? enrolment.programName}
+      progress={progress[index]!}
+    />
+  ));
 }
 
 async function Registrations({ trainee }: { trainee: TraineeDetail }) {

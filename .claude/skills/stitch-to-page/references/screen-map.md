@@ -49,7 +49,7 @@ Use the row for the screen you are building. Routes follow CLAUDE.md's project l
 | --- | --- | --- | --- |
 | T1 | `/trainee` (home) | FR-TRN-01 | built |
 | T6 | `/trainee/profile` | FR-TRN-01, FR-PRF-01 | 3 |
-| T7 | `/trainee/program` | FR-TRN-01 | 4 |
+| T7 | `/trainee/program` | FR-TRN-01 | 4 (built; certificate not yet) |
 | I1 | `/trainee` (intern home) | FR-INT-01 | built |
 | I2 | `/trainee/internship` | FR-INT-01 | 4 |
 | T2 | `/trainee/skills` (skills and portfolio on one page) | FR-TRN-02, 03 | 3 |

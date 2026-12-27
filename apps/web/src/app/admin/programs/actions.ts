@@ -1,6 +1,7 @@
 'use server';
 
 import {
+  announcementInputSchema,
   internshipInputSchema,
   type MoveDirection,
   moveSchema,
@@ -114,4 +115,31 @@ export async function saveInternshipAction(input: unknown) {
     ),
     CONTENT_TAGS.site,
   );
+}
+
+/** T7: posts an announcement the program's active trainees see on My program. */
+export async function createAnnouncementAction(programId: string, input: unknown) {
+  if (!z.uuid().safeParse(programId).success) return notFoundResult();
+  const parsed = announcementInputSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.POST('/api/admin/programs/{id}/announcements', {
+      params: { path: { id: programId } },
+      body: parsed.data,
+    }),
+  );
+}
+
+/** T7: takes an announcement down. */
+export async function deleteAnnouncementAction(programId: string, announcementId: string) {
+  if (!z.uuid().safeParse(programId).success || !z.uuid().safeParse(announcementId).success) {
+    return notFoundResult();
+  }
+  return adminCall(async (api) => {
+    const result = await api.DELETE('/api/admin/programs/{id}/announcements/{announcementId}', {
+      params: { path: { id: programId, announcementId } },
+    });
+    // 204 has no body; give adminCall something to treat as success.
+    return { ...result, data: result.response.ok ? ({} as object) : undefined };
+  });
 }

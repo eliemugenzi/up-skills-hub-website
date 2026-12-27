@@ -1,6 +1,7 @@
 import 'server-only';
 import {
   type AdminInternship,
+  type ProgramAnnouncement,
   adminInternshipSchema,
   type AdminProgram,
   adminProgramSchema,
@@ -34,4 +35,13 @@ export async function getAdminInternship(): Promise<AdminInternship> {
   const { data, error } = await (await serverApi()).GET('/api/admin/programs/internship');
   if (!data) throw new Error(`Could not load the internship: ${JSON.stringify(error)}`);
   return adminInternshipSchema.parse(data.internship);
+}
+
+/** T7: the program's announcements, newest first. */
+export async function listProgramAnnouncements(id: string): Promise<ProgramAnnouncement[]> {
+  const { data, error } = await (
+    await serverApi()
+  ).GET('/api/admin/programs/{id}/announcements', { params: { path: { id } } });
+  if (!data) throw new Error(`Could not load announcements: ${JSON.stringify(error)}`);
+  return data.announcements;
 }

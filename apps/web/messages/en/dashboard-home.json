@@ -22,7 +22,7 @@
       "feeValue": "{amount}{frequency, select, MONTHLY { / month} ONCE { once} other {}}",
       "feeUnknown": "Ask the office",
       "started": "Started",
-      "viewProgram": "View program",
+      "viewProgram": "Open my program",
       "viewInternship": "View internship",
       "letter": "Recommendation letter",
       "letterReceived": "Received",

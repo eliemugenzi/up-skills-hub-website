@@ -131,7 +131,7 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | E5 | Complete a task and rate | `/employer/jobs/[id]/complete` | FR-HIR-04, 05 | 4 (built; records the direct payment; "Open a dispute" up to 14 days after completion) |
 | T5 | Ratings | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 (built; rate dialog at `?rate=<task>`) |
 | E6 | Payments | `/employer/payments` | FR-EMP-04 | 4 (built; fees and payments to trainees, CSV) |
-| T7 | My program | `/trainee/program` | FR-TRN-01 | 4 |
+| T7 | My program | `/trainee/program` | FR-TRN-01 | 4 (built; staff edit start date, schedule, topics and monthly fees on the admin trainee page's Program progress tab, announcements on the program edit page; fee due day in AD11 Fees; certificate pending new requirements) |
 | I2 | My internship | `/trainee/internship` | FR-INT-01 | 4 |
 | AD14 | Disputes and reviews | `/admin/disputes`, `/admin/disputes/[id]`, `/admin/disputes/reviews` | FR-ADM-06, FR-HIR-07 | 4 (built; withdrawn returns the task to where it was, other outcomes close it as completed; hide/restore reviews with a reason) |
 | AD8 | Reports | `/admin/reports` | FR-ADM-09 | 4 (built; SVG charts, no library; CSV per card and a combined export; no PDF) |

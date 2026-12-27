@@ -6,7 +6,10 @@ import { feeValue } from './fee-value';
 /** AD11 Fees → Change history: who changed which posting rule, and from what to what. */
 export async function FeeHistory({ history }: { history: FeeChange[] }) {
   const t = await getTranslations('AdminSettings');
-  const percent = (value: number) => t('fees.percentValue', { value });
+  const formats = {
+    percent: (value: number) => t('fees.percentValue', { value }),
+    day: (value: number) => t('fees.dayValue', { value }),
+  };
   if (history.length === 0) {
     return <p className="text-body-sm text-on-surface-variant">{t('fees.historyEmpty')}</p>;
   }
@@ -43,11 +46,11 @@ export async function FeeHistory({ history }: { history: FeeChange[] }) {
               <td className="px-md py-md">{t(`fees.fields.${change.field}`)}</td>
               <td className="px-md py-md whitespace-nowrap tabular-nums">
                 <span className="text-on-surface-variant">
-                  {feeValue(change.field, change.from, percent)}
+                  {feeValue(change.field, change.from, formats)}
                 </span>
                 <span aria-hidden> → </span>
                 <span className="sr-only"> to </span>
-                <span className="font-semibold">{feeValue(change.field, change.to, percent)}</span>
+                <span className="font-semibold">{feeValue(change.field, change.to, formats)}</span>
               </td>
             </tr>
           ))}

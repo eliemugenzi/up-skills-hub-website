@@ -3,6 +3,8 @@
 import {
   completeEnrolmentSchema,
   createTraineeSchema,
+  enrolmentProgressSchema,
+  recordFeePaymentSchema,
   setInternshipStageSchema,
   TRAINEE_IMPORT_MAX_BYTES,
   traineeBulkSchema,
@@ -121,6 +123,52 @@ export async function importTraineesAction(
     api.POST('/api/admin/trainees/import', {
       body: body as never,
       bodySerializer: (value) => value as unknown as FormData,
+    }),
+  );
+}
+
+/** T7: start date, schedule and topics of one training enrolment (FR-TRN-01). */
+export async function saveProgressAction(id: string, enrolmentId: string, input: unknown) {
+  if (!idSchema.safeParse(id).success || !idSchema.safeParse(enrolmentId).success) {
+    return notFoundResult();
+  }
+  const parsed = enrolmentProgressSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.PUT('/api/admin/trainees/{id}/enrolments/{enrolmentId}/progress', {
+      params: { path: { id, enrolmentId } },
+      body: parsed.data,
+    }),
+  );
+}
+
+/** T7: records a monthly fee paid to Up Skills Hub. */
+export async function recordFeeAction(id: string, enrolmentId: string, input: unknown) {
+  if (!idSchema.safeParse(id).success || !idSchema.safeParse(enrolmentId).success) {
+    return notFoundResult();
+  }
+  const parsed = recordFeePaymentSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.POST('/api/admin/trainees/{id}/enrolments/{enrolmentId}/fee-payments', {
+      params: { path: { id, enrolmentId } },
+      body: parsed.data,
+    }),
+  );
+}
+
+/** T7: removes a fee payment recorded by mistake. */
+export async function deleteFeeAction(id: string, enrolmentId: string, paymentId: string) {
+  if (
+    !idSchema.safeParse(id).success ||
+    !idSchema.safeParse(enrolmentId).success ||
+    !idSchema.safeParse(paymentId).success
+  ) {
+    return notFoundResult();
+  }
+  return adminCall((api) =>
+    api.DELETE('/api/admin/trainees/{id}/enrolments/{enrolmentId}/fee-payments/{paymentId}', {
+      params: { path: { id, enrolmentId, paymentId } },
     }),
   );
 }

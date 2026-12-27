@@ -27,6 +27,7 @@ const FIELDS: { name: keyof MarketplaceFees; field: MarketplaceFeeField }[] = [
   { name: 'feePercent', field: MarketplaceFeeField.FEE_PERCENT },
   { name: 'minimumFeeRwf', field: MarketplaceFeeField.MINIMUM_FEE },
   { name: 'minimumBudgetRwf', field: MarketplaceFeeField.MINIMUM_BUDGET },
+  { name: 'trainingFeeDueDay', field: MarketplaceFeeField.TRAINING_FEE_DUE_DAY },
 ];
 
 /**
@@ -47,7 +48,10 @@ export function FeesForm({ fees }: { fees: MarketplaceFees }) {
     defaultValues: fees,
   });
   const { errors } = form.formState;
-  const percent = (value: number) => t('fees.percentValue', { value });
+  const formats = {
+    percent: (value: number) => t('fees.percentValue', { value }),
+    day: (value: number) => t('fees.dayValue', { value }),
+  };
 
   const preview = marketplaceFeesSchema.safeParse(useWatch({ control: form.control }));
   const example = preview.success ? formatRwf(postingFee(EXAMPLE_BUDGET_RWF, preview.data)) : null;
@@ -55,8 +59,8 @@ export function FeesForm({ fees }: { fees: MarketplaceFees }) {
   const changes = (next: MarketplaceFees) =>
     FIELDS.filter(({ name }) => next[name] !== saved[name]).map(({ name, field }) => ({
       field,
-      from: feeValue(field, saved[name], percent),
-      to: feeValue(field, next[name], percent),
+      from: feeValue(field, saved[name], formats),
+      to: feeValue(field, next[name], formats),
     }));
 
   const onSubmit = form.handleSubmit((values) => {
@@ -138,6 +142,24 @@ export function FeesForm({ fees }: { fees: MarketplaceFees }) {
         />
         {example ? t('fees.preview', { budget: formatRwf(EXAMPLE_BUDGET_RWF), fee: example }) : '—'}
       </p>
+
+      <fieldset className="flex flex-col gap-md border-t border-outline pt-lg">
+        <legend className="sr-only">{t('fees.trainingTitle')}</legend>
+        <div className="flex flex-col gap-xs">
+          <h3 className="text-label text-on-surface" aria-hidden>
+            {t('fees.trainingTitle')}
+          </h3>
+          <p className="text-caption text-on-surface-variant">{t('fees.trainingIntro')}</p>
+        </div>
+        <div className="sm:max-w-80">
+          {number(
+            'trainingFeeDueDay',
+            t('fees.dueDayLabel'),
+            { inputMode: 'numeric', step: '1', min: 1, max: 28 },
+            t('fees.dueDayHelp'),
+          )}
+        </div>
+      </fieldset>
 
       <div className="flex flex-col gap-md sm:flex-row sm:items-center sm:justify-between">
         <p className="text-caption text-on-surface-variant">{t('fees.applyNote')}</p>
