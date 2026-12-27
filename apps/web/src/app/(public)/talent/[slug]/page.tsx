@@ -1,9 +1,9 @@
-import { districtName } from '@up-skills-hub/shared';
+import { districtName, Role } from '@up-skills-hub/shared';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { cache } from 'react';
-import { PublicProfileView } from '@/components/talent/public-profile';
+import { type HireAction, PublicProfileView } from '@/components/talent/public-profile';
 import { getSession } from '@/lib/auth/session';
 import { getPublicProfile } from '@/lib/data/talent';
 
@@ -28,16 +28,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 /**
- * M2 public trainee profile (FR-PRF-01–03). Visitors get "Hire Now", which
- * signs them in as an employer and brings them back; it's hidden for
- * signed-in users until invitations to tasks exist (PR 4).
+ * M2 public trainee profile (FR-PRF-01–03). "Hire Now" signs visitors in as
+ * an employer and brings them back; signed-in employers invite the trainee
+ * to one of their open tasks. Trainees and admins don't see it.
  */
 export default async function TalentProfilePage({ params }: Props) {
   const { slug } = await params;
   const [profile, user] = await Promise.all([loadProfile(slug), getSession()]);
   if (!profile) notFound();
-  const hireHref = user
-    ? null
-    : `/login?${new URLSearchParams({ as: 'employer', next: `/talent/${profile.slug}` }).toString()}`;
-  return <PublicProfileView profile={profile} hireHref={hireHref} />;
+  const hire: HireAction | null = !user
+    ? {
+        kind: 'login',
+        href: `/login?${new URLSearchParams({ as: 'employer', next: `/talent/${profile.slug}` }).toString()}`,
+      }
+    : user.role === Role.EMPLOYER
+      ? { kind: 'invite', slug: profile.slug }
+      : null;
+  return <PublicProfileView profile={profile} hire={hire} />;
 }

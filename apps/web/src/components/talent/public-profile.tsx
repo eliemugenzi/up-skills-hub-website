@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { Container } from '@/components/ui/section';
 import { Stars } from '@/components/ui/stars';
+import { HireNowDialog } from './hire-now-dialog';
 import { ShareProfileButton } from './share-profile-button';
 import { talentProgramLabel } from './talent-program';
 
@@ -39,14 +40,14 @@ function Panel({ title, id, children }: { title: string; id: string; children: R
 /**
  * M2 public profile (FR-PRF-01): who they are, skills with levels,
  * portfolio, completed tasks and reviews (both empty until Phase 4). Never
- * phone, email or the member ID (FR-PRF-02). `hireHref` null hides Hire Now.
+ * phone, email or the member ID (FR-PRF-02). `hire` null hides Hire Now.
  */
 export async function PublicProfileView({
   profile,
-  hireHref,
+  hire,
 }: {
   profile: PublicProfile;
-  hireHref: string | null;
+  hire: HireAction | null;
 }) {
   const t = await getTranslations('Talent.profile');
   const tProgram = await getTranslations('Talent.program');
@@ -112,11 +113,7 @@ export async function PublicProfileView({
             ) : null}
           </div>
           <div className="flex items-center gap-sm">
-            {hireHref ? (
-              <ButtonLink href={hireHref} variant="hire">
-                {t('hireNow')}
-              </ButtonLink>
-            ) : null}
+            {hire ? <HireNow hire={hire} label={t('hireNow')} name={firstName} /> : null}
             <ShareProfileButton name={profile.fullName} />
           </div>
         </header>
@@ -139,7 +136,7 @@ export async function PublicProfileView({
                 ))}
               </ul>
             </Panel>
-            {hireHref ? (
+            {hire ? (
               <section
                 aria-labelledby="profile-hire"
                 className="hidden flex-col gap-md rounded-lg border border-outline bg-surface p-lg lg:flex lg:p-xl"
@@ -148,11 +145,9 @@ export async function PublicProfileView({
                   {t('hireTitle', { name: firstName })}
                 </h2>
                 <p className="text-body-sm text-on-surface-variant">
-                  {t('hireBody', { name: firstName })}
+                  {t(hire.kind === 'invite' ? 'hireBodyEmployer' : 'hireBody', { name: firstName })}
                 </p>
-                <ButtonLink href={hireHref} variant="hire" fullWidth>
-                  {t('hireNow')}
-                </ButtonLink>
+                <HireNow hire={hire} label={t('hireNow')} name={firstName} fullWidth />
               </section>
             ) : null}
           </aside>
@@ -301,5 +296,32 @@ export async function PublicProfileView({
         </div>
       </Container>
     </div>
+  );
+}
+
+/**
+ * Who sees Hire Now, and what it does (FR-PRF-03): visitors sign in as an
+ * employer and come back; signed-in employers invite the trainee to one of
+ * their open tasks. Trainees and admins don't see it.
+ */
+export type HireAction = { kind: 'login'; href: string } | { kind: 'invite'; slug: string };
+
+function HireNow({
+  hire,
+  label,
+  name,
+  fullWidth = false,
+}: {
+  hire: HireAction;
+  label: string;
+  name: string;
+  fullWidth?: boolean;
+}) {
+  return hire.kind === 'login' ? (
+    <ButtonLink href={hire.href} variant="hire" fullWidth={fullWidth}>
+      {label}
+    </ButtonLink>
+  ) : (
+    <HireNowDialog slug={hire.slug} name={name} fullWidth={fullWidth} />
   );
 }

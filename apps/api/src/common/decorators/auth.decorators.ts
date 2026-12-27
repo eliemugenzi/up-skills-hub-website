@@ -9,6 +9,13 @@ export const ALLOW_PASSWORD_CHANGE_KEY = 'allowPasswordChange';
 /** Opens an endpoint to visitors. Every other endpoint needs a valid access token. */
 export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
 
+export const OPTIONAL_AUTH_KEY = 'optionalAuth';
+/**
+ * Public, but reads the signed-in user when there is one (e.g. M4 shows a
+ * trainee their application). `@CurrentUser()` is then null for visitors.
+ */
+export const OptionalAuth = () => SetMetadata(OPTIONAL_AUTH_KEY, true);
+
 /** Limits an endpoint to these roles (checked by RolesGuard). */
 export const Roles = (...roles: Role[]) => SetMetadata(ROLES_KEY, roles);
 

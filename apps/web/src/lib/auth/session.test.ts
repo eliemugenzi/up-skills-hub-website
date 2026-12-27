@@ -31,6 +31,16 @@ describe('safeNext (FR-AUTH-08)', () => {
     expect(safeNext('/jobs/new', user({ role: 'TRAINEE' }))).toBe('/trainee');
   });
 
+  it('brings trainees and interns back to the task they wanted to apply to', () => {
+    const trainee = user({ role: 'TRAINEE' });
+    const id = '0d5a2c1e-1111-4222-8333-444455556666';
+    expect(safeNext(`/jobs/${id}`, trainee)).toBe(`/jobs/${id}`);
+    expect(safeNext('/jobs?skill=react', trainee)).toBe('/jobs?skill=react');
+    expect(safeNext('/talent', trainee)).toBe('/talent');
+    expect(safeNext('/receipts/abc', trainee)).toBe('/trainee');
+    expect(safeNext('/jobsx', trainee)).toBe('/trainee');
+  });
+
   it('refuses other sites and other roles’ pages', () => {
     expect(safeNext('//evil.example.com', user())).toBe('/employer');
     expect(safeNext('https://evil.example.com', user())).toBe('/employer');

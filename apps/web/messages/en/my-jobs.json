@@ -1,0 +1,91 @@
+{
+  "MyJobs": {
+    "metaTitle": "My Jobs",
+    "title": "My Jobs",
+    "intro": "Track task approvals, posting fees and the trainees who apply.",
+    "postJob": "Post a job",
+    "tabsLabel": "Tasks by status",
+    "tabs": {
+      "ALL": "All",
+      "PENDING_PAYMENT": "Pending payment",
+      "PENDING_APPROVAL": "Pending approval",
+      "OPEN": "Open",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "CLOSED": "Closed"
+    },
+    "searchLabel": "Search your tasks",
+    "searchPlaceholder": "Search tasks or skills",
+    "statuses": {
+      "PENDING_PAYMENT": "Pending payment",
+      "PENDING_APPROVAL": "Pending approval",
+      "OPEN": "Open",
+      "IN_PROGRESS": "In progress",
+      "COMPLETED": "Completed",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "EXPIRED": "Expired",
+      "DISPUTED": "Disputed"
+    },
+    "table": {
+      "label": "Your tasks",
+      "task": "Task",
+      "budget": "Budget",
+      "status": "Status",
+      "applicants": "Applicants",
+      "deadline": "Deadline",
+      "posted": "Posted",
+      "actions": "Actions",
+      "skillsOf": "Skills for {title}",
+      "payNow": "Pay now",
+      "payNowFor": "Pay the posting fee for {title}",
+      "noApplicants": "No applicants until the task is paid and approved",
+      "applicantCount": "{count, plural, =0 {0} one {# applicant} other {# applicants}}",
+      "afterApproval": "{days} days after approval"
+    },
+    "actions": {
+      "label": "Actions for {title}",
+      "pay": "Pay posting fee",
+      "edit": "Edit task",
+      "view": "View task",
+      "cancel": "Cancel task"
+    },
+    "cancel": {
+      "title": "Cancel “{title}”?",
+      "text": {
+        "DISCARD": "This task hasn't been paid for, so there is nothing to refund. It will be removed from your list.",
+        "REFUND": "Up Skills Hub hasn't approved this task yet, so your posting fee is refunded in full (simulated: no money moves).",
+        "NO_REFUND": "This task is live, so the posting fee is not refunded. It stops taking applications, and everyone who applied is told by email."
+      },
+      "keep": "Keep task",
+      "confirm": "Cancel task",
+      "working": "Cancelling…",
+      "close": "Close",
+      "done": "“{title}” is cancelled.",
+      "doneRefunded": "“{title}” is cancelled and the posting fee was refunded."
+    },
+    "empty": {
+      "none": {
+        "title": "No tasks yet",
+        "text": "Post your first task and trained Up Skills Hub talent can apply once we approve it."
+      },
+      "tab": {
+        "title": "Nothing here",
+        "text": "You have no tasks in “{tab}”."
+      },
+      "search": {
+        "title": "No tasks found",
+        "text": "No tasks match “{q}”."
+      },
+      "showAll": "Show all tasks"
+    },
+    "showing": "Showing {from}–{to} of {total}",
+    "pagination": {
+      "nav": "Task pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    }
+  }
+}

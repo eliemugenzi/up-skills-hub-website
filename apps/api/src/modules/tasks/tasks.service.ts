@@ -219,7 +219,10 @@ export class TasksService {
     });
   }
 
-  /** An attachment for the task's employer or an admin (trainees with PR 4). */
+  /**
+   * An attachment (FR-JOB-03): for the task's employer, admins, and trainees
+   * or interns while the task is open or once they have applied.
+   */
   async attachment(user: { id: string; role: Role }, taskId: string, key: string) {
     if (!ATTACHMENT_KEY.test(key)) return null;
     const task = await this.dataSource.getRepository(Task).findOne({
@@ -227,11 +230,24 @@ export class TasksService {
       relations: { employer: true },
     });
     if (!task) return null;
-    const allowed = user.role === Role.ADMIN || task.employer?.userId === user.id;
+    const allowed =
+      user.role === Role.ADMIN ||
+      task.employer?.userId === user.id ||
+      (user.role === Role.TRAINEE && (await this.traineeMaySee(task, user.id)));
     const file = task.attachments.find((item) => item.key === key);
     if (!allowed || !file) return null;
     const stored = await this.storage.get(`tasks/${key}`);
     return stored ? { ...stored, name: file.name } : null;
+  }
+
+  private async traineeMaySee(task: Task, userId: string): Promise<boolean> {
+    const [row] = (await this.dataSource.query(
+      `SELECT EXISTS (
+         SELECT 1 FROM applications a JOIN trainee_profiles p ON p.id = a.trainee_profile_id
+         WHERE a.task_id = $1 AND p.user_id = $2) AS applied`,
+      [task.id, userId],
+    )) as [{ applied: boolean }];
+    return task.status === TaskStatus.OPEN || row.applied;
   }
 
   private async validate(manager: EntityManager, form: TaskForm) {

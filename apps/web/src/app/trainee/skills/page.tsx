@@ -26,11 +26,10 @@ export default async function SkillsPortfolioPage() {
         <h1 className="text-h2-mobile text-on-surface lg:text-h1">{t('title')}</h1>
         <p className="text-body-md text-on-surface-variant">{t('intro')}</p>
       </div>
-      <SkillsEditor
-        key={profile.skills.map((skill) => `${skill.id}:${skill.level}`).join(',')}
-        initial={profile.skills}
-        options={skills}
-      />
+      {/* No key from the saved skills: remounting after each save wiped what the
+          trainee was typing in "Add skill". The editor takes the saved list from
+          the save's own response instead. */}
+      <SkillsEditor initial={profile.skills} options={skills} />
       <Portfolio projects={profile.projects} skills={profile.skills} />
     </div>
   );

@@ -169,11 +169,13 @@ test('a visitor finds a public trainee, opens their profile and is asked to sign
   await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
 });
 
-test('signed-in users do not see Hire Now yet', async ({ page }) => {
+// Employers get an invite dialog (my-jobs.spec.ts); admins and trainees never see Hire Now.
+test('an admin does not see Hire Now', async ({ page }) => {
   const { talent } = (await (await page.request.get(`/api/talent?q=${tag}`)).json()) as {
     talent: { slug: string }[];
   };
   await page.goto(`/talent/${talent[0]!.slug}`);
   await expect(page.getByRole('heading', { level: 1, name: NAME })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Hire Now' })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Hire Now' })).toHaveCount(0);
 });
