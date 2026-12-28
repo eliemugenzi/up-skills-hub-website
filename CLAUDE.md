@@ -33,7 +33,7 @@ The flow is browser → Next.js (server components and server actions call the A
 
 - NestJS + TypeScript (strict), one module per domain: `auth`, `users`, `trainees`, `employers`, `courses`, `leads`, `tasks`, `applications`, `messages`, `ratings`, `payments`, `disputes`, `content`, `reports`, `settings`, `audit`, plus infrastructure modules `mailer`, `storage` and `database` (`src/database`).
 - PostgreSQL + TypeORM 1.x. Entities live in their domain module (`<name>.entity.ts`, extending `BaseEntity` from `src/database/base.entity.ts`) and are registered with `TypeOrmModule.forFeature`. The schema changes only through migrations in `apps/api/src/database/migrations`; `synchronize` is always off.
-- Auth: Passport strategies `trainee-local` (Trainee ID + password), `employer-local` (email + password) and `admin-local`. Short-lived JWT access token plus rotating refresh token, both in httpOnly, Secure, SameSite cookies. Argon2 password hashing.
+- Auth: Passport strategies `trainee-local` (Trainee ID + password), `employer-local` (email + password) and `admin-local` (staff: admins and trainers, email + password, then an emailed code). Short-lived JWT access token plus rotating refresh token, both in httpOnly, Secure, SameSite cookies. Argon2 password hashing.
 - Authorisation: global `JwtAuthGuard` with an `@Public()` opt-out, a `RolesGuard` with `@Roles(Role.ADMIN)`, and ownership checks in services (an employer only touches their own tasks).
 - Validation: `nestjs-zod` with the schemas from `packages/shared`. Global exception filter returns `{ statusCode, code, message, details? }`.
 - OpenAPI via `@nestjs/swagger` at `/docs` (not served in production). `pnpm --filter api openapi:export` writes `apps/api/openapi.json` (no database needed), and the web app's typed client (`openapi-typescript` + `openapi-fetch`) is generated from that file. Declare every response with `@ZodResponse({ status, type })` so the client is typed.
@@ -79,7 +79,8 @@ docs/  design/  DESIGN.md  CLAUDE.md
 
 ## Business rules (enforced in the API, mirrored in the UI)
 
-- **Roles:** visitor, trainee, employer, admin. Every endpoint is protected unless marked `@Public()`. Hiding a button in the web app is not access control.
+- **Roles:** visitor, trainee, employer, admin, trainer. Every endpoint is protected unless marked `@Public()`. Hiding a button in the web app is not access control.
+- **Trainers** (SRD 5.2) are staff invited by an admin in AD11 with the programs they teach and internship areas they mentor. Every enrolment has at most one trainer (`trainer_assignments`; none means Unassigned): a new account gets the active trainer with the fewest active trainees, a new trainer takes the Unassigned people they teach, and a deactivated trainer's people become Unassigned. Changes need a reason, are kept in `trainer_assignment_history` and emailed to both trainers and the trainee. A trainer sees only their own people, without contact details (`/trainer`). An intern's mentor is their trainer.
 - **Trainees** cannot self-register. Only an admin creates them. The API generates a Trainee or Intern ID `USH-{YEAR}-{TRA|INT}-{CODE}-{NNNN}` (SRD 5.1: CODE is the first program's code, a language level's EN/FR, or the internship area ICT/BM/OF; numbered per year, type and code inside a transaction), emails a temporary password and forces a password change on first login. IDs issued before SRD 5.1 stay as login aliases (`legacy_member_id`).
 - **Employers** submit a sign-up request. The account stays `PENDING` until an admin approves it; on approval the API emails a generated password. Only approved employers can post tasks.
 - **Money:** integer RWF only, no decimals or floats. Display as `300,000 RWF` using the shared formatter.
