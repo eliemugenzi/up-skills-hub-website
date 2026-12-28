@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { MemberKind } from '../auth/index.js';
 import { courseModeSchema, paymentFrequencySchema, rwfAmountSchema } from '../content/index.js';
 import { EDUCATION_LEVELS, GENDERS, INTERNSHIP_TRACKS, REFERRAL_SOURCES } from '../leads/index.js';
+import { trainerPickSchema, trainerPlanItemSchema } from '../trainers/index.js';
 
 /**
  * Saved registrations (FR-CRD-05, FR-INT-03, FR-ADM-07) and the programs a
@@ -104,6 +105,11 @@ export const registrationDetailSchema = registrationSummarySchema.extend({
    * before confirming. Null once an account exists, or when no code is known.
    */
   nextMemberId: z.string().nullable(),
+  /**
+   * FR-TRA-02: a suggested trainer per program (or the intern's area) for
+   * the account about to be created. Empty once an account exists.
+   */
+  trainerPlan: z.array(trainerPlanItemSchema),
   educationLevel: z.enum(EDUCATION_LEVELS),
   hasLaptop: z.boolean(),
   referralSource: z.enum(REFERRAL_SOURCES).nullable(),
@@ -203,8 +209,10 @@ export const registrationDetailResponseSchema = z.object({
 export const enrolFromRegistrationSchema = z
   .object({
     internshipTrack: z.enum(INTERNSHIP_TRACKS).nullish(),
+    /** FR-TRA-02: the trainer per program; a program left out gets the suggestion. */
+    trainers: z.array(trainerPickSchema).max(20).optional(),
   })
-  // No body at all is fine: the area saved on the registration is used.
+  // No body at all is fine: the area saved on the registration and the suggested trainers are used.
   .default({});
 export type EnrolFromRegistrationInput = z.infer<typeof enrolFromRegistrationSchema>;
 

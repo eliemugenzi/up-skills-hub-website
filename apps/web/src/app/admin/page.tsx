@@ -5,7 +5,7 @@ import {
   type OverviewQueue,
   Role,
 } from '@up-skills-hub/shared';
-import { Building2, ClipboardList, Receipt, UserPlus } from 'lucide-react';
+import { Building2, ClipboardList, Receipt, UserCog, UserPlus } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
@@ -46,6 +46,11 @@ const QUEUE: { key: QueueKey; icon: ReactNode; href: string | null }[] = [
     key: 'employersToApprove',
     icon: <Building2 strokeWidth={1.75} aria-hidden />,
     href: '/admin/employers',
+  },
+  {
+    key: 'unassignedTrainees',
+    icon: <UserCog strokeWidth={1.75} aria-hidden />,
+    href: '/admin/trainees?trainer=unassigned',
   },
 ];
 
@@ -97,7 +102,10 @@ export default async function AdminOverviewPage() {
     <div className="flex flex-col gap-2xl px-lg py-2xl lg:px-2xl">
       <DashboardGreeting name={user.displayName} />
 
-      <section aria-label={t('queueLabel')} className="grid gap-lg sm:grid-cols-2 xl:grid-cols-4">
+      <section
+        aria-label={t('queueLabel')}
+        className="grid gap-lg sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5"
+      >
         {QUEUE.map(({ key, icon, href }) => (
           <article
             key={key}

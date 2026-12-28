@@ -23,6 +23,11 @@
         "text": "Sign-up requests for the Talent Marketplace",
         "action": "Review",
         "soon": "Soon"
+      },
+      "unassignedTrainees": {
+        "title": "Without a trainer",
+        "text": "Trainees and interns with a program that has no trainer",
+        "action": "Assign trainers"
       }
     },
     "monthLabel": "This month",

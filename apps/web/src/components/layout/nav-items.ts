@@ -37,6 +37,7 @@ export function headerActionsFor(role: Role | null): {
     case Role.EMPLOYER:
       return { hireTalent: true, joinTraining: false };
     case Role.ADMIN:
+    case Role.TRAINER:
       return { hireTalent: false, joinTraining: false };
     default:
       return { hireTalent: true, joinTraining: true };

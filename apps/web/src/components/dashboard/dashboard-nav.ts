@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 
 /** Which sidebar to show: trainees and interns share a dashboard with one different link. */
-export type DashboardNavKind = 'ADMIN' | 'TRAINEE' | 'INTERN' | 'EMPLOYER';
+export type DashboardNavKind = 'ADMIN' | 'TRAINEE' | 'INTERN' | 'EMPLOYER' | 'TRAINER';
 
 export type DashboardNavItem = {
   /** Key in the DashboardShell.items messages. */
@@ -113,6 +113,17 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
       items: [
         { key: 'reports', icon: BarChart2, href: '/admin/reports' },
         { key: 'settings', icon: Settings, href: '/admin/settings' },
+      ],
+    },
+  ],
+  // SRD 5.2 (TR1, TR2): the review queue and Reviewed arrive with certificate requests.
+  TRAINER: [
+    {
+      items: [
+        { key: 'reviewQueue', icon: ClipboardList },
+        { key: 'myPeople', icon: Users, href: '/trainer/people' },
+        { key: 'reviewed', icon: CheckSquare },
+        { key: 'myAccount', icon: User, href: '/trainer/account' },
       ],
     },
   ],

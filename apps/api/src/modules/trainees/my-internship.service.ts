@@ -27,7 +27,6 @@ import { DataSource, type EntityManager } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
 import { type Env } from '../../config/env';
 import { AuditService } from '../audit/audit.service';
-import { TeamMember } from '../content/team-member.entity';
 import { MailerService } from '../mailer/mailer.service';
 import { deliverableReviewedEmail, deliverableSubmittedEmail } from '../mailer/templates';
 import { safeFileName } from '../messages/messages.service';
@@ -105,10 +104,7 @@ export class MyInternshipService {
     if (!enrolment) return null;
     const db = this.dataSource.manager;
     const [record, registration, deliverables, levels] = await Promise.all([
-      db.getRepository(Internship).findOne({
-        where: { enrolmentId: enrolment.id },
-        relations: { mentor: true },
-      }),
+      db.getRepository(Internship).findOneBy({ enrolmentId: enrolment.id }),
       this.registration(profile.id, enrolment),
       this.deliverables(enrolment.id),
       this.levels(),
@@ -123,7 +119,7 @@ export class MyInternshipService {
         ? db.getRepository(RegistrationPayment).findOneBy({ registrationId: registration.id })
         : null,
     ]);
-    const mentor = record?.mentor ?? null;
+    const mentor = await this.mentorOf(enrolment.id, db);
     return {
       enrolmentId: enrolment.id,
       status: enrolment.status,
@@ -139,13 +135,7 @@ export class MyInternshipService {
         : null,
       deliverables: deliverables.map(deliverableView),
       mentor: mentor
-        ? {
-            name: mentor.name,
-            role: mentor.role,
-            photoUrl: mentor.photoUrl,
-            email: mentor.email,
-            nextMeeting: record?.nextMeeting ?? null,
-          }
+        ? { name: mentor.name, email: mentor.email, nextMeeting: record?.nextMeeting ?? null }
         : null,
       documents: {
         recommendationLetter: Boolean(registration?.recommendationLetterKey),
@@ -246,6 +236,20 @@ export class MyInternshipService {
       : null;
   }
 
+  /** SRD 5.2: the intern's mentor is the active trainer assigned to their internship. */
+  private async mentorOf(
+    enrolmentId: string,
+    db: EntityManager,
+  ): Promise<{ id: string; name: string; email: string | null } | null> {
+    const [row]: { id: string; name: string | null; email: string | null }[] = await db.query(
+      `SELECT u.id, u.name, u.email FROM trainer_assignments ta
+         JOIN users u ON u.id = ta.trainer_id
+        WHERE ta.enrolment_id = $1 AND u.status = 'ACTIVE'`,
+      [enrolmentId],
+    );
+    return row ? { id: row.id, name: row.name ?? row.email ?? '', email: row.email } : null;
+  }
+
   // ── Admin ─────────────────────────────────────────────────────────────
 
   async adminRecord(
@@ -259,7 +263,7 @@ export class MyInternshipService {
     const record = await db.getRepository(Internship).findOneBy({ enrolmentId });
     const registration = await this.registration(traineeId, enrolment, db);
     const levels = await this.levels(db);
-    const mentors = await db.getRepository(TeamMember).find({ order: { sortOrder: 'ASC' } });
+    const mentor = await this.mentorOf(enrolmentId, db);
     const deliverables = await this.deliverables(enrolmentId, db);
     const payment = await db.getRepository(EnrolmentFeePayment).findOne({
       where: { enrolmentId },
@@ -273,7 +277,6 @@ export class MyInternshipService {
         levelId: level?.id ?? null,
         durationMonths: record?.durationMonths ?? null,
         agreementSignedOn: record?.agreementSignedOn ?? null,
-        mentorId: record?.mentorId ?? null,
         nextMeeting: record?.nextMeeting ?? null,
         projectTitle: record?.projectTitle ?? null,
         projectDescription: record?.projectDescription ?? null,
@@ -284,12 +287,7 @@ export class MyInternshipService {
         programFee,
         mentorshipFee,
       })),
-      mentors: mentors.map(({ id, name, role, email }) => ({
-        id,
-        name,
-        role,
-        hasEmail: Boolean(email),
-      })),
+      mentor: mentor ? { id: mentor.id, name: mentor.name } : null,
       deliverables: deliverables.map(deliverableView),
       mentorshipFee: level
         ? {
@@ -323,12 +321,6 @@ export class MyInternshipService {
       ) {
         throw invalid('Choose a level from the list.', 'levelId');
       }
-      if (
-        input.mentorId &&
-        !(await manager.getRepository(TeamMember).existsBy({ id: input.mentorId }))
-      ) {
-        throw invalid('Choose a mentor from the list.', 'mentorId');
-      }
       if (input.agreementSignedOn && input.agreementSignedOn > kigaliToday()) {
         throw invalid('The date cannot be in the future.', 'agreementSignedOn');
       }
@@ -342,7 +334,7 @@ export class MyInternshipService {
           action: 'internship.update',
           entity: 'trainee',
           entityId: traineeId,
-          metadata: { project: input.projectTitle, mentorId: input.mentorId },
+          metadata: { project: input.projectTitle },
         },
         manager,
       );

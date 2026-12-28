@@ -4,10 +4,10 @@ import { parseSetCookies } from '@/lib/auth/set-cookie';
 import { maintenanceStatus } from '@/lib/site-status';
 
 const apiUrl = process.env.API_URL ?? 'http://localhost:4000';
-const DASHBOARDS = ['/trainee', '/employer', '/admin'];
+const DASHBOARDS = ['/trainee', '/employer', '/admin', '/trainer'];
 
 /** Pages whose session is refreshed here (dashboards, posting and applying, sign-in). */
-const REFRESHED = ['/trainee', '/employer', '/admin', '/jobs', '/pay', '/receipts'];
+const REFRESHED = ['/trainee', '/employer', '/admin', '/trainer', '/jobs', '/pay', '/receipts'];
 const REFRESHED_EXACT = ['/login', '/first-login', '/register/employer'];
 const isRefreshed = (pathname: string) =>
   REFRESHED_EXACT.includes(pathname) ||
@@ -49,7 +49,9 @@ function needsRefresh(token: string | undefined): boolean {
 function loginUrl(request: NextRequest): URL {
   const { pathname, search } = request.nextUrl;
   const login = request.nextUrl.clone();
-  login.pathname = pathname.startsWith('/admin') ? '/admin/login' : '/login';
+  // Admins and trainers share the staff login (SRD 5.2).
+  login.pathname =
+    pathname.startsWith('/admin') || pathname.startsWith('/trainer') ? '/admin/login' : '/login';
   // Employer dashboard links open the employer tab (`?as=employer`); the trainee tab is the default.
   const query = new URLSearchParams();
   if (pathname.startsWith('/employer')) query.set('as', 'employer');

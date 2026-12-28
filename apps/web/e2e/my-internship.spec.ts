@@ -5,7 +5,7 @@ import { signInAsNewTrainee } from './trainee-session';
 
 /*
  * I2 My internship (FR-INT-01), on the test database. A new intern waits for
- * a project; staff set the level, mentor, project and deliverables; the
+ * a project; staff set the level, project and deliverables (the mentor is the area's trainer); the
  * intern submits work, staff ask for changes, the intern resubmits and staff
  * approve; then staff record the mentorship fee.
  */
@@ -37,18 +37,6 @@ test('staff set up an internship; the intern submits work and it is reviewed', a
   test.setTimeout(150_000);
   const adminApi = await request.newContext({ baseURL, storageState: ADMIN_STATE });
 
-  // A mentor on the team (hidden from About, so other specs don't see it).
-  const mentorForm = {
-    data: JSON.stringify({
-      name: MENTOR,
-      role: 'Business & Operations Mentor',
-      linkedinUrl: '',
-      email: `mentor-${tag}@example.com`,
-      visible: false,
-    }),
-  };
-  expect((await adminApi.post('/api/admin/team', { multipart: mentorForm })).status()).toBe(201);
-
   const memberId = await signInAsNewTrainee(page, {
     fullName: NAME,
     email: EMAIL,
@@ -70,8 +58,19 @@ test('staff set up an internship; the intern submits work and it is reviewed', a
   await expect(
     page.getByRole('heading', { name: 'Your mentor will assign your project after orientation' }),
   ).toBeVisible();
-  await expect(page.getByText('Up Skills Hub will introduce your mentor soon.')).toBeVisible();
+  await expect(page.getByText('Your mentor will be assigned soon.')).toBeVisible();
   await shot(page, 'i2-waiting');
+
+  // SRD 5.2: the mentor is the trainer of the intern's area. A new ICT trainer
+  // is given the Unassigned ICT interns, this one included.
+  const invited = await adminApi.post('/api/admin/trainers', {
+    data: {
+      name: MENTOR,
+      email: `mentor-${tag}@example.com`,
+      subjects: [{ programId: null, levelCode: null, track: 'ICT' }],
+    },
+  });
+  expect(invited.status()).toBe(201);
 
   // Staff: the Internship tab on the intern's page.
   const admin = await browser.newPage({ storageState: ADMIN_STATE });
@@ -81,8 +80,7 @@ test('staff set up an internship; the intern submits work and it is reviewed', a
   await panel.getByRole('combobox', { name: 'Level' }).click();
   await admin.getByRole('option', { name: /University/ }).click();
   await panel.getByLabel(/^Length/).fill('3');
-  await panel.getByRole('combobox', { name: 'Mentor' }).click();
-  await admin.getByRole('option', { name: new RegExp(MENTOR) }).click();
+  await expect(panel.getByText(MENTOR)).toBeVisible();
   await panel.getByLabel(/^Next meeting/).fill('Wed 30 Dec, 10:00');
   await panel
     .getByRole('textbox', { name: /^Project(?! description)/ })

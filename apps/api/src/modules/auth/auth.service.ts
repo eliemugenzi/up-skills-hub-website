@@ -100,7 +100,8 @@ export class AuthService implements OnModuleInit {
   async validateAdmin(email: string, password: string) {
     const key = attemptKey(Role.ADMIN, email);
     await this.attempts.assertNotLocked(key);
-    const user = await this.users.findByEmail(Role.ADMIN, email);
+    // Admins and trainers share the staff login (SRD 5.2).
+    const user = await this.users.findStaffByEmail(email);
     return this.checkPassword(user, password, key, BAD_EMAIL_MESSAGE);
   }
 
@@ -289,7 +290,7 @@ export class AuthService implements OnModuleInit {
       );
     }
     const result = await this.applyNewPassword(auth, user, input.newPassword);
-    if (user.role === Role.ADMIN) {
+    if (isStaffRole(user.role)) {
       // FR-ADM-10: a staff password change is an admin action.
       await this.audit.record({
         actorId: user.id,
@@ -322,7 +323,9 @@ export class AuthService implements OnModuleInit {
     const user =
       input.as === Role.TRAINEE
         ? await this.users.findByMemberId(input.identifier)
-        : await this.users.findByEmail(input.as, input.identifier);
+        : input.as === Role.ADMIN
+          ? await this.users.findStaffByEmail(input.identifier)
+          : await this.users.findByEmail(input.as, input.identifier);
     if (!user?.email || user.status !== UserStatus.ACTIVE) return;
 
     const token = randomToken();
@@ -336,8 +339,9 @@ export class AuthService implements OnModuleInit {
     const url = new URL('/reset-password', this.config.get('WEB_ORIGIN', { infer: true }));
     url.searchParams.set('token', token);
     // Only tells the page where "Log in" leads afterwards; the token decides the account.
-    if (user.role === Role.ADMIN) url.searchParams.set('for', 'staff');
-    const name = user.traineeProfile?.fullName ?? user.employerProfile?.contactPerson ?? 'there';
+    if (isStaffRole(user.role)) url.searchParams.set('for', 'staff');
+    const name =
+      user.traineeProfile?.fullName ?? user.employerProfile?.contactPerson ?? user.name ?? 'there';
     try {
       await this.mailer.send(user.email, passwordResetEmail(name, url.toString()));
     } catch {
@@ -393,7 +397,7 @@ export class AuthService implements OnModuleInit {
     await this.sessions.revokeAllForUser(user.id);
     await this.attempts.clear(...this.identifiersOf(user));
     // FR-ADM-10: a staff password change is an admin action.
-    if (user.role === Role.ADMIN) {
+    if (isStaffRole(user.role)) {
       await this.audit.record({
         actorId: user.id,
         action: 'auth.admin_password_reset',
@@ -436,7 +440,9 @@ export class AuthService implements OnModuleInit {
   private identifiersOf(user: User): string[] {
     const keys: string[] = [];
     if (user.traineeProfile) keys.push(attemptKey(Role.TRAINEE, user.traineeProfile.memberId));
-    if (user.email) keys.push(attemptKey(user.role, user.email));
+    // Staff attempts are counted under one key whatever their role (see validateAdmin).
+    if (user.email)
+      keys.push(attemptKey(isStaffRole(user.role) ? Role.ADMIN : user.role, user.email));
     return keys;
   }
 
@@ -448,4 +454,9 @@ export class AuthService implements OnModuleInit {
       pwd: user.mustChangePassword,
     });
   }
+}
+
+/** Admins and trainers: staff who sign in at /admin/login with the emailed code. */
+export function isStaffRole(role: Role): boolean {
+  return role === Role.ADMIN || role === Role.TRAINER;
 }

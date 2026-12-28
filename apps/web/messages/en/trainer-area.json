@@ -1,0 +1,39 @@
+{
+  "TrainerArea": {
+    "people": {
+      "metaTitle": "My trainees & interns",
+      "title": "My trainees & interns",
+      "count": "{count, plural, one {# learner} other {# learners}}",
+      "intro": "People enrolled in {subjects} who are assigned to you.",
+      "introNone": "An admin hasn't given you any programs yet.",
+      "programFilter": "Program",
+      "allPrograms": "All assigned programs",
+      "kindFilter": "Kind",
+      "allKinds": "All kinds",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Name or ID…",
+      "tableLabel": "My trainees and interns",
+      "columns": {
+        "person": "Person",
+        "program": "Program",
+        "kind": "Kind",
+        "started": "Started",
+        "status": "Status"
+      },
+      "inProgress": "In progress",
+      "completed": "Completed {date}",
+      "startedOn": "Started {date}",
+      "emptyTitle": "Nobody is assigned to you yet",
+      "emptyText": "Trainees and interns appear here when an admin assigns them to you.",
+      "emptySearchTitle": "No one matches",
+      "emptySearch": "Try another program, kind or name."
+    },
+    "account": {
+      "metaTitle": "My account",
+      "title": "My account",
+      "intro": "Your name, the programs you teach and your password.",
+      "teaches": "What you teach",
+      "teachesHelp": "Set by an Up Skills Hub admin. Ask them to change it."
+    }
+  }
+}

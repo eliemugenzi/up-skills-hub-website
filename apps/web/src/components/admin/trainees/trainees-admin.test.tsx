@@ -3,7 +3,8 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { NextIntlClientProvider } from 'next-intl';
 import { type ReactElement } from 'react';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import messages from '../../../../messages/en/admin-trainees.json';
+import traineeMessages from '../../../../messages/en/admin-trainees.json';
+import trainerMessages from '../../../../messages/en/admin-trainers.json';
 import { EnrolmentBadges } from './enrolment-badges';
 import { ImportTrainees } from './import-trainees';
 import { TraineeTable } from './trainee-table';
@@ -18,8 +19,11 @@ const actions = vi.hoisted(() => ({
   setBadgeAction: vi.fn(),
   setStageAction: vi.fn(),
   importTraineesAction: vi.fn(),
+  changeTrainerAction: vi.fn(),
 }));
 vi.mock('@/app/admin/trainees/actions', () => actions);
+
+const messages = { ...traineeMessages, ...trainerMessages };
 
 const renderAdmin = (ui: ReactElement) =>
   render(
@@ -37,6 +41,16 @@ const person = (id: string, fullName: string) => ({
   phone: '0788 000 000',
   status: TraineeAccountStatus.ACTIVE,
   programs: ['Frontend Development'],
+  trainers: [
+    {
+      enrolmentId: `00000000-0000-4000-8000-00000000000${id}`,
+      programId: '00000000-0000-4000-8000-0000000000fd',
+      programName: 'Frontend Development',
+      code: 'FD',
+      trainer:
+        id === '1' ? { id: '00000000-0000-4000-8000-0000000000aa', name: 'Jean Paul' } : null,
+    },
+  ],
   createdAt: '2026-12-01T08:00:00.000Z',
   lastLoginAt: null,
 });
@@ -237,5 +251,67 @@ describe('EnrolmentBadges (Ad2)', () => {
     const dialog = screen.getByRole('dialog');
     fireEvent.click(within(dialog).getByRole('button', { name: 'Give the badge' }));
     expect(await within(dialog).findByText('The date cannot be in the future.')).toBeTruthy();
+  });
+});
+
+describe('TraineeTable trainers (SRD 5.2)', () => {
+  const trainers = [
+    {
+      id: '00000000-0000-4000-8000-0000000000aa',
+      name: 'Jean Paul',
+      activeCount: 14,
+      subjects: [],
+    },
+    {
+      id: '00000000-0000-4000-8000-0000000000bb',
+      name: 'Diane',
+      activeCount: 3,
+      subjects: [
+        {
+          programId: '00000000-0000-4000-8000-0000000000fd',
+          levelCode: null,
+          track: null,
+          programName: 'Frontend Development',
+          code: 'FD',
+        },
+      ],
+    },
+  ];
+
+  it('shows each trainer, or Unassigned', () => {
+    renderAdmin(<TraineeTable trainees={[person('1', 'Ann One'), person('2', 'Ben Two')]} />);
+    expect(screen.getAllByText('Jean Paul').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Unassigned').length).toBeGreaterThan(0);
+  });
+
+  it('bulk-assigns the shared program, suggesting who teaches it, with a reason', async () => {
+    actions.changeTrainerAction.mockResolvedValue({ ok: true, data: { changed: 2 } });
+    renderAdmin(
+      <TraineeTable
+        trainees={[person('1', 'Ann One'), person('2', 'Ben Two')]}
+        trainers={trainers}
+      />,
+    );
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Select everyone on this page' }));
+    fireEvent.click(screen.getByRole('button', { name: /Assign trainer/ }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('Program: Frontend Development (FD)')).toBeTruthy();
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Assign to 2 people' }));
+    expect(await within(dialog).findByText('Give a reason for the change.')).toBeTruthy();
+    expect(actions.changeTrainerAction).not.toHaveBeenCalled();
+    fireEvent.change(within(dialog).getByLabelText(/Reason/), { target: { value: 'New intake' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Assign to 2 people' }));
+    await waitFor(() =>
+      expect(actions.changeTrainerAction).toHaveBeenCalledWith({
+        enrolmentIds: [
+          '00000000-0000-4000-8000-000000000001',
+          '00000000-0000-4000-8000-000000000002',
+        ],
+        // Diane teaches Frontend Development, so she is suggested first.
+        trainerId: '00000000-0000-4000-8000-0000000000bb',
+        reason: 'New intake',
+      }),
+    );
+    expect(await screen.findByText('Diane is now the trainer for 2 people.')).toBeTruthy();
   });
 });

@@ -297,7 +297,7 @@ export type EmployerRegistration = z.output<typeof employerRegistrationSchema>;
 /** The signed-in user, as returned by GET /api/auth/me and every login. */
 export const sessionUserSchema = z.object({
   id: z.uuid(),
-  role: z.enum([Role.TRAINEE, Role.EMPLOYER, Role.ADMIN]),
+  role: z.enum([Role.TRAINEE, Role.EMPLOYER, Role.ADMIN, Role.TRAINER]),
   displayName: z.string(),
   email: z.string().nullable(),
   mustChangePassword: z.boolean(),
@@ -352,6 +352,7 @@ export const DASHBOARD_PATHS = {
   TRAINEE: '/trainee',
   EMPLOYER: '/employer',
   ADMIN: '/admin',
+  TRAINER: '/trainer',
 } as const satisfies Record<SessionUser['role'], string>;
 
 /** Masks an email for display: "info@imena.rw" → "i***@imena.rw". */

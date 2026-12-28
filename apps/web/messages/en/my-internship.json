@@ -76,10 +76,11 @@
     },
     "mentor": {
       "overline": "Mentor",
-      "none": "Up Skills Hub will introduce your mentor soon.",
+      "none": "Your mentor will be assigned soon.",
       "meeting": "Next meeting: {meeting}",
       "message": "Message mentor",
-      "messageLabel": "Email {name}"
+      "messageLabel": "Email {name}",
+      "role": "Your trainer and mentor"
     },
     "documents": {
       "title": "Documents",

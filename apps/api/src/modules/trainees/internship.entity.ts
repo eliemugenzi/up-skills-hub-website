@@ -11,7 +11,6 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { BaseEntity } from '../../database/base.entity';
-import { TeamMember } from '../content/team-member.entity';
 import { InternshipLevel } from '../programs/program.entity';
 import { User } from '../users/user.entity';
 import { Enrolment } from './enrolment.entity';
@@ -46,13 +45,6 @@ export class Internship {
 
   @Column({ name: 'agreement_signed_on', type: 'date', nullable: true })
   agreementSignedOn: string | null;
-
-  @Column({ name: 'mentor_id', type: 'uuid', nullable: true })
-  mentorId: string | null;
-
-  @ManyToOne(() => TeamMember, { onDelete: 'SET NULL' })
-  @JoinColumn({ name: 'mentor_id' })
-  mentor?: TeamMember | null;
 
   /** e.g. "Wed 30 Dec, 10:00". */
   @Column({ name: 'next_meeting', type: 'varchar', length: 80, nullable: true })

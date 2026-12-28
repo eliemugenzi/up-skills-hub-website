@@ -48,7 +48,7 @@ export function DashboardSidebar({
   const brand = (
     <span className="flex items-center gap-sm">
       <Logo className="[&_img]:size-10 [&>span]:text-label" />
-      {kind === 'ADMIN' ? (
+      {kind === 'ADMIN' || kind === 'TRAINER' ? (
         <span className="rounded-full bg-accent-container px-sm text-caption text-on-accent-container">
           {t('staff')}
         </span>

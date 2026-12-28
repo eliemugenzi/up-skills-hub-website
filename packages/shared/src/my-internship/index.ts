@@ -73,11 +73,13 @@ export const myInternshipSchema = z.object({
   stage: z.number().int().nullable(),
   project: z.object({ title: z.string(), description: z.string().nullable() }).nullable(),
   deliverables: z.array(deliverableSchema),
+  /**
+   * SRD 5.2: the mentor is the trainer assigned to the intern's area. Null
+   * while Unassigned ("Your mentor will be assigned soon").
+   */
   mentor: z
     .object({
       name: z.string(),
-      role: z.string(),
-      photoUrl: z.string().nullable(),
       email: z.string().nullable(),
       nextMeeting: z.string().nullable(),
     })
@@ -119,7 +121,6 @@ export const internshipDetailsSchema = z.object({
     .max(24, 'Use 1 to 24 months.')
     .nullable(),
   agreementSignedOn: z.iso.date().nullable(),
-  mentorId: z.uuid().nullable(),
   nextMeeting: z
     .string()
     .trim()
@@ -213,7 +214,6 @@ export const adminInternRecordSchema = z.object({
     levelId: z.uuid().nullable(),
     durationMonths: z.number().int().nullable(),
     agreementSignedOn: z.iso.date().nullable(),
-    mentorId: z.uuid().nullable(),
     nextMeeting: z.string().nullable(),
     projectTitle: z.string().nullable(),
     projectDescription: z.string().nullable(),
@@ -227,9 +227,8 @@ export const adminInternRecordSchema = z.object({
       mentorshipFee: z.number().int(),
     }),
   ),
-  mentors: z.array(
-    z.object({ id: z.uuid(), name: z.string(), role: z.string(), hasEmail: z.boolean() }),
-  ),
+  /** SRD 5.2: the trainer for the intern's area, changed from the Trainer card. */
+  mentor: z.object({ id: z.uuid(), name: z.string() }).nullable(),
   deliverables: z.array(deliverableSchema),
   mentorshipFee: z
     .object({

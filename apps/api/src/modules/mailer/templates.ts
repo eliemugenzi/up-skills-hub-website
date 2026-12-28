@@ -908,3 +908,143 @@ export function deliverableReviewedEmail(
     { type: 'button', label: 'Open My internship', url: internshipUrl },
   ]);
 }
+
+// ── Trainers (SRD 5.2, FR-ADM-14) ────────────────────────────────────────
+
+/** AD11 Invite staff → Trainer: the account and its temporary password. */
+export function trainerAccountEmail(
+  account: { name: string; password: string; subjects: string[] },
+  loginUrl: string,
+): EmailMessage {
+  return email(
+    'Your Up Skills Hub trainer account',
+    'Your trainer account is ready. Log in with the temporary password inside.',
+    [
+      { type: 'heading', overline: 'Staff account', text: 'Your trainer account is ready' },
+      { type: 'paragraph', text: `Hello ${account.name},` },
+      {
+        type: 'paragraph',
+        text: 'An Up Skills Hub trainer account was created for this email address. You will see the trainees and interns assigned to you and review their certificate requests.',
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'You teach', value: account.subjects.join(', ') },
+          { label: 'Temporary password', value: account.password, mono: true },
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'Log in on the staff login page with this email and password. We will email you a 6-digit code to finish logging in, then ask you to choose your own password.',
+      },
+      { type: 'button', label: 'Go to staff login', url: loginUrl },
+      {
+        type: 'note',
+        text: 'If you did not expect this email, tell your Up Skills Hub team straight away.',
+      },
+    ],
+  );
+}
+
+/** One person in a trainer email: "Aline Uwase (USH-2026-TRA-FD-0001), Frontend Development". */
+export interface AssignedPersonLine {
+  fullName: string;
+  memberId: string;
+  program: string;
+}
+
+const personLines = (people: AssignedPersonLine[]) => ({
+  type: 'details' as const,
+  rows: people.slice(0, 20).map((person) => ({
+    label: person.program,
+    value: `${person.fullName} (${person.memberId})`,
+  })),
+});
+
+/** FR-TRA-07: to the trainer who now has these people. */
+export function trainerAssignedEmail(
+  trainerName: string,
+  people: AssignedPersonLine[],
+  url: string,
+): EmailMessage {
+  const count = people.length;
+  const what =
+    count === 1 ? 'A trainee was assigned to you' : `${count} people were assigned to you`;
+  return email(`${what} on Up Skills Hub`, 'You will review their certificate requests.', [
+    { type: 'heading', overline: 'Trainer', text: what },
+    { type: 'paragraph', text: `Hello ${trainerName},` },
+    {
+      type: 'paragraph',
+      text:
+        count === 1
+          ? 'You are now the trainer of this person and will review their certificate requests:'
+          : 'You are now the trainer of these people and will review their certificate requests:',
+    },
+    personLines(people),
+    ...(count > 20
+      ? [
+          {
+            type: 'paragraph' as const,
+            text: `And ${count - 20} more. See them all in your trainer area.`,
+          },
+        ]
+      : []),
+    { type: 'button', label: 'Open my trainees and interns', url },
+  ]);
+}
+
+/** FR-TRA-07: to the trainer who no longer has these people. */
+export function trainerUnassignedEmail(
+  trainerName: string,
+  people: AssignedPersonLine[],
+): EmailMessage {
+  const count = people.length;
+  const what =
+    count === 1
+      ? 'A trainee was moved to another trainer'
+      : `${count} people were moved to another trainer`;
+  return email(`${what} on Up Skills Hub`, 'They no longer appear in your trainer area.', [
+    { type: 'heading', overline: 'Trainer', text: what },
+    { type: 'paragraph', text: `Hello ${trainerName},` },
+    {
+      type: 'paragraph',
+      text: 'You are no longer the trainer of the people below, so they no longer appear in your trainer area:',
+    },
+    personLines(people),
+    ...(count > 20 ? [{ type: 'paragraph' as const, text: `And ${count - 20} more.` }] : []),
+    {
+      type: 'note',
+      text: 'If this looks wrong, ask an Up Skills Hub admin.',
+    },
+  ]);
+}
+
+/** FR-TRA-07: to the trainee or intern whose trainer changed. */
+export function traineeTrainerChangedEmail(
+  fullName: string,
+  program: string,
+  trainerName: string | null,
+): EmailMessage {
+  return email(
+    trainerName
+      ? `Your trainer for ${program} is now ${trainerName}`
+      : `Your trainer for ${program} is changing`,
+    trainerName
+      ? 'They will review your certificate request when you finish.'
+      : 'A new trainer will be assigned to you soon.',
+    [
+      { type: 'heading', overline: 'Your trainer', text: program },
+      { type: 'paragraph', text: `Hello ${fullName},` },
+      {
+        type: 'paragraph',
+        text: trainerName
+          ? `${trainerName} is now your trainer for ${program}. They will review your certificate request when you finish.`
+          : `Your trainer for ${program} has changed. Up Skills Hub will assign you a new trainer soon.`,
+      },
+      {
+        type: 'note',
+        text: 'Questions? Reply to this email or contact Up Skills Hub.',
+      },
+    ],
+  );
+}

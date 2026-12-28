@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { COURSE_MODES } from '../content/index.js';
 import { MemberKind } from '../auth/index.js';
 import { INTERNSHIP_TRACKS, programChoiceSchema, rwandaPhoneSchema } from '../leads/index.js';
+import { assignmentSummarySchema, trainerAssignmentViewSchema } from '../trainers/index.js';
 import {
   EnrolmentStatus,
   registrationPaymentSchema,
@@ -55,6 +56,8 @@ export const traineeListQuerySchema = z.object({
     .regex(/^[a-z0-9-]+$/)
     .optional(),
   q: z.string().trim().max(100).optional(),
+  /** FR-TRA-04: a trainer's id, or UNASSIGNED for people with a program that has none. */
+  trainer: z.union([z.uuid(), z.literal('UNASSIGNED')]).optional(),
   page: z.coerce.number().int().min(1).max(10_000).default(1),
 });
 export type TraineeListQuery = Omit<z.input<typeof traineeListQuerySchema>, 'page'> & {
@@ -71,6 +74,8 @@ export const traineeSummarySchema = z.object({
   status: traineeAccountStatusSchema,
   /** Names of the programs they are enrolled in, first chosen first. */
   programs: z.array(z.string()),
+  /** SRD 5.2: the trainer of each of their programs (or of the intern's area). */
+  trainers: z.array(assignmentSummarySchema),
   createdAt: z.iso.datetime(),
   lastLoginAt: z.iso.datetime().nullable(),
 });
@@ -83,6 +88,8 @@ export const traineeListResponseSchema = z.object({
   pageSize: z.number().int(),
   /** Accounts that are not deactivated, for the header ("214 active"). */
   activeCount: z.number().int(),
+  /** FR-TRA-04: active accounts with at least one program that has no trainer. */
+  unassignedCount: z.number().int(),
 });
 export type TraineeListResponse = z.infer<typeof traineeListResponseSchema>;
 
@@ -128,6 +135,8 @@ export const traineeDetailSchema = traineeSummarySchema.extend({
   /** FR-ID-05: the ID issued before SRD 5.1; it still signs in. */
   legacyMemberId: z.string().nullable(),
   enrolments: z.array(enrolmentViewSchema),
+  /** SRD 5.2: trainer per program with the assignment history (FR-TRA-07). */
+  assignments: z.array(trainerAssignmentViewSchema),
   registrations: z.array(traineeRegistrationViewSchema),
   activity: z.array(traineeActivitySchema),
 });

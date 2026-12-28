@@ -5,8 +5,10 @@ import {
   type InternshipTrack,
   MemberKind,
   RegistrationStatus,
+  type TrainerPlanItem,
 } from '@up-skills-hub/shared';
 import { CircleCheck, UserPlus, XCircle } from 'lucide-react';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import {
@@ -46,6 +48,8 @@ export function RegistrationActions({
     internshipTrack: InternshipTrack | null;
     /** FR-ID-01: the ID the account would get now. */
     nextMemberId: string | null;
+    /** FR-TRA-02: the suggested trainer per program. */
+    trainerPlan: TrainerPlanItem[];
   };
   feeLabel: string;
 }) {
@@ -56,6 +60,7 @@ export function RegistrationActions({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = useState(false);
+  const [picks, setPicks] = useState<Record<string, string>>({});
   const [reason, setReason] = useState('');
   const { id, status, track } = registration;
   const createLabel =
@@ -77,20 +82,37 @@ export function RegistrationActions({
         document.getElementById(`area-${id}`)?.focus();
         return;
       }
-      const result = await createAccountAction(id, area || null);
+      const trainers = registration.trainerPlan
+        // The internship's suggestion depends on the area; a changed area is matched again by the API.
+        .filter((item) => !(item.internshipTrack && area !== registration.internshipTrack))
+        .filter((item) => picks[item.programId] !== undefined)
+        .map((item) => ({
+          programId: item.programId,
+          trainerId: picks[item.programId] === UNASSIGNED ? null : picks[item.programId]!,
+        }));
+      const result = await createAccountAction(id, area || null, trainers);
       if (!result.ok) {
         setError(result.message);
         return;
       }
       const { memberId, created } = result.data;
+      const names = registration.trainerPlan
+        .map((item) => {
+          const chosen = picks[item.programId] ?? item.suggestedTrainerId ?? UNASSIGNED;
+          return item.trainers.find((trainer) => trainer.id === chosen)?.name;
+        })
+        .filter(Boolean);
+      const message = created
+        ? t('actions.accountCreated', {
+            kind: t(`kinds.${track}`),
+            memberId,
+            email: registration.email,
+          })
+        : t('actions.programsAdded', { memberId, email: registration.email });
       setDone(
-        created
-          ? t('actions.accountCreated', {
-              kind: t(`kinds.${track}`),
-              memberId,
-              email: registration.email,
-            })
-          : t('actions.programsAdded', { memberId, email: registration.email }),
+        names.length
+          ? `${message} ${t('trainer.created', { names: [...new Set(names)].join(', ') })}`
+          : message,
       );
     });
 
@@ -107,6 +129,15 @@ export function RegistrationActions({
         <Alert tone="info">{t('actions.cancelled')}</Alert>
       ) : null}
 
+      {/* Full width above the buttons: squeezed into the button row it wrapped word by word. */}
+      {status === RegistrationStatus.CONFIRMED && registration.trainerPlan.length ? (
+        <TrainerPlan
+          plan={registration.trainerPlan}
+          picks={picks}
+          onPick={(programId, value) => setPicks((current) => ({ ...current, [programId]: value }))}
+          areaChanged={area !== (registration.internshipTrack ?? '')}
+        />
+      ) : null}
       {OPEN.includes(status) ? (
         <div className="flex flex-col-reverse gap-md sm:flex-row sm:items-center sm:justify-between">
           <Button
@@ -234,5 +265,99 @@ export function RegistrationActions({
         </div>
       </Dialog>
     </div>
+  );
+}
+
+const UNASSIGNED = 'unassigned';
+
+/**
+ * Ad7 Trainer section (FR-TRA-02/03, FR-TRA-04): one row per program with
+ * the suggested trainer (fewest active trainees), any other trainer, or
+ * Unassigned. A program nobody teaches yet says so and links to inviting one.
+ */
+function TrainerPlan({
+  plan,
+  picks,
+  onPick,
+  areaChanged,
+}: {
+  plan: TrainerPlanItem[];
+  picks: Record<string, string>;
+  onPick: (programId: string, value: string) => void;
+  areaChanged: boolean;
+}) {
+  const t = useTranslations('AdminRegistrations.trainer');
+  const label = (item: TrainerPlanItem) => {
+    const name = item.optionLabel ? `${item.programName} · ${item.optionLabel}` : item.programName;
+    return item.code ? `${name} (${item.code})` : name;
+  };
+  return (
+    <section
+      aria-labelledby="trainer-plan-title"
+      className="flex w-full flex-col gap-md rounded-lg border border-outline bg-surface-alt p-md"
+    >
+      <div className="flex flex-col gap-xs">
+        <h3 id="trainer-plan-title" className="text-label text-on-surface">
+          {t('title')}
+        </h3>
+        <p className="text-caption text-on-surface-variant">{t('intro')}</p>
+      </div>
+      {plan.map((item) => {
+        const fieldId = `trainer-plan-${item.programId}`;
+        if (item.internshipTrack && areaChanged) {
+          return (
+            <p key={item.programId} className="text-body-sm text-on-surface-variant">
+              {t('areaChanged', { program: label(item) })}
+            </p>
+          );
+        }
+        if (!item.trainers.length) {
+          return (
+            <div key={item.programId} className="flex flex-col gap-xs text-body-sm">
+              <span className="text-label text-on-surface">{label(item)}</span>
+              <p className="text-on-surface-variant">
+                {t.rich('noTrainers', {
+                  link: (chunks) => (
+                    <Link href="/admin/settings" className="text-primary underline focus-ring">
+                      {chunks}
+                    </Link>
+                  ),
+                })}
+              </p>
+            </div>
+          );
+        }
+        const value = picks[item.programId] ?? item.suggestedTrainerId ?? UNASSIGNED;
+        return (
+          <Field
+            key={item.programId}
+            id={fieldId}
+            label={label(item)}
+            helper={item.suggestedTrainerId ? t('suggestedHelp') : t('nobodyTeaches')}
+          >
+            <Select
+              id={fieldId}
+              value={value}
+              onChange={(event) => onPick(item.programId, event.target.value)}
+            >
+              {item.trainers.map((trainer) => (
+                <option key={trainer.id} value={trainer.id}>
+                  {t(
+                    trainer.id === item.suggestedTrainerId
+                      ? 'optionSuggested'
+                      : trainer.teaches
+                        ? 'option'
+                        : 'optionOther',
+                    { name: trainer.name, count: trainer.activeCount },
+                  )}
+                </option>
+              ))}
+              <option value={UNASSIGNED}>{t('unassigned')}</option>
+            </Select>
+          </Field>
+        );
+      })}
+      <p className="text-caption text-on-surface-variant">{t('later')}</p>
+    </section>
   );
 }

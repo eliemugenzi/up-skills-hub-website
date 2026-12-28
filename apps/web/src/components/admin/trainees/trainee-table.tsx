@@ -1,12 +1,18 @@
 'use client';
 
 import { formatDate, TraineeBulkAction, type TraineeSummary } from '@up-skills-hub/shared';
-import { KeyRound, UserCheck, UserX, X } from 'lucide-react';
+import { KeyRound, UserCheck, UserCog, UserX, X } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import { bulkTraineesAction } from '@/app/admin/trainees/actions';
 import { submittedWhen } from '@/components/admin/registrations/registration-format';
+import {
+  ChangeTrainerDialog,
+  type TrainerChangeGroup,
+} from '@/components/admin/trainers/change-trainer-dialog';
+import { TrainerCell } from '@/components/admin/trainers/trainer-cell';
+import { targetKey, type TrainerOption } from '@/components/admin/trainers/trainer-format';
 import { Alert } from '@/components/ui/alert';
 import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
@@ -22,8 +28,16 @@ type Pending = { action: TraineeBulkAction; ids: string[] } | null;
  * person and a bar of bulk actions once someone is selected. Opening a
  * person goes to their account page.
  */
-export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
+export function TraineeTable({
+  trainees,
+  trainers = [],
+}: {
+  trainees: TraineeSummary[];
+  /** SRD 5.2: active trainers, for bulk assign. */
+  trainers?: TrainerOption[];
+}) {
   const t = useTranslations('AdminTrainees');
+  const [assigning, setAssigning] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [pending, setPending] = useState<Pending>(null);
   const [result, setResult] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
@@ -74,6 +88,36 @@ export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
         ? t('bulk.confirmDeactivate')
         : t('bulk.confirmReactivate');
 
+  /** FR-TRA-05 bulk assign: the programs every selected person has (Only programs shared by all…). */
+  const sharedGroups = (): TrainerChangeGroup[] => {
+    const people = trainees.filter((trainee) => chosen.includes(trainee.id));
+    if (!people.length) return [];
+    const groups = new Map<string, TrainerChangeGroup & { people: Set<string> }>();
+    for (const person of people) {
+      for (const assignment of person.trainers) {
+        const key = targetKey(assignment);
+        const group = groups.get(key) ?? {
+          key,
+          label: assignment.code
+            ? `${assignment.programName} (${assignment.code})`
+            : assignment.programName,
+          target: assignment,
+          enrolmentIds: [],
+          currentTrainerId: assignment.trainer?.id ?? null,
+          people: new Set<string>(),
+        };
+        group.enrolmentIds.push(assignment.enrolmentId);
+        group.people.add(person.id);
+        if ((assignment.trainer?.id ?? null) !== group.currentTrainerId)
+          group.currentTrainerId = null;
+        groups.set(key, group);
+      }
+    }
+    return [...groups.values()]
+      .filter((group) => group.people.size === people.length)
+      .map(({ people: _people, ...group }) => group);
+  };
+
   const programs = (trainee: TraineeSummary) =>
     trainee.programs.length === 0
       ? t('noPrograms')
@@ -98,6 +142,15 @@ export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
           <p className="mr-auto text-label text-on-primary-container" aria-live="polite">
             {t('bulk.selected', { count: chosen.length })}
           </p>
+          <Button
+            type="button"
+            variant="secondary"
+            size="compact"
+            onClick={() => setAssigning(true)}
+          >
+            <UserCog className="size-4" strokeWidth={1.75} aria-hidden />
+            {t('bulk.assignTrainer')}
+          </Button>
           <Button
             type="button"
             variant="secondary"
@@ -160,6 +213,9 @@ export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
                 {t('columns.programs')}
               </th>
               <th scope="col" className="px-md py-md">
+                {t('columns.trainer')}
+              </th>
+              <th scope="col" className="px-md py-md">
                 {t('columns.status')}
               </th>
               <th scope="col" className="px-md py-md">
@@ -212,6 +268,9 @@ export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
                 </td>
                 <td className="px-md py-md text-on-surface">{programs(trainee)}</td>
                 <td className="px-md py-md">
+                  <TrainerCell assignments={trainee.trainers} />
+                </td>
+                <td className="px-md py-md">
                   <Badge tone={ACCOUNT_STATUS_TONES[trainee.status]}>
                     {t(`statuses.${trainee.status}`)}
                   </Badge>
@@ -262,6 +321,7 @@ export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
                 <Badge tone={KIND_TONES[trainee.kind]}>{t(`kind.${trainee.kind}`)}</Badge>
               </div>
               <p className="text-body-sm text-on-surface">{programs(trainee)}</p>
+              <TrainerCell assignments={trainee.trainers} />
               <p className="text-caption text-on-surface-variant">
                 {t('columns.lastLogin')}: {lastLogin(trainee.lastLoginAt)}
               </p>
@@ -269,6 +329,20 @@ export function TraineeTable({ trainees }: { trainees: TraineeSummary[] }) {
           </li>
         ))}
       </ul>
+
+      {assigning ? (
+        <ChangeTrainerDialog
+          open
+          onClose={() => setAssigning(false)}
+          groups={sharedGroups()}
+          trainers={trainers}
+          people={chosen.length}
+          onDone={(text) => {
+            setSelected(new Set());
+            setResult({ tone: 'success', text });
+          }}
+        />
+      ) : null}
 
       <Dialog
         open={pending !== null}

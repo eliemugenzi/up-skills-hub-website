@@ -290,6 +290,7 @@ export async function RegistrationDetail({
           memberId: registration.memberId,
           internshipTrack: registration.internshipTrack,
           nextMemberId: registration.nextMemberId,
+          trainerPlan: registration.trainerPlan,
         }}
         feeLabel={feeLabel}
       />

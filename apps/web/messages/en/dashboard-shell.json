@@ -11,7 +11,8 @@
       "ADMIN": "Admin",
       "TRAINEE": "Trainee",
       "INTERN": "Intern",
-      "EMPLOYER": "Employer"
+      "EMPLOYER": "Employer",
+      "TRAINER": "Trainer"
     },
     "groups": {
       "people": "People",
@@ -50,7 +51,11 @@
       "testimonials": "My Testimonials",
       "companyProfile": "Company profile",
       "myJobs": "My Jobs",
-      "applicants": "Applicants"
+      "applicants": "Applicants",
+      "reviewQueue": "Review queue",
+      "myPeople": "My trainees & interns",
+      "reviewed": "Reviewed",
+      "myAccount": "My account"
     },
     "countLabel": "{count, plural, one {# new} other {# new}}"
   }

@@ -67,6 +67,7 @@ function sample(): RegistrationDetail {
     fieldOfStudy: 'Computer Science',
     internshipTrack: null,
     nextMemberId: null,
+    trainerPlan: [],
     educationLevel: 'UNIVERSITY',
     hasLaptop: true,
     referralSource: null,

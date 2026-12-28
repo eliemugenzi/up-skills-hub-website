@@ -27,3 +27,4 @@ export * from './my-internship/index.js';
 export * from './site-status/index.js';
 export * from './program-admin/index.js';
 export * from './trainees/index.js';
+export * from './trainers/index.js';

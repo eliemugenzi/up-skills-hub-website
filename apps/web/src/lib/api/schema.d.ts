@@ -884,6 +884,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/trainers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTrainersController_list"];
+        put?: never;
+        post: operations["AdminTrainersController_invite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trainers/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminTrainersController_subjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trainers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminTrainersController_update"];
+        trace?: never;
+    };
+    "/api/admin/trainers/{id}/resend-login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminTrainersController_resendLogin"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trainers/{id}/deactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminTrainersController_deactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trainers/{id}/reactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminTrainersController_reactivate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/trainer-assignments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminTrainersController_change"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/people": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TrainerAreaController_people"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TrainerAreaController_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/account": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["TrainerAreaController_updateAccount"];
+        trace?: never;
+    };
     "/api/employers/register": {
         parameters: {
             query?: never;
@@ -3183,6 +3343,19 @@ export interface components {
                 /** @enum {string} */
                 status: "ACTIVE" | "MUST_CHANGE_PASSWORD" | "DEACTIVATED";
                 programs: string[];
+                trainers: {
+                    /** Format: uuid */
+                    enrolmentId: string;
+                    /** Format: uuid */
+                    programId: string;
+                    programName: string;
+                    code: string | null;
+                    trainer: {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                    } | null;
+                }[];
                 /** Format: date-time */
                 createdAt: string;
                 /** Format: date-time */
@@ -3192,6 +3365,7 @@ export interface components {
             page: number;
             pageSize: number;
             activeCount: number;
+            unassignedCount: number;
         };
         CreateTraineeDto: {
             fullName: string;
@@ -3252,6 +3426,19 @@ export interface components {
                 /** @enum {string} */
                 status: "ACTIVE" | "MUST_CHANGE_PASSWORD" | "DEACTIVATED";
                 programs: string[];
+                trainers: {
+                    /** Format: uuid */
+                    enrolmentId: string;
+                    /** Format: uuid */
+                    programId: string;
+                    programName: string;
+                    code: string | null;
+                    trainer: {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                    } | null;
+                }[];
                 /** Format: date-time */
                 createdAt: string;
                 /** Format: date-time */
@@ -3275,6 +3462,32 @@ export interface components {
                     stage: number | null;
                     /** Format: date-time */
                     createdAt: string;
+                }[];
+                assignments: {
+                    /** Format: uuid */
+                    enrolmentId: string;
+                    /** Format: uuid */
+                    programId: string;
+                    programName: string;
+                    optionLabel: string | null;
+                    /** @enum {string|null} */
+                    internshipTrack: "ICT" | "BM" | "OF" | null;
+                    code: string | null;
+                    trainer: {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                    } | null;
+                    history: {
+                        /** Format: date-time */
+                        at: string;
+                        from: string | null;
+                        to: string | null;
+                        by: string | null;
+                        reason: string | null;
+                        /** @enum {string|null} */
+                        source: "SUGGESTED" | "MANUAL" | "BULK" | "AUTO" | null;
+                    }[];
                 }[];
                 registrations: {
                     /** Format: uuid */
@@ -3655,8 +3868,6 @@ export interface components {
                 }[];
                 mentor: {
                     name: string;
-                    role: string;
-                    photoUrl: string | null;
                     email: string | null;
                     nextMeeting: string | null;
                 } | null;
@@ -3720,8 +3931,6 @@ export interface components {
                     durationMonths: number | null;
                     /** Format: date */
                     agreementSignedOn: string | null;
-                    /** Format: uuid */
-                    mentorId: string | null;
                     nextMeeting: string | null;
                     projectTitle: string | null;
                     projectDescription: string | null;
@@ -3733,13 +3942,11 @@ export interface components {
                     programFee: number;
                     mentorshipFee: number;
                 }[];
-                mentors: {
+                mentor: {
                     /** Format: uuid */
                     id: string;
                     name: string;
-                    role: string;
-                    hasEmail: boolean;
-                }[];
+                } | null;
                 deliverables: {
                     /** Format: uuid */
                     id: string;
@@ -3783,8 +3990,6 @@ export interface components {
             durationMonths: number | null;
             /** Format: date */
             agreementSignedOn: string | null;
-            /** Format: uuid */
-            mentorId: string | null;
             nextMeeting: string | null;
             projectTitle: string | null;
             projectDescription: string | null;
@@ -4286,6 +4491,183 @@ export interface components {
             until: string | null;
             notes: string[];
         };
+        TrainerListResponseDto_Output: {
+            trainers: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                email: string;
+                /** @enum {string} */
+                status: "ACTIVE" | "INVITED" | "DEACTIVATED";
+                subjects: {
+                    /** Format: uuid */
+                    programId: string | null;
+                    levelCode: string | null;
+                    /** @enum {string|null} */
+                    track: "ICT" | "BM" | "OF" | null;
+                    programName: string | null;
+                    code: string | null;
+                }[];
+                activeCount: number;
+                /** Format: date-time */
+                lastLoginAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            }[];
+        };
+        TrainerSubjectsResponseDto_Output: {
+            subjects: {
+                /** Format: uuid */
+                programId: string | null;
+                levelCode: string | null;
+                /** @enum {string|null} */
+                track: "ICT" | "BM" | "OF" | null;
+                programName: string | null;
+                code: string | null;
+            }[];
+        };
+        InviteTrainerDto: {
+            name: string;
+            email: string;
+            subjects: {
+                /** Format: uuid */
+                programId: string | null;
+                levelCode: string | null;
+                /** @enum {string|null} */
+                track: "ICT" | "BM" | "OF" | null;
+            }[];
+        };
+        TrainerSavedResponseDto_Output: {
+            trainer: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                email: string;
+                /** @enum {string} */
+                status: "ACTIVE" | "INVITED" | "DEACTIVATED";
+                subjects: {
+                    /** Format: uuid */
+                    programId: string | null;
+                    levelCode: string | null;
+                    /** @enum {string|null} */
+                    track: "ICT" | "BM" | "OF" | null;
+                    programName: string | null;
+                    code: string | null;
+                }[];
+                activeCount: number;
+                /** Format: date-time */
+                lastLoginAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            };
+            assigned: number;
+        };
+        UpdateTrainerDto: {
+            name: string;
+            subjects: {
+                /** Format: uuid */
+                programId: string | null;
+                levelCode: string | null;
+                /** @enum {string|null} */
+                track: "ICT" | "BM" | "OF" | null;
+            }[];
+        };
+        TrainerResponseDto_Output: {
+            trainer: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                email: string;
+                /** @enum {string} */
+                status: "ACTIVE" | "INVITED" | "DEACTIVATED";
+                subjects: {
+                    /** Format: uuid */
+                    programId: string | null;
+                    levelCode: string | null;
+                    /** @enum {string|null} */
+                    track: "ICT" | "BM" | "OF" | null;
+                    programName: string | null;
+                    code: string | null;
+                }[];
+                activeCount: number;
+                /** Format: date-time */
+                lastLoginAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            };
+        };
+        TrainerDeactivatedResponseDto_Output: {
+            trainer: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+                email: string;
+                /** @enum {string} */
+                status: "ACTIVE" | "INVITED" | "DEACTIVATED";
+                subjects: {
+                    /** Format: uuid */
+                    programId: string | null;
+                    levelCode: string | null;
+                    /** @enum {string|null} */
+                    track: "ICT" | "BM" | "OF" | null;
+                    programName: string | null;
+                    code: string | null;
+                }[];
+                activeCount: number;
+                /** Format: date-time */
+                lastLoginAt: string | null;
+                /** Format: date-time */
+                createdAt: string;
+            };
+            unassigned: number;
+        };
+        ChangeTrainerDto: {
+            enrolmentIds: string[];
+            /** Format: uuid */
+            trainerId: string | null;
+            reason: string;
+        };
+        ChangeTrainerResponseDto_Output: {
+            changed: number;
+        };
+        TrainerPeopleResponseDto_Output: {
+            people: {
+                /** Format: uuid */
+                enrolmentId: string;
+                fullName: string;
+                memberId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                programName: string;
+                optionLabel: string | null;
+                /** @enum {string|null} */
+                internshipTrack: "ICT" | "BM" | "OF" | null;
+                code: string | null;
+                /** Format: date */
+                startedOn: string | null;
+                /** Format: date */
+                completedOn: string | null;
+                /** Format: date-time */
+                assignedAt: string;
+            }[];
+        };
+        TrainerMeDto_Output: {
+            name: string;
+            email: string;
+            subjects: {
+                /** Format: uuid */
+                programId: string | null;
+                levelCode: string | null;
+                /** @enum {string|null} */
+                track: "ICT" | "BM" | "OF" | null;
+                programName: string | null;
+                code: string | null;
+            }[];
+            activeCount: number;
+        };
+        UpdateTrainerAccountDto: {
+            name: string;
+        };
         EmployerRegistrationDto: {
             /** @enum {string} */
             accountType: "COMPANY" | "INDIVIDUAL";
@@ -4425,7 +4807,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 /** @enum {string} */
-                role: "TRAINEE" | "EMPLOYER" | "ADMIN";
+                role: "TRAINEE" | "EMPLOYER" | "ADMIN" | "TRAINER";
                 displayName: string;
                 email: string | null;
                 mustChangePassword: boolean;
@@ -4458,7 +4840,7 @@ export interface components {
                 /** Format: uuid */
                 id: string;
                 /** @enum {string} */
-                role: "TRAINEE" | "EMPLOYER" | "ADMIN";
+                role: "TRAINEE" | "EMPLOYER" | "ADMIN" | "TRAINER";
                 displayName: string;
                 email: string | null;
                 mustChangePassword: boolean;
@@ -4575,6 +4957,24 @@ export interface components {
                 /** @enum {string|null} */
                 internshipTrack: "ICT" | "BM" | "OF" | null;
                 nextMemberId: string | null;
+                trainerPlan: {
+                    /** Format: uuid */
+                    programId: string;
+                    programName: string;
+                    optionLabel: string | null;
+                    /** @enum {string|null} */
+                    internshipTrack: "ICT" | "BM" | "OF" | null;
+                    code: string | null;
+                    /** Format: uuid */
+                    suggestedTrainerId: string | null;
+                    trainers: {
+                        /** Format: uuid */
+                        id: string;
+                        name: string;
+                        activeCount: number;
+                        teaches: boolean;
+                    }[];
+                }[];
                 /** @enum {string} */
                 educationLevel: "SECONDARY" | "UNIVERSITY" | "GRADUATE" | "OTHER";
                 hasLaptop: boolean;
@@ -4625,6 +5025,12 @@ export interface components {
         EnrolFromRegistrationDto: {
             /** @enum {string|null} */
             internshipTrack?: "ICT" | "BM" | "OF" | null;
+            trainers?: {
+                /** Format: uuid */
+                programId: string;
+                /** Format: uuid */
+                trainerId: string | null;
+            }[];
         };
         EnrolFromRegistrationResponseDto_Output: {
             memberId: string;
@@ -6583,6 +6989,7 @@ export interface components {
                 paymentsToConfirm: number;
                 readyForAccount: number;
                 employersToApprove: number;
+                unassignedTrainees: number;
             };
             month: {
                 month: string;
@@ -6896,6 +7303,7 @@ export interface operations {
                 status?: "ACTIVE" | "MUST_CHANGE_PASSWORD" | "DEACTIVATED";
                 program?: string;
                 q?: string;
+                trainer?: string | "UNASSIGNED";
                 page?: number;
             };
             header?: never;
@@ -8403,6 +8811,239 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminMaintenanceResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteTrainerDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerSavedResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_subjects: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerSubjectsResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTrainerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerSavedResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_resendLogin: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_deactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerDeactivatedResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_reactivate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerSavedResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminTrainersController_change: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeTrainerDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChangeTrainerResponseDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerAreaController_people: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerPeopleResponseDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerAreaController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerMeDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerAreaController_updateAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateTrainerAccountDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerMeDto_Output"];
                 };
             };
         };

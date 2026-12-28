@@ -4,8 +4,11 @@ import { getTranslations } from 'next-intl/server';
 import { AdminUsersTable } from '@/components/admin/settings/admin-users-table';
 import { InviteAdmin } from '@/components/admin/settings/invite-admin';
 import { SettingsHeader, SettingsSection } from '@/components/admin/settings/settings-header';
+import { InviteTrainer } from '@/components/admin/trainers/trainer-form';
+import { TrainersTable } from '@/components/admin/trainers/trainers-table';
 import { EmptyState } from '@/components/ui/empty-state';
 import { listAdminUsers } from '@/lib/data/admin-settings';
+import { listTrainers, listTrainerSubjects } from '@/lib/data/admin-trainers';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('AdminSettings');
@@ -16,12 +19,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * AD11 Settings → Admin users (FR-ADM-10): everyone who can sign in to the
- * admin dashboard. One role for all; invite, resend login details and
- * deactivate (never yourself).
+ * AD11 Settings → Staff (FR-ADM-10, FR-ADM-14): admins, who manage the
+ * platform, and trainers (SRD 5.2), who see their own trainees and review
+ * their certificate requests. Invite, resend login details and deactivate
+ * (never yourself).
  */
 export default async function AdminUsersPage() {
-  const [t, users] = await Promise.all([getTranslations('AdminSettings'), listAdminUsers()]);
+  const [t, tTrainers, users, trainers, subjects] = await Promise.all([
+    getTranslations('AdminSettings'),
+    getTranslations('AdminTrainers'),
+    listAdminUsers(),
+    listTrainers(),
+    listTrainerSubjects(),
+  ]);
   const others = users.filter((user) => !user.isYou);
 
   return (
@@ -36,6 +46,12 @@ export default async function AdminUsersPage() {
           description={t('users.empty.text')}
         />
       ) : null}
+      <SettingsSection
+        title={tTrainers('sectionTitle')}
+        intro={tTrainers('sectionIntro')}
+        action={<InviteTrainer subjects={subjects} />}
+      />
+      <TrainersTable trainers={trainers} subjects={subjects} />
     </div>
   );
 }

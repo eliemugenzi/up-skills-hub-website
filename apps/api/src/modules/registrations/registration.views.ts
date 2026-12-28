@@ -1,4 +1,5 @@
 import {
+  type TrainerPlanItem,
   MemberKind,
   type RegistrationChoice as RegistrationChoiceView,
   type RegistrationDetail,
@@ -72,6 +73,7 @@ export function toRegistrationSummary(registration: Registration): RegistrationS
 export function toRegistrationDetail(
   registration: Registration,
   nextMemberId: string | null = null,
+  trainerPlan: TrainerPlanItem[] = [],
 ): RegistrationDetail {
   return {
     ...toRegistrationSummary(registration),
@@ -82,6 +84,7 @@ export function toRegistrationDetail(
     fieldOfStudy: registration.fieldOfStudy,
     internshipTrack: registration.internshipTrack,
     nextMemberId,
+    trainerPlan,
     educationLevel: registration.educationLevel,
     hasLaptop: registration.hasLaptop,
     referralSource: registration.referralSource,

@@ -3,9 +3,11 @@
 import {
   changePasswordSchema,
   inviteAdminSchema,
+  inviteTrainerSchema,
   maintenanceInputSchema,
   marketplaceFeesSchema,
   updateAdminAccountSchema,
+  updateTrainerSchema,
 } from '@up-skills-hub/shared';
 import { cookies } from 'next/headers';
 import { z } from 'zod';
@@ -80,4 +82,38 @@ export async function saveMaintenanceAction(input: unknown) {
   const parsed = maintenanceInputSchema.safeParse(input);
   if (!parsed.success) return invalidInput(parsed);
   return adminCall((api) => api.PUT('/api/admin/settings/maintenance', { body: parsed.data }));
+}
+
+// ── Trainers (SRD 5.2, FR-ADM-14) ────────────────────────────────────────
+
+export type TrainerAction = 'resend-login' | 'deactivate' | 'reactivate';
+
+export async function inviteTrainerAction(input: unknown) {
+  const parsed = inviteTrainerSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) => api.POST('/api/admin/trainers', { body: parsed.data }));
+}
+
+export async function updateTrainerAction(id: string, input: unknown) {
+  if (!idSchema.safeParse(id).success) return notFoundResult();
+  const parsed = updateTrainerSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.PATCH('/api/admin/trainers/{id}', { params: { path: { id } }, body: parsed.data }),
+  );
+}
+
+export async function trainerAction(id: string, action: TrainerAction) {
+  if (!idSchema.safeParse(id).success) return notFoundResult();
+  const path = { id };
+  return adminCall((api) => {
+    switch (action) {
+      case 'resend-login':
+        return api.POST('/api/admin/trainers/{id}/resend-login', { params: { path } });
+      case 'deactivate':
+        return api.POST('/api/admin/trainers/{id}/deactivate', { params: { path } });
+      default:
+        return api.POST('/api/admin/trainers/{id}/reactivate', { params: { path } });
+    }
+  });
 }

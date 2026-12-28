@@ -97,9 +97,13 @@ describe('My internship (e2e, I2, FR-INT-01)', () => {
 
   it('runs the deliverable loop: staff set it up, the intern submits, staff review', async () => {
     const i = await intern();
-    const mentor = (await ctx.db.query(
-      `INSERT INTO team_members (name, role, email, sort_order) VALUES ('Samuel N.', 'Mentor', 'samuel@example.com', 1) RETURNING id`,
-    )) as { id: string }[];
+    // SRD 5.2: the mentor is the trainer assigned to the intern's internship.
+    const mentor = await createUser(ctx.db, Role.TRAINER, 'samuel@example.com');
+    await ctx.db.query(`UPDATE users SET name = 'Samuel N.' WHERE id = $1`, [mentor.id]);
+    await ctx.db.query(
+      `INSERT INTO trainer_assignments (enrolment_id, trainer_id) VALUES ($1, $2)`,
+      [i.enrolmentId, mentor.id],
+    );
     const levels = (await request(server).get(i.base).set('Cookie', admin).expect(200)).body
       .internship.levels as { id: string; mentorshipFee: number }[];
     expect(levels.length).toBeGreaterThan(0);
@@ -111,7 +115,6 @@ describe('My internship (e2e, I2, FR-INT-01)', () => {
         levelId: levels[0]!.id,
         durationMonths: 3,
         agreementSignedOn: kigaliToday(),
-        mentorId: mentor[0]!.id,
         nextMeeting: 'Wed 30 Dec, 10:00',
         projectTitle: 'Digital records',
         projectDescription: 'A ledger for a cooperative.',
@@ -238,7 +241,6 @@ describe('My internship (e2e, I2, FR-INT-01)', () => {
         levelId: levels[1]!.id,
         durationMonths: null,
         agreementSignedOn: null,
-        mentorId: null,
         nextMeeting: null,
         projectTitle: null,
         projectDescription: null,

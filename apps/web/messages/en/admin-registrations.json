@@ -143,6 +143,20 @@
       "expired": "Your session has ended. Log in again."
     },
     "internshipArea": "Internship area",
-    "internshipAreaMissing": "Not chosen yet"
+    "internshipAreaMissing": "Not chosen yet",
+    "trainer": {
+      "title": "Trainer",
+      "intro": "Matched by program. When several trainers teach it, we suggest the one with the fewest active trainees.",
+      "suggestedHelp": "The trainer reviews this person's certificate requests.",
+      "nobodyTeaches": "Nobody teaches this program yet. Choose any trainer, or leave it Unassigned.",
+      "optionSuggested": "{name} · Suggested · {count, plural, one {# active trainee} other {# active trainees}}",
+      "option": "{name} · {count, plural, one {# active trainee} other {# active trainees}}",
+      "optionOther": "{name} · Other trainer · {count, plural, one {# active trainee} other {# active trainees}}",
+      "unassigned": "Unassigned (assign later)",
+      "noTrainers": "No trainer is set up for this program yet. <link>Invite a trainer</link>, or create the account now: it appears as Unassigned in Trainees until a trainer is assigned.",
+      "areaChanged": "{program}: the trainer is matched to the area you chose when the account is created.",
+      "later": "You can change trainers later from Trainees & Interns.",
+      "created": "Trainer: {names}."
+    }
   }
 }

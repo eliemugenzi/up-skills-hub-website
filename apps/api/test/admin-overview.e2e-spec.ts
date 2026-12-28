@@ -84,6 +84,7 @@ describe('Admin overview (e2e, AD1)', () => {
       paymentsToConfirm: 0,
       readyForAccount: 0,
       employersToApprove: 0,
+      unassignedTrainees: 0,
     });
     expect(res.body.weekly).toHaveLength(12);
     expect(res.body.weekly.every((week: { count: number }) => week.count === 0)).toBe(true);
@@ -120,6 +121,7 @@ describe('Admin overview (e2e, AD1)', () => {
       paymentsToConfirm: 1,
       readyForAccount: 1,
       employersToApprove: 1,
+      unassignedTrainees: 0,
     });
     expect(res.body.month).toMatchObject({
       registrations: 3,

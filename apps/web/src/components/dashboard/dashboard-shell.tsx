@@ -7,6 +7,7 @@ import { type DashboardCounts, DashboardSidebar } from './dashboard-sidebar';
 /** Which sidebar a signed-in user gets. */
 export function navKindFor(user: SessionUser): DashboardNavKind {
   if (user.role === Role.ADMIN) return 'ADMIN';
+  if (user.role === Role.TRAINER) return 'TRAINER';
   if (user.role === Role.EMPLOYER) return 'EMPLOYER';
   return user.memberKind === MemberKind.INTERN ? 'INTERN' : 'TRAINEE';
 }
