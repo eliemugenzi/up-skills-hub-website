@@ -63,7 +63,9 @@ export class MyCertificatesController {
   @Get(':id/preview')
   @Header('Content-Type', 'text/html; charset=utf-8')
   @Header('Content-Security-Policy', PREVIEW_POLICY)
-  @Header('Cache-Control', 'private, max-age=300')
+  // Built from the template on each request: never cached, so it always shows
+  // the current state and layout.
+  @Header('Cache-Control', 'private, no-store')
   @ApiProduces('text/html')
   @ApiOkResponse({ description: 'The certificate page', schema: { type: 'string' } })
   async preview(@CurrentUser() user: AuthUser, @Param('id', ParseUUIDPipe) id: string) {

@@ -5,7 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
-import { pdfHref, previewHref, programName } from './certificate-format';
+import { asSentence, pdfHref, previewHref, programName } from './certificate-format';
 import { CertificateFrame } from './certificate-frame';
 import { ShareCertificate } from './share-certificate';
 
@@ -48,8 +48,6 @@ export async function CertificateCard({ certificate }: { certificate: MyCertific
         <CertificateFrame
           src={previewHref(certificate)}
           title={t('previewTitle', { program })}
-          revoked={revoked}
-          revokedLabel={t('revokedStamp')}
           className="rounded-sm"
         />
       </Link>
@@ -69,7 +67,7 @@ export async function CertificateCard({ certificate }: { certificate: MyCertific
             {certificate.revokedAt
               ? t('revokedOn', { date: formatDate(certificate.revokedAt) })
               : null}{' '}
-            {certificate.revokeReason ? `${certificate.revokeReason} ` : null}
+            {certificate.revokeReason ? `${asSentence(certificate.revokeReason)} ` : null}
             {t('revokedHelp')}
           </p>
         ) : null}

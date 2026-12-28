@@ -6,9 +6,12 @@ export function programName(label: string): string {
   return parts.length > 1 ? parts.slice(1).join(' / ') : label;
 }
 
-/** The holder's copy of the certificate page, refreshed whenever it is edited. */
-export const previewHref = (certificate: Pick<MyCertificate, 'id' | 'version'>) =>
-  `/api/trainee/certificates/${certificate.id}/preview?v=${certificate.version}`;
+/**
+ * The holder's copy of the certificate page. The link changes with each edit,
+ * revoke and restore, so a cached preview never shows the old state.
+ */
+export const previewHref = (certificate: Pick<MyCertificate, 'id' | 'version' | 'status'>) =>
+  `/api/trainee/certificates/${certificate.id}/preview?v=${certificate.version}-${certificate.status.toLowerCase()}`;
 
 export const pdfHref = (certificate: Pick<MyCertificate, 'id'>) =>
   `/api/trainee/certificates/${certificate.id}/pdf`;
@@ -30,3 +33,9 @@ export function linkedInHref(certificate: MyCertificate): string {
   });
   return `https://www.linkedin.com/profile/add?${params.toString()}`;
 }
+
+/** Staff type reasons without a full stop; the note reads as sentences. */
+export const asSentence = (text: string) => {
+  const trimmed = text.trim();
+  return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+};

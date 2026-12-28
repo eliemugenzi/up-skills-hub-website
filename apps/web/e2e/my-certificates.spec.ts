@@ -149,6 +149,11 @@ test('a trainee shares their certificate, anyone verifies it, and revoking shows
   await expect(page.getByRole('link', { name: /^Download your/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Share your/ })).toBeDisabled();
   await expect(page.getByText('Revoked', { exact: true }).first()).toBeVisible();
+  // T10 revoked: the certificate page itself carries the REVOKED stamp, as its PDF does.
+  await expect(
+    page.frameLocator('iframe').first().getByText('REVOKED', { exact: true }),
+  ).toBeVisible(NAVIGATION);
+  await shot(page, 't10-revoked');
 
   await visitor.goto(`/verify/${memberId}`);
   await expect(

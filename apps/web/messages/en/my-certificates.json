@@ -14,7 +14,6 @@
     },
     "issued": "Issued {date}",
     "previewTitle": "Preview of your {program} certificate",
-    "revokedStamp": "Revoked",
     "revokedOn": "Revoked on {date}.",
     "revokedHelp": "Contact Up Skills Hub if you think this is a mistake.",
     "actions": {

@@ -1,7 +1,9 @@
 import { Role } from '@up-skills-hub/shared';
 import request from 'supertest';
 import { type App } from 'supertest/types';
+import { DataSource } from 'typeorm';
 import { hashPassword } from '../src/modules/auth/crypto';
+import { reprintCertificates } from '../src/modules/certificates/certificate-reprint';
 import {
   cookiesFrom,
   createTestApp,
@@ -276,6 +278,18 @@ describe('Certificates (e2e, AD15, FR-CRT-18..36)', () => {
     expect(ctx.mailer.lastTo('aline@example.com')?.subject).toBe('Your certificate was revoked');
     await as(admin).post(`/api/admin/certificates/${id}/revoke`, { reason: 'Again' }).expect(409);
 
+    // T10 revoked: the file served from now on is a stamped copy; the clean one is kept.
+    const pdfKey = async () =>
+      (
+        (await ctx.db.query(`SELECT pdf_key FROM certificates WHERE id = $1`, [id])) as {
+          pdf_key: string;
+        }[]
+      )[0]!.pdf_key;
+    expect(await pdfKey()).toBe(`certificates/${id}/v1-revoked.pdf`);
+    const download = (await as(admin).get(`/api/admin/certificates/${id}/pdf`).expect(200))
+      .body as Buffer;
+    expect(download.subarray(0, 5).toString()).toBe('%PDF-');
+
     // A new certificate for the same program is allowed once the old one is revoked.
     const replacement = (
       await as(admin).post('/api/admin/certificates', fields(enrolmentId)).expect(201)
@@ -292,6 +306,10 @@ describe('Certificates (e2e, AD15, FR-CRT-18..36)', () => {
       .post(`/api/admin/certificates/${id}/restore`, { reason: 'Revoked by mistake' })
       .expect(200);
     expect(restored.body.certificate).toMatchObject({ status: 'VALID', revokedAt: null });
+    expect(await pdfKey()).toBe(`certificates/${id}/v1-restored.pdf`);
+    const clean = (await as(admin).get(`/api/admin/certificates/${id}/pdf`).expect(200))
+      .body as Buffer;
+    expect(clean.equals(download)).toBe(false);
     expect(ctx.mailer.lastTo('aline@example.com')?.subject).toBe('Your certificate is valid again');
     const audit: { action: string }[] = await ctx.db.query(
       `SELECT action FROM audit_logs WHERE entity_id = $1 ORDER BY created_at`,
@@ -302,6 +320,49 @@ describe('Certificates (e2e, AD15, FR-CRT-18..36)', () => {
       'certificate.revoke',
       'certificate.restore',
     ]);
+  });
+
+  it('reprints every certificate with the current template, keeping the stamp (28 Dec 2026)', async () => {
+    const aline = await walkIn('aline@example.com', ['web-design']);
+    const eric = await walkIn('eric@example.com', ['frontend-development']);
+    const valid = (
+      await as(admin)
+        .post('/api/admin/certificates', fields(aline.enrolment('web-design')))
+        .expect(201)
+    ).body.certificate.id as string;
+    const revoked = (
+      await as(admin)
+        .post('/api/admin/certificates', fields(eric.enrolment('frontend-development')))
+        .expect(201)
+    ).body.certificate.id as string;
+    await as(admin)
+      .post(`/api/admin/certificates/${revoked}/revoke`, { reason: 'Wrong' })
+      .expect(200);
+
+    const printed: { number: string; revoked?: boolean }[] = [];
+    const stored: string[] = [];
+    const result = await reprintCertificates(
+      ctx.app.get(DataSource),
+      { pdf: async (fields) => (printed.push(fields), Buffer.from('%PDF-reprint')) },
+      { put: async (key) => (stored.push(key), { key }) },
+      { stamp: '20261228', log: () => undefined },
+    );
+
+    expect(result).toEqual({ reprinted: 2, failed: [] });
+    expect(printed.map((page) => page.revoked)).toEqual([false, true]);
+    const keys: { id: string; pdf_key: string }[] = await ctx.db.query(
+      `SELECT id, pdf_key FROM certificates WHERE id = ANY($1)`,
+      [[valid, revoked]],
+    );
+    expect(Object.fromEntries(keys.map((row) => [row.id, row.pdf_key]))).toEqual({
+      [valid]: `certificates/${valid}/v1-reprint-20261228.pdf`,
+      [revoked]: `certificates/${revoked}/v1-revoked-reprint-20261228.pdf`,
+    });
+    expect(stored).toHaveLength(2);
+    const audit: { actor_id: string | null }[] = await ctx.db.query(
+      `SELECT actor_id FROM audit_logs WHERE action = 'certificate.reprint'`,
+    );
+    expect(audit).toEqual([{ actor_id: null }, { actor_id: null }]);
   });
 
   it('lists, filters and exports certificates (FR-CRT-31, FR-CRT-32, FR-CRT-36)', async () => {

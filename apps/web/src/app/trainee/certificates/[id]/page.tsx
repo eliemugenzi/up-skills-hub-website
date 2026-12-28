@@ -4,7 +4,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { CertificateStatusBadge } from '@/components/certificates/certificate-card';
-import { pdfHref, previewHref, programName } from '@/components/certificates/certificate-format';
+import {
+  asSentence,
+  pdfHref,
+  previewHref,
+  programName,
+} from '@/components/certificates/certificate-format';
 import { CertificateFrame } from '@/components/certificates/certificate-frame';
 import { CopyNumber } from '@/components/certificates/copy-number';
 import { ShareCertificate } from '@/components/certificates/share-certificate';
@@ -76,12 +81,7 @@ export default async function CertificateDetailsPage({ params }: { params: Param
       </header>
       <div className="grid items-start gap-xl lg:grid-cols-12">
         <div className="rounded-lg border border-outline bg-surface p-md sm:p-lg lg:col-span-8">
-          <CertificateFrame
-            src={previewHref(certificate)}
-            title={t('previewTitle', { program })}
-            revoked={revoked}
-            revokedLabel={t('revokedStamp')}
-          />
+          <CertificateFrame src={previewHref(certificate)} title={t('previewTitle', { program })} />
         </div>
         <aside
           aria-labelledby="certificate-details"
@@ -100,7 +100,7 @@ export default async function CertificateDetailsPage({ params }: { params: Param
                 {certificate.revokedAt
                   ? t('revokedOn', { date: formatDate(certificate.revokedAt) })
                   : null}{' '}
-                {certificate.revokeReason ? `${certificate.revokeReason} ` : null}
+                {certificate.revokeReason ? `${asSentence(certificate.revokeReason)} ` : null}
                 {t('revokedHelp')}
               </span>
             </p>

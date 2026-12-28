@@ -93,6 +93,14 @@ type EnrolmentFacts = {
   programLabel: string;
 };
 
+/** Each version's clean PDF; kept for history and for a restore. */
+const versionPdfKey = (id: string, version: number) => `certificates/${id}/v${version}.pdf`;
+/** A clean copy printed when a revoked certificate is restored. */
+const restoredPdfKey = (id: string, version: number) =>
+  `certificates/${id}/v${version}-restored.pdf`;
+/** The stamped copy served while a certificate is revoked. */
+const revokedPdfKey = (id: string, version: number) => `certificates/${id}/v${version}-revoked.pdf`;
+
 /**
  * Certificates of completion: generate, preview, edit, revoke and restore
  * (FR-CRT-18..36). Every issue, edit, revoke and restore is written to the
@@ -188,7 +196,7 @@ export class CertificatesService {
     void (async () => {
       try {
         for (const row of rows) {
-          const file = await this.storage.get(row.pdfKey);
+          const file = await this.storage.get(await this.servedKey(row));
           if (!file) continue;
           let name = certificateFileName(row);
           for (let n = 2; used.has(name); n += 1)
@@ -269,12 +277,14 @@ export class CertificatesService {
   /** The live preview: the same page the PDF is printed from. */
   async preview(input: PreviewCertificateInput): Promise<string> {
     let number = 'USH-0000-TRA-XX-0000';
+    let revoked = false;
     if (input.certificateId) {
       const certificate = await this.dataSource
         .getRepository(Certificate)
         .findOneBy({ id: input.certificateId });
       if (!certificate) throw notFound();
       number = certificate.number;
+      revoked = certificate.status === CertificateStatus.REVOKED;
     } else if (input.enrolmentId) {
       number = (await this.facts(input.enrolmentId)).profile.memberId;
     }
@@ -285,6 +295,7 @@ export class CertificatesService {
       startDate: input.startDate ?? null,
       endDate: input.endDate ?? null,
       issueDate: input.issueDate ?? kigaliToday(),
+      revoked,
     });
   }
 
@@ -297,7 +308,7 @@ export class CertificatesService {
     if (await this.hasValid(this.dataSource.manager, enrolment.id)) throw conflict(ALREADY_VALID);
 
     const id = randomUUID();
-    const pdfKey = `certificates/${id}/v1.pdf`;
+    const pdfKey = versionPdfKey(id, 1);
     const pdf = await this.renderPdf({
       number: profile.memberId,
       recipientName: input.recipientName,
@@ -414,16 +425,32 @@ export class CertificatesService {
     }
 
     const version = current.version + 1;
-    const pdfKey = `certificates/${id}/v${version}.pdf`;
-    const pdf = await this.renderPdf({
+    const versionKey = versionPdfKey(id, version);
+    const fields = {
       number: current.number,
       recipientName: input.recipientName,
       programLabel: input.programLabel,
       startDate: input.startDate,
       endDate: input.endDate,
       issueDate: current.issueDate,
-    });
-    await this.storage.put(pdfKey, pdf, 'application/pdf');
+    };
+    await this.storage.put(versionKey, await this.renderPdf(fields), 'application/pdf');
+    // Edited while revoked: the version is kept clean for a restore, and the
+    // file served from now on carries the stamp.
+    const revoked = current.status === CertificateStatus.REVOKED;
+    const pdfKey = revoked ? revokedPdfKey(id, version) : versionKey;
+    if (revoked) {
+      try {
+        await this.storage.put(
+          pdfKey,
+          await this.renderPdf({ ...fields, revoked: true }),
+          'application/pdf',
+        );
+      } catch (error) {
+        await this.storage.delete(versionKey).catch(() => undefined);
+        throw error;
+      }
+    }
 
     try {
       await this.dataSource.transaction(async (manager) => {
@@ -443,7 +470,7 @@ export class CertificatesService {
           certificateId: id,
           event: CertificateEventName.EDITED,
           version,
-          pdfKey,
+          pdfKey: versionKey,
           changes,
           reason: input.reason,
           actorId,
@@ -460,7 +487,8 @@ export class CertificatesService {
         );
       });
     } catch (error) {
-      await this.storage.delete(pdfKey).catch(() => undefined);
+      await this.storage.delete(versionKey).catch(() => undefined);
+      if (revoked) await this.storage.delete(pdfKey).catch(() => undefined);
       throw error;
     }
 
@@ -483,28 +511,55 @@ export class CertificatesService {
     input: CertificateReasonInput,
     actorId: string,
   ): Promise<CertificateView> {
-    await this.dataSource.transaction(async (manager) => {
-      const certificate = await this.lock(manager, id);
-      if (certificate.status !== CertificateStatus.VALID) {
-        throw conflict('This certificate is already revoked.');
-      }
-      await manager.getRepository(Certificate).update(id, {
-        status: CertificateStatus.REVOKED,
-        revokedAt: new Date(),
-        revokeReason: input.reason,
-      });
-      await this.event(manager, id, CertificateEventName.REVOKED, input.reason, actorId);
-      await this.audit.record(
-        {
-          actorId,
-          action: 'certificate.revoke',
-          entity: 'certificate',
-          entityId: id,
-          metadata: { number: certificate.number, reason: input.reason },
-        },
-        manager,
-      );
+    // FR-CRT-30, T10: the file served from now on (admin download, ZIP) carries
+    // a REVOKED stamp, so a copy can't circulate as valid. The clean version
+    // stays in storage for a restore.
+    const current = await this.load(id);
+    if (current.status !== CertificateStatus.VALID) {
+      throw conflict('This certificate is already revoked.');
+    }
+    const pdfKey = revokedPdfKey(id, current.version);
+    const pdf = await this.renderPdf({
+      number: current.number,
+      recipientName: current.recipientName,
+      programLabel: current.programLabel,
+      startDate: current.startDate,
+      endDate: current.endDate,
+      issueDate: current.issueDate,
+      revoked: true,
     });
+    await this.storage.put(pdfKey, pdf, 'application/pdf');
+    try {
+      await this.dataSource.transaction(async (manager) => {
+        const certificate = await this.lock(manager, id);
+        if (certificate.status !== CertificateStatus.VALID) {
+          throw conflict('This certificate is already revoked.');
+        }
+        if (certificate.version !== current.version) {
+          throw conflict('Someone else just changed this certificate. Reload and try again.');
+        }
+        await manager.getRepository(Certificate).update(id, {
+          status: CertificateStatus.REVOKED,
+          revokedAt: new Date(),
+          revokeReason: input.reason,
+          pdfKey,
+        });
+        await this.event(manager, id, CertificateEventName.REVOKED, input.reason, actorId);
+        await this.audit.record(
+          {
+            actorId,
+            action: 'certificate.revoke',
+            entity: 'certificate',
+            entityId: id,
+            metadata: { number: certificate.number, reason: input.reason },
+          },
+          manager,
+        );
+      });
+    } catch (error) {
+      await this.storage.delete(pdfKey).catch(() => undefined);
+      throw error;
+    }
     const certificate = await this.load(id);
     await this.notify(certificate, (name) =>
       certificateRevokedEmail({
@@ -526,11 +581,33 @@ export class CertificatesService {
     input: CertificateReasonInput,
     actorId: string,
   ): Promise<CertificateView> {
+    // A fresh clean copy printed with today's template, so the file matches the
+    // preview; the version's original file stays in storage as issued.
+    const current = await this.load(id);
+    if (current.status !== CertificateStatus.REVOKED) {
+      throw conflict('This certificate is not revoked.');
+    }
+    const pdfKey = restoredPdfKey(id, current.version);
+    await this.storage.put(
+      pdfKey,
+      await this.renderPdf({
+        number: current.number,
+        recipientName: current.recipientName,
+        programLabel: current.programLabel,
+        startDate: current.startDate,
+        endDate: current.endDate,
+        issueDate: current.issueDate,
+      }),
+      'application/pdf',
+    );
     try {
       await this.dataSource.transaction(async (manager) => {
         const certificate = await this.lock(manager, id);
         if (certificate.status !== CertificateStatus.REVOKED) {
           throw conflict('This certificate is not revoked.');
+        }
+        if (certificate.version !== current.version) {
+          throw conflict('Someone else just changed this certificate. Reload and try again.');
         }
         if (await this.hasValid(manager, certificate.enrolmentId)) {
           throw conflict(
@@ -541,6 +618,7 @@ export class CertificatesService {
           status: CertificateStatus.VALID,
           revokedAt: null,
           revokeReason: null,
+          pdfKey,
         });
         await this.event(manager, id, CertificateEventName.RESTORED, input.reason, actorId);
         await this.audit.record(
@@ -555,6 +633,7 @@ export class CertificatesService {
         );
       });
     } catch (error) {
+      await this.storage.delete(pdfKey).catch(() => undefined);
       if (isUniqueViolation(error)) {
         throw conflict(
           'A newer certificate for this program is valid. Revoke it before restoring this one.',
@@ -579,13 +658,38 @@ export class CertificatesService {
   async pdf(id: string): Promise<{ body: Readable; size?: number; name: string } | null> {
     const certificate = await this.dataSource.getRepository(Certificate).findOneBy({ id });
     if (!certificate) return null;
-    const file = await this.storage.get(certificate.pdfKey);
+    const file = await this.storage.get(await this.servedKey(certificate));
     return file
       ? { body: file.body, size: file.size, name: certificateFileName(certificate) }
       : null;
   }
 
   /* -------------------------------------------------------------- helpers */
+
+  /**
+   * The file to serve. A certificate revoked before stamped copies existed
+   * (28 Dec 2026) gets its stamped copy the first time it is downloaded.
+   */
+  private async servedKey(row: Certificate): Promise<string> {
+    if (row.status !== CertificateStatus.REVOKED || row.pdfKey.endsWith('-revoked.pdf')) {
+      return row.pdfKey;
+    }
+    const pdfKey = revokedPdfKey(row.id, row.version);
+    const pdf = await this.renderPdf({
+      number: row.number,
+      recipientName: row.recipientName,
+      programLabel: row.programLabel,
+      startDate: row.startDate,
+      endDate: row.endDate,
+      issueDate: row.issueDate,
+      revoked: true,
+    });
+    await this.storage.put(pdfKey, pdf, 'application/pdf');
+    await this.dataSource
+      .getRepository(Certificate)
+      .update({ id: row.id, status: CertificateStatus.REVOKED, version: row.version }, { pdfKey });
+    return pdfKey;
+  }
 
   private filtered(query: CertificateListQuery) {
     const builder = this.dataSource
