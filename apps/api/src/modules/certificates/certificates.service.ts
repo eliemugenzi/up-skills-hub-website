@@ -74,6 +74,19 @@ export function certificateFileName(certificate: Pick<Certificate, 'number' | 'p
   return `${certificate.number}${program ? ` ${program}` : ''}.pdf`;
 }
 
+/** FR-CRT-19: the printed program label for an enrolment (load program and option). */
+export function enrolmentLabel(enrolment: Enrolment): string {
+  return certificateLabel({
+    programName: enrolment.program?.name ?? '',
+    category: enrolment.program?.category ?? 'SOFTWARE_DEVELOPMENT',
+    optionLabel: enrolment.programOption?.label ?? null,
+    track: enrolment.internshipTrack,
+  });
+}
+
+/** Runs inside the issuing transaction, e.g. to mark the request issued (FR-CRT-14). */
+export type IssueHook = (manager: EntityManager, certificateId: string) => Promise<void>;
+
 type EnrolmentFacts = {
   enrolment: Enrolment;
   profile: TraineeProfile;
@@ -275,7 +288,11 @@ export class CertificatesService {
     });
   }
 
-  async generate(input: GenerateCertificateInput, actorId: string): Promise<CertificateView> {
+  async generate(
+    input: GenerateCertificateInput,
+    actorId: string,
+    within?: IssueHook,
+  ): Promise<CertificateView> {
     const { enrolment, profile } = await this.facts(input.enrolmentId);
     if (await this.hasValid(this.dataSource.manager, enrolment.id)) throw conflict(ALREADY_VALID);
 
@@ -339,6 +356,7 @@ export class CertificatesService {
           },
           manager,
         );
+        await within?.(manager, id);
       });
     } catch (error) {
       await this.storage.delete(pdfKey).catch(() => undefined);
@@ -612,12 +630,7 @@ export class CertificatesService {
   }
 
   private labelFor(enrolment: Enrolment): string {
-    return certificateLabel({
-      programName: enrolment.program?.name ?? '',
-      category: enrolment.program?.category ?? 'SOFTWARE_DEVELOPMENT',
-      optionLabel: enrolment.programOption?.label ?? null,
-      track: enrolment.internshipTrack,
-    });
+    return enrolmentLabel(enrolment);
   }
 
   private async hasValid(manager: EntityManager, enrolmentId: string): Promise<boolean> {

@@ -1268,6 +1268,214 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/trainee/certificate-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCertificateRequestsController_list"];
+        put?: never;
+        post: operations["MyCertificateRequestsController_submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainee/certificate-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCertificateRequestsController_get"];
+        put: operations["MyCertificateRequestsController_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainee/certificate-requests/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["MyCertificateRequestsController_cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/certificate-requests/{id}/documents/{kind}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["CertificateRequestDocumentsController_document"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TrainerRequestsController_queue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/requests/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TrainerRequestsController_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/requests/reviewed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TrainerRequestsController_reviewed"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["TrainerRequestsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainer/requests/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["TrainerRequestsController_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificate-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificateRequestsController_queue"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificate-requests/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificateRequestsController_count"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificate-requests/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificateRequestsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificate-requests/{id}/decision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminCertificateRequestsController_decide"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/employers/register": {
         parameters: {
             query?: never;
@@ -5147,6 +5355,245 @@ export interface components {
                 /** Format: date-time */
                 revokedAt: string | null;
             }[];
+        };
+        MyRequestsResponseDto_Output: {
+            memberId: string;
+            /** @enum {string} */
+            kind: "TRAINEE" | "INTERN";
+            fullName: string;
+            requests: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                status: "PENDING_REVIEW" | "CHANGES_REQUESTED" | "PENDING_APPROVAL" | "REJECTED" | "CANCELLED" | "ISSUED";
+                /** Format: uuid */
+                enrolmentId: string;
+                memberId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                fullName: string;
+                recipientName: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                projectName: string;
+                projectDescription: string;
+                accomplishments: string;
+                projectLink: string | null;
+                liveLink: string | null;
+                documents: {
+                    /** @enum {string} */
+                    kind: "FINAL_REPORT" | "LOGBOOK";
+                    name: string;
+                    size: number;
+                    type: string;
+                    /** Format: date-time */
+                    uploadedAt: string;
+                    url: string;
+                }[];
+                /** Format: date-time */
+                submittedAt: string;
+                /** Format: date-time */
+                statusChangedAt: string;
+                reviewNote: {
+                    /** @enum {string} */
+                    action: "SUBMITTED" | "EDITED" | "RESUBMITTED" | "CANCELLED" | "TRAINER_APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | "ISSUED";
+                    by: string | null;
+                    note: string | null;
+                    /** Format: date-time */
+                    at: string;
+                } | null;
+                trainer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                nameChanged: boolean;
+                /** Format: uuid */
+                certificateId: string | null;
+                history: {
+                    /** @enum {string} */
+                    action: "SUBMITTED" | "EDITED" | "RESUBMITTED" | "CANCELLED" | "TRAINER_APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | "ISSUED";
+                    actorName: string | null;
+                    /** @enum {string} */
+                    actorRole: "TRAINER" | "ADMIN" | "HOLDER";
+                    note: string | null;
+                    internal: boolean;
+                    /** Format: date-time */
+                    at: string;
+                }[];
+            }[];
+            options: {
+                /** Format: uuid */
+                enrolmentId: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string | null;
+            }[];
+        };
+        RequestResponseDto_Output: {
+            request: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                status: "PENDING_REVIEW" | "CHANGES_REQUESTED" | "PENDING_APPROVAL" | "REJECTED" | "CANCELLED" | "ISSUED";
+                /** Format: uuid */
+                enrolmentId: string;
+                memberId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                fullName: string;
+                recipientName: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                projectName: string;
+                projectDescription: string;
+                accomplishments: string;
+                projectLink: string | null;
+                liveLink: string | null;
+                documents: {
+                    /** @enum {string} */
+                    kind: "FINAL_REPORT" | "LOGBOOK";
+                    name: string;
+                    size: number;
+                    type: string;
+                    /** Format: date-time */
+                    uploadedAt: string;
+                    url: string;
+                }[];
+                /** Format: date-time */
+                submittedAt: string;
+                /** Format: date-time */
+                statusChangedAt: string;
+                reviewNote: {
+                    /** @enum {string} */
+                    action: "SUBMITTED" | "EDITED" | "RESUBMITTED" | "CANCELLED" | "TRAINER_APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | "ISSUED";
+                    by: string | null;
+                    note: string | null;
+                    /** Format: date-time */
+                    at: string;
+                } | null;
+                trainer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                nameChanged: boolean;
+                /** Format: uuid */
+                certificateId: string | null;
+                history: {
+                    /** @enum {string} */
+                    action: "SUBMITTED" | "EDITED" | "RESUBMITTED" | "CANCELLED" | "TRAINER_APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | "ISSUED";
+                    actorName: string | null;
+                    /** @enum {string} */
+                    actorRole: "TRAINER" | "ADMIN" | "HOLDER";
+                    note: string | null;
+                    internal: boolean;
+                    /** Format: date-time */
+                    at: string;
+                }[];
+            };
+        };
+        TrainerQueueResponseDto_Output: {
+            requests: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                status: "PENDING_REVIEW" | "CHANGES_REQUESTED" | "PENDING_APPROVAL" | "REJECTED" | "CANCELLED" | "ISSUED";
+                memberId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                fullName: string;
+                recipientName: string;
+                photoUrl: string | null;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date-time */
+                submittedAt: string;
+                /** Format: date-time */
+                statusChangedAt: string;
+                documentCount: number;
+                trainer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                decision: {
+                    /** @enum {string} */
+                    action: "SUBMITTED" | "EDITED" | "RESUBMITTED" | "CANCELLED" | "TRAINER_APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | "ISSUED";
+                    /** Format: date-time */
+                    at: string;
+                } | null;
+            }[];
+            reviewedThisMonth: number;
+        };
+        CountResponseDto_Output: {
+            count: number;
+        };
+        RequestListResponseDto_Output: {
+            requests: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                status: "PENDING_REVIEW" | "CHANGES_REQUESTED" | "PENDING_APPROVAL" | "REJECTED" | "CANCELLED" | "ISSUED";
+                memberId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                fullName: string;
+                recipientName: string;
+                photoUrl: string | null;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date-time */
+                submittedAt: string;
+                /** Format: date-time */
+                statusChangedAt: string;
+                documentCount: number;
+                trainer: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                decision: {
+                    /** @enum {string} */
+                    action: "SUBMITTED" | "EDITED" | "RESUBMITTED" | "CANCELLED" | "TRAINER_APPROVED" | "CHANGES_REQUESTED" | "REJECTED" | "ISSUED";
+                    /** Format: date-time */
+                    at: string;
+                } | null;
+            }[];
+        };
+        TrainerDecisionDto: {
+            /** @enum {string} */
+            decision: "APPROVE" | "REQUEST_CHANGES" | "REJECT";
+            /** @default  */
+            note: string;
+        };
+        AdminDecisionDto: {
+            /** @enum {string} */
+            decision: "ISSUE" | "REQUEST_CHANGES" | "REJECT";
+            /** @default  */
+            note: string;
+            recipientName?: string;
+            programLabel?: string;
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+            /** Format: date */
+            issueDate?: string;
         };
         EmployerRegistrationDto: {
             /** @enum {string} */
@@ -9897,6 +10344,375 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CertificateVerificationDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificateRequestsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyRequestsResponseDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificateRequestsController_submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: uuid */
+                    enrolmentId: string;
+                    recipientName: string;
+                    /** Format: date */
+                    startDate: string;
+                    /** Format: date */
+                    endDate: string;
+                    projectName: string;
+                    projectDescription: string;
+                    accomplishments: string;
+                    projectLink?: string;
+                    liveLink?: string;
+                    /** @enum {string} */
+                    declaration: "true";
+                    /**
+                     * Format: binary
+                     * @description Interns: PDF or DOCX, 10 MB.
+                     */
+                    finalReport?: string;
+                    /**
+                     * Format: binary
+                     * @description Interns: PDF or DOCX, 10 MB.
+                     */
+                    logbook?: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificateRequestsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificateRequestsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: uuid */
+                    enrolmentId: string;
+                    recipientName: string;
+                    /** Format: date */
+                    startDate: string;
+                    /** Format: date */
+                    endDate: string;
+                    projectName: string;
+                    projectDescription: string;
+                    accomplishments: string;
+                    projectLink?: string;
+                    liveLink?: string;
+                    /** @enum {string} */
+                    declaration: "true";
+                    /**
+                     * Format: binary
+                     * @description Interns: PDF or DOCX, 10 MB.
+                     */
+                    finalReport?: string;
+                    /**
+                     * Format: binary
+                     * @description Interns: PDF or DOCX, 10 MB.
+                     */
+                    logbook?: string;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificateRequestsController_cancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    CertificateRequestDocumentsController_document: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                kind: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The document */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": string;
+                };
+            };
+        };
+    };
+    TrainerRequestsController_queue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TrainerQueueResponseDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerRequestsController_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponseDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerRequestsController_reviewed: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerRequestsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    TrainerRequestsController_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TrainerDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificateRequestsController_queue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificateRequestsController_count: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CountResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificateRequestsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificateRequestsController_decide: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminDecisionDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RequestResponseDto_Output"];
                 };
             };
         };

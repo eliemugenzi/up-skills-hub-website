@@ -20,6 +20,11 @@ import {
   registrationReceivedEmail,
   traineeAccountEmail,
   traineeNewPasswordEmail,
+  certificateRequestReadyEmail,
+  certificateRequestReceivedEmail,
+  certificateRequestReturnedEmail,
+  certificateRequestToReviewEmail,
+  certificateRequestTrainerApprovedEmail,
 } from './templates';
 
 /**
@@ -43,7 +48,37 @@ function samples(web: string): Record<string, EmailMessage> {
     { name: 'AI for Business', mode: 'ONLINE', fee: 60000, paymentFrequency: 'MONTHLY' },
     { name: 'English Exam Preparation', mode: 'ONLINE', fee: 70000, paymentFrequency: 'ONCE' },
   ];
+  const request = {
+    programLabel: 'Training Program / Web Design',
+    url: `${web}/trainee/certificates?tab=requests`,
+  };
   return {
+    'certificate-request-received': certificateRequestReceivedEmail({
+      fullName: 'Aline Uwase',
+      ...request,
+    }),
+    'certificate-request-to-review': certificateRequestToReviewEmail({
+      personName: 'Aline Uwase',
+      memberId: 'USH-2026-TRA-WD-0042',
+      resubmitted: false,
+      ...request,
+    }),
+    'certificate-request-trainer-approved': certificateRequestTrainerApprovedEmail({
+      fullName: 'Aline Uwase',
+      ...request,
+    }),
+    'certificate-request-ready': certificateRequestReadyEmail({
+      personName: 'Aline Uwase',
+      memberId: 'USH-2026-TRA-WD-0042',
+      trainerName: 'Jean Claude Niyonzima',
+      ...request,
+    }),
+    'certificate-request-changes': certificateRequestReturnedEmail({
+      fullName: 'Aline Uwase',
+      rejected: false,
+      note: 'Please add the live link to your final project.',
+      ...request,
+    }),
     'password-reset': passwordResetEmail('Aline Uwase', `${web}/reset-password?token=sample`),
     'admin-account': adminAccountEmail('Kq7-mX2p-9Lw', `${web}/admin/login`, 'Grace Mukamana'),
     'inbox-contact': newInboxMessageEmail(
