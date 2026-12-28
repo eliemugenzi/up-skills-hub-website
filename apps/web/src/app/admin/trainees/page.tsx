@@ -1,3 +1,4 @@
+import { AdminUserStatus } from '@up-skills-hub/shared';
 import { Users } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -54,7 +55,9 @@ export default async function TraineesPage({ searchParams }: { searchParams: Sea
       getEnrolmentInfo(),
       listTrainers(),
     ]);
-  const activeTrainers = trainers.filter((trainer) => trainer.status !== 'DEACTIVATED');
+  const activeTrainers = trainers.filter(
+    (trainer) => trainer.status !== AdminUserStatus.DEACTIVATED,
+  );
 
   const choices = registrationChoices(courses);
   const pickerPrograms = choices.programs.map((course) => ({
