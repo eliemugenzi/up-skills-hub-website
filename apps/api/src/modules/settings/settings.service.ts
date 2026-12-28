@@ -1,6 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import {
+  type AdminMaintenance,
   type FeeChange,
+  type Maintenance,
+  type MaintenanceInput,
+  maintenanceInputSchema,
   MarketplaceFeeField,
   type MarketplaceFees,
   type MarketplaceFeesResponse,
@@ -17,6 +21,8 @@ const FIELDS: { field: MarketplaceFeeField; key: keyof MarketplaceFees }[] = [
 ];
 const HISTORY_SIZE = 10;
 const AUDIT_ACTION = 'settings.fees.update';
+/** How long the maintenance switch is cached; each request checks it. */
+const MAINTENANCE_CACHE_MS = 5_000;
 
 /**
  * AD11 Fees (FR-ADM-05): the posting fee rules, admin settings stored in the
@@ -29,6 +35,8 @@ export class SettingsService {
     private readonly dataSource: DataSource,
     private readonly audit: AuditService,
   ) {}
+
+  private maintenanceCache: { value: Maintenance; at: number } | null = null;
 
   async fees(manager: EntityManager = this.dataSource.manager): Promise<MarketplaceFees> {
     const row = await manager.getRepository(MarketplaceSettings).findOneByOrFail({ id: 1 });
@@ -91,5 +99,63 @@ export class SettingsService {
       );
     });
     return this.feesWithHistory();
+  }
+
+  // S5 maintenance mode
+
+  /** The switch as visitors see it; cached for a few seconds. */
+  async maintenance(fresh = false): Promise<Maintenance> {
+    if (
+      !fresh &&
+      this.maintenanceCache &&
+      Date.now() - this.maintenanceCache.at < MAINTENANCE_CACHE_MS
+    ) {
+      return this.maintenanceCache.value;
+    }
+    const row = await this.dataSource.getRepository(MarketplaceSettings).findOneByOrFail({ id: 1 });
+    const value: Maintenance = {
+      enabled: row.maintenanceEnabled,
+      until: row.maintenanceUntil?.toISOString() ?? null,
+      notes: row.maintenanceNotes,
+    };
+    this.maintenanceCache = { value, at: Date.now() };
+    return value;
+  }
+
+  async adminMaintenance(): Promise<AdminMaintenance> {
+    const value = await this.maintenance(true);
+    const [last] = (await this.dataSource.query(
+      `SELECT a.created_at, u.name AS full_name, u.email
+       FROM audit_logs a LEFT JOIN users u ON u.id = a.actor_id
+       WHERE a.action LIKE 'settings.maintenance.%'
+       ORDER BY a.created_at DESC LIMIT 1`,
+    )) as { created_at: Date; full_name: string | null; email: string | null }[];
+    return {
+      ...value,
+      updatedAt: last?.created_at.toISOString() ?? null,
+      updatedBy: last ? (last.full_name ?? last.email) : null,
+    };
+  }
+
+  async updateMaintenance(actorId: string, raw: MaintenanceInput): Promise<AdminMaintenance> {
+    const input = maintenanceInputSchema.parse(raw);
+    await this.dataSource.transaction(async (manager) => {
+      await manager.getRepository(MarketplaceSettings).update(1, {
+        maintenanceEnabled: input.enabled,
+        maintenanceUntil: input.until ? new Date(input.until) : null,
+        maintenanceNotes: input.notes,
+      });
+      await this.audit.record(
+        {
+          actorId,
+          action: input.enabled ? 'settings.maintenance.on' : 'settings.maintenance.off',
+          entity: 'marketplace_settings',
+          metadata: { until: input.until },
+        },
+        manager,
+      );
+    });
+    this.maintenanceCache = null;
+    return this.adminMaintenance();
   }
 }

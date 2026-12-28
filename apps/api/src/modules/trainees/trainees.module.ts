@@ -12,6 +12,13 @@ import { TraineeHomeService } from './trainee-home.service';
 import { AdminTraineesService } from './admin-trainees.service';
 import { Enrolment } from './enrolment.entity';
 import { EnrolmentFeePayment } from './enrolment-fee-payment.entity';
+import {
+  AdminInternshipRecordController,
+  DeliverableFilesController,
+  MyInternshipController,
+} from './my-internship.controller';
+import { Internship, InternshipDeliverable } from './internship.entity';
+import { MyInternshipService } from './my-internship.service';
 import { AdminEnrolmentProgressController, MyProgramController } from './my-program.controller';
 import { MyProgramService } from './my-program.service';
 import { MemberIdService } from './member-id.service';
@@ -40,6 +47,8 @@ import { TraineeSkill } from './trainee-skill.entity';
       PortfolioProject,
       EnrolmentFeePayment,
       ProgramAnnouncement,
+      Internship,
+      InternshipDeliverable,
     ]),
     ProgramsModule,
     SettingsModule,
@@ -50,6 +59,9 @@ import { TraineeSkill } from './trainee-skill.entity';
     TraineeProfileController,
     TalentController,
     MyProgramController,
+    MyInternshipController,
+    DeliverableFilesController,
+    AdminInternshipRecordController,
     AdminEnrolmentProgressController,
   ],
   providers: [
@@ -60,6 +72,7 @@ import { TraineeSkill } from './trainee-skill.entity';
     TraineeProfileService,
     TalentService,
     MyProgramService,
+    MyInternshipService,
   ],
   exports: [MemberIdService, TraineeAccountsService, TypeOrmModule],
 })

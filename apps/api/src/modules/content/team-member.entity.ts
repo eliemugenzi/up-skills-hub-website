@@ -14,6 +14,10 @@ export class TeamMember extends BaseEntity {
   @Column({ name: 'linkedin_url', type: 'varchar', length: 300, nullable: true })
   linkedinUrl: string | null;
 
+  /** Staff only: where "Message mentor" on I2 writes to. Never public. */
+  @Column({ type: 'varchar', length: 254, nullable: true })
+  email: string | null;
+
   /** /api/content/files/team/…, or null to show initials. */
   @Column({ name: 'photo_url', type: 'varchar', length: 300, nullable: true })
   photoUrl: string | null;

@@ -181,6 +181,8 @@ export const teamMemberInputSchema = z.object({
   name: text(TEAM_NAME_MAX, 'Enter the name.'),
   role: text(TEAM_ROLE_MAX, 'Enter the role.'),
   linkedinUrl: linkedinUrlSchema,
+  /** Staff only (I2 "Message mentor"); never on the public site. */
+  email: z.union([z.literal(''), z.email('Enter a valid email address.').max(254)]).optional(),
   visible: z.boolean(),
 });
 export type TeamMemberInput = z.input<typeof teamMemberInputSchema>;
@@ -196,6 +198,7 @@ export const teamMemberSchema = z.object({
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 
 export const adminTeamMemberSchema = teamMemberSchema.extend({
+  email: z.string().nullable(),
   visible: z.boolean(),
   sortOrder: z.number().int(),
 });

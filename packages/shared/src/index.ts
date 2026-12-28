@@ -23,5 +23,7 @@ export * from './messages/index.js';
 export * from './completion/index.js';
 export * from './disputes/index.js';
 export * from './my-program/index.js';
+export * from './my-internship/index.js';
+export * from './site-status/index.js';
 export * from './program-admin/index.js';
 export * from './trainees/index.js';

@@ -385,6 +385,7 @@ function fields(input: TeamInput) {
     name: input.name,
     role: input.role,
     linkedinUrl: input.linkedinUrl || null,
+    email: input.email ? input.email.trim().toLowerCase() : null,
     visible: input.visible,
   };
 }
@@ -400,5 +401,5 @@ function toTeamView(row: TeamMember): TeamMemberView {
 }
 
 function toAdminTeamMember(row: TeamMember): AdminTeamMember {
-  return { ...toTeamView(row), visible: row.visible, sortOrder: row.sortOrder };
+  return { ...toTeamView(row), email: row.email, visible: row.visible, sortOrder: row.sortOrder };
 }
