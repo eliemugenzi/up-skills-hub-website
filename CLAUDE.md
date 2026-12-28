@@ -48,7 +48,7 @@ The flow is browser → Next.js (server components and server actions call the A
 - Tailwind CSS with the theme generated from DESIGN.md tokens. No hard-coded hex values or font sizes in components.
 - Figtree via `next/font/google` (weights 400, 500, 600, 700, 800).
 - Data: the generated typed API client; TanStack Query for client-side fetching in dashboards; React Hook Form + Zod schemas from `packages/shared`.
-- Auth: the API sets cookies; `src/proxy.ts` (Next 16's name for middleware) redirects unauthenticated users away from `/trainee`, `/employer` and `/admin`. This is for UX only, because the API enforces access.
+- Auth: the API sets cookies; `src/proxy.ts` (Next 16's name for middleware) redirects unauthenticated users away from `/trainee`, `/employer` and `/admin`, and shows everyone but admins `/maintenance` while maintenance mode (AD11) is on. This is for UX only, because the API enforces access (its `MaintenanceGuard` answers 503).
 - i18n: next-intl, English only at launch; all user-facing strings in `messages/en.json`.
 
 **Tooling and tests:** pnpm workspaces, Turborepo, Docker Compose (Postgres, SeaweedFS, Mailpit), Jest + Supertest for API unit and e2e tests, Vitest + Testing Library for web components, Playwright for full user flows across both apps.

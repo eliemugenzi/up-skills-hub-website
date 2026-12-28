@@ -132,11 +132,11 @@ These codes are fixed now so later prompts and exports line up. Details come fro
 | T5 | Ratings | `/trainee/ratings` | FR-TRN-06, FR-HIR-05 | 4 (built; rate dialog at `?rate=<task>`) |
 | E6 | Payments | `/employer/payments` | FR-EMP-04 | 4 (built; fees and payments to trainees, CSV) |
 | T7 | My program | `/trainee/program` | FR-TRN-01 | 4 (built; staff edit start date, schedule, topics and monthly fees on the admin trainee page's Program progress tab, announcements on the program edit page; fee due day in AD11 Fees; certificate pending new requirements) |
-| I2 | My internship | `/trainee/internship` | FR-INT-01 | 4 |
+| I2 | My internship | `/trainee/internship` | FR-INT-01 | 4 (built; staff edit level, length, agreement, mentor (a Team member with a staff-only email), project, deliverables and their reviews, and the mentorship fee on the admin trainee page's Internship tab; interns upload deliverables; certificate pending new requirements) |
 | AD14 | Disputes and reviews | `/admin/disputes`, `/admin/disputes/[id]`, `/admin/disputes/reviews` | FR-ADM-06, FR-HIR-07 | 4 (built; withdrawn returns the task to where it was, other outcomes close it as completed; hide/restore reviews with a reason) |
 | AD8 | Reports | `/admin/reports` | FR-ADM-09 | 4 (built; SVG charts, no library; CSV per card and a combined export; no PDF) |
-| S5 | 404 and error page | none | NFR | any |
-| S6 | Empty states sheet | none | NFR | any |
+| S5 | 404 and error page | none | NFR | any (maintenance page built at `/maintenance`, switched on in AD11 → Maintenance; the 404 and error pages are the earlier simple versions, the export's search and suggestions are not built) |
+| S6 | Empty states sheet | none | NFR | any (reference sheet: every list uses `EmptyState`; the admin review queues and reports use its wording) |
 
 **Next free numbers:**
 
