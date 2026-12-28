@@ -1,6 +1,7 @@
 import { Readable } from 'node:stream';
 import {
   CreateBucketCommand,
+  DeleteObjectCommand,
   GetObjectCommand,
   HeadBucketCommand,
   NoSuchKey,
@@ -51,6 +52,11 @@ export class StorageService {
     );
     this.logger.log(`Stored ${key} (${body.length} bytes)`);
     return { key };
+  }
+
+  /** Removes a stored file (used to clean up after a failed save); missing files are fine. */
+  async delete(key: string): Promise<void> {
+    await this.client.send(new DeleteObjectCommand({ Bucket: this.bucket, Key: key }));
   }
 
   /**

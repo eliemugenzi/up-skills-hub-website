@@ -27,6 +27,7 @@ import { ReportsModule } from './modules/reports/reports.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { TraineesModule } from './modules/trainees/trainees.module';
 import { TrainersModule } from './modules/trainers/trainers.module';
+import { CertificatesModule } from './modules/certificates/certificates.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
@@ -51,6 +52,7 @@ import { UsersModule } from './modules/users/users.module';
     UsersModule,
     TraineesModule,
     TrainersModule,
+    CertificatesModule,
     EmployersModule,
     AuthModule,
     ProgramsModule,

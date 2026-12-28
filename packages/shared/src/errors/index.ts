@@ -28,6 +28,8 @@ export const ErrorCode = {
   PROGRAM_CODE_TAKEN: 'PROGRAM_CODE_TAKEN',
   // Registrations and enrolments (FR-ADM-01, FR-ADM-07).
   ALREADY_ENROLLED: 'ALREADY_ENROLLED',
+  /** NFR-CRT-04: the certificate PDF could not be created; the admin can retry. */
+  PDF_FAILED: 'PDF_FAILED',
   /** The action does not fit the registration's status (e.g. confirming before payment). */
   INVALID_STATUS: 'INVALID_STATUS',
   /** An email carrying a password could not be sent, so the change was not saved. */

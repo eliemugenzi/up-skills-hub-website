@@ -50,6 +50,11 @@ export class FakeStorage {
     return Promise.resolve({ key });
   }
 
+  delete(key: string): Promise<void> {
+    this.files.delete(key);
+    return Promise.resolve();
+  }
+
   get(key: string) {
     const file = this.files.get(key);
     if (!file) return Promise.resolve(null);
@@ -105,6 +110,8 @@ export async function createTestApp(): Promise<TestApp> {
 }
 
 const TABLES = [
+  'certificate_events',
+  'certificates',
   'disputes',
   'ratings',
   'direct_payments',

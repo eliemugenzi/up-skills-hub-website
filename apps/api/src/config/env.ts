@@ -51,6 +51,12 @@ export const envSchema = z
      * production use the proxy hop count or the web server's address range.
      */
     TRUST_PROXY: z.string().default('loopback'),
+    /**
+     * CT1 certificates are printed to PDF by headless Chromium (FR-CRT-21).
+     * Empty uses Playwright's own download (`pnpm --filter web exec playwright
+     * install chromium`); on Railway, the system Chromium (docs/deployment.md).
+     */
+    CHROMIUM_PATH: z.string().trim().optional(),
     /** Stricter limit for login, password and sign-up endpoints, per IP per THROTTLE_TTL_MS. */
     AUTH_THROTTLE_LIMIT: z.coerce.number().int().positive().default(10),
 
