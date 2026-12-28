@@ -22,7 +22,7 @@ import {
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { type ReactNode } from 'react';
-import { whatsappHref } from '@/components/contact/whatsapp-button';
+import { whatsappHref } from '@/lib/contact';
 import { fileSize } from '@/components/messages/messages-format';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';

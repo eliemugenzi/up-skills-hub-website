@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { kigaliTime } from '@/components/admin/registrations/registration-format';
 import { Logo } from '@/components/brand/logo';
-import { whatsappHref } from '@/components/contact/whatsapp-button';
+import { whatsappHref } from '@/lib/contact';
 import { Countdown } from '@/components/maintenance/countdown';
 import { getSiteContent } from '@/lib/data/content';
 import { maintenanceStatus } from '@/lib/site-status';
