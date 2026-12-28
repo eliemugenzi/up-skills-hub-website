@@ -64,6 +64,7 @@ const env = {
   // (the Jest e2e suite raises them too).
   THROTTLE_LIMIT: '100000',
   AUTH_THROTTLE_LIMIT: '100000',
+  VERIFY_THROTTLE_LIMIT: '100000',
   PREPARE_DATABASE_ON_START: 'false',
   DATABASE_LOGGING: 'false',
 };

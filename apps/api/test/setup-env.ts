@@ -21,4 +21,5 @@ process.env.NODE_ENV = 'test';
 process.env.ADMIN_LOGIN_CODE = 'ON';
 // Many logins run from one address in the e2e suite; keep the auth limit out of the way.
 process.env.AUTH_THROTTLE_LIMIT = '1000';
+process.env.VERIFY_THROTTLE_LIMIT = '1000';
 process.env.THROTTLE_LIMIT = '10000';

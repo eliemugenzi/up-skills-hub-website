@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MemberKind } from '../auth/index.js';
+import { MEMBER_ID_PATTERN, MemberKind } from '../auth/index.js';
 import { type CourseCategory } from '../content/index.js';
 import { isoDateSchema, type InternshipTrack } from '../leads/index.js';
 
@@ -219,3 +219,109 @@ export function certificateLabel(input: {
     : input.programName;
   return `${CERTIFICATE_LABEL_PREFIXES.TRAINING} / ${name}`;
 }
+
+/* ------------------------------------------------------------------ */
+/* Public verification, S7 (FR-CRT-38..43)                            */
+/* ------------------------------------------------------------------ */
+
+/** Example shown on /verify and in its "not found" hint. */
+export const CERTIFICATE_NUMBER_EXAMPLE = 'USH-2026-TRA-WD-0004';
+
+/**
+ * A typed or scanned certificate number in its stored form (FR-CRT-42):
+ * spaces removed, upper case, and typographic dashes (– —) read as "-",
+ * since people copy numbers out of PDFs and messages.
+ */
+export function normaliseCertificateNumber(input: string): string {
+  return input
+    .trim()
+    .replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\s+/g, '')
+    .toUpperCase()
+    .slice(0, 40);
+}
+
+/** Whether a normalised number has the Trainee/Intern ID shape certificates carry. */
+export function isCertificateNumber(value: string): boolean {
+  return MEMBER_ID_PATTERN.test(value);
+}
+
+/**
+ * The number from a scanned QR: either a /verify/{number} link (ours, any
+ * host, since staging and production differ) or a bare number. Null when the
+ * code holds something else, so the scanner can say it isn't one of ours.
+ */
+export function certificateNumberFromScan(text: string): string | null {
+  const raw = text.trim();
+  const fromLink = /\/verify\/([^/?#\s]+)/i.exec(raw)?.[1];
+  let candidate = raw;
+  if (fromLink) {
+    try {
+      candidate = decodeURIComponent(fromLink);
+    } catch {
+      return null;
+    }
+  }
+  const number = normaliseCertificateNumber(candidate);
+  return isCertificateNumber(number) ? number : null;
+}
+
+/**
+ * One certificate as anyone may see it (FR-CRT-39, FR-CRT-40): name,
+ * course, issue date and status, with the revocation date but never the
+ * reason, and nothing else about the person (FR-CRT-43).
+ */
+export const certificateVerificationItemSchema = z.object({
+  recipientName: z.string(),
+  programLabel: z.string(),
+  issueDate: isoDateSchema,
+  status: z.enum(CertificateStatus),
+  revokedAt: z.iso.datetime().nullable(),
+});
+export type CertificateVerificationItem = z.infer<typeof certificateVerificationItemSchema>;
+
+/**
+ * Everything issued under a number, newest first; empty when nothing was
+ * (decided 28 Dec 2026: the number is the holder's member ID, so it can
+ * cover several certificates, and IDs without a certificate say "not found").
+ */
+export const certificateVerificationSchema = z.object({
+  number: z.string(),
+  certificates: z.array(certificateVerificationItemSchema),
+});
+export type CertificateVerification = z.infer<typeof certificateVerificationSchema>;
+
+/* ------------------------------------------------------------------ */
+/* The holder's own certificates, T8 and T10 (FR-CRT-25..30)          */
+/* ------------------------------------------------------------------ */
+
+export const myCertificateSchema = z.object({
+  id: z.uuid(),
+  number: z.string(),
+  recipientName: z.string(),
+  programLabel: z.string(),
+  startDate: isoDateSchema,
+  endDate: isoDateSchema,
+  issueDate: isoDateSchema,
+  status: z.enum(CertificateStatus),
+  revokedAt: z.iso.datetime().nullable(),
+  /** Shown to the holder on a revoked certificate (FR-CRT-30). */
+  revokeReason: z.string().nullable(),
+  /** The public /verify link printed in the QR code. */
+  verifyUrl: z.url(),
+  /** Changes with each edit, so cached previews refresh. */
+  version: z.number().int(),
+});
+export type MyCertificate = z.infer<typeof myCertificateSchema>;
+
+export const myCertificatesResponseSchema = z.object({
+  certificates: z.array(myCertificateSchema),
+});
+export type MyCertificatesResponse = z.infer<typeof myCertificatesResponseSchema>;
+
+export const myCertificateDetailSchema = z.object({
+  certificate: myCertificateSchema,
+  /** The QR code as an SVG drawn by the API (the same one printed on the PDF). */
+  qrSvg: z.string(),
+});
+export type MyCertificateDetail = z.infer<typeof myCertificateDetailSchema>;

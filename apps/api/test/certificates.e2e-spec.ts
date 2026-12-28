@@ -1,10 +1,13 @@
 import { Role } from '@up-skills-hub/shared';
 import request from 'supertest';
 import { type App } from 'supertest/types';
+import { hashPassword } from '../src/modules/auth/crypto';
 import {
+  cookiesFrom,
   createTestApp,
   createUser,
   loginAsAdmin,
+  PASSWORD,
   resetDatabase,
   seedPrograms,
   type TestApp,
@@ -352,5 +355,170 @@ describe('Certificates (e2e, AD15, FR-CRT-18..36)', () => {
     // A ZIP starts with "PK" and names each PDF after its number and program.
     expect((zip.body as Buffer).subarray(0, 2).toString()).toBe('PK');
     expect((zip.body as Buffer).toString('latin1')).toContain(`${aline.memberId} Web Design.pdf`);
+  });
+
+  /* ------------------------------------------------ S7, T8, T10 (PR 4) */
+
+  /** Signs a walk-in in with a known password (they would normally use the emailed one). */
+  const signInAs = async (memberId: string) => {
+    await ctx.db.query(
+      `UPDATE users SET password_hash = $1, must_change_password = false
+        WHERE id = (SELECT user_id FROM trainee_profiles WHERE member_id = $2)`,
+      [await hashPassword(PASSWORD), memberId],
+    );
+    return cookiesFrom(
+      (
+        await request(server)
+          .post('/api/auth/login/trainee')
+          .send({ memberId, password: PASSWORD })
+          .expect(200)
+      ).headers['set-cookie'],
+    );
+  };
+
+  const issue = async (enrolmentId: string, overrides: object = {}) =>
+    (await as(admin).post('/api/admin/certificates', fields(enrolmentId, overrides)).expect(201))
+      .body.certificate as { id: string; number: string };
+
+  describe('public verification (S7, FR-CRT-38..43)', () => {
+    it('lists everything under a number with only name, course, date and status', async () => {
+      const person = await walkIn('aline@example.com', ['web-design', 'frontend-development']);
+      const web = await issue(person.enrolment('web-design'));
+      await issue(person.enrolment('frontend-development'), {
+        programLabel: 'Training Program / Frontend Development',
+        issueDate: '2026-10-02',
+      });
+      await as(admin)
+        .post(`/api/admin/certificates/${web.id}/revoke`, { reason: 'Issued by mistake' })
+        .expect(200);
+
+      // No sign-in needed; typed in lower case with spaces and an en dash.
+      const res = await request(server)
+        .get(
+          `/api/verify/${encodeURIComponent(` ${person.memberId.toLowerCase().replace(/-/g, '–')} `)}`,
+        )
+        .expect(200);
+      expect(res.body.number).toBe(person.memberId);
+      expect(res.body.certificates).toEqual([
+        {
+          recipientName: 'Aline Uwase',
+          programLabel: 'Training Program / Frontend Development',
+          issueDate: '2026-10-02',
+          status: 'VALID',
+          revokedAt: null,
+        },
+        {
+          recipientName: 'Aline Uwase',
+          programLabel: 'Training Program / Web Design',
+          issueDate: '2026-09-27',
+          status: 'REVOKED',
+          revokedAt: expect.any(String),
+        },
+      ]);
+      // FR-CRT-40, FR-CRT-43: never the reason, contact details or anything else.
+      const text = JSON.stringify(res.body);
+      for (const secret of ['Issued by mistake', 'aline@example.com', '0788', person.traineeId]) {
+        expect(text).not.toContain(secret);
+      }
+    });
+
+    it('says nothing about numbers without certificates (FR-CRT-41)', async () => {
+      const person = await walkIn('eric@example.com', ['web-design']);
+      for (const number of [person.memberId, 'USH-2026-TRA-WD-9999', 'not-a-number']) {
+        const res = await request(server).get(`/api/verify/${number}`).expect(200);
+        expect(res.body.certificates).toEqual([]);
+      }
+    });
+
+    it('rate-limits lookups per visitor (FR-CRT-42)', async () => {
+      const previous = process.env.VERIFY_THROTTLE_LIMIT;
+      process.env.VERIFY_THROTTLE_LIMIT = '3';
+      try {
+        const from = (ip: string) =>
+          request(server).get('/api/verify/USH-2026-TRA-WD-0001').set('X-Forwarded-For', ip);
+        for (let i = 0; i < 3; i += 1) await from('203.0.113.7').expect(200);
+        await from('203.0.113.7').expect(429);
+        await from('203.0.113.8').expect(200);
+      } finally {
+        process.env.VERIFY_THROTTLE_LIMIT = previous;
+      }
+    });
+  });
+
+  describe("the holder's certificates (T8, T10, FR-CRT-25..30)", () => {
+    it('is for trainees and interns only', async () => {
+      const id = '00000000-0000-4000-8000-000000000000';
+      for (const url of [
+        '/api/trainee/certificates',
+        `/api/trainee/certificates/${id}`,
+        `/api/trainee/certificates/${id}/preview`,
+        `/api/trainee/certificates/${id}/pdf`,
+      ]) {
+        await request(server).get(url).expect(401);
+        await as(admin).get(url).expect(403);
+      }
+    });
+
+    it('lists, shows, previews and downloads only their own certificates', async () => {
+      const aline = await walkIn('aline@example.com', ['web-design']);
+      const eric = await walkIn('eric@example.com', ['web-design']);
+      const mine = await issue(aline.enrolment('web-design'));
+      const theirs = await issue(eric.enrolment('web-design'), { recipientName: 'Eric Mugisha' });
+      const trainee = await signInAs(aline.memberId);
+
+      const list = await as(trainee).get('/api/trainee/certificates').expect(200);
+      expect(list.body.certificates).toHaveLength(1);
+      expect(list.body.certificates[0]).toMatchObject({
+        id: mine.id,
+        number: aline.memberId,
+        programLabel: 'Training Program / Web Design',
+        status: 'VALID',
+        verifyUrl: `http://localhost:3000/verify/${aline.memberId}`,
+      });
+
+      const detail = await as(trainee).get(`/api/trainee/certificates/${mine.id}`).expect(200);
+      expect(detail.body.qrSvg).toMatch(/^<svg/);
+
+      const preview = await as(trainee)
+        .get(`/api/trainee/certificates/${mine.id}/preview`)
+        .expect(200);
+      expect(preview.headers['content-type']).toContain('text/html');
+      expect(preview.headers['content-security-policy']).toContain("frame-ancestors 'self'");
+      expect(preview.text).toContain('Aline Uwase');
+
+      const pdf = await as(trainee)
+        .get(`/api/trainee/certificates/${mine.id}/pdf`)
+        .buffer(true)
+        .parse(binary)
+        .expect(200);
+      expect(pdf.headers['content-disposition']).toMatch(/^attachment;/);
+      expect((pdf.body as Buffer).subarray(0, 5).toString()).toBe('%PDF-');
+
+      // Someone else's certificate is simply not there.
+      for (const url of ['', '/preview', '/pdf']) {
+        await as(trainee).get(`/api/trainee/certificates/${theirs.id}${url}`).expect(404);
+      }
+    });
+
+    it('keeps a revoked certificate listed with its reason, but not downloadable (FR-CRT-30)', async () => {
+      const aline = await walkIn('aline@example.com', ['web-design']);
+      const certificate = await issue(aline.enrolment('web-design'));
+      await as(admin)
+        .post(`/api/admin/certificates/${certificate.id}/revoke`, { reason: 'Dates were wrong' })
+        .expect(200);
+      const trainee = await signInAs(aline.memberId);
+      const list = await as(trainee).get('/api/trainee/certificates').expect(200);
+      expect(list.body.certificates[0]).toMatchObject({
+        status: 'REVOKED',
+        revokeReason: 'Dates were wrong',
+        revokedAt: expect.any(String),
+      });
+      const res = await as(trainee)
+        .get(`/api/trainee/certificates/${certificate.id}/pdf`)
+        .expect(403);
+      expect(res.body.message).toBe(
+        'This certificate was revoked, so it can no longer be downloaded.',
+      );
+    });
   });
 });
