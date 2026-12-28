@@ -33,6 +33,7 @@ const registration = {
   memberId: null,
   internshipTrack: null,
   nextMemberId: null,
+  trainerPlan: [],
 };
 
 // jsdom does not implement the modal methods of <dialog>.
@@ -135,7 +136,7 @@ describe('RegistrationActions (Ad7)', () => {
     expect(
       await screen.findByText(/USH-2026-INT-BM-0007 was emailed to applicant@example.com/),
     ).toBeInTheDocument();
-    expect(actions.createAccountAction).toHaveBeenCalledWith('reg-1', 'BM');
+    expect(actions.createAccountAction).toHaveBeenCalledWith('reg-1', 'BM', []);
   });
 
   it('asks for the internship area before creating an intern account', async () => {

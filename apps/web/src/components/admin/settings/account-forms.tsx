@@ -20,8 +20,19 @@ import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { useToast } from '@/components/ui/toast';
 
-/** AD11 My account → Profile: your name; the email is your login and is shown, not edited. */
-export function AccountNameForm({ name, email }: { name: string; email: string }) {
+/**
+ * AD11 My account → Profile: your name; the email is your login and is shown,
+ * not edited. Trainers use it too, with their own action (SRD 5.2).
+ */
+export function AccountNameForm({
+  name,
+  email,
+  save = updateAccountAction,
+}: {
+  name: string;
+  email: string;
+  save?: (values: UpdateAdminAccountInput) => Promise<{ ok: boolean; message?: string }>;
+}) {
   const t = useTranslations('AdminSettings.account');
   const toast = useToast();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -37,9 +48,9 @@ export function AccountNameForm({ name, email }: { name: string; email: string }
 
   const submit = handleSubmit(async (values) => {
     setServerError(null);
-    const result = await updateAccountAction(values);
+    const result = await save(values);
     if (!result.ok) {
-      setServerError(result.message);
+      setServerError(result.message ?? null);
       return;
     }
     reset(values);

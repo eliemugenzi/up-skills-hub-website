@@ -85,6 +85,17 @@ test('an admin records the fee, confirms and creates the trainee account', async
   await detail.getByRole('button', { name: 'Confirm registration' }).click();
   const create = detail.getByRole('button', { name: 'Create trainee account' });
   await expect(create).toBeEnabled();
+  // SRD 5.2: the trainer choice spans the panel, readable on a phone too.
+  const plan = detail.getByRole('region', { name: 'Trainer' });
+  await expect(plan).toBeVisible();
+  for (const width of [1280, 360]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect((await plan.boundingBox())!.width).toBeGreaterThan(width === 360 ? 250 : 400);
+    if (process.env.E2E_SHOTS) {
+      await plan.screenshot({ path: `${process.env.E2E_SHOTS}/ad7-trainer-${width}.png` });
+    }
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
   // FR-ID-01: the ID it will get, from the first program's code.
   const next = detail.getByText(/Next ID: USH-\d{4}-TRA-MEB-\d{4}/);
   await expect(next).toBeVisible();

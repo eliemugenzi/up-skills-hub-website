@@ -270,7 +270,7 @@ export async function createTrainee(
 
 export async function createUser(
   db: DataSource,
-  role: typeof Role.EMPLOYER | typeof Role.ADMIN,
+  role: typeof Role.EMPLOYER | typeof Role.ADMIN | typeof Role.TRAINER,
   email: string,
   status: UserStatus = Status.ACTIVE,
 ): Promise<User> {

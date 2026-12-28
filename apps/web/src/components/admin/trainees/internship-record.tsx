@@ -59,7 +59,6 @@ export function InternshipRecord({
     levelId: details.levelId ?? '',
     durationMonths: details.durationMonths ? String(details.durationMonths) : '',
     agreementSignedOn: details.agreementSignedOn ?? '',
-    mentorId: details.mentorId ?? '',
     nextMeeting: details.nextMeeting ?? '',
     projectTitle: details.projectTitle ?? '',
     projectDescription: details.projectDescription ?? '',
@@ -70,7 +69,6 @@ export function InternshipRecord({
   const [pending, startTransition] = useTransition();
   const set = (key: keyof typeof form) => (value: string) =>
     setForm((current) => ({ ...current, [key]: value }));
-  const mentor = record.mentors.find((item) => item.id === form.mentorId);
   const id = (key: string) => `internship-${key}`;
 
   const save = () =>
@@ -81,7 +79,6 @@ export function InternshipRecord({
         levelId: form.levelId || null,
         durationMonths: form.durationMonths || null,
         agreementSignedOn: form.agreementSignedOn || null,
-        mentorId: form.mentorId || null,
         nextMeeting: form.nextMeeting,
         projectTitle: form.projectTitle,
         projectDescription: form.projectDescription,
@@ -162,31 +159,13 @@ export function InternshipRecord({
             aria-invalid={Boolean(errors.agreementSignedOn)}
           />
         </Field>
-        <Field
-          id={id('mentor')}
-          label={t('mentor')}
-          helper={
-            record.mentors.length
-              ? mentor && !mentor.hasEmail
-                ? t('mentorNoEmail')
-                : t('mentorHelp')
-              : t('mentorNone')
-          }
-          error={errors.mentorId}
-        >
-          <Select
-            id={id('mentor')}
-            value={form.mentorId}
-            onChange={(event) => set('mentorId')(event.target.value)}
-          >
-            <option value="">{t('mentorUnset')}</option>
-            {record.mentors.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.name} · {item.role}
-              </option>
-            ))}
-          </Select>
-        </Field>
+        <div className="flex flex-col gap-xs">
+          <span className="text-label text-on-surface">{t('mentor')}</span>
+          <p className="text-body-sm text-on-surface">
+            {record.mentor?.name ?? t('mentorUnassigned')}
+          </p>
+          <p className="text-caption text-on-surface-variant">{t('mentorHelp')}</p>
+        </div>
         <Field
           id={id('meeting')}
           label={t('meeting')}

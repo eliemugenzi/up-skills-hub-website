@@ -34,6 +34,7 @@ import {
 } from '../mailer/templates';
 import { choiceLine, ProgramsService } from '../programs/programs.service';
 import { StorageService } from '../storage/storage.service';
+import { TrainerAssignmentsService } from '../trainers/trainer-assignments.service';
 import { MemberIdService } from '../trainees/member-id.service';
 import { idBasis, TraineeAccountsService } from '../trainees/trainee-accounts.service';
 import { User } from '../users/user.entity';
@@ -82,6 +83,7 @@ export class RegistrationsService {
     private readonly mailer: MailerService,
     private readonly accounts: TraineeAccountsService,
     private readonly memberIds: MemberIdService,
+    private readonly trainers: TrainerAssignmentsService,
     private readonly audit: AuditService,
     private readonly config: ConfigService<Env, true>,
   ) {}
@@ -193,7 +195,32 @@ export class RegistrationsService {
 
   async get(id: string): Promise<RegistrationDetail> {
     const registration = await this.load(this.dataSource.manager, id);
-    return toRegistrationDetail(registration, await this.previewMemberId(registration));
+    return toRegistrationDetail(
+      registration,
+      await this.previewMemberId(registration),
+      await this.trainerPlan(registration),
+    );
+  }
+
+  /** FR-TRA-02: a suggested trainer per program, until the account is created. */
+  private async trainerPlan(registration: Registration) {
+    if (registration.traineeProfileId) return [];
+    if (registration.status === RegistrationStatus.CANCELLED) return [];
+    const choices = (registration.choices ?? []).toSorted((a, b) => a.sortOrder - b.sortOrder);
+    return this.trainers.plan(
+      choices.map((choice) => {
+        const internship = choice.program?.kind === 'INTERNSHIP';
+        return {
+          programId: choice.programId,
+          internship,
+          levelCode: choice.programOption?.code ?? null,
+          track: internship ? (registration.internshipTrack ?? 'OF') : null,
+          programName: choice.program?.name ?? '',
+          programCode: choice.program?.code ?? null,
+          optionLabel: choice.programOption?.label ?? null,
+        };
+      }),
+    );
   }
 
   /**
@@ -383,6 +410,12 @@ export class RegistrationsService {
         })),
         registration.id,
         track,
+        {
+          actorId: adminId,
+          picks: input.trainers
+            ? new Map(input.trainers.map((pick) => [pick.programId, pick.trainerId]))
+            : undefined,
+        },
       );
 
       await manager.getRepository(Registration).update(registration.id, {

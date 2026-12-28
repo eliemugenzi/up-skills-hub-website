@@ -287,7 +287,7 @@ export async function CompletedCard({ internship }: { internship: MyInternship }
   );
 }
 
-/** I2 mentor: a Team member, with the next meeting and an email link when staff gave one. */
+/** I2 mentor: the trainer assigned to the intern's area (SRD 5.2), with the next meeting. */
 export async function MentorCard({ internship }: { internship: MyInternship }) {
   const t = await getTranslations('MyInternship.mentor');
   const mentor = internship.mentor;
@@ -295,11 +295,11 @@ export async function MentorCard({ internship }: { internship: MyInternship }) {
     <Card as="article" className="flex flex-col gap-md p-lg sm:flex-row sm:items-center sm:p-xl">
       {mentor ? (
         <>
-          <Avatar name={mentor.name} src={mentor.photoUrl} size="lg" unoptimized />
+          <Avatar name={mentor.name} src={null} size="lg" />
           <div className="flex flex-1 flex-col gap-xs">
             <span className="text-overline text-secondary uppercase">{t('overline')}</span>
             <h2 className="text-h4 text-on-surface">{mentor.name}</h2>
-            <p className="text-body-sm text-on-surface-variant">{mentor.role}</p>
+            <p className="text-body-sm text-on-surface-variant">{t('role')}</p>
             {mentor.nextMeeting && internship.status === EnrolmentStatus.ACTIVE ? (
               <p className="text-caption text-primary">
                 {t('meeting', { meeting: mentor.nextMeeting })}

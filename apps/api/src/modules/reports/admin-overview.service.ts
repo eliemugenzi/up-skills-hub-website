@@ -10,6 +10,7 @@ import {
   Role,
   UserStatus,
 } from '@up-skills-hub/shared';
+import { TrainerAssignmentsService } from '../trainers/trainer-assignments.service';
 import { DataSource, In } from 'typeorm';
 import { AuditLog } from '../audit/audit-log.entity';
 import {
@@ -32,7 +33,10 @@ const toInt = (value: unknown) => Number(value ?? 0) || 0;
  */
 @Injectable()
 export class AdminOverviewService {
-  constructor(private readonly dataSource: DataSource) {}
+  constructor(
+    private readonly dataSource: DataSource,
+    private readonly trainers: TrainerAssignmentsService,
+  ) {}
 
   async overview(now = new Date()): Promise<AdminOverview> {
     const month = monthStart(now);
@@ -106,6 +110,7 @@ export class AdminOverviewService {
       paymentsToConfirm: byStatus.get(RegistrationStatus.PAYMENT_RECEIVED) ?? 0,
       readyForAccount: byStatus.get(RegistrationStatus.CONFIRMED) ?? 0,
       employersToApprove,
+      unassignedTrainees: await this.trainers.unassignedCount(),
     };
   }
 

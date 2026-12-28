@@ -2,6 +2,7 @@ import { HttpStatus, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
+  type AssignmentSummary,
   type CreateTraineeInput,
   EnrolmentStatus,
   type EnrolmentView,
@@ -46,6 +47,10 @@ import { choiceName, toChoiceView, toPaymentView } from '../registrations/regist
 import { User } from '../users/user.entity';
 import { displayNameOf } from '../users/users.service';
 import { Enrolment } from './enrolment.entity';
+import {
+  TrainerAssignmentsService,
+  UNASSIGNED_CONDITION,
+} from '../trainers/trainer-assignments.service';
 import { idBasis, TraineeAccountsService } from './trainee-accounts.service';
 import { TraineeProfile } from './trainee-profile.entity';
 import { checkImport, type CheckedRow, parseCsv } from './trainees-import';
@@ -96,6 +101,7 @@ export class AdminTraineesService {
     @InjectRepository(Registration) private readonly registrations: Repository<Registration>,
     private readonly dataSource: DataSource,
     private readonly accounts: TraineeAccountsService,
+    private readonly trainers: TrainerAssignmentsService,
     private readonly programs: ProgramsService,
     private readonly audit: AuditService,
     private readonly mailer: MailerService,
@@ -129,6 +135,17 @@ export class AdminTraineesService {
         { program: query.program },
       );
     }
+    if (query.trainer === 'UNASSIGNED') {
+      builder
+        .andWhere('user.status <> :deactivated', { deactivated: UserStatus.DEACTIVATED })
+        .andWhere(UNASSIGNED_CONDITION.replaceAll('tp.id', 'profile.id'));
+    } else if (query.trainer) {
+      builder.andWhere(
+        `EXISTS (SELECT 1 FROM enrolments te JOIN trainer_assignments tta ON tta.enrolment_id = te.id
+          WHERE te.trainee_profile_id = profile.id AND te.status <> 'WITHDRAWN' AND tta.trainer_id = :trainer)`,
+        { trainer: query.trainer },
+      );
+    }
     if (query.q) {
       const text = query.q;
       const q = likePattern(text);
@@ -147,7 +164,12 @@ export class AdminTraineesService {
     }
 
     const [profiles, total] = await builder.getManyAndCount();
-    const enrolments = await this.enrolmentsOf(profiles.map((profile) => profile.id));
+    const ids = profiles.map((profile) => profile.id);
+    const [enrolments, trainers, unassignedCount] = await Promise.all([
+      this.enrolmentsOf(ids),
+      this.trainers.summariesOf(ids),
+      this.trainers.unassignedCount(),
+    ]);
     const activeCount = await this.profiles
       .createQueryBuilder('profile')
       .innerJoin('profile.user', 'user')
@@ -156,12 +178,13 @@ export class AdminTraineesService {
 
     return {
       trainees: profiles.map((profile) =>
-        this.toSummary(profile, enrolments.get(profile.id) ?? []),
+        this.toSummary(profile, enrolments.get(profile.id) ?? [], trainers.get(profile.id) ?? []),
       ),
       total,
       page: query.page,
       pageSize: TRAINEES_PAGE_SIZE,
       activeCount,
+      unassignedCount,
     };
   }
 
@@ -175,10 +198,22 @@ export class AdminTraineesService {
       order: { createdAt: 'DESC' },
     });
 
+    const assignments = await this.trainers.assignmentsOf(id);
     return {
-      ...this.toSummary(profile, enrolments),
+      ...this.toSummary(
+        profile,
+        enrolments,
+        assignments.map((assignment) => ({
+          enrolmentId: assignment.enrolmentId,
+          programId: assignment.programId,
+          programName: assignment.programName,
+          code: assignment.code,
+          trainer: assignment.trainer,
+        })),
+      ),
       legacyMemberId: profile.legacyMemberId,
       enrolments: enrolments.map(toEnrolmentView),
+      assignments,
       registrations: registrations.map((registration) => ({
         id: registration.id,
         status: registration.status,
@@ -226,7 +261,9 @@ export class AdminTraineesService {
           },
           passwordHash,
         );
-        await this.accounts.enrol(manager, created.id, enrolChoices, null, track);
+        await this.accounts.enrol(manager, created.id, enrolChoices, null, track, {
+          actorId: adminId,
+        });
         await this.audit.record(
           {
             actorId: adminId,
@@ -518,6 +555,7 @@ export class AdminTraineesService {
             ],
             null,
             row.internshipTrack,
+            { actorId: adminId },
           );
           await this.audit.record(
             {
@@ -658,7 +696,11 @@ export class AdminTraineesService {
     return map;
   }
 
-  private toSummary(profile: TraineeProfile, enrolments: Enrolment[]): TraineeSummary {
+  private toSummary(
+    profile: TraineeProfile,
+    enrolments: Enrolment[],
+    trainers: AssignmentSummary[],
+  ): TraineeSummary {
     const user = profile.user!;
     const programs = enrolments
       .filter((enrolment) => enrolment.status !== EnrolmentStatus.WITHDRAWN)
@@ -672,6 +714,7 @@ export class AdminTraineesService {
       phone: user.phone,
       status: accountStatus(user),
       programs: programs.length ? programs : profile.program ? [profile.program] : [],
+      trainers,
       createdAt: profile.createdAt.toISOString(),
       lastLoginAt: user.lastLoginAt?.toISOString() ?? null,
     };

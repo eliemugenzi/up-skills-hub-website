@@ -328,3 +328,28 @@ export async function snapshotPrograms(): Promise<() => Promise<void>> {
     }
   };
 }
+
+/** Trainers and walk-ins the trainer flow creates; removed before and after it. */
+export const E2E_TRAINER_PREFIX = 'e2e-trainer-';
+
+export async function removeTestTrainers(): Promise<void> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  try {
+    const pattern = `${E2E_TRAINER_PREFIX}%@example.com`;
+    await db.query(
+      `DELETE FROM audit_logs WHERE entity_id IN (SELECT id FROM users WHERE email LIKE $1)
+          OR entity_id IN (SELECT tp.id FROM trainee_profiles tp JOIN users u ON u.id = tp.user_id
+                            WHERE u.email LIKE $1)`,
+      [pattern],
+    );
+    // Profiles, enrolments, assignments, subjects and sessions go with the users (ON DELETE CASCADE).
+    await db.query(
+      `DELETE FROM trainee_profiles WHERE user_id IN (SELECT id FROM users WHERE email LIKE $1)`,
+      [pattern],
+    );
+    await db.query(`DELETE FROM users WHERE email LIKE $1`, [pattern]);
+  } finally {
+    await db.end();
+  }
+}

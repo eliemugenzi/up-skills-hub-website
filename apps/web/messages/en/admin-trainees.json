@@ -35,10 +35,7 @@
       "agreement": "Agreement signed on",
       "agreementHelp": "Leave empty until the internship agreement is signed.",
       "mentor": "Mentor",
-      "mentorHelp": "From the team on the About page.",
-      "mentorNone": "Add the mentor to the team in Site content first.",
-      "mentorNoEmail": "This person has no email in Site content, so the intern can't write to them.",
-      "mentorUnset": "Not assigned",
+      "mentorHelp": "The trainer assigned to the intern's area. Change it in the Trainer card.",
       "meeting": "Next meeting",
       "meetingHelp": "Shown as written, e.g. orientation or the next check-in.",
       "meetingPlaceholder": "Wed 30 Dec, 10:00 · Remera campus",
@@ -93,7 +90,8 @@
         "AIRTEL_MONEY": "Airtel Money",
         "CASH": "Cash",
         "BANK": "Bank"
-      }
+      },
+      "mentorUnassigned": "Unassigned"
     },
     "statusFilter": "Status",
     "allStatuses": "All statuses",
@@ -112,7 +110,8 @@
       "programs": "Program / Internship",
       "status": "Status",
       "created": "Created",
-      "lastLogin": "Last login"
+      "lastLogin": "Last login",
+      "trainer": "Trainer"
     },
     "selectAll": "Select everyone on this page",
     "selectPerson": "Select {name}",
@@ -146,7 +145,8 @@
       "confirmReactivate": "They can log in again with their current password.",
       "confirm": "Yes, continue",
       "cancel": "Cancel",
-      "result": "{done, plural, one {# account updated} other {# accounts updated}}{skipped, plural, =0 {.} one {, # skipped (already done or deactivated).} other {, # skipped (already done or deactivated).}}"
+      "result": "{done, plural, one {# account updated} other {# accounts updated}}{skipped, plural, =0 {.} one {, # skipped (already done or deactivated).} other {, # skipped (already done or deactivated).}}",
+      "assignTrainer": "Assign trainer"
     },
     "create": {
       "title": "Create account",
@@ -324,6 +324,10 @@
           "remove_deliverable": "Deliverable removed",
           "submit": "Deliverable submitted",
           "review": "Deliverable reviewed"
+        },
+        "trainer": {
+          "assign": "Trainer changed",
+          "bulk_assign": "Trainer assigned in bulk"
         }
       },
       "editDialog": {
@@ -358,7 +362,9 @@
         "saved": "Stage saved. The intern sees it on their dashboard."
       },
       "noTrainingPrograms": "No training programs on this account. The internship is managed from Programs and badges.",
-      "legacyId": "Old ID {memberId} still signs in."
+      "legacyId": "Old ID {memberId} still signs in.",
+      "trainer": "Trainer",
+      "trainerHelp": "The trainer of each program, who reviews certificate requests, and the assignment history."
     },
     "close": "Close",
     "progress": {
@@ -408,6 +414,10 @@
         "cancel": "Cancel",
         "confirm": "Record payment"
       }
-    }
+    },
+    "unassignedCount": "{count, plural, one {# unassigned} other {# unassigned}}",
+    "trainerFilter": "Trainer",
+    "allTrainers": "All trainers",
+    "unassignedFilter": "Unassigned"
   }
 }

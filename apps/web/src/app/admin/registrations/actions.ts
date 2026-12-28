@@ -75,9 +75,11 @@ export async function saveNotesAction(id: string, input: unknown) {
 export async function createAccountAction(
   id: string,
   internshipTrack: InternshipTrack | null = null,
+  /** FR-TRA-02: the trainer per program; programs left out get the suggestion. */
+  trainers?: { programId: string; trainerId: string | null }[],
 ): Promise<RegistrationActionResult<EnrolFromRegistrationResponse>> {
   if (!idSchema.safeParse(id).success) return notFoundResult();
-  const body = enrolFromRegistrationSchema.safeParse({ internshipTrack });
+  const body = enrolFromRegistrationSchema.safeParse({ internshipTrack, trainers });
   if (!body.success) return notFoundResult();
   return adminCall((api) =>
     api.POST('/api/admin/registrations/{id}/trainee', {

@@ -5,6 +5,7 @@ import { ProgramAnnouncement } from '../programs/program-announcement.entity';
 import { ProgramsModule } from '../programs/programs.module';
 import { SettingsModule } from '../settings/settings.module';
 import { Registration } from '../registrations/registration.entity';
+import { TrainersModule } from '../trainers/trainers.module';
 import { User } from '../users/user.entity';
 import { AdminTraineesController } from './admin-trainees.controller';
 import { TraineeHomeController } from './trainee-home.controller';
@@ -52,6 +53,7 @@ import { TraineeSkill } from './trainee-skill.entity';
     ]),
     ProgramsModule,
     SettingsModule,
+    TrainersModule,
   ],
   controllers: [
     AdminTraineesController,

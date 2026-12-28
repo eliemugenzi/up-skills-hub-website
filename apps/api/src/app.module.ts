@@ -26,6 +26,7 @@ import { RegistrationsModule } from './modules/registrations/registrations.modul
 import { ReportsModule } from './modules/reports/reports.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { TraineesModule } from './modules/trainees/trainees.module';
+import { TrainersModule } from './modules/trainers/trainers.module';
 import { UsersModule } from './modules/users/users.module';
 
 @Module({
@@ -49,6 +50,7 @@ import { UsersModule } from './modules/users/users.module';
     HealthModule,
     UsersModule,
     TraineesModule,
+    TrainersModule,
     EmployersModule,
     AuthModule,
     ProgramsModule,

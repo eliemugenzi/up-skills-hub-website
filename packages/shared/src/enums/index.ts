@@ -14,6 +14,8 @@ export const Role = {
   TRAINEE: 'TRAINEE',
   EMPLOYER: 'EMPLOYER',
   ADMIN: 'ADMIN',
+  /** SRD 5.2: staff who teach programs and review their trainees' certificate requests. */
+  TRAINER: 'TRAINER',
 } as const;
 export type Role = (typeof Role)[keyof typeof Role];
 

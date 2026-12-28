@@ -10,6 +10,7 @@ import {
 import { type EntityManager, In } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
 import { Program } from '../programs/program.entity';
+import { TrainerAssignmentsService } from '../trainers/trainer-assignments.service';
 import { User } from '../users/user.entity';
 import { Enrolment } from './enrolment.entity';
 import { type MemberIdBasis, MemberIdService } from './member-id.service';
@@ -61,7 +62,10 @@ export function idBasis(
  */
 @Injectable()
 export class TraineeAccountsService {
-  constructor(private readonly memberIds: MemberIdService) {}
+  constructor(
+    private readonly memberIds: MemberIdService,
+    private readonly assignments: TrainerAssignmentsService,
+  ) {}
 
   /** The trainee who already uses this email, or null. Staff and employer emails are refused. */
   async findByEmail(manager: EntityManager, email: string): Promise<TraineeProfile | null> {
@@ -117,6 +121,11 @@ export class TraineeAccountsService {
     registrationId: string | null,
     /** Stored on the Academic Internship enrolment (SRD 5.1). */
     internshipTrack: InternshipTrack | null = null,
+    /**
+     * FR-TRA-02/03: who is enrolling them (for the assignment history) and the
+     * Admin's trainer per program; programs left out get the suggested trainer.
+     */
+    trainers: { actorId: string | null; picks?: Map<string, string | null> } = { actorId: null },
   ): Promise<number> {
     const enrolments = manager.getRepository(Enrolment);
     const internshipIds = new Set(
@@ -127,7 +136,7 @@ export class TraineeAccountsService {
         })
       ).map((program) => program.id),
     );
-    let added = 0;
+    const added: string[] = [];
     for (const choice of choices) {
       const already = await enrolments.existsBy({
         traineeProfileId,
@@ -135,7 +144,7 @@ export class TraineeAccountsService {
         ...(choice.programOptionId ? { programOptionId: choice.programOptionId } : {}),
       });
       if (already) continue;
-      await enrolments.insert({
+      const inserted = await enrolments.insert({
         traineeProfileId,
         programId: choice.programId,
         programOptionId: choice.programOptionId,
@@ -143,8 +152,9 @@ export class TraineeAccountsService {
         internshipTrack: internshipIds.has(choice.programId) ? (internshipTrack ?? 'OF') : null,
         registrationId,
       });
-      added += 1;
+      added.push(inserted.identifiers[0]!.id as string);
     }
-    return added;
+    await this.assignments.assignNew(manager, added, trainers.picks ?? null, trainers.actorId);
+    return added.length;
   }
 }

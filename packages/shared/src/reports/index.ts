@@ -13,6 +13,8 @@ export const overviewQueueSchema = z.object({
   paymentsToConfirm: z.number().int(),
   readyForAccount: z.number().int(),
   employersToApprove: z.number().int(),
+  /** FR-TRA-04: active trainees and interns with a program that has no trainer. */
+  unassignedTrainees: z.number().int(),
 });
 
 /** AD1 figures for the current calendar month in Kigali. */

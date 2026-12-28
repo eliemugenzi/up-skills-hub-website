@@ -18,6 +18,7 @@ import { LinkSegments } from '@/components/ui/link-segments';
 import { Pagination } from '@/components/ui/pagination';
 import { listRegistrations } from '@/lib/data/admin-registrations';
 import { listTrainees } from '@/lib/data/admin-trainees';
+import { listTrainers } from '@/lib/data/admin-trainers';
 import { getEnrolmentInfo, getInternshipProgram, listCourses } from '@/lib/data/content';
 import { toUrlValue } from '@/lib/url-enum';
 
@@ -35,21 +36,25 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
  */
 export default async function TraineesPage({ searchParams }: { searchParams: SearchParams }) {
   const view = traineesViewFrom(await searchParams);
-  const [t, categories, list, confirmed, courses, internship, enrolment] = await Promise.all([
-    getTranslations('AdminTrainees'),
-    getTranslations('CourseCard.categories'),
-    listTrainees({
-      kind: view.kind ?? undefined,
-      status: view.status ?? undefined,
-      program: view.program ?? undefined,
-      q: view.q || undefined,
-      page: view.page,
-    }),
-    listRegistrations({ status: 'CONFIRMED' }),
-    listCourses(),
-    getInternshipProgram(),
-    getEnrolmentInfo(),
-  ]);
+  const [t, categories, list, confirmed, courses, internship, enrolment, trainers] =
+    await Promise.all([
+      getTranslations('AdminTrainees'),
+      getTranslations('CourseCard.categories'),
+      listTrainees({
+        kind: view.kind ?? undefined,
+        status: view.status ?? undefined,
+        program: view.program ?? undefined,
+        trainer: view.trainer ?? undefined,
+        q: view.q || undefined,
+        page: view.page,
+      }),
+      listRegistrations({ status: 'CONFIRMED' }),
+      listCourses(),
+      getInternshipProgram(),
+      getEnrolmentInfo(),
+      listTrainers(),
+    ]);
+  const activeTrainers = trainers.filter((trainer) => trainer.status !== 'DEACTIVATED');
 
   const choices = registrationChoices(courses);
   const pickerPrograms = choices.programs.map((course) => ({
@@ -65,7 +70,7 @@ export default async function TraineesPage({ searchParams }: { searchParams: Sea
   const pageCount = Math.max(1, Math.ceil(list.total / list.pageSize));
   const from = list.total ? (list.page - 1) * list.pageSize + 1 : 0;
   const to = Math.min(list.total, list.page * list.pageSize);
-  const filtered = Boolean(view.kind || view.status || view.program || view.q);
+  const filtered = Boolean(view.kind || view.status || view.program || view.trainer || view.q);
 
   return (
     <div className="flex flex-col gap-xl px-lg py-2xl lg:px-2xl">
@@ -73,6 +78,14 @@ export default async function TraineesPage({ searchParams }: { searchParams: Sea
         <div className="flex flex-wrap items-center gap-md">
           <h1 className="text-h2-mobile text-on-surface lg:text-h1">{t('title')}</h1>
           <Badge tone="success">{t('activeCount', { count: list.activeCount })}</Badge>
+          {list.unassignedCount ? (
+            <Link
+              href={traineesHref({ ...view, trainer: 'UNASSIGNED', page: 1 })}
+              className="rounded-full focus-ring"
+            >
+              <Badge tone="warning">{t('unassignedCount', { count: list.unassignedCount })}</Badge>
+            </Link>
+          ) : null}
         </div>
         <div className="flex flex-wrap gap-sm">
           <ImportTrainees />
@@ -111,6 +124,17 @@ export default async function TraineesPage({ searchParams }: { searchParams: Sea
               { value: '', label: t('allPrograms') },
               ...courses.map((course) => ({ value: course.slug, label: course.name })),
               { value: internship.slug, label: t('internshipFilter') },
+            ]}
+          />
+          <UrlSelect
+            id="trainee-trainer"
+            name="trainer"
+            label={t('trainerFilter')}
+            className="lg:w-56"
+            options={[
+              { value: '', label: t('allTrainers') },
+              { value: toUrlValue('UNASSIGNED'), label: t('unassignedFilter') },
+              ...activeTrainers.map((trainer) => ({ value: trainer.id, label: trainer.name })),
             ]}
           />
           <UrlSelect
@@ -154,7 +178,7 @@ export default async function TraineesPage({ searchParams }: { searchParams: Sea
         />
       ) : (
         <>
-          <TraineeTable trainees={list.trainees} />
+          <TraineeTable trainees={list.trainees} trainers={activeTrainers} />
           <div className="flex flex-col items-center gap-md sm:flex-row sm:justify-between">
             <p className="text-caption text-on-surface-variant tabular-nums">
               {t('showing', { from, to, total: list.total })}

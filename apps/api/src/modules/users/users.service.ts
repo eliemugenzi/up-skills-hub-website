@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Role, type SessionUser } from '@up-skills-hub/shared';
-import { Repository } from 'typeorm';
+import { Repository, In } from 'typeorm';
 import { User } from './user.entity';
 
 /**
@@ -63,6 +63,13 @@ export class UsersService {
     return this.users.findOne({
       where: { role, email: email.toLowerCase() },
       relations: { traineeProfile: true, employerProfile: true },
+    });
+  }
+
+  /** Admins and trainers (SRD 5.2): emails are unique across all accounts. */
+  findStaffByEmail(email: string): Promise<User | null> {
+    return this.users.findOne({
+      where: { role: In([Role.ADMIN, Role.TRAINER]), email: email.toLowerCase() },
     });
   }
 

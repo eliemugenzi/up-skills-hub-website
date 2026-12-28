@@ -60,7 +60,10 @@ export async function requireRole(role: SessionUser['role']): Promise<SessionUse
   const user = await getSession();
   if (!user) {
     const path = (await headers()).get('x-pathname') ?? DASHBOARD_PATHS[role];
-    const login = role === Role.ADMIN ? '/admin/login' : `/login?as=${toUrlValue(role)}`;
+    const login =
+      role === Role.ADMIN || role === Role.TRAINER
+        ? '/admin/login'
+        : `/login?as=${toUrlValue(role)}`;
     redirect(`${login}${login.includes('?') ? '&' : '?'}next=${encodeURIComponent(path)}`);
   }
   if (user.mustChangePassword) redirect('/first-login');

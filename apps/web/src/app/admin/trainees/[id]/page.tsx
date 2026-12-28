@@ -1,4 +1,10 @@
-import { EnrolmentStatus, formatDate, formatRwf, type TraineeDetail } from '@up-skills-hub/shared';
+import {
+  AdminUserStatus,
+  EnrolmentStatus,
+  formatDate,
+  formatRwf,
+  type TraineeDetail,
+} from '@up-skills-hub/shared';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -8,6 +14,7 @@ import {
   kigaliTime,
   STATUS_TONES as REGISTRATION_TONES,
 } from '@/components/admin/registrations/registration-format';
+import { TrainerCard } from '@/components/admin/trainers/trainer-card';
 import { AccountActions } from '@/components/admin/trainees/account-actions';
 import { EnrolmentBadges } from '@/components/admin/trainees/enrolment-badges';
 import { InternshipRecord } from '@/components/admin/trainees/internship-record';
@@ -19,6 +26,7 @@ import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { LinkTabs } from '@/components/ui/link-tabs';
 import { getEnrolmentProgress, getInternRecord, getTrainee } from '@/lib/data/admin-trainees';
+import { listTrainers } from '@/lib/data/admin-trainers';
 import { getSiteContent } from '@/lib/data/content';
 import { toUrlValue } from '@/lib/url-enum';
 
@@ -231,7 +239,11 @@ export default async function TraineePage({ params, searchParams }: Props) {
 }
 
 async function Profile({ trainee }: { trainee: TraineeDetail }) {
-  const [t, content] = await Promise.all([getTranslations('AdminTrainees'), getSiteContent()]);
+  const [t, content, trainers] = await Promise.all([
+    getTranslations('AdminTrainees'),
+    getSiteContent(),
+    listTrainers(),
+  ]);
   const stages = content.internship.steps.map((step) => step.title);
   return (
     <>
@@ -241,6 +253,12 @@ async function Profile({ trainee }: { trainee: TraineeDetail }) {
           fullName={trainee.fullName}
           enrolments={trainee.enrolments}
           stages={stages}
+        />
+      </Panel>
+      <Panel title={t('detail.trainer')} intro={t('detail.trainerHelp')}>
+        <TrainerCard
+          assignments={trainee.assignments}
+          trainers={trainers.filter((trainer) => trainer.status !== AdminUserStatus.DEACTIVATED)}
         />
       </Panel>
       <Panel title={t('detail.contact')}>

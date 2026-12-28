@@ -1,6 +1,7 @@
 'use server';
 
 import {
+  changeTrainerSchema,
   completeEnrolmentSchema,
   deliverableInputSchema,
   internshipDetailsSchema,
@@ -270,4 +271,11 @@ export async function deleteMentorshipFeeAction(
       params: { path: { id, enrolmentId, paymentId } },
     }),
   );
+}
+
+/** FR-TRA-05: a new trainer for one person's program, or for several in one program. */
+export async function changeTrainerAction(input: unknown) {
+  const parsed = changeTrainerSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) => api.POST('/api/admin/trainer-assignments', { body: parsed.data }));
 }
