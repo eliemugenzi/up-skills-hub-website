@@ -20,6 +20,7 @@
     "db:seed": "nest build && node dist/database/seed.js",
     "db:seed:programs": "nest build && node dist/database/seed-programs.js",
     "db:create-admin": "nest build && node dist/database/create-admin.js",
+    "certificates:reprint": "nest build && node dist/database/reprint-certificates.js",
     "release": "nest build && node dist/database/release.js",
     "email:preview": "nest build && node dist/modules/mailer/email-preview.js",
     "openapi:export": "nest build && node dist/openapi-export.js"

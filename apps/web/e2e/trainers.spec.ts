@@ -25,6 +25,8 @@ test('an admin invites a trainer, who sees the walk-in assigned to them', async 
   page,
   browser,
 }) => {
+  // Two accounts, an emailed sign-in code and several admin steps.
+  test.setTimeout(90_000);
   const stamp = `${Date.now()}${Math.floor(Math.random() * 1000)}`;
   const traineeName = `Trainer Flow ${stamp}`;
   const traineeEmail = `${E2E_TRAINER_PREFIX}walkin-${stamp}@example.com`;
@@ -110,7 +112,11 @@ test('an admin invites a trainer, who sees the walk-in assigned to them', async 
   await trainer.getByLabel('New password').fill('Trainer2026x');
   await trainer.getByLabel('Confirm password').fill('Trainer2026x');
   await trainer.getByRole('button', { name: 'Continue to my dashboard' }).click();
-  // /trainer forwards to /trainer/people until the review queue exists.
+  // FR-CRT-46: the review queue is the trainer's home; their people are one click away.
+  await expect(trainer).toHaveURL(/\/trainer\/requests$/, { timeout: 20_000 });
+  await expect(trainer.getByRole('heading', { level: 1, name: 'Review queue' })).toBeVisible();
+  await expect(trainer.getByText('No requests waiting')).toBeVisible();
+  await trainer.getByRole('link', { name: 'My trainees & interns' }).first().click();
   await expect(trainer).toHaveURL(/\/trainer\/people$/, { timeout: 20_000 });
   await expect(
     trainer.getByRole('heading', { level: 1, name: 'My trainees & interns' }),

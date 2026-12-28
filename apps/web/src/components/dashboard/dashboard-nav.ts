@@ -44,7 +44,9 @@ export type DashboardNavItem = {
     | 'pendingTasks'
     | 'openDisputes'
     | 'newApplicants'
-    | 'unreadMessages';
+    | 'unreadMessages'
+    | 'certificateRequests'
+    | 'reviewQueue';
 };
 
 export type DashboardNavGroup = { key?: string; items: DashboardNavItem[] };
@@ -66,7 +68,12 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
           count: 'newRegistrations',
         },
         { key: 'trainees', icon: Users, href: '/admin/trainees' },
-        { key: 'certificates', icon: BadgeCheck, href: '/admin/certificates' },
+        {
+          key: 'certificates',
+          icon: BadgeCheck,
+          href: '/admin/certificates',
+          count: 'certificateRequests',
+        },
         { key: 'employers', icon: Building2, href: '/admin/employers', count: 'pendingEmployers' },
       ],
     },
@@ -118,13 +125,18 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
       ],
     },
   ],
-  // SRD 5.2 (TR1, TR2): the review queue and Reviewed arrive with certificate requests.
+  // SRD 5.2, FR-CRT-46: Review queue (home, with the pending count), people, Reviewed, account.
   TRAINER: [
     {
       items: [
-        { key: 'reviewQueue', icon: ClipboardList },
+        {
+          key: 'reviewQueue',
+          icon: ClipboardList,
+          href: '/trainer/requests',
+          count: 'reviewQueue',
+        },
         { key: 'myPeople', icon: Users, href: '/trainer/people' },
-        { key: 'reviewed', icon: CheckSquare },
+        { key: 'reviewed', icon: CheckSquare, href: '/trainer/reviewed' },
         { key: 'myAccount', icon: User, href: '/trainer/account' },
       ],
     },

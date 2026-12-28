@@ -94,7 +94,8 @@
       "cancel": "Cancel",
       "submit": "Issue certificate",
       "submitting": "Issuing…",
-      "issued": "Certificate {number} issued and emailed to {name}."
+      "issued": "Certificate {number} issued and emailed to {name}.",
+      "previewLoading": "Loading the preview…"
     },
     "editForm": {
       "title": "Edit certificate",
@@ -166,6 +167,34 @@
       "next": "Next page",
       "page": "Page {page}",
       "pageOf": "Page {page} of {count}"
+    },
+    "queue": {
+      "ready": "Ready for issuance",
+      "count": "{count, plural, one {# request} other {# requests}}",
+      "trainerApproved": "Trainer approved",
+      "needsReview": "No trainer",
+      "approvedBy": "{name} · Approved {date}",
+      "submitted": "Submitted {date}",
+      "overdue": "Waiting {count} working days",
+      "fields": "Certificate fields",
+      "logged": "Changes are logged",
+      "trainerNote": "Trainer’s note · {name}",
+      "trainer": "Trainer",
+      "noNote": "Approved without a note.",
+      "awaitingTrainer": "Waiting for {name} to review. You can decide in their place.",
+      "noTrainer": "Nobody teaches this program yet, so it came straight to you. Check the completion in the trainer’s place.",
+      "details": "Request details",
+      "reject": "Reject",
+      "requestChanges": "Request changes",
+      "issue": "Approve and issue",
+      "issuing": "Issuing…",
+      "issued": "Certificate issued and emailed to {name}.",
+      "returned": "Sent back for changes.",
+      "rejected": "Request rejected.",
+      "emptyTitle": "Nothing waiting for approval",
+      "emptyText": "Requests appear here once a trainer approves them, or straight away when nobody teaches the program.",
+      "missingTitle": "This request is no longer in the queue",
+      "missingText": "It may have been issued, sent back or cancelled."
     }
   }
 }

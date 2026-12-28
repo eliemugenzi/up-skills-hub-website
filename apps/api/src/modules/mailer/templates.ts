@@ -1130,3 +1130,133 @@ export function certificateRevokedEmail(input: {
     ],
   );
 }
+
+/** Certificate requests (docs/certificate-generation.md 10.2). */
+const REQUEST_OVERLINE = 'Certificate request';
+
+/** To the trainee or intern: their request arrived and is Pending Review (FR-CRT-07). */
+export function certificateRequestReceivedEmail(input: {
+  fullName: string;
+  programLabel: string;
+  url: string;
+}): EmailMessage {
+  return email('We received your certificate request', `${input.programLabel}: Pending Review.`, [
+    { type: 'heading', overline: REQUEST_OVERLINE, text: input.programLabel },
+    { type: 'paragraph', text: `Hello ${input.fullName},` },
+    {
+      type: 'status',
+      tone: 'info',
+      label: 'Pending Review',
+      text: 'Your trainer will review your training or internship completion before the request is sent to the administrator for final approval.',
+    },
+    { type: 'button', label: 'View your request', url: input.url },
+  ]);
+}
+
+/** To the trainer (or admins when nobody is assigned): a request to review. */
+export function certificateRequestToReviewEmail(input: {
+  personName: string;
+  memberId: string;
+  programLabel: string;
+  resubmitted: boolean;
+  url: string;
+}): EmailMessage {
+  const what = input.resubmitted ? 'updated their certificate request' : 'requested a certificate';
+  return email(
+    `${input.resubmitted ? 'Updated certificate request' : 'Certificate request to review'}: ${input.personName}`,
+    `${input.personName} ${what}.`,
+    [
+      { type: 'heading', overline: REQUEST_OVERLINE, text: 'A request is waiting for you' },
+      { type: 'paragraph', text: `${input.personName} ${what}. Check that they completed it.` },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Person', value: input.personName },
+          { label: 'ID', value: input.memberId, mono: true },
+          { label: 'Program', value: input.programLabel },
+        ],
+      },
+      { type: 'button', label: 'Review the request', url: input.url },
+    ],
+  );
+}
+
+/** To the trainee or intern: the trainer approved, the admin gives final approval. */
+export function certificateRequestTrainerApprovedEmail(input: {
+  fullName: string;
+  programLabel: string;
+  url: string;
+}): EmailMessage {
+  return email('Your trainer approved your certificate request', input.programLabel, [
+    { type: 'heading', overline: REQUEST_OVERLINE, text: input.programLabel },
+    { type: 'paragraph', text: `Hello ${input.fullName},` },
+    {
+      type: 'status',
+      tone: 'success',
+      label: 'Pending Approval',
+      text: 'Your trainer confirmed your completion. An administrator will now give final approval and issue your certificate.',
+    },
+    { type: 'button', label: 'View your request', url: input.url },
+  ]);
+}
+
+/** To admins: a trainer-approved request is ready to issue. */
+export function certificateRequestReadyEmail(input: {
+  personName: string;
+  memberId: string;
+  programLabel: string;
+  trainerName: string;
+  url: string;
+}): EmailMessage {
+  return email(
+    `Certificate ready to issue: ${input.personName}`,
+    `${input.trainerName} approved ${input.personName}’s request.`,
+    [
+      { type: 'heading', overline: REQUEST_OVERLINE, text: 'Ready for final approval' },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Person', value: input.personName },
+          { label: 'ID', value: input.memberId, mono: true },
+          { label: 'Program', value: input.programLabel },
+          { label: 'Approved by', value: input.trainerName },
+        ],
+      },
+      { type: 'button', label: 'Open the approval queue', url: input.url },
+    ],
+  );
+}
+
+/** To the trainee or intern: changes requested, or rejected, with the note (FR-CRT-10). */
+export function certificateRequestReturnedEmail(input: {
+  fullName: string;
+  programLabel: string;
+  rejected: boolean;
+  note: string;
+  url: string;
+}): EmailMessage {
+  return email(
+    input.rejected
+      ? 'Your certificate request was not approved'
+      : 'Changes needed on your certificate request',
+    input.programLabel,
+    [
+      { type: 'heading', overline: REQUEST_OVERLINE, text: input.programLabel },
+      { type: 'paragraph', text: `Hello ${input.fullName},` },
+      {
+        type: 'status',
+        tone: 'warning',
+        label: input.rejected ? 'Rejected' : 'Changes requested',
+        text: input.rejected
+          ? 'Your request was not approved. You can send a new request once you have addressed the reason below.'
+          : 'Your reviewer asked for changes. Update your request and send it again.',
+      },
+      { type: 'details', rows: [{ label: input.rejected ? 'Reason' : 'Note', value: input.note }] },
+      {
+        type: 'button',
+        label: input.rejected ? 'View your request' : 'Update your request',
+        url: input.url,
+      },
+    ],
+  );
+}

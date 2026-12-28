@@ -88,6 +88,7 @@ export class HolderCertificatesService {
       startDate: row.startDate,
       endDate: row.endDate,
       issueDate: row.issueDate,
+      revoked: row.status === CertificateStatus.REVOKED,
     });
   }
 

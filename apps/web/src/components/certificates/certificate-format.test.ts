@@ -1,6 +1,6 @@
 import { CertificateStatus, type MyCertificate } from '@up-skills-hub/shared';
 import { describe, expect, it } from 'vitest';
-import { linkedInHref, programName } from './certificate-format';
+import { asSentence, linkedInHref, previewHref, programName } from './certificate-format';
 
 const certificate: MyCertificate = {
   id: '3f0f4f3c-6e1b-4a4c-9d7b-2a8f7a1c2b3d',
@@ -36,5 +36,20 @@ describe('certificate helpers (T8, T10)', () => {
       certId: 'USH-2026-TRA-WD-0004',
       certUrl: 'https://upskillshub.rw/verify/USH-2026-TRA-WD-0004',
     });
+  });
+});
+
+describe('previewHref', () => {
+  it('changes when a certificate is edited or revoked, so a cached preview refreshes', () => {
+    const valid = previewHref(certificate);
+    expect(previewHref({ ...certificate, version: certificate.version + 1 })).not.toBe(valid);
+    expect(previewHref({ ...certificate, status: CertificateStatus.REVOKED })).not.toBe(valid);
+  });
+});
+
+describe('asSentence', () => {
+  it('ends a revoke reason with a full stop only when it has none', () => {
+    expect(asSentence('The end date was wrong ')).toBe('The end date was wrong.');
+    expect(asSentence('Issued by mistake!')).toBe('Issued by mistake!');
   });
 });

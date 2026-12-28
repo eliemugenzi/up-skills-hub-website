@@ -1,5 +1,5 @@
 import { CERTIFICATES_PAGE_SIZE, CertificateStatus, MemberKind } from '@up-skills-hub/shared';
-import { Archive, Award, FileSpreadsheet } from 'lucide-react';
+import { Archive, Award, ClipboardCheck, FileSpreadsheet } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
@@ -9,6 +9,8 @@ import {
   certificatesQuery,
   certificatesViewFrom,
 } from '@/components/admin/certificates/certificate-format';
+import { ApprovalDetail } from '@/components/admin/certificates/approval-detail';
+import { ApprovalQueue } from '@/components/admin/certificates/approval-queue';
 import { CertificatesTable } from '@/components/admin/certificates/certificates-table';
 import { GenerateCertificate } from '@/components/admin/certificates/generate-certificate';
 import { TrainersOverview } from '@/components/admin/certificates/trainers-overview';
@@ -20,6 +22,7 @@ import { LinkTabs } from '@/components/ui/link-tabs';
 import { Pagination } from '@/components/ui/pagination';
 import { listCertificates } from '@/lib/data/admin-certificates';
 import { listTrainers } from '@/lib/data/admin-trainers';
+import { adminRequest, adminRequestQueue } from '@/lib/data/certificate-requests';
 import { toUrlValue } from '@/lib/url-enum';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,16 +35,22 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 /**
  * AD15 Certificates (FR-CRT-31..37): every certificate with filters in the
  * URL, CSV and ZIP downloads, Generate with a live preview, and per row View,
- * Edit and Revoke/Restore. The Trainers tab shows who reviews which program;
- * the Approval queue arrives with certificate requests.
+ * Edit and Revoke/Restore. The Approval queue (FR-CRT-13..15) lists
+ * trainer-approved requests and those with no trainer, with the selected one
+ * on the right. The Trainers tab shows who reviews which program.
  */
 export default async function CertificatesPage({ searchParams }: { searchParams: SearchParams }) {
   const view = certificatesViewFrom(await searchParams);
-  const [t, list, trainers] = await Promise.all([
+  const [t, list, trainers, queue] = await Promise.all([
     getTranslations('AdminCertificates'),
     listCertificates(certificatesQuery(view)),
     view.tab === 'trainers' ? listTrainers() : Promise.resolve(null),
+    adminRequestQueue(),
   ]);
+  const selectedId = view.tab === 'queue' ? (view.request ?? queue[0]?.id ?? null) : null;
+  const selected = selectedId ? await adminRequest(selectedId) : null;
+  const selectable =
+    selected && (selected.status === 'PENDING_APPROVAL' || selected.status === 'PENDING_REVIEW');
   const filtered = Boolean(view.q || view.program || view.kind || view.status || view.period);
   const pageCount = Math.max(1, Math.ceil(list.total / CERTIFICATES_PAGE_SIZE));
   const from = list.total ? (list.page - 1) * CERTIFICATES_PAGE_SIZE + 1 : 0;
@@ -79,7 +88,12 @@ export default async function CertificatesPage({ searchParams }: { searchParams:
       <LinkTabs
         label={t('tabs.label')}
         items={[
-          { label: t('tabs.queue'), href: '#', active: false, soon: t('tabs.soon') },
+          {
+            label: t('tabs.queue'),
+            href: certificatesHref({ tab: 'queue' }),
+            active: view.tab === 'queue',
+            count: queue.length,
+          },
           {
             label: t('tabs.all'),
             href: certificatesHref({ ...view, tab: 'all', page: 1 }),
@@ -94,7 +108,30 @@ export default async function CertificatesPage({ searchParams }: { searchParams:
         ]}
       />
 
-      {view.tab === 'trainers' && trainers ? (
+      {view.tab === 'queue' ? (
+        queue.length || selected ? (
+          <div className="grid gap-xl lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+            <div className="lg:sticky lg:top-lg lg:self-start">
+              {queue.length ? <ApprovalQueue requests={queue} selectedId={selectedId} /> : null}
+            </div>
+            {selected && selectable ? (
+              <ApprovalDetail key={selected.id} request={selected} />
+            ) : (
+              <EmptyState
+                icon={<ClipboardCheck strokeWidth={1.75} aria-hidden />}
+                title={t('queue.missingTitle')}
+                description={t('queue.missingText')}
+              />
+            )}
+          </div>
+        ) : (
+          <EmptyState
+            icon={<ClipboardCheck strokeWidth={1.75} aria-hidden />}
+            title={t('queue.emptyTitle')}
+            description={t('queue.emptyText')}
+          />
+        )
+      ) : view.tab === 'trainers' && trainers ? (
         <TrainersOverview trainers={trainers} />
       ) : (
         <>

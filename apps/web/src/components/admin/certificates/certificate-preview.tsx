@@ -75,7 +75,7 @@ export function CertificatePreview({ input }: { input: PreviewCertificateInput |
           />
         ) : (
           <p className="flex h-full items-center justify-center p-lg text-center text-body-sm text-on-surface-variant">
-            {failed ? t('previewFailed') : t('previewEmpty')}
+            {failed ? t('previewFailed') : key ? t('previewLoading') : t('previewEmpty')}
           </p>
         )}
       </div>

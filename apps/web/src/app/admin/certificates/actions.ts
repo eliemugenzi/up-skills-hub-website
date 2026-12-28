@@ -1,5 +1,7 @@
 'use server';
 import {
+  adminDecisionSchema,
+  type CertificateRequest,
   certificateCandidatesQuerySchema,
   certificateReasonSchema,
   editCertificateSchema,
@@ -75,6 +77,21 @@ export async function certificateStatusAction(
       action === 'revoke'
         ? api.POST('/api/admin/certificates/{id}/revoke', { params, body: parsed.data })
         : api.POST('/api/admin/certificates/{id}/restore', { params, body: parsed.data }),
+    REFRESH,
+  );
+}
+
+/** AD15 Approval queue (FR-CRT-14): issue (with corrections), ask for changes or reject. */
+export async function requestDecisionAction(id: string, input: unknown) {
+  if (!idSchema.safeParse(id).success) return notFoundResult();
+  const parsed = adminDecisionSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall<{ request: CertificateRequest }>(
+    (api) =>
+      api.POST('/api/admin/certificate-requests/{id}/decision', {
+        params: { path: { id } },
+        body: parsed.data,
+      }),
     REFRESH,
   );
 }

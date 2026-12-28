@@ -29,6 +29,8 @@ export type CertificateTemplateInput = {
   /** The QR code as an inline SVG (FR-CRT-20). */
   qrSvg: string;
   footer: { address: string; website: string; email: string; phone: string };
+  /** FR-CRT-30, T10 revoked: a "REVOKED" stamp across the page. */
+  revoked?: boolean;
 };
 
 const NAVY = '#1F2A48';
@@ -37,6 +39,8 @@ const CREAM = '#F8F4EA';
 const GREY = '#5A6475';
 const BODY = '#2B3445';
 const FOOTER = '#6B7280';
+/** DESIGN.md error, for the revoked stamp only. */
+const ERROR = '#C2362B';
 
 /** FR-CRT-22: the name starts at the design's size and shrinks to fit one line. */
 export const NAME_MAX_PX = 36;
@@ -70,6 +74,9 @@ body { background: ${CREAM}; color: ${NAVY}; -webkit-print-color-adjust: exact; 
 .serif { font-family: 'Libre Baskerville', Georgia, serif; }
 .sans { font-family: 'Figtree', Arial, sans-serif; }
 .page { position: relative; width: 1123px; height: 794px; overflow: hidden; background: ${CREAM}; }
+.revoked { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.revoked span { transform: rotate(-12deg); border: 6px solid ${ERROR}; border-radius: 8px; background: rgba(248, 244, 234, 0.9);
+  padding: 12px 56px; color: ${ERROR}; font-size: 96px; font-weight: 700; letter-spacing: 0.12em; line-height: 1; }
 .navy { position: absolute; inset: 16px; border: 8px solid ${NAVY}; }
 .gold { position: absolute; inset: 24px; border: 1.5px solid ${GOLD}; padding: 26px 48px 22px;
   display: flex; flex-direction: column; justify-content: space-between; }
@@ -86,10 +93,8 @@ h1 { font-size: 42px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01
 .name { font-size: ${NAME_MAX_PX}px; font-weight: 700; line-height: 1.25; margin-top: 12px;
   white-space: nowrap; max-width: 900px; overflow: hidden; }
 .body { font-size: 14px; line-height: 1.75; color: ${BODY}; max-width: 730px; margin-top: 20px; }
-.dates { display: flex; flex-direction: column; gap: 6px; margin-top: 20px; font-size: 13px; }
-.dates div { display: flex; justify-content: center; gap: 16px; }
-.dates b { width: 96px; text-align: right; }
-.dates span { width: 112px; text-align: left; }
+.dates { display: flex; justify-content: center; align-items: baseline; gap: 40px; margin-top: 20px; font-size: 13px; white-space: nowrap; }
+.dates div { display: flex; align-items: baseline; gap: 8px; }
 .bottom { display: flex; flex-direction: column; gap: 16px; }
 .row { display: grid; grid-template-columns: 1.25fr auto auto auto 1.25fr; align-items: end; gap: 24px; padding: 0 8px; }
 .signer { display: flex; flex-direction: column; align-items: center; }
@@ -174,6 +179,7 @@ export function renderCertificateHtml(
       </div>
     </div>
   </div>
+  ${input.revoked ? '<div class="revoked" role="img" aria-label="Revoked"><span class="serif">REVOKED</span></div>' : ''}
 </main>
 <script>${FIT_NAME}</script>
 </body>

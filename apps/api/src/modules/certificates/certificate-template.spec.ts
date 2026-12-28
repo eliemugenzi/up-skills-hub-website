@@ -44,6 +44,21 @@ describe('CT1 certificate template (FR-CRT-18..24)', () => {
     expect(html).toContain('upskillshub.rw · a@b.rw · +250 781');
   });
 
+  it('stamps REVOKED across a revoked certificate only (FR-CRT-30, T10)', () => {
+    expect(page()).not.toContain('class="revoked"');
+    const html = renderCertificateHtml(
+      {
+        ...fields,
+        qrSvg: '<svg></svg>',
+        footer: { address: 'Remera, Kigali', website: '', email: '', phone: '' },
+        revoked: true,
+      },
+      assets,
+    );
+    expect(html).toContain('<div class="revoked" role="img" aria-label="Revoked">');
+    expect(html).toContain('>REVOKED</span>');
+  });
+
   it('escapes what staff type', () => {
     const html = page({ recipientName: '<script>alert(1)</script>' });
     expect(html).not.toContain('<script>alert(1)</script>');
@@ -71,6 +86,14 @@ describe('CertificateRendererService', () => {
       'https://upskillshub.rw/verify/USH-2026-TRA-WD-0004',
     );
   });
+
+  it('prints a revoked certificate with its stamp', async () => {
+    const pdf = await renderer.pdf({ ...fields, revoked: true });
+    expect(pdf.toString('latin1').startsWith('%PDF-')).toBe(true);
+    if (process.env.CERT_PREVIEW_DIR) {
+      writeFileSync(join(process.env.CERT_PREVIEW_DIR, 'certificate-revoked.pdf'), pdf);
+    }
+  }, 30_000);
 
   it('prints an A4 landscape PDF with the fonts embedded (FR-CRT-21)', async () => {
     const pdf = await renderer.pdf({
