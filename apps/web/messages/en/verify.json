@@ -1,0 +1,58 @@
+{
+  "Verify": {
+    "meta": {
+      "title": "Verify a certificate",
+      "description": "Check that an Up Skills Hub certificate is genuine: type its number or scan its QR code.",
+      "resultTitle": "Certificate check"
+    },
+    "title": "Verify a certificate",
+    "intro": "Check that an Up Skills Hub certificate is genuine.",
+    "number": "Certificate number",
+    "numberHelp": "Printed as “Certificate ID” at the top of the certificate.",
+    "numberRequired": "Enter the certificate number.",
+    "numberFormat": "Certificate numbers look like {example}.",
+    "submit": "Verify",
+    "or": "or",
+    "scan": "Scan QR code",
+    "free": "Employers and institutions can verify any certificate for free.",
+    "scanner": {
+      "title": "Scan QR code",
+      "intro": "Point your camera at the QR code on the certificate.",
+      "starting": "Starting the camera…",
+      "active": "Camera active",
+      "video": "Camera view",
+      "notOurs": "That QR code isn't from an Up Skills Hub certificate. Try the one in the certificate's bottom right corner.",
+      "denied": "Camera access was refused. Allow the camera in your browser's settings, or type the certificate number instead.",
+      "unavailable": "No camera is available here. Type the certificate number instead, or point your phone's camera app at the QR code.",
+      "found": "Code found. Checking…",
+      "cancel": "Cancel"
+    },
+    "result": {
+      "logo": "Up Skills Hub",
+      "valid": "Valid certificate",
+      "revoked": "Revoked certificate",
+      "many": "{count} certificates found",
+      "manyIntro": "Everything Up Skills Hub has issued under this number.",
+      "studentName": "Student name",
+      "course": "Course",
+      "issueDate": "Issue date",
+      "status": "Certificate status",
+      "revokedOn": "Revoked on",
+      "number": "Certificate number",
+      "statuses": {
+        "VALID": "Valid",
+        "REVOKED": "Revoked"
+      },
+      "revokedNote": "Up Skills Hub has withdrawn this certificate. It is no longer valid.",
+      "issuedBy": "Issued by Up Skills Hub, Kigali, Rwanda",
+      "another": "Verify another",
+      "notFound": "Certificate Not Found",
+      "notFoundText": "Check the number and try again. Certificate numbers look like <code>{example}</code>.",
+      "contact": "Contact Up Skills Hub",
+      "tooMany": "Too many checks",
+      "tooManyText": "You've checked a lot of certificates in a short time. Wait a minute, then try again.",
+      "failed": "We couldn't check this certificate",
+      "failedText": "Something went wrong on our side. Try again in a moment."
+    }
+  }
+}

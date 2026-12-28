@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { certificateLabel, editCertificateSchema, generateCertificateSchema } from './index.js';
+import {
+  certificateLabel,
+  certificateNumberFromScan,
+  editCertificateSchema,
+  generateCertificateSchema,
+  isCertificateNumber,
+  normaliseCertificateNumber,
+} from './index.js';
 
 describe('certificate labels (FR-CRT-19)', () => {
   it('prefixes training, language and internship programs', () => {
@@ -57,5 +64,26 @@ describe('certificate forms', () => {
   it('needs a reason to edit (FR-CRT-34)', () => {
     expect(editCertificateSchema.safeParse({ ...base, reason: ' ' }).success).toBe(false);
     expect(editCertificateSchema.safeParse({ ...base, reason: 'Spelling' }).success).toBe(true);
+  });
+});
+
+describe('certificate numbers on /verify (FR-CRT-42)', () => {
+  it('normalises case, spaces and typographic dashes', () => {
+    expect(normaliseCertificateNumber('  ush–2026–tra–wd–0004 ')).toBe('USH-2026-TRA-WD-0004');
+    expect(normaliseCertificateNumber('USH-2026 - INT-ICT-0012')).toBe('USH-2026-INT-ICT-0012');
+    expect(isCertificateNumber('USH-2026-TRA-WD-0004')).toBe(true);
+    expect(isCertificateNumber('USH-2026-WD-000004')).toBe(false);
+  });
+
+  it('reads a number from a scanned QR link or a bare code', () => {
+    expect(certificateNumberFromScan('https://upskillshub.rw/verify/USH-2026-TRA-WD-0004')).toBe(
+      'USH-2026-TRA-WD-0004',
+    );
+    expect(
+      certificateNumberFromScan('http://localhost:3000/verify/ush-2026-int-ict-0012?x=1'),
+    ).toBe('USH-2026-INT-ICT-0012');
+    expect(certificateNumberFromScan('USH-2026-TRA-EN-0001')).toBe('USH-2026-TRA-EN-0001');
+    expect(certificateNumberFromScan('https://example.com/menu')).toBeNull();
+    expect(certificateNumberFromScan('https://x.rw/verify/%E0%A4%A')).toBeNull();
   });
 });

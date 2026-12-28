@@ -1,0 +1,64 @@
+{
+  "MyCertificates": {
+    "metaTitle": "My Certificates",
+    "title": "My Certificates",
+    "subtitle": "Download, verify and share your official Up Skills Hub certificates.",
+    "listLabel": "Your certificates",
+    "empty": {
+      "title": "No certificates yet",
+      "text": "When you finish a program and Up Skills Hub issues your certificate, it appears here to download, verify and share."
+    },
+    "statuses": {
+      "VALID": "Valid",
+      "REVOKED": "Revoked"
+    },
+    "issued": "Issued {date}",
+    "previewTitle": "Preview of your {program} certificate",
+    "revokedStamp": "Revoked",
+    "revokedOn": "Revoked on {date}.",
+    "revokedHelp": "Contact Up Skills Hub if you think this is a mistake.",
+    "actions": {
+      "details": "View details",
+      "detailsLabel": "View details of your {program} certificate",
+      "download": "Download",
+      "downloadPdf": "Download PDF",
+      "downloadLabel": "Download your {program} certificate",
+      "verify": "Verify",
+      "verifyLabel": "Verify your {program} certificate (opens in a new tab)",
+      "share": "Share",
+      "shareLabel": "Share your {program} certificate",
+      "revokedHint": "Revoked certificates can't be downloaded or shared."
+    },
+    "details": {
+      "title": "{program} Certificate",
+      "breadcrumb": "My Certificates",
+      "heading": "Certificate details",
+      "studentName": "Student name",
+      "course": "Course",
+      "number": "Certificate number",
+      "copyNumber": "Copy the certificate number",
+      "copied": "Copied.",
+      "issueDate": "Issue date",
+      "dates": "Start and end dates",
+      "dateRange": "{start} – {end}",
+      "qr": "Scan to verify",
+      "qrLabel": "QR code that opens this certificate's verification page",
+      "breadcrumbLabel": "Breadcrumb"
+    },
+    "share": {
+      "title": "Share your certificate",
+      "link": "Verification link",
+      "copy": "Copy",
+      "copied": "Link copied.",
+      "copyFailed": "Couldn't copy. Select the link and copy it yourself.",
+      "direct": "Share directly",
+      "linkedin": "Add to LinkedIn profile",
+      "whatsapp": "Share on WhatsApp",
+      "email": "Email",
+      "message": "My {program} certificate from Up Skills Hub: {url}",
+      "emailSubject": "My Up Skills Hub certificate",
+      "preview": "What others will see",
+      "close": "Close"
+    }
+  }
+}

@@ -59,6 +59,8 @@ export const envSchema = z
     CHROMIUM_PATH: z.string().trim().optional(),
     /** Stricter limit for login, password and sign-up endpoints, per IP per THROTTLE_TTL_MS. */
     AUTH_THROTTLE_LIMIT: z.coerce.number().int().positive().default(10),
+    /** Certificate lookups on /verify per visitor per THROTTLE_TTL_MS (FR-CRT-42). */
+    VERIFY_THROTTLE_LIMIT: z.coerce.number().int().positive().default(30),
 
     /** Signs the short-lived access token. Generate with `openssl rand -base64 48`. */
     JWT_ACCESS_SECRET: z.string().min(32, 'Use at least 32 characters.'),

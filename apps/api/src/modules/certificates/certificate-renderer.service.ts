@@ -59,17 +59,22 @@ export class CertificateRendererService implements OnModuleDestroy {
     return `${origin}/verify/${encodeURIComponent(number)}`;
   }
 
+  /** The QR code printed on the certificate, as SVG: it opens /verify/{number}. */
+  qrSvg(number: string): Promise<string> {
+    return QRCode.toString(this.verifyUrl(number), {
+      type: 'svg',
+      margin: 0,
+      errorCorrectionLevel: 'M',
+      color: { dark: '#111827', light: '#FFFFFF' },
+    });
+  }
+
   /** The full certificate page: the live preview shows exactly what is printed. */
   async html(fields: CertificateFields): Promise<string> {
     const [assets, footer, qrSvg] = await Promise.all([
       this.loadAssets(),
       this.footer(),
-      QRCode.toString(this.verifyUrl(fields.number || 'USH'), {
-        type: 'svg',
-        margin: 0,
-        errorCorrectionLevel: 'M',
-        color: { dark: '#111827', light: '#FFFFFF' },
-      }),
+      this.qrSvg(fields.number || 'USH'),
     ]);
     return renderCertificateHtml({ ...fields, qrSvg, footer }, assets);
   }

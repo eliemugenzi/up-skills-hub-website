@@ -167,6 +167,7 @@ function learnerNav(programKey: string, programIcon: LucideIcon): DashboardNavGr
           icon: programIcon,
           href: programKey === 'myProgram' ? '/trainee/program' : '/trainee/internship',
         },
+        { key: 'myCertificates', icon: Award, href: '/trainee/certificates' },
         { key: 'myProfile', icon: User, href: '/trainee/profile' },
         { key: 'skills', icon: Layers, href: '/trainee/skills' },
         { key: 'settings', icon: Settings },

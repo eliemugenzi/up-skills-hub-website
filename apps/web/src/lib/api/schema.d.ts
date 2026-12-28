@@ -1188,6 +1188,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/trainee/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCertificatesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainee/certificates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCertificatesController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainee/certificates/{id}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCertificatesController_preview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/trainee/certificates/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MyCertificatesController_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/verify/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["VerifyCertificateController_verify"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/employers/register": {
         parameters: {
             query?: never;
@@ -5007,6 +5087,66 @@ export interface components {
         };
         CertificateReasonDto: {
             reason: string;
+        };
+        MyCertificatesResponseDto_Output: {
+            certificates: {
+                /** Format: uuid */
+                id: string;
+                number: string;
+                recipientName: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date */
+                issueDate: string;
+                /** @enum {string} */
+                status: "VALID" | "REVOKED";
+                /** Format: date-time */
+                revokedAt: string | null;
+                revokeReason: string | null;
+                /** Format: uri */
+                verifyUrl: string;
+                version: number;
+            }[];
+        };
+        MyCertificateDetailDto_Output: {
+            certificate: {
+                /** Format: uuid */
+                id: string;
+                number: string;
+                recipientName: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date */
+                issueDate: string;
+                /** @enum {string} */
+                status: "VALID" | "REVOKED";
+                /** Format: date-time */
+                revokedAt: string | null;
+                revokeReason: string | null;
+                /** Format: uri */
+                verifyUrl: string;
+                version: number;
+            };
+            qrSvg: string;
+        };
+        CertificateVerificationDto_Output: {
+            number: string;
+            certificates: {
+                recipientName: string;
+                programLabel: string;
+                /** Format: date */
+                issueDate: string;
+                /** @enum {string} */
+                status: "VALID" | "REVOKED";
+                /** Format: date-time */
+                revokedAt: string | null;
+            }[];
         };
         EmployerRegistrationDto: {
             /** @enum {string} */
@@ -9652,6 +9792,111 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CertificateResponseDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificatesController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyCertificatesResponseDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificatesController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyCertificateDetailDto_Output"];
+                };
+            };
+        };
+    };
+    MyCertificatesController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The certificate page */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/html": string;
+                };
+            };
+        };
+    };
+    MyCertificatesController_pdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The certificate PDF */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
+    VerifyCertificateController_verify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                number: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateVerificationDto_Output"];
                 };
             };
         };
