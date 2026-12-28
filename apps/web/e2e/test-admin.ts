@@ -364,6 +364,13 @@ export async function removeCertificateTestData(): Promise<void> {
     const people = `SELECT tp.id FROM trainee_profiles tp JOIN users u ON u.id = tp.user_id
                      WHERE u.email LIKE $1`;
     const pattern = `${E2E_CERTIFICATE_PREFIX}%@example.com`;
+    // Requests and their events go with the profiles (ON DELETE CASCADE); their audit rows don't.
+    await db.query(
+      `DELETE FROM audit_logs WHERE entity_id IN (SELECT id FROM certificate_requests
+         WHERE trainee_profile_id IN (${people}))
+          OR entity_id IN (SELECT id FROM users WHERE email LIKE $1)`,
+      [pattern],
+    );
     await db.query(
       `DELETE FROM audit_logs WHERE entity_id IN (SELECT id FROM certificates
          WHERE trainee_profile_id IN (${people}))`,
@@ -374,6 +381,21 @@ export async function removeCertificateTestData(): Promise<void> {
     await db.query(`DELETE FROM audit_logs WHERE entity_id IN (${people})`, [pattern]);
     await db.query(`DELETE FROM trainee_profiles WHERE id IN (${people})`, [pattern]);
     await db.query(`DELETE FROM users WHERE email LIKE $1`, [pattern]);
+  } finally {
+    await db.end();
+  }
+}
+
+/** A program's id by slug, for API calls that need it (inviting a trainer). */
+export async function programIdBySlug(slug: string): Promise<string> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  try {
+    const { rows } = await db.query<{ id: string }>(`SELECT id FROM programs WHERE slug = $1`, [
+      slug,
+    ]);
+    if (!rows[0]) throw new Error(`No program "${slug}" in the test database`);
+    return rows[0].id;
   } finally {
     await db.end();
   }

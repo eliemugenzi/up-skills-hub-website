@@ -8,7 +8,7 @@ import {
 import { type BadgeTone } from '@/components/ui/badge';
 import { fromUrlValue, toUrlValue } from '@/lib/url-enum';
 
-export const CERTIFICATE_TABS = ['all', 'trainers'] as const;
+export const CERTIFICATE_TABS = ['queue', 'all', 'trainers'] as const;
 export type CertificateTab = (typeof CERTIFICATE_TABS)[number];
 
 /** "Issued" filter: the last N days (the design's "Last 90 days"). */
@@ -23,6 +23,8 @@ export type CertificatesView = {
   status: CertificateStatus | null;
   period: Period | null;
   page: number;
+  /** Approval queue: the request open on the right. */
+  request: string | null;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -40,6 +42,7 @@ export function certificatesViewFrom(
   const program = one(params.program) ?? '';
   const period = one(params.period) as Period | undefined;
   const page = Number(one(params.page));
+  const request = one(params.request) ?? '';
   return {
     tab: (CERTIFICATE_TABS as readonly string[]).includes(tab ?? '')
       ? (tab as CertificateTab)
@@ -50,6 +53,7 @@ export function certificatesViewFrom(
     status: fromUrlValue(CERTIFICATE_STATUSES, one(params.status)),
     period: period && PERIODS.includes(period) ? period : null,
     page: Number.isInteger(page) && page > 1 && page <= 10_000 ? page : 1,
+    request: UUID.test(request) ? request : null,
   };
 }
 
@@ -78,6 +82,7 @@ function params(view: Partial<CertificatesView>): URLSearchParams {
   if (view.status) search.set('status', toUrlValue(view.status));
   if (view.period) search.set('period', view.period);
   if (view.page && view.page > 1) search.set('page', String(view.page));
+  if (view.request) search.set('request', view.request);
   return search;
 }
 

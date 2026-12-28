@@ -28,9 +28,17 @@ describe('AD15 certificate filters in the URL', () => {
       status: 'REVOKED',
       period: '90',
       page: 3,
+      request: null,
     });
     expect(
-      certificatesViewFrom({ tab: 'queue', program: 'web', kind: 'x', period: '7', page: '-1' }),
+      certificatesViewFrom({
+        tab: 'nope',
+        program: 'web',
+        kind: 'x',
+        period: '7',
+        page: '-1',
+        request: 'not-a-uuid',
+      }),
     ).toEqual({
       tab: 'all',
       q: '',
@@ -39,7 +47,15 @@ describe('AD15 certificate filters in the URL', () => {
       status: null,
       period: null,
       page: 1,
+      request: null,
     });
+  });
+
+  it('opens a request in the Approval queue (FR-CRT-13)', () => {
+    const id = '9b2f6a52-3c1e-4d8a-9f0b-1a2b3c4d5e6f';
+    const view = certificatesViewFrom({ tab: 'queue', request: id });
+    expect(view).toMatchObject({ tab: 'queue', request: id });
+    expect(certificatesHref(view)).toBe(`/admin/certificates?tab=queue&request=${id}`);
   });
 
   it('round-trips a view through its link', () => {

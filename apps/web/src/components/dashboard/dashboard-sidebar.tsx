@@ -22,6 +22,8 @@ export type DashboardCounts = {
   openDisputes?: number;
   newApplicants?: number;
   unreadMessages?: number;
+  certificateRequests?: number;
+  reviewQueue?: number;
 };
 export type DashboardPerson = { name: string; detail: string };
 

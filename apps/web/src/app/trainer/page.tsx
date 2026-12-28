@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 
-/** The review queue (TR1) becomes the trainer's home with certificate requests; until then, TR2. */
+/** FR-CRT-46: the review queue (TR1) is the trainer's home. */
 export default function TrainerHome() {
-  redirect('/trainer/people');
+  redirect('/trainer/requests');
 }
