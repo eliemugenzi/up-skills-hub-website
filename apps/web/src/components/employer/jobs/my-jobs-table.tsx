@@ -50,7 +50,7 @@ export async function MyJobsTable({ jobs }: { jobs: MyJob[] }) {
         ) : null}
       </span>
       {job.rejectMessage ? (
-        <span className="max-w-xs text-caption text-on-surface-variant">{job.rejectMessage}</span>
+        <span className="max-w-80 text-caption text-on-surface-variant">{job.rejectMessage}</span>
       ) : null}
     </div>
   );

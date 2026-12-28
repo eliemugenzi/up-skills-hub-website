@@ -44,7 +44,7 @@ export async function DisputeTable({ disputes }: { disputes: AdminDisputeRow[] }
           <tbody className="divide-y divide-outline">
             {disputes.map((dispute) => (
               <tr key={dispute.id} className="text-body-sm text-on-surface">
-                <th scope="row" className="max-w-xs px-md py-md text-label font-semibold">
+                <th scope="row" className="max-w-80 px-md py-md text-label font-semibold">
                   {dispute.task.title}
                   <span className="block text-caption font-normal text-on-surface-variant">
                     {dispute.reference}
