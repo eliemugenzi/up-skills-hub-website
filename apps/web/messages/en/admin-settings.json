@@ -8,7 +8,8 @@
       "account": "My account",
       "security": "Security",
       "fees": "Fees & payments",
-      "later": "Later"
+      "later": "Later",
+      "maintenance": "Maintenance"
     },
     "close": "Close",
     "cancel": "Cancel",
@@ -144,6 +145,28 @@
       "dueDayLabel": "Due by day of the month",
       "dueDayHelp": "From 1 to 28, so it exists in every month.",
       "dayValue": "Day {value}"
+    },
+    "maintenance": {
+      "title": "Maintenance mode",
+      "intro": "Take the site offline for an update. Visitors, trainees and employers see a maintenance page; admins keep full access.",
+      "onNotice": "Maintenance mode is on. Everyone but admins sees the <link>maintenance page</link>.",
+      "switch": "Maintenance mode",
+      "switchHelp": "When on, the public site, the marketplace and the trainee and employer dashboards are closed.",
+      "until": "Expected return (Kigali time)",
+      "untilHelp": "Shown as a countdown. Within {hours} hours; leave empty if you're not sure.",
+      "notes": "What's changing",
+      "notesHelp": "Up to four short lines for the maintenance page. Leave them empty to show none.",
+      "noteLabel": "Line {number}",
+      "notePlaceholder": "Faster course search and filtering",
+      "optional": "Optional",
+      "save": "Save",
+      "savedOn": "Maintenance mode is on.",
+      "savedOff": "Saved. The site is open.",
+      "lastChanged": "Last changed {date} by {name}",
+      "confirmTitle": "Turn on maintenance mode?",
+      "confirmText": "Visitors, trainees and employers can't use the site until you turn it off. Anyone signed in who isn't an admin is turned away straight away.",
+      "confirm": "Turn it on",
+      "cancel": "Cancel"
     }
   }
 }

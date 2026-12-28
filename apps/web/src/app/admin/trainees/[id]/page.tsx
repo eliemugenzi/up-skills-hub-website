@@ -10,6 +10,7 @@ import {
 } from '@/components/admin/registrations/registration-format';
 import { AccountActions } from '@/components/admin/trainees/account-actions';
 import { EnrolmentBadges } from '@/components/admin/trainees/enrolment-badges';
+import { InternshipRecord } from '@/components/admin/trainees/internship-record';
 import { ACCOUNT_STATUS_TONES, KIND_TONES } from '@/components/admin/trainees/trainee-format';
 import { ProgramProgress } from '@/components/admin/trainees/program-progress';
 import { MemberId } from '@/components/admin/trainees/trainee-table';
@@ -17,7 +18,7 @@ import { Avatar } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Breadcrumb } from '@/components/ui/breadcrumb';
 import { LinkTabs } from '@/components/ui/link-tabs';
-import { getEnrolmentProgress, getTrainee } from '@/lib/data/admin-trainees';
+import { getEnrolmentProgress, getInternRecord, getTrainee } from '@/lib/data/admin-trainees';
 import { getSiteContent } from '@/lib/data/content';
 import { toUrlValue } from '@/lib/url-enum';
 
@@ -26,7 +27,7 @@ type Props = {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-const TABS = ['profile', 'program', 'registrations', 'payments'] as const;
+const TABS = ['profile', 'program', 'internship', 'registrations', 'payments'] as const;
 type Tab = (typeof TABS)[number];
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -58,7 +59,17 @@ export default async function TraineePage({ params, searchParams }: Props) {
   if (!trainee) notFound();
 
   const t = await getTranslations('AdminTrainees');
-  const tab: Tab = TABS.find((name) => name === query.tab) ?? 'profile';
+  const internship = trainee.enrolments.find(
+    (enrolment) => enrolment.internship && enrolment.status !== EnrolmentStatus.WITHDRAWN,
+  );
+  const training = trainee.enrolments.some(
+    (enrolment) => !enrolment.internship && enrolment.status !== EnrolmentStatus.WITHDRAWN,
+  );
+  // The Internship tab only for someone with an internship; Program only with training.
+  const tabs = TABS.filter(
+    (name) => (name !== 'internship' || internship) && (name !== 'program' || training),
+  );
+  const tab: Tab = tabs.find((name) => name === query.tab) ?? 'profile';
   const href = (name: Tab) =>
     `/admin/trainees/${trainee.id}${name === 'profile' ? '' : `?tab=${name}`}`;
   const payments = trainee.registrations.flatMap((registration) =>
@@ -104,7 +115,7 @@ export default async function TraineePage({ params, searchParams }: Props) {
 
       <LinkTabs
         label={t('detail.tabsLabel')}
-        items={TABS.map((name) => ({
+        items={tabs.map((name) => ({
           label: t(`detail.tabs.${name}`),
           href: href(name),
           active: tab === name,
@@ -115,6 +126,12 @@ export default async function TraineePage({ params, searchParams }: Props) {
         <div className="flex flex-col gap-xl lg:col-span-2">
           {tab === 'profile' ? <Profile trainee={trainee} /> : null}
           {tab === 'program' ? <ProgramTab trainee={trainee} /> : null}
+          {tab === 'internship' && internship ? (
+            <InternshipRecord
+              traineeId={trainee.id}
+              record={await getInternRecord(trainee.id, internship.id)}
+            />
+          ) : null}
           {tab === 'registrations' ? <Registrations trainee={trainee} /> : null}
           {tab === 'payments' ? (
             <Panel title={t('detail.payments')} intro={t('detail.paymentsHelp')}>

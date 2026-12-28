@@ -2,6 +2,10 @@
 
 import {
   completeEnrolmentSchema,
+  deliverableInputSchema,
+  internshipDetailsSchema,
+  recordMentorshipFeeSchema,
+  reviewDeliverableSchema,
   createTraineeSchema,
   enrolmentProgressSchema,
   recordFeePaymentSchema,
@@ -168,6 +172,101 @@ export async function deleteFeeAction(id: string, enrolmentId: string, paymentId
   }
   return adminCall((api) =>
     api.DELETE('/api/admin/trainees/{id}/enrolments/{enrolmentId}/fee-payments/{paymentId}', {
+      params: { path: { id, enrolmentId, paymentId } },
+    }),
+  );
+}
+
+// I2 My internship: the staff side (FR-INT-01).
+
+const ids = (...values: string[]) => values.every((value) => idSchema.safeParse(value).success);
+const internshipPath = '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship' as const;
+
+export async function saveInternshipAction(id: string, enrolmentId: string, input: unknown) {
+  if (!ids(id, enrolmentId)) return notFoundResult();
+  const parsed = internshipDetailsSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.PUT(internshipPath, { params: { path: { id, enrolmentId } }, body: parsed.data }),
+  );
+}
+
+export async function addDeliverableAction(id: string, enrolmentId: string, input: unknown) {
+  if (!ids(id, enrolmentId)) return notFoundResult();
+  const parsed = deliverableInputSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.POST(`${internshipPath}/deliverables`, {
+      params: { path: { id, enrolmentId } },
+      body: parsed.data,
+    }),
+  );
+}
+
+export async function updateDeliverableAction(
+  id: string,
+  enrolmentId: string,
+  deliverableId: string,
+  input: unknown,
+) {
+  if (!ids(id, enrolmentId, deliverableId)) return notFoundResult();
+  const parsed = deliverableInputSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.PUT(`${internshipPath}/deliverables/{deliverableId}`, {
+      params: { path: { id, enrolmentId, deliverableId } },
+      body: parsed.data,
+    }),
+  );
+}
+
+export async function removeDeliverableAction(
+  id: string,
+  enrolmentId: string,
+  deliverableId: string,
+) {
+  if (!ids(id, enrolmentId, deliverableId)) return notFoundResult();
+  return adminCall((api) =>
+    api.DELETE(`${internshipPath}/deliverables/{deliverableId}`, {
+      params: { path: { id, enrolmentId, deliverableId } },
+    }),
+  );
+}
+
+export async function reviewDeliverableAction(
+  id: string,
+  enrolmentId: string,
+  deliverableId: string,
+  input: unknown,
+) {
+  if (!ids(id, enrolmentId, deliverableId)) return notFoundResult();
+  const parsed = reviewDeliverableSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.POST(`${internshipPath}/deliverables/{deliverableId}/review`, {
+      params: { path: { id, enrolmentId, deliverableId } },
+      body: parsed.data,
+    }),
+  );
+}
+
+export async function recordMentorshipFeeAction(id: string, enrolmentId: string, input: unknown) {
+  if (!ids(id, enrolmentId)) return notFoundResult();
+  const parsed = recordMentorshipFeeSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) =>
+    api.POST(`${internshipPath}/fee`, { params: { path: { id, enrolmentId } }, body: parsed.data }),
+  );
+}
+
+export async function deleteMentorshipFeeAction(
+  id: string,
+  enrolmentId: string,
+  paymentId: string,
+) {
+  if (!ids(id, enrolmentId, paymentId)) return notFoundResult();
+  return adminCall((api) =>
+    api.DELETE(`${internshipPath}/fee/{paymentId}`, {
       params: { path: { id, enrolmentId, paymentId } },
     }),
   );

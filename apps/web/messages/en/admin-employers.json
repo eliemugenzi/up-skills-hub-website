@@ -58,8 +58,8 @@
     },
     "empty": {
       "PENDING": {
-        "title": "No requests waiting",
-        "text": "New employer requests from the website appear here for approval."
+        "title": "All caught up",
+        "text": "No employer accounts are waiting for review. New requests from the website appear here."
       },
       "APPROVED": {
         "title": "No approved employers yet",

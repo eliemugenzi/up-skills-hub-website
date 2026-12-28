@@ -108,6 +108,8 @@
       "rolePlaceholder": "e.g. Head of Academic Internships",
       "linkedin": "LinkedIn",
       "linkedinHelper": "e.g. in/grace-uwimana or a full linkedin.com address.",
+      "email": "Email",
+      "emailHelper": "Staff only, never shown on the site. Interns this person mentors can email them from My internship.",
       "visible": "Show on About Us",
       "save": "Save member",
       "saving": "Saving…",

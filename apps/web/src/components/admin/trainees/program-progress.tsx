@@ -278,11 +278,13 @@ export function ProgramProgress({
       </div>
 
       {recording ? (
-        <RecordFeeDialog
+        <RecordPaymentDialog
           key={recording.month}
-          traineeId={traineeId}
-          enrolmentId={progress.enrolmentId}
-          row={recording}
+          title={t('fees.dialogTitle', { month: monthLabel(recording.month) })}
+          amountRwf={recording.amountRwf}
+          onSubmit={(values) =>
+            recordFeeAction(traineeId, progress.enrolmentId, { month: recording.month, ...values })
+          }
           onClose={() => setRecording(null)}
         />
       ) : null}
@@ -290,19 +292,29 @@ export function ProgramProgress({
   );
 }
 
-function RecordFeeDialog({
-  traineeId,
-  enrolmentId,
-  row,
+type PaymentValues = {
+  amountRwf: string;
+  method: PaymentMethod;
+  reference: string;
+  paidOn: string;
+};
+
+/** Records a fee paid to Up Skills Hub: a T7 month or the I2 mentorship fee. */
+export function RecordPaymentDialog({
+  title,
+  amountRwf,
+  onSubmit,
   onClose,
 }: {
-  traineeId: string;
-  enrolmentId: string;
-  row: FeeMonth;
+  title: string;
+  amountRwf: number;
+  onSubmit: (
+    values: PaymentValues,
+  ) => Promise<{ ok: true } | { ok: false; message: string; fieldErrors?: Errors }>;
   onClose: () => void;
 }) {
   const t = useTranslations('AdminTrainees.progress');
-  const [amount, setAmount] = useState(String(row.amountRwf));
+  const [amount, setAmount] = useState(String(amountRwf));
   const [method, setMethod] = useState<PaymentMethod>('MTN_MOMO');
   const [reference, setReference] = useState('');
   const [paidOn, setPaidOn] = useState(kigaliToday());
@@ -315,13 +327,7 @@ function RecordFeeDialog({
     startTransition(async () => {
       setErrors({});
       setError(null);
-      const result = await recordFeeAction(traineeId, enrolmentId, {
-        month: row.month,
-        amountRwf: amount,
-        method,
-        reference,
-        paidOn,
-      });
+      const result = await onSubmit({ amountRwf: amount, method, reference, paidOn });
       if (result.ok) onClose();
       else {
         setErrors(result.fieldErrors ?? {});
@@ -333,7 +339,7 @@ function RecordFeeDialog({
     <Dialog
       open
       onClose={onClose}
-      title={t('fees.dialogTitle', { month: monthLabel(row.month) })}
+      title={title}
       closeLabel={t('fees.cancel')}
       footer={
         <>

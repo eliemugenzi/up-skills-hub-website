@@ -452,6 +452,150 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/api/trainee/internship': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['MyInternshipController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/trainee/internship/deliverables/{id}/submission': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['MyInternshipController_submit'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/internship/deliverables/{id}/file': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['DeliverableFilesController_file'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminInternshipRecordController_get'];
+    put: operations['AdminInternshipRecordController_save'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship/deliverables': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminInternshipRecordController_addDeliverable'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship/deliverables/{deliverableId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put: operations['AdminInternshipRecordController_updateDeliverable'];
+    post?: never;
+    delete: operations['AdminInternshipRecordController_removeDeliverable'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship/deliverables/{deliverableId}/review': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminInternshipRecordController_review'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship/fee': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post: operations['AdminInternshipRecordController_recordFee'];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship/fee/{paymentId}': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    post?: never;
+    delete: operations['AdminInternshipRecordController_deleteFee'];
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/api/admin/trainees/{id}/enrolments/{enrolmentId}/progress': {
     parameters: {
       query?: never;
@@ -701,6 +845,38 @@ export interface paths {
     };
     get: operations['AdminSettingsFeesController_get'];
     put: operations['AdminSettingsFeesController_update'];
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/status': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['SiteStatusController_get'];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/api/admin/settings/maintenance': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: operations['AdminMaintenanceController_get'];
+    put: operations['AdminMaintenanceController_update'];
     post?: never;
     delete?: never;
     options?: never;
@@ -3628,6 +3804,202 @@ export interface components {
         };
       } | null;
     };
+    MyInternshipResponseDto_Output: {
+      internship: {
+        /** Format: uuid */
+        enrolmentId: string;
+        /** @enum {string} */
+        status: 'ACTIVE' | 'COMPLETED' | 'WITHDRAWN';
+        /** Format: date */
+        completedOn: string | null;
+        institution: string | null;
+        fieldOfStudy: string | null;
+        /** @enum {string|null} */
+        educationLevel: 'SECONDARY' | 'UNIVERSITY' | 'GRADUATE' | 'OTHER' | null;
+        /** Format: date */
+        startedOn: string;
+        durationMonths: number | null;
+        stage: number | null;
+        project: {
+          title: string;
+          description: string | null;
+        } | null;
+        deliverables: {
+          /** Format: uuid */
+          id: string;
+          title: string;
+          /** Format: date */
+          dueOn: string | null;
+          /** @enum {string} */
+          status: 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'CHANGES_REQUESTED';
+          submission: {
+            fileName: string;
+            fileSize: number;
+            fileUrl: string;
+            note: string | null;
+            /** Format: date-time */
+            submittedAt: string;
+          } | null;
+          review: {
+            comment: string | null;
+            /** Format: date-time */
+            reviewedAt: string;
+          } | null;
+        }[];
+        mentor: {
+          name: string;
+          role: string;
+          photoUrl: string | null;
+          email: string | null;
+          nextMeeting: string | null;
+        } | null;
+        documents: {
+          recommendationLetter: boolean;
+          /** Format: date */
+          agreementSignedOn: string | null;
+        };
+        fees: {
+          programFee: {
+            amountRwf: number;
+            /** Format: date */
+            paidOn: string | null;
+          } | null;
+          mentorshipFee: {
+            amountRwf: number;
+            /** Format: date */
+            paidOn: string | null;
+          } | null;
+          registrationFee: {
+            amountRwf: number;
+            /** Format: date */
+            paidOn: string | null;
+          } | null;
+        };
+      } | null;
+    };
+    DeliverableResponseDto_Output: {
+      deliverable: {
+        /** Format: uuid */
+        id: string;
+        title: string;
+        /** Format: date */
+        dueOn: string | null;
+        /** @enum {string} */
+        status: 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'CHANGES_REQUESTED';
+        submission: {
+          fileName: string;
+          fileSize: number;
+          fileUrl: string;
+          note: string | null;
+          /** Format: date-time */
+          submittedAt: string;
+        } | null;
+        review: {
+          comment: string | null;
+          /** Format: date-time */
+          reviewedAt: string;
+        } | null;
+      };
+    };
+    AdminInternRecordResponseDto_Output: {
+      internship: {
+        /** Format: uuid */
+        enrolmentId: string;
+        /** Format: date */
+        startedOn: string;
+        details: {
+          /** Format: uuid */
+          levelId: string | null;
+          durationMonths: number | null;
+          /** Format: date */
+          agreementSignedOn: string | null;
+          /** Format: uuid */
+          mentorId: string | null;
+          nextMeeting: string | null;
+          projectTitle: string | null;
+          projectDescription: string | null;
+        };
+        levels: {
+          /** Format: uuid */
+          id: string;
+          level: string;
+          programFee: number;
+          mentorshipFee: number;
+        }[];
+        mentors: {
+          /** Format: uuid */
+          id: string;
+          name: string;
+          role: string;
+          hasEmail: boolean;
+        }[];
+        deliverables: {
+          /** Format: uuid */
+          id: string;
+          title: string;
+          /** Format: date */
+          dueOn: string | null;
+          /** @enum {string} */
+          status: 'PENDING' | 'SUBMITTED' | 'APPROVED' | 'CHANGES_REQUESTED';
+          submission: {
+            fileName: string;
+            fileSize: number;
+            fileUrl: string;
+            note: string | null;
+            /** Format: date-time */
+            submittedAt: string;
+          } | null;
+          review: {
+            comment: string | null;
+            /** Format: date-time */
+            reviewedAt: string;
+          } | null;
+        }[];
+        mentorshipFee: {
+          amountRwf: number;
+          payment: {
+            /** Format: uuid */
+            id: string;
+            amountRwf: number;
+            /** @enum {string} */
+            method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CASH' | 'BANK';
+            reference: string | null;
+            /** Format: date */
+            paidOn: string;
+          } | null;
+        } | null;
+      };
+    };
+    InternshipDetailsDto: {
+      /** Format: uuid */
+      levelId: string | null;
+      durationMonths: number | null;
+      /** Format: date */
+      agreementSignedOn: string | null;
+      /** Format: uuid */
+      mentorId: string | null;
+      nextMeeting: string | null;
+      projectTitle: string | null;
+      projectDescription: string | null;
+    };
+    DeliverableInputDto: {
+      title: string;
+      /** Format: date */
+      dueOn: string | null;
+    };
+    ReviewDeliverableDto: {
+      /** @enum {string} */
+      decision: 'APPROVED' | 'CHANGES_REQUESTED';
+      comment: string | null;
+    };
+    RecordMentorshipFeeDto: {
+      amountRwf: number;
+      /** @enum {string} */
+      method: 'MTN_MOMO' | 'AIRTEL_MONEY' | 'CASH' | 'BANK';
+      reference: string | null;
+      /** Format: date */
+      paidOn: string;
+    };
     AdminEnrolmentProgressResponseDto_Output: {
       progress: {
         /** Format: uuid */
@@ -4359,6 +4731,31 @@ export interface components {
       minimumFeeRwf: number;
       minimumBudgetRwf: number;
       trainingFeeDueDay: number;
+    };
+    SiteStatusResponseDto_Output: {
+      maintenance: {
+        enabled: boolean;
+        /** Format: date-time */
+        until: string | null;
+        notes: string[];
+      };
+    };
+    AdminMaintenanceResponseDto_Output: {
+      maintenance: {
+        enabled: boolean;
+        /** Format: date-time */
+        until: string | null;
+        notes: string[];
+        /** Format: date-time */
+        updatedAt: string | null;
+        updatedBy: string | null;
+      };
+    };
+    MaintenanceInputDto: {
+      enabled: boolean;
+      /** Format: date-time */
+      until: string | null;
+      notes: string[];
     };
     EmployerRegistrationDto: {
       /** @enum {string} */
@@ -5330,6 +5727,7 @@ export interface components {
         role: string;
         linkedinUrl: string | null;
         photoUrl: string | null;
+        email: string | null;
         visible: boolean;
         sortOrder: number;
       }[];
@@ -5464,6 +5862,7 @@ export interface components {
         role: string;
         linkedinUrl: string | null;
         photoUrl: string | null;
+        email: string | null;
         visible: boolean;
         sortOrder: number;
       };
@@ -5476,6 +5875,7 @@ export interface components {
         role: string;
         linkedinUrl: string | null;
         photoUrl: string | null;
+        email: string | null;
         visible: boolean;
         sortOrder: number;
       }[];
@@ -8421,6 +8821,279 @@ export interface operations {
       };
     };
   };
+  MyInternshipController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['MyInternshipResponseDto_Output'];
+        };
+      };
+    };
+  };
+  MyInternshipController_submit: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'multipart/form-data': {
+          note?: string;
+          /**
+           * Format: binary
+           * @description One file, up to 10 MB.
+           */
+          file: string;
+        };
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['DeliverableResponseDto_Output'];
+        };
+      };
+    };
+  };
+  DeliverableFilesController_file: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description The file */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/octet-stream': string;
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_save: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['InternshipDetailsDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_addDeliverable: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DeliverableInputDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_updateDeliverable: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+        deliverableId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['DeliverableInputDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_removeDeliverable: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+        deliverableId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_review: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+        deliverableId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ReviewDeliverableDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_recordFee: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['RecordMentorshipFeeDto'];
+      };
+    };
+    responses: {
+      201: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminInternshipRecordController_deleteFee: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        id: string;
+        enrolmentId: string;
+        paymentId: string;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminInternRecordResponseDto_Output'];
+        };
+      };
+    };
+  };
   AdminEnrolmentProgressController_progress: {
     parameters: {
       query?: never;
@@ -8967,6 +9640,67 @@ export interface operations {
         };
         content: {
           'application/json': components['schemas']['MarketplaceFeesResponseDto_Output'];
+        };
+      };
+    };
+  };
+  SiteStatusController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['SiteStatusResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminMaintenanceController_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminMaintenanceResponseDto_Output'];
+        };
+      };
+    };
+  };
+  AdminMaintenanceController_update: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['MaintenanceInputDto'];
+      };
+    };
+    responses: {
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          'application/json': components['schemas']['AdminMaintenanceResponseDto_Output'];
         };
       };
     };

@@ -17,7 +17,83 @@
     },
     "programFilter": "Program",
     "allPrograms": "All programs",
-    "internship": "Academic Internship",
+    "internship": {
+      "title": "Academic Internship",
+      "intro": "What the intern sees on My internship. Set the stage in Programs on the Profile tab.",
+      "saved": "Internship details saved.",
+      "save": "Save details",
+      "cancel": "Cancel",
+      "optional": "Optional",
+      "months": "months",
+      "level": "Level",
+      "levelHelp": "Sets the mentorship fee. Picked from the registration's education level until you change it.",
+      "levelNone": "Not set",
+      "levelOption": "{level} · {fee}",
+      "duration": "Length",
+      "durationHelp": "From the recommendation letter.",
+      "agreement": "Agreement signed on",
+      "agreementHelp": "Leave empty until the internship agreement is signed.",
+      "mentor": "Mentor",
+      "mentorHelp": "From the team on the About page.",
+      "mentorNone": "Add the mentor to the team in Site content first.",
+      "mentorNoEmail": "This person has no email in Site content, so the intern can't write to them.",
+      "mentorUnset": "Not assigned",
+      "meeting": "Next meeting",
+      "meetingHelp": "Shown as written, e.g. orientation or the next check-in.",
+      "meetingPlaceholder": "Wed 30 Dec, 10:00 · Remera campus",
+      "project": "Project",
+      "projectHelp": "Leave empty until the project is assigned; the intern sees a waiting message.",
+      "description": "Project description",
+      "deliverables": {
+        "title": "Deliverables",
+        "intro": "Milestones the intern submits work for. Review each submission: approve it or ask for changes.",
+        "none": "No deliverables yet.",
+        "due": "Due {date}",
+        "noDue": "No due date",
+        "statuses": {
+          "PENDING": "To do",
+          "SUBMITTED": "To review",
+          "APPROVED": "Approved",
+          "CHANGES_REQUESTED": "Changes requested"
+        },
+        "submittedOn": "Submitted {date}",
+        "note": "Intern's note: {note}",
+        "comment": "Your comment: {comment}",
+        "review": "Review",
+        "reviewFor": "Review {title}",
+        "reviewTitle": "Review “{title}”",
+        "openFile": "Open {name}",
+        "commentLabel": "Comment for the intern",
+        "commentHelp": "Required when you ask for changes. The intern gets it by email.",
+        "approve": "Approve",
+        "requestChanges": "Ask for changes",
+        "edit": "Edit",
+        "editFor": "Edit {title}",
+        "editTitle": "Edit deliverable",
+        "remove": "Remove",
+        "removeFor": "Remove {title}",
+        "removeConfirm": "Remove “{title}”?",
+        "newTitle": "Deliverable",
+        "newDue": "Due date",
+        "add": "Add deliverable"
+      },
+      "fee": {
+        "title": "Mentorship & certificate fee",
+        "amount": "{amount}, paid once.",
+        "noLevel": "Choose the level to set the fee.",
+        "paid": "Paid",
+        "record": "Record payment",
+        "remove": "Remove",
+        "removeConfirm": "Remove this payment?",
+        "dialogTitle": "Record the mentorship fee"
+      },
+      "methods": {
+        "MTN_MOMO": "MTN MoMo",
+        "AIRTEL_MONEY": "Airtel Money",
+        "CASH": "Cash",
+        "BANK": "Bank"
+      }
+    },
     "statusFilter": "Status",
     "allStatuses": "All statuses",
     "statuses": {
@@ -149,7 +225,8 @@
         "profile": "Profile",
         "registrations": "Registrations",
         "payments": "Payments",
-        "program": "Program progress"
+        "program": "Program progress",
+        "internship": "Internship"
       },
       "contact": "Contact",
       "email": "Email",
@@ -236,7 +313,15 @@
         "auth": {
           "last_login": "Last signed in"
         },
-        "other": "{action}"
+        "other": "{action}",
+        "internship": {
+          "update": "Internship details updated",
+          "add_deliverable": "Deliverable added",
+          "update_deliverable": "Deliverable edited",
+          "remove_deliverable": "Deliverable removed",
+          "submit": "Deliverable submitted",
+          "review": "Deliverable reviewed"
+        }
       },
       "editDialog": {
         "title": "Edit contact details",

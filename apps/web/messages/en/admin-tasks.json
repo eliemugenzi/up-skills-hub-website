@@ -4,7 +4,11 @@
     "title": "Task approvals",
     "intro": "Review paid employer tasks before they go live on the Talent Marketplace.",
     "tabsLabel": "Task review status",
-    "tabs": { "PENDING": "Pending", "APPROVED": "Approved", "REJECTED": "Rejected" },
+    "tabs": {
+      "PENDING": "Pending",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
     "searchLabel": "Search tasks",
     "searchPlaceholder": "Search task or employer",
     "showing": "Showing {from}–{to} of {total}",
@@ -39,14 +43,17 @@
     },
     "empty": {
       "PENDING": {
-        "title": "No tasks waiting for review",
-        "text": "Paid tasks appear here as soon as employers post them."
+        "title": "All caught up",
+        "text": "No tasks are waiting for review. Paid tasks appear here as soon as employers post them."
       },
       "APPROVED": {
         "title": "No approved tasks yet",
         "text": "Tasks you approve are listed here."
       },
-      "REJECTED": { "title": "No rejected tasks", "text": "Tasks you turn down are listed here." },
+      "REJECTED": {
+        "title": "No rejected tasks",
+        "text": "Tasks you turn down are listed here."
+      },
       "search": "Nothing matches “{q}”.",
       "clear": "Clear search"
     },
@@ -105,7 +112,11 @@
       "FAILED": "Failed",
       "REFUNDED": "Refunded"
     },
-    "methods": { "MTN_MOMO": "MTN MoMo", "AIRTEL_MONEY": "Airtel Money", "CARD": "Card" },
+    "methods": {
+      "MTN_MOMO": "MTN MoMo",
+      "AIRTEL_MONEY": "Airtel Money",
+      "CARD": "Card"
+    },
     "rejectReasons": {
       "UNCLEAR_DESCRIPTION": "The description is unclear",
       "BUDGET_TOO_LOW": "The budget is too low for the work",

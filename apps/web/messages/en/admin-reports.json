@@ -59,7 +59,7 @@
       "MONTH": "Month"
     },
     "legend": "{name} ({count})",
-    "empty": "Nothing recorded in this period.",
+    "empty": "No activity in this period. Choose a wider date range.",
     "exportDialog": {
       "title": "Export reports",
       "reports": "Reports",
