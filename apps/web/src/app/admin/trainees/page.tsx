@@ -110,7 +110,7 @@ export default async function TraineesPage({ searchParams }: { searchParams: Sea
             options={[
               { value: '', label: t('allPrograms') },
               ...courses.map((course) => ({ value: course.slug, label: course.name })),
-              { value: internship.slug, label: t('internship') },
+              { value: internship.slug, label: t('internshipFilter') },
             ]}
           />
           <UrlSelect

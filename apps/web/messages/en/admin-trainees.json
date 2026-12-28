@@ -17,6 +17,7 @@
     },
     "programFilter": "Program",
     "allPrograms": "All programs",
+    "internshipFilter": "Academic Internship",
     "internship": {
       "title": "Academic Internship",
       "intro": "What the intern sees on My internship. Set the stage in Programs on the Profile tab.",
