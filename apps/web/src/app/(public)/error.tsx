@@ -1,6 +1,6 @@
 'use client';
 
-import { PageError } from '@/components/layout/page-error';
+import { ServerError } from '@/components/errors/server-error';
 
-/** Error boundary: the page could not load (see PageError). */
-export default PageError;
+/** S5: a public page failed (usually the API is down); the 500 panel inside the site header and footer. */
+export default ServerError;

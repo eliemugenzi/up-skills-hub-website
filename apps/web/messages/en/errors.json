@@ -1,8 +1,18 @@
 {
   "Errors": {
-    "title": "This page couldn't load",
-    "body": "Something went wrong on our side while loading it. Please try again in a moment.",
+    "title": "Something went wrong on our side",
+    "body": "It's not you. Please try again in a moment.",
+    "bodyWithReference": "It's not you. Please try again in a moment, and if it keeps happening, send us this reference.",
+    "reference": "Ref {reference}",
+    "copy": "Copy the reference",
+    "copied": "Copied",
     "retry": "Try again",
-    "home": "Go to the home page"
+    "home": "Go to Home",
+    "stuckWhatsapp": "Still stuck? WhatsApp",
+    "stuckCall": "Still stuck? Call",
+    "status": "HTTP 500",
+    "footer": "Up Skills Hub · Kigali, Rwanda",
+    "panelTitle": "This page couldn't load",
+    "panelBody": "Something went wrong on our side while loading it. Please try again in a moment."
   }
 }

@@ -1,7 +1,40 @@
 {
   "NotFound": {
-    "title": "Page not found",
-    "body": "The page you are looking for does not exist or has moved.",
-    "home": "Go to the home page"
+    "metaTitle": "Page not found",
+    "title": "This page took a different path",
+    "body": "The link may be old, or the page has moved.",
+    "typed": "The address you opened:",
+    "didYouMean": "Did you mean <link></link>?",
+    "search": {
+      "label": "Search programs, internships or talent",
+      "matches": "{count, plural, =0 {No matches} one {# match} other {# matches}}",
+      "none": "Nothing matches those words.",
+      "allPrograms": "Search all programs",
+      "kind": {
+        "PROGRAM": "Program",
+        "INTERNSHIP": "Internship",
+        "MARKETPLACE": "Marketplace",
+        "PAGE": "Page"
+      }
+    },
+    "destinations": {
+      "internship": "Practical project + mentor · Recommendation letter",
+      "talentTitle": "Browse talent",
+      "talent": "Hire trained trainees for web, design and data tasks",
+      "jobsTitle": "Browse jobs",
+      "jobs": "Paid tasks from employers, open to our trainees",
+      "services": "IT services for businesses and organisations",
+      "stories": "Projects and careers of our trainees",
+      "about": "Who we are and the team behind Up Skills Hub",
+      "contact": "Call, email or visit us in Remera"
+    },
+    "signposts": {
+      "label": "Helpful destinations",
+      "programs": "{count, plural, one {# career-focused program} other {# career-focused programs}}",
+      "programsAny": "Career-focused programs",
+      "internship": "Practical project + mentor",
+      "marketplace": "Hire trained youth",
+      "contact": "Call, WhatsApp or visit us in Remera"
+    }
   }
 }
