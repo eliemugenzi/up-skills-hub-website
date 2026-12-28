@@ -85,5 +85,5 @@ All dashboard data comes from the API behind the role's login. Tables follow DES
 | ID | What to build |
 | --- | --- |
 | S1–S4 | Not new routes. Mobile references for P1, P3, M3/M4 and the trainee dashboard: use them to check your responsive layout at 360px. |
-| S5 | `src/app/not-found.tsx` and `src/app/error.tsx` (exists: not-found); maintenance page `src/app/maintenance/page.tsx` (built), shown by `src/proxy.ts` while AD11 maintenance mode is on. |
+| S5 | `src/app/not-found.tsx`, `src/app/error.tsx` and `(public)/error.tsx` (built, components in `src/components/errors/`); maintenance page `src/app/maintenance/page.tsx` (built), shown by `src/proxy.ts` while AD11 maintenance mode is on. |
 | S6 | `src/components/ui/empty-state.tsx`, used by every list. |
