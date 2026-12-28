@@ -2,11 +2,7 @@ import { MessageCircle } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/cn';
-
-/** wa.me wants the number in international form with digits only. */
-export function whatsappHref(number: string): string {
-  return `https://wa.me/${number.replace(/\D/g, '')}`;
-}
+import { whatsappHref } from '@/lib/contact';
 
 /**
  * FR-CNT-03 (Could): floating "Chat on WhatsApp" link, bottom right. Shown

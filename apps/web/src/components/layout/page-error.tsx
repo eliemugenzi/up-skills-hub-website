@@ -4,11 +4,13 @@ import { RefreshCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useEffect, useTransition } from 'react';
+import { ErrorReference } from '@/components/errors/error-reference';
 import { Button, ButtonLink } from '@/components/ui/button';
 
 /**
- * Shown by the error.tsx boundaries when a page cannot load, usually because
- * the API is down or answered with an error. "Try again" re-renders the page
+ * Shown by the dashboard error.tsx boundaries when a page cannot load,
+ * usually because the API is down or answered with an error. The public
+ * site and the root use the S5 page (ServerError) instead. "Try again" re-renders the page
  * on the server, so it recovers as soon as the API is back.
  */
 export function PageError({
@@ -32,10 +34,11 @@ export function PageError({
 
   return (
     <Tag className="mx-auto flex max-w-prose flex-col items-start gap-lg px-lg py-4xl sm:px-xl">
-      <h1 className="text-h1-mobile lg:text-h1">{t('title')}</h1>
+      <h1 className="text-h1-mobile lg:text-h1">{t('panelTitle')}</h1>
       <p className="text-body-lg text-on-surface-variant" role="alert">
-        {t('body')}
+        {t('panelBody')}
       </p>
+      <ErrorReference digest={error.digest} />
       <div className="flex flex-wrap gap-md">
         <Button
           type="button"

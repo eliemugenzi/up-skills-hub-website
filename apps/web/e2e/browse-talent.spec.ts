@@ -165,7 +165,9 @@ test('a visitor finds a public trainee, opens their profile and is asked to sign
   // A profile that doesn't exist (or isn't public) shows Not found. The list's
   // loading screen streams the page, so Next marks it noindex instead of a 404.
   await page.goto('/talent/nobody-here-at-all');
-  await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'This page took a different path' }),
+  ).toBeVisible();
   await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached();
 });
 

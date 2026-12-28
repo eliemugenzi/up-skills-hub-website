@@ -12,3 +12,8 @@ export function mapEmbedUrl(query: string): string {
 export function mapLinkUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
+
+/** wa.me wants the number in international form with digits only. */
+export function whatsappHref(number: string): string {
+  return `https://wa.me/${number.replace(/\D/g, '')}`;
+}
