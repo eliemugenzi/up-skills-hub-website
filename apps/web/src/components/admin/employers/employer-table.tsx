@@ -73,7 +73,7 @@ export async function EmployerTable({
                 <td className="px-md py-md tabular-nums whitespace-nowrap">
                   {decidedOn(employer)}
                 </td>
-                <td className="max-w-xs px-md py-md">
+                <td className="max-w-80 px-md py-md">
                   {rejected ? (
                     <span className="line-clamp-2">{employer.rejectionReason ?? dash}</span>
                   ) : (

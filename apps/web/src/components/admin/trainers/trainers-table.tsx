@@ -13,7 +13,9 @@ import { type TrainerAction, trainerAction } from '@/app/admin/settings/actions'
 import { Badge, type BadgeTone } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
+import { Menu } from '@/components/ui/menu';
 import { useToast } from '@/components/ui/toast';
+import { SubjectTags } from './subject-tags';
 import { TrainerForm, useSubjectLabel } from './trainer-form';
 
 const STATUS_TONES: Record<AdminUserStatus, BadgeTone> = {
@@ -44,7 +46,13 @@ export function TrainersTable({
       </p>
     );
   }
-  const teaches = (trainer: Trainer) => trainer.subjects.map(label).join(', ');
+  const teaches = (trainer: Trainer, className?: string) => (
+    <SubjectTags
+      labels={trainer.subjects.map(label)}
+      label={t('table.teaches')}
+      className={className}
+    />
+  );
   return (
     <>
       <div className="hidden overflow-x-auto rounded-lg border border-outline bg-surface lg:block">
@@ -55,7 +63,7 @@ export function TrainersTable({
               <th scope="col" className="px-md py-md">
                 {t('table.name')}
               </th>
-              <th scope="col" className="px-md py-md">
+              <th scope="col" className="w-full px-md py-md">
                 {t('table.teaches')}
               </th>
               <th scope="col" className="px-md py-md">
@@ -72,15 +80,17 @@ export function TrainersTable({
           <tbody className="divide-y divide-outline">
             {trainers.map((trainer) => (
               <tr key={trainer.id} className="align-top text-body-sm text-on-surface">
-                <th scope="row" className="px-md py-md text-left font-normal">
+                <th scope="row" className="min-w-56 px-md py-md text-left font-normal">
                   <span className="block text-label font-semibold">{trainer.name}</span>
                   <span className="block break-all text-caption text-on-surface-variant">
                     {trainer.email}
                   </span>
                 </th>
-                <td className="max-w-md px-md py-md">{teaches(trainer)}</td>
-                <td className="px-md py-md tabular-nums">{trainer.activeCount}</td>
-                <td className="px-md py-md">
+                <td className="min-w-64 px-md py-md">{teaches(trainer)}</td>
+                <td className="px-md py-md whitespace-nowrap tabular-nums">
+                  {trainer.activeCount}
+                </td>
+                <td className="px-md py-md whitespace-nowrap">
                   <Badge tone={STATUS_TONES[trainer.status]}>
                     {t(`statuses.${trainer.status}`)}
                   </Badge>
@@ -111,7 +121,7 @@ export function TrainersTable({
               </Badge>
             </div>
             <span className="break-all text-caption text-on-surface-variant">{trainer.email}</span>
-            <p className="text-body-sm text-on-surface">{teaches(trainer)}</p>
+            {teaches(trainer)}
             <p className="text-caption text-on-surface-variant">
               {t('table.activeCount', { count: trainer.activeCount })}
             </p>
@@ -171,7 +181,7 @@ function TrainerActions({
   );
 
   return (
-    <div className="flex flex-wrap justify-end gap-xs">
+    <div className="flex items-center justify-end gap-xs">
       {active ? (
         <>
           <Button
@@ -184,39 +194,35 @@ function TrainerActions({
             <Pencil className="size-4" strokeWidth={1.75} aria-hidden />
             {t('actions.edit')}
           </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="compact"
-            onClick={() => setOpen('resend')}
-            aria-label={t('actions.resendLabel', { name: trainer.name })}
-          >
-            <KeyRound className="size-4" strokeWidth={1.75} aria-hidden />
-            {t('actions.resend')}
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="compact"
-            className="text-error"
-            onClick={() => setOpen('deactivate')}
-            aria-label={t('actions.deactivateLabel', { name: trainer.name })}
-          >
-            <UserX className="size-4" strokeWidth={1.75} aria-hidden />
-            {t('actions.deactivate')}
-          </Button>
+          <Menu
+            label={t('actions.more', { name: trainer.name })}
+            disabled={pending}
+            items={[
+              {
+                label: t('actions.resend'),
+                icon: <KeyRound className="size-4" strokeWidth={1.75} aria-hidden />,
+                onSelect: () => setOpen('resend'),
+              },
+              {
+                label: t('actions.deactivate'),
+                tone: 'danger',
+                icon: <UserX className="size-4" strokeWidth={1.75} aria-hidden />,
+                onSelect: () => setOpen('deactivate'),
+              },
+            ]}
+          />
         </>
       ) : (
         <Button
           type="button"
-          variant="ghost"
+          variant="secondary"
           size="compact"
           disabled={pending}
           onClick={() => run('reactivate')}
           aria-label={t('actions.reactivateLabel', { name: trainer.name })}
         >
           <UserCheck className="size-4" strokeWidth={1.75} aria-hidden />
-          {t('actions.reactivate')}
+          {pending ? t('actions.working') : t('actions.reactivate')}
         </Button>
       )}
       {open === 'edit' ? (

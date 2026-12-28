@@ -31,7 +31,7 @@ The flow is browser → Next.js (server components and server actions call the A
 
 **Backend (`apps/api`)**
 
-- NestJS + TypeScript (strict), one module per domain: `auth`, `users`, `trainees`, `employers`, `courses`, `leads`, `tasks`, `applications`, `messages`, `ratings`, `payments`, `disputes`, `content`, `reports`, `settings`, `audit`, plus infrastructure modules `mailer`, `storage` and `database` (`src/database`).
+- NestJS + TypeScript (strict), one module per domain: `auth`, `users`, `trainees`, `employers`, `courses`, `leads`, `tasks`, `applications`, `messages`, `ratings`, `payments`, `disputes`, `content`, `reports`, `settings`, `audit`, `trainers`, `certificates`, plus infrastructure modules `mailer`, `storage` and `database` (`src/database`).
 - PostgreSQL + TypeORM 1.x. Entities live in their domain module (`<name>.entity.ts`, extending `BaseEntity` from `src/database/base.entity.ts`) and are registered with `TypeOrmModule.forFeature`. The schema changes only through migrations in `apps/api/src/database/migrations`; `synchronize` is always off.
 - Auth: Passport strategies `trainee-local` (Trainee ID + password), `employer-local` (email + password) and `admin-local` (staff: admins and trainers, email + password, then an emailed code). Short-lived JWT access token plus rotating refresh token, both in httpOnly, Secure, SameSite cookies. Argon2 password hashing.
 - Authorisation: global `JwtAuthGuard` with an `@Public()` opt-out, a `RolesGuard` with `@Roles(Role.ADMIN)`, and ownership checks in services (an employer only touches their own tasks).
@@ -90,6 +90,7 @@ docs/  design/  DESIGN.md  CLAUDE.md
 - **Payment status** changes only from verified provider webhooks (signature checked, idempotent by gateway reference), never from the browser. No card data is stored.
 - Only the posting fee goes through the platform. The task budget is paid directly between employer and trainee and recorded as an off-platform payment that the trainee confirms.
 - **Applications:** one per trainee per task (unique constraint); a trainee can withdraw before selection. Exactly one trainee is selected per task; selecting one notifies the rest.
+- **Certificates** (SRD 5.3, `certificates` module): A4 PDFs printed by headless Chromium from `certificate-template.ts` and stored in the bucket. The certificate ID is the holder's Trainee/Intern ID, so it is not unique per certificate (a person with two programs has two certificates under one number); at most one VALID certificate per enrolment (partial unique index). Admins issue, edit (reason required, same number, new PDF version in `certificate_events`), revoke and restore; every change is audited and emailed to the holder.
 - **Messaging** opens only between the employer and the selected trainee of a task.
 - **Ratings:** 1–5 stars plus an optional comment (max 500 characters), one per direction per task, only after COMPLETED, within 14 days, editable for 48 hours. Admins can hide a review but never change its stars.
 - **Privacy** (Rwanda Law N° 058/2021): consent field on every form that collects personal data; public profile endpoints never return trainee phone or email; admin actions are written to `AuditLog`.

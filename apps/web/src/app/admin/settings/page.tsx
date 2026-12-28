@@ -47,6 +47,7 @@ export default async function AdminUsersPage() {
         />
       ) : null}
       <SettingsSection
+        id="trainers"
         title={tTrainers('sectionTitle')}
         intro={tTrainers('sectionIntro')}
         action={<InviteTrainer subjects={subjects} />}

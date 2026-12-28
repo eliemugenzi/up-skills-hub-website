@@ -1044,6 +1044,150 @@ export interface paths {
         patch: operations["TrainerAreaController_updateAccount"];
         trace?: never;
     };
+    "/api/admin/certificates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_list"];
+        put?: never;
+        post: operations["AdminCertificatesController_generate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_csv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/download.zip": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_zip"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/candidates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_candidates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminCertificatesController_preview"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["AdminCertificatesController_edit"];
+        trace?: never;
+    };
+    "/api/admin/certificates/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["AdminCertificatesController_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/{id}/revoke": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminCertificatesController_revoke"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/certificates/{id}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["AdminCertificatesController_restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/employers/register": {
         parameters: {
             query?: never;
@@ -4667,6 +4811,202 @@ export interface components {
         };
         UpdateTrainerAccountDto: {
             name: string;
+        };
+        CertificateListResponseDto_Output: {
+            certificates: {
+                /** Format: uuid */
+                id: string;
+                number: string;
+                /** Format: uuid */
+                traineeId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                recipientName: string;
+                /** Format: uuid */
+                programId: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date */
+                issueDate: string;
+                /** @enum {string} */
+                status: "VALID" | "REVOKED";
+                issuedBy: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                /** Format: date-time */
+                revokedAt: string | null;
+                revokeReason: string | null;
+                version: number;
+                /** Format: date-time */
+                updatedAt: string;
+            }[];
+            total: number;
+            page: number;
+            pageSize: number;
+            allCount: number;
+            programs: {
+                /** Format: uuid */
+                id: string;
+                name: string;
+            }[];
+        };
+        CertificateCandidatesResponseDto_Output: {
+            candidates: {
+                /** Format: uuid */
+                traineeId: string;
+                fullName: string;
+                memberId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                enrolments: {
+                    /** Format: uuid */
+                    enrolmentId: string;
+                    programName: string;
+                    programLabel: string;
+                    /** Format: date */
+                    startedOn: string;
+                    /** Format: date */
+                    completedOn: string | null;
+                    hasValidCertificate: boolean;
+                }[];
+            }[];
+        };
+        PreviewCertificateDto: {
+            /** Format: uuid */
+            enrolmentId?: string;
+            /** Format: uuid */
+            certificateId?: string;
+            /** @default  */
+            recipientName: string;
+            /** @default  */
+            programLabel: string;
+            /** Format: date */
+            startDate?: string;
+            /** Format: date */
+            endDate?: string;
+            /** Format: date */
+            issueDate?: string;
+        };
+        CertificatePreviewResponseDto_Output: {
+            html: string;
+        };
+        GenerateCertificateDto: {
+            recipientName: string;
+            programLabel: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+            /** Format: uuid */
+            enrolmentId: string;
+            /** Format: date */
+            issueDate: string;
+        };
+        CertificateResponseDto_Output: {
+            certificate: {
+                /** Format: uuid */
+                id: string;
+                number: string;
+                /** Format: uuid */
+                traineeId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                recipientName: string;
+                /** Format: uuid */
+                programId: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date */
+                issueDate: string;
+                /** @enum {string} */
+                status: "VALID" | "REVOKED";
+                issuedBy: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                /** Format: date-time */
+                revokedAt: string | null;
+                revokeReason: string | null;
+                version: number;
+                /** Format: date-time */
+                updatedAt: string;
+            };
+        };
+        CertificateDetailDto_Output: {
+            certificate: {
+                /** Format: uuid */
+                id: string;
+                number: string;
+                /** Format: uuid */
+                traineeId: string;
+                /** @enum {string} */
+                kind: "TRAINEE" | "INTERN";
+                recipientName: string;
+                /** Format: uuid */
+                programId: string;
+                programLabel: string;
+                /** Format: date */
+                startDate: string;
+                /** Format: date */
+                endDate: string;
+                /** Format: date */
+                issueDate: string;
+                /** @enum {string} */
+                status: "VALID" | "REVOKED";
+                issuedBy: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                /** Format: date-time */
+                revokedAt: string | null;
+                revokeReason: string | null;
+                version: number;
+                /** Format: date-time */
+                updatedAt: string;
+            };
+            history: {
+                /** Format: uuid */
+                id: string;
+                /** @enum {string} */
+                event: "ISSUED" | "EDITED" | "REVOKED" | "RESTORED";
+                version: number | null;
+                /** Format: date-time */
+                at: string;
+                by: {
+                    /** Format: uuid */
+                    id: string;
+                    name: string;
+                } | null;
+                reason: string | null;
+                changes: {
+                    [key: string]: {
+                        from: string;
+                        to: string;
+                    };
+                };
+            }[];
+        };
+        EditCertificateDto: {
+            recipientName: string;
+            programLabel: string;
+            /** Format: date */
+            startDate: string;
+            /** Format: date */
+            endDate: string;
+            reason: string;
+        };
+        CertificateReasonDto: {
+            reason: string;
         };
         EmployerRegistrationDto: {
             /** @enum {string} */
@@ -9044,6 +9384,274 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrainerMeDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_list: {
+        parameters: {
+            query?: {
+                q?: string;
+                program?: string;
+                kind?: "TRAINEE" | "INTERN";
+                status?: "VALID" | "REVOKED";
+                from?: string;
+                to?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateListResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_generate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateCertificateDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_csv: {
+        parameters: {
+            query?: {
+                q?: string;
+                program?: string;
+                kind?: "TRAINEE" | "INTERN";
+                status?: "VALID" | "REVOKED";
+                from?: string;
+                to?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description CSV file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+        };
+    };
+    AdminCertificatesController_zip: {
+        parameters: {
+            query?: {
+                q?: string;
+                program?: string;
+                kind?: "TRAINEE" | "INTERN";
+                status?: "VALID" | "REVOKED";
+                from?: string;
+                to?: string;
+                page?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ZIP file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/zip": string;
+                };
+            };
+        };
+    };
+    AdminCertificatesController_candidates: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateCandidatesResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_preview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PreviewCertificateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificatePreviewResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateDetailDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_edit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditCertificateDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_pdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The certificate PDF */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+        };
+    };
+    AdminCertificatesController_revoke: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificateReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateResponseDto_Output"];
+                };
+            };
+        };
+    };
+    AdminCertificatesController_restore: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CertificateReasonDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CertificateResponseDto_Output"];
                 };
             };
         };

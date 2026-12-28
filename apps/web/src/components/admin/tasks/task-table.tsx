@@ -69,7 +69,7 @@ export async function TaskTable({ tasks }: { tasks: AdminTaskSummary[] }) {
           <tbody className="divide-y divide-outline">
             {tasks.map((task) => (
               <tr key={task.id} className="text-body-sm text-on-surface">
-                <th scope="row" className="max-w-xs px-md py-md text-label font-semibold">
+                <th scope="row" className="max-w-80 px-md py-md text-label font-semibold">
                   {task.title}
                   <span className="block text-caption font-normal text-on-surface-variant">
                     {task.reference}

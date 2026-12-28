@@ -61,7 +61,8 @@ describe('AdminUserActions (AD11)', () => {
   it('confirms before deactivating, then reports the result', async () => {
     actions.adminUserAction.mockResolvedValue({ ok: true, data: {} });
     renderAdmin(<AdminUserActions user={admin()} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Deactivate Eric Nshimiyimana' }));
+    fireEvent.click(screen.getByRole('button', { name: 'More actions for Eric Nshimiyimana' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Deactivate' }));
     expect(actions.adminUserAction).not.toHaveBeenCalled();
     const dialog = screen.getByRole('dialog', { name: 'Deactivate Eric Nshimiyimana?' });
     fireEvent.click(within(dialog).getByRole('button', { name: 'Deactivate' }));

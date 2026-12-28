@@ -65,6 +65,8 @@ The API checks every variable when it starts (`apps/api/src/config/env.ts`) and 
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY` | `${{storage.S3_ACCESS_KEY_ID}}`, `${{storage.S3_SECRET_ACCESS_KEY}}` (the same pair as the storage service) |
 | `S3_REGION`, `S3_FORCE_PATH_STYLE` | Leave the defaults (`us-east-1`, `true`) |
 | `BOOTSTRAP_ADMIN_EMAIL` | The first admin's email (only needed until that admin exists) |
+| `RAILPACK_DEPLOY_APT_PACKAGES` | `chromium`: installs the browser that prints certificate PDFs (see "Certificate PDFs") |
+| `CHROMIUM_PATH` | `/usr/bin/chromium` (where that package puts it) |
 
 Don't set `SEED_PASSWORD` or `SEED_ADMIN_EMAIL`: the development seed refuses to run in production. The storage service creates the bucket itself on first start.
 
@@ -105,6 +107,14 @@ Prefer Brevo (above). If no provider can deliver at all (until a domain is verif
 - **`ADMIN_LOGIN_CODE=OFF`**: staff sign in at `/admin/login` with email and password only, without the emailed 6-digit code (FR-AUTH-09). The password check, lockout after 5 failures and rate limits still apply, and each login is still written to the audit log, marked `withoutCode`. With `MAIL_TRANSPORT=LOG` the code would only be in the logs anyway.
 
 The api logs a warning at every start while either switch is on.
+
+## Certificate PDFs
+
+The api prints certificates (FR-CRT-20..24) from an HTML template with headless Chromium, through `playwright-core`, which brings no browser of its own. On Railway, Railpack installs Debian's `chromium` package into the runtime image when `RAILPACK_DEPLOY_APT_PACKAGES=chromium` is set, and `CHROMIUM_PATH=/usr/bin/chromium` tells the api where it is. That adds roughly 300 MB to the image. In development `CHROMIUM_PATH` stays empty and the Chromium that Playwright installed for the web tests is used.
+
+To check after a deploy: Admin → Certificates → Generate certificate, pick someone, and the live preview should appear; issuing one stores its PDF. If Chromium is missing, issuing fails with "The certificate PDF could not be created" (503, `PDF_FAILED`) and the api logs why. Fonts (Figtree, Libre Baskerville) are embedded from npm packages, so no system fonts are needed.
+
+The signatures and seal are the drawn stand-ins from the Stitch design until Up Skills Hub supplies the real files (CQ7); they live in `apps/api/src/modules/certificates/certificate-template.ts`.
 
 ## File storage
 

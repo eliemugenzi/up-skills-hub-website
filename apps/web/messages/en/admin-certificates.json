@@ -1,0 +1,171 @@
+{
+  "AdminCertificates": {
+    "metaTitle": "Certificates",
+    "title": "Certificates",
+    "intro": "Certificates of completion. Each one carries its holder's Trainee or Intern ID and can be checked online with its QR code.",
+    "tabs": {
+      "label": "Certificate sections",
+      "queue": "Approval queue",
+      "all": "All certificates",
+      "trainers": "Trainers",
+      "soon": "Soon"
+    },
+    "exportCsv": "Export CSV",
+    "downloadZip": "Download ZIP",
+    "zipHelp": "Downloads the PDFs of the certificates listed (up to 300).",
+    "generate": "Generate certificate",
+    "filters": {
+      "label": "Filter certificates",
+      "search": "Search certificates",
+      "searchPlaceholder": "Search by ID or name",
+      "program": "Program",
+      "allPrograms": "All programs",
+      "kind": "Kind",
+      "allKinds": "All kinds",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "period": "Issued",
+      "anyTime": "Any time",
+      "last30": "Last 30 days",
+      "last90": "Last 90 days",
+      "last365": "Last 12 months"
+    },
+    "kinds": {
+      "TRAINEE": "Trainee",
+      "INTERN": "Intern"
+    },
+    "statuses": {
+      "VALID": "Valid",
+      "REVOKED": "Revoked"
+    },
+    "columns": {
+      "number": "Certificate ID",
+      "recipient": "Recipient",
+      "program": "Program label",
+      "issueDate": "Issue date",
+      "issuedBy": "Issued by",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "tableLabel": "Certificates",
+    "revokedOn": "Revoked {date}",
+    "nobody": "—",
+    "summary": "{count, plural, one {# certificate} other {# certificates}}",
+    "empty": {
+      "title": "No certificates yet",
+      "text": "Generate a certificate for someone who has finished a program. Requests from trainees and interns arrive here once that flow opens.",
+      "filteredTitle": "No certificates match",
+      "filteredText": "Try other filters, or clear the search."
+    },
+    "row": {
+      "view": "View PDF",
+      "viewLabel": "View the PDF of {number} for {name}",
+      "edit": "Edit",
+      "editLabel": "Edit {number} for {name}",
+      "revoke": "Revoke",
+      "revokeLabel": "Revoke {number} for {name}",
+      "restore": "Restore",
+      "restoreLabel": "Restore {number} for {name}"
+    },
+    "generateForm": {
+      "title": "Generate certificate",
+      "person": "Person",
+      "personPlaceholder": "Search by name or Trainee/Intern ID",
+      "personHelp": "Type at least 2 letters. Certificates carry the person's Trainee or Intern ID, so they need an account.",
+      "searching": "Searching…",
+      "noMatches": "Nobody matches. Create their account in Trainees & Interns first.",
+      "results": "People found",
+      "change": "Change",
+      "program": "Program",
+      "programPlaceholder": "Choose a program",
+      "hasCertificate": "{program} (already has a valid certificate)",
+      "noPrograms": "This person has no programs. Add one on their account page first.",
+      "name": "Name on certificate",
+      "nameHelp": "Printed exactly as typed; long names shrink to fit one line.",
+      "label": "Program label",
+      "labelHelp": "e.g. Training Program / Web Design",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "issueDate": "Issue date",
+      "preview": "Live preview",
+      "previewTitle": "Preview of the certificate",
+      "previewEmpty": "Choose a person and a program to see the certificate.",
+      "previewFailed": "The preview could not load. You can still issue the certificate.",
+      "cancel": "Cancel",
+      "submit": "Issue certificate",
+      "submitting": "Issuing…",
+      "issued": "Certificate {number} issued and emailed to {name}."
+    },
+    "editForm": {
+      "title": "Edit certificate",
+      "info": "The certificate ID stays the same; a new PDF replaces the old one, which stays in the history.",
+      "reason": "Reason for change",
+      "reasonPlaceholder": "e.g. Corrected the surname to match the national ID",
+      "history": "Version history",
+      "loading": "Loading the certificate…",
+      "loadFailed": "This certificate could not be loaded.",
+      "current": "Current",
+      "events": {
+        "ISSUED": "v{version} · Issued",
+        "EDITED": "v{version} · Edited",
+        "REVOKED": "Revoked",
+        "RESTORED": "Restored"
+      },
+      "byAt": "{date} · {name}",
+      "byAtSystem": "{date}",
+      "changed": "{field}: “{from}” → “{to}”",
+      "fields": {
+        "recipientName": "Name",
+        "programLabel": "Program label",
+        "startDate": "Start date",
+        "endDate": "End date"
+      },
+      "submit": "Save & regenerate PDF",
+      "submitting": "Saving…",
+      "saved": "Certificate {number} updated; the new PDF was emailed to the holder."
+    },
+    "revokeDialog": {
+      "title": "Revoke {number}?",
+      "warning": "This certificate will show as Revoked to anyone who verifies it.",
+      "reason": "Reason for revocation",
+      "reasonPlaceholder": "Why is it being revoked? Kept in the audit log, never shown publicly.",
+      "cancel": "Cancel",
+      "submit": "Revoke",
+      "submitting": "Revoking…",
+      "done": "Certificate {number} revoked."
+    },
+    "restoreDialog": {
+      "title": "Restore {number}?",
+      "text": "It will verify as Valid again, and the holder is emailed.",
+      "reason": "Reason",
+      "reasonPlaceholder": "e.g. Revoked by mistake",
+      "submit": "Restore",
+      "submitting": "Restoring…",
+      "done": "Certificate {number} is valid again."
+    },
+    "trainers": {
+      "title": "Who reviews which program",
+      "intro": "Trainers review certificate requests from the people assigned to them. Invite and edit trainers in Settings.",
+      "manage": "Manage trainers",
+      "name": "Trainer",
+      "subjects": "Programs and areas",
+      "people": "Active people",
+      "status": "Status",
+      "empty": "No trainers yet. Invite one in Settings so requests can be reviewed.",
+      "statuses": {
+        "ACTIVE": "Active",
+        "INVITED": "Invited",
+        "DEACTIVATED": "Deactivated"
+      }
+    },
+    "showing": "Showing {from}–{to} of {total}",
+    "clearFilters": "Clear filters",
+    "pagination": {
+      "nav": "Certificate pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}",
+      "pageOf": "Page {page} of {count}"
+    }
+  }
+}

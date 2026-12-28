@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { ADMIN_STATE } from './admin-session';
 import { latestEmail } from './mailpit';
+import { shot } from './marketplace-helpers';
 import { E2E_TRAINER_PREFIX, removeTestTrainers } from './test-admin';
 
 /*
@@ -59,14 +60,23 @@ test('an admin invites a trainer, who sees the walk-in assigned to them', async 
   await invite.getByLabel('Full name').fill(trainerName);
   await invite.getByLabel('Email').fill(trainerEmail);
   await invite.getByRole('checkbox', { name: 'Web Design (WD)' }).check();
+  await invite
+    .getByRole('checkbox', { name: 'Accounting, Bookkeeping & Taxation with QuickBooks (ABT)' })
+    .check();
   const since = Date.now();
   await invite.getByRole('button', { name: 'Send invitation' }).click();
   await expect(page.getByText(`Invitation sent to ${trainerEmail}.`)).toBeVisible();
   const invitation = await latestEmail(page, trainerEmail, since, 'trainer account');
   const password = /Temporary password:?\s*(\S+)/.exec(invitation)![1]!;
-  await expect(page.getByRole('row', { name: new RegExp(trainerName) })).toContainText(
-    'Web Design',
-  );
+  // What they teach shows as one tag per program, readable however long the names.
+  const teaches = page
+    .getByRole('row', { name: new RegExp(trainerName) })
+    .getByRole('list', { name: 'Teaches' });
+  await expect(teaches.getByRole('listitem')).toHaveText([
+    'Accounting, Bookkeeping & Taxation with QuickBooks (ABT)',
+    'Web Design (WD)',
+  ]);
+  await shot(page, 'ad11-trainers');
 
   // 3. AD2: give the walk-in to the new trainer if another one took them.
   await page.goto(`/admin/trainees?q=${encodeURIComponent(traineeName)}`);

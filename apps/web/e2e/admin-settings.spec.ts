@@ -60,7 +60,8 @@ test('an admin invites a colleague, resends their details, then deactivates them
   await drawer.getByRole('button', { name: 'Cancel' }).click();
 
   // Resend login details: confirm, then a new password is emailed.
-  await row.getByRole('button', { name: `Resend login details to ${name}` }).click();
+  await row.getByRole('button', { name: `More actions for ${name}` }).click();
+  await page.getByRole('menuitem', { name: 'Resend login details' }).click();
   const resendSince = Date.now();
   await page.getByRole('dialog').getByRole('button', { name: 'Send new details' }).click();
   await expect(page.getByText(`New login details were emailed to ${email}.`)).toBeVisible();
@@ -69,7 +70,8 @@ test('an admin invites a colleague, resends their details, then deactivates them
   );
 
   // Deactivate, then reactivate.
-  await row.getByRole('button', { name: `Deactivate ${name}` }).click();
+  await row.getByRole('button', { name: `More actions for ${name}` }).click();
+  await page.getByRole('menuitem', { name: 'Deactivate' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Deactivate' }).click();
   await expect(row.getByText('Deactivated')).toBeVisible();
   await row.getByRole('button', { name: `Reactivate ${name}` }).click();

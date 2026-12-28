@@ -1048,3 +1048,85 @@ export function traineeTrainerChangedEmail(
     ],
   );
 }
+
+/** Certificates (docs/certificate-generation.md 10.2): issued, corrected, revoked or restored. */
+export function certificateIssuedEmail(input: {
+  fullName: string;
+  number: string;
+  programLabel: string;
+  issueDate: string;
+  dashboardUrl: string;
+  verifyUrl: string;
+}): EmailMessage {
+  return email(
+    'Your Up Skills Hub certificate is ready',
+    `Certificate ${input.number} for ${input.programLabel}.`,
+    [
+      { type: 'heading', overline: 'Certificate of completion', text: input.programLabel },
+      { type: 'paragraph', text: `Congratulations, ${input.fullName}!` },
+      {
+        type: 'paragraph',
+        text: 'Up Skills Hub has issued your certificate of completion. Anyone you share it with can check it online with its number or QR code.',
+      },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Certificate ID', value: input.number, mono: true },
+          { label: 'Program', value: input.programLabel },
+          { label: 'Issue date', value: input.issueDate },
+        ],
+      },
+      { type: 'button', label: 'Go to your dashboard', url: input.dashboardUrl },
+      { type: 'note', text: `Verification link: ${input.verifyUrl}` },
+    ],
+  );
+}
+
+export function certificateUpdatedEmail(input: {
+  fullName: string;
+  number: string;
+  programLabel: string;
+  restored: boolean;
+  dashboardUrl: string;
+}): EmailMessage {
+  const title = input.restored ? 'Your certificate is valid again' : 'Your certificate was updated';
+  return email(title, `Certificate ${input.number} for ${input.programLabel}.`, [
+    { type: 'heading', overline: 'Certificate of completion', text: input.programLabel },
+    { type: 'paragraph', text: `Hello ${input.fullName},` },
+    {
+      type: 'paragraph',
+      text: input.restored
+        ? `Up Skills Hub has restored your certificate ${input.number}. It verifies as valid again.`
+        : `Up Skills Hub corrected your certificate ${input.number}. The number stays the same; a new PDF replaces the old one.`,
+    },
+    { type: 'button', label: 'Go to your dashboard', url: input.dashboardUrl },
+    { type: 'note', text: 'Questions? Reply to this email or contact Up Skills Hub.' },
+  ]);
+}
+
+export function certificateRevokedEmail(input: {
+  fullName: string;
+  number: string;
+  programLabel: string;
+  reason: string;
+}): EmailMessage {
+  return email(
+    'Your certificate was revoked',
+    `Certificate ${input.number} for ${input.programLabel}.`,
+    [
+      { type: 'heading', overline: 'Certificate of completion', text: input.programLabel },
+      { type: 'paragraph', text: `Hello ${input.fullName},` },
+      {
+        type: 'status',
+        tone: 'warning',
+        label: 'Revoked',
+        text: `Up Skills Hub revoked your certificate ${input.number}. Anyone who checks it now sees it as revoked.`,
+      },
+      { type: 'details', rows: [{ label: 'Reason', value: input.reason }] },
+      {
+        type: 'note',
+        text: 'If you think this is a mistake, reply to this email or contact Up Skills Hub.',
+      },
+    ],
+  );
+}

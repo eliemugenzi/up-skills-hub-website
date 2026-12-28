@@ -7,6 +7,7 @@ import { useState, useTransition } from 'react';
 import { type AdminUserAction, adminUserAction } from '@/app/admin/settings/actions';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
+import { Menu } from '@/components/ui/menu';
 import { useToast } from '@/components/ui/toast';
 
 export type AdminUserTarget = {
@@ -75,28 +76,24 @@ export function AdminUserActions({ user }: { user: AdminUserTarget }) {
   }
 
   return (
-    <div className="flex flex-wrap gap-sm lg:justify-end">
-      <Button
-        type="button"
-        variant="secondary"
-        size="compact"
-        aria-label={t('users.resendFor', values)}
-        onClick={() => setOpen('resend')}
-      >
-        <KeyRound className="size-4" strokeWidth={1.75} aria-hidden />
-        {t('users.resend')}
-      </Button>
-      <Button
-        type="button"
-        variant="ghost"
-        size="compact"
-        className="text-error hover:bg-error-container"
-        aria-label={t('users.deactivateFor', values)}
-        onClick={() => setOpen('deactivate')}
-      >
-        <UserX className="size-4" strokeWidth={1.75} aria-hidden />
-        {t('users.deactivate')}
-      </Button>
+    <div className="flex items-center lg:justify-end">
+      <Menu
+        label={t('users.more', values)}
+        disabled={pending}
+        items={[
+          {
+            label: t('users.resend'),
+            icon: <KeyRound className="size-4" strokeWidth={1.75} aria-hidden />,
+            onSelect: () => setOpen('resend'),
+          },
+          {
+            label: t('users.deactivate'),
+            tone: 'danger',
+            icon: <UserX className="size-4" strokeWidth={1.75} aria-hidden />,
+            onSelect: () => setOpen('deactivate'),
+          },
+        ]}
+      />
 
       <Dialog
         open={open === 'resend'}

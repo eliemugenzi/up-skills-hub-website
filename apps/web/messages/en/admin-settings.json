@@ -33,9 +33,7 @@
         "DEACTIVATED": "Deactivated"
       },
       "resend": "Resend login details",
-      "resendFor": "Resend login details to {name}",
       "deactivate": "Deactivate",
-      "deactivateFor": "Deactivate {name}",
       "reactivate": "Reactivate",
       "reactivateFor": "Reactivate {name}",
       "yourself": "Change your own details in My account.",
@@ -55,7 +53,8 @@
       "empty": {
         "title": "No other admins yet",
         "text": "Invite a colleague so someone else can manage registrations and content."
-      }
+      },
+      "more": "More actions for {name}"
     },
     "invite": {
       "title": "Invite admin",

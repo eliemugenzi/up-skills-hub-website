@@ -50,10 +50,8 @@
     "actions": {
       "edit": "Edit",
       "editLabel": "Edit {name}",
-      "resend": "Resend login",
-      "resendLabel": "Resend login details to {name}",
+      "resend": "Resend login details",
       "deactivate": "Deactivate",
-      "deactivateLabel": "Deactivate {name}",
       "reactivate": "Reactivate",
       "reactivateLabel": "Reactivate {name}",
       "cancel": "Cancel",
@@ -64,7 +62,8 @@
       "deactivateText": "They are signed out and can no longer sign in. {count, plural, =0 {They have no active trainees.} one {Their # active trainee becomes Unassigned; assign a new trainer from Trainees & Interns.} other {Their # active trainees become Unassigned; assign new trainers from Trainees & Interns.}}",
       "resent": "New login details were sent to {email}.",
       "deactivated": "{name} was deactivated. {count, plural, =0 {} one {# person is now Unassigned.} other {# people are now Unassigned.}}",
-      "reactivated": "{name} was reactivated. {count, plural, =0 {} one {# unassigned person was assigned to them.} other {# unassigned people were assigned to them.}}"
+      "reactivated": "{name} was reactivated. {count, plural, =0 {} one {# unassigned person was assigned to them.} other {# unassigned people were assigned to them.}}",
+      "more": "More actions for {name}"
     },
     "change": {
       "title": "Change trainer",
