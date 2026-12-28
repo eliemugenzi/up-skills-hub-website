@@ -141,6 +141,7 @@ describe('Dashboard homes and internship stages (e2e, AD3–AD5)', () => {
         phone: '0788 555 124',
         programs: [],
         academicInternship: true,
+        internshipTrack: 'ICT',
       })
       .expect(201);
     const detail = await request(server)

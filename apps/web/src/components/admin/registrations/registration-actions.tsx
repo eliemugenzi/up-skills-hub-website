@@ -1,6 +1,11 @@
 'use client';
 
-import { MemberKind, RegistrationStatus } from '@up-skills-hub/shared';
+import {
+  INTERNSHIP_TRACKS,
+  type InternshipTrack,
+  MemberKind,
+  RegistrationStatus,
+} from '@up-skills-hub/shared';
 import { CircleCheck, UserPlus, XCircle } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
@@ -13,6 +18,7 @@ import { Alert } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
+import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/input';
 
 const OPEN: readonly RegistrationStatus[] = [
@@ -37,10 +43,15 @@ export function RegistrationActions({
     fullName: string;
     email: string;
     memberId: string | null;
+    internshipTrack: InternshipTrack | null;
+    /** FR-ID-01: the ID the account would get now. */
+    nextMemberId: string | null;
   };
   feeLabel: string;
 }) {
   const t = useTranslations('AdminRegistrations');
+  const common = useTranslations('Common');
+  const [area, setArea] = useState<InternshipTrack | ''>(registration.internshipTrack ?? '');
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
@@ -61,7 +72,12 @@ export function RegistrationActions({
   const createAccount = () =>
     startTransition(async () => {
       setError(null);
-      const result = await createAccountAction(id);
+      if (track === MemberKind.INTERN && !area) {
+        setError(t('actions.areaRequired'));
+        document.getElementById(`area-${id}`)?.focus();
+        return;
+      }
+      const result = await createAccountAction(id, area || null);
       if (!result.ok) {
         setError(result.message);
         return;
@@ -104,6 +120,37 @@ export function RegistrationActions({
             {t('actions.cancel')}
           </Button>
           <div className="flex flex-col items-stretch gap-sm sm:items-end">
+            {track === MemberKind.INTERN && status === RegistrationStatus.CONFIRMED ? (
+              <Field id={`area-${id}`} label={t('actions.area')} required className="sm:w-72">
+                <Select
+                  id={`area-${id}`}
+                  value={area}
+                  aria-required
+                  onChange={(event) => setArea(event.target.value as InternshipTrack | '')}
+                >
+                  <option value="" disabled>
+                    {t('actions.areaPlaceholder')}
+                  </option>
+                  {INTERNSHIP_TRACKS.map((value) => (
+                    <option key={value} value={value}>
+                      {common(`internshipTracks.${value}`)} ({value})
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            ) : null}
+            {registration.nextMemberId && area === (registration.internshipTrack ?? '') ? (
+              <p className="text-caption text-on-surface-variant">
+                {t.rich('actions.nextId', {
+                  memberId: registration.nextMemberId,
+                  id: (chunks) => (
+                    <span className="font-semibold tabular-nums text-on-surface">{chunks}</span>
+                  ),
+                })}
+              </p>
+            ) : registration.nextMemberId && track === MemberKind.INTERN ? (
+              <p className="text-caption text-on-surface-variant">{t('actions.nextIdArea')}</p>
+            ) : null}
             {status === RegistrationStatus.NEW ? (
               <>
                 <p id={`unlock-${id}`} className="text-caption text-on-surface-variant">

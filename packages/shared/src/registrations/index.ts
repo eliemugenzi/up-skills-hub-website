@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { MemberKind } from '../auth/index.js';
 import { courseModeSchema, paymentFrequencySchema, rwfAmountSchema } from '../content/index.js';
-import { EDUCATION_LEVELS, GENDERS, REFERRAL_SOURCES } from '../leads/index.js';
+import { EDUCATION_LEVELS, GENDERS, INTERNSHIP_TRACKS, REFERRAL_SOURCES } from '../leads/index.js';
 
 /**
  * Saved registrations (FR-CRD-05, FR-INT-03, FR-ADM-07) and the programs a
@@ -97,6 +97,13 @@ export const registrationDetailSchema = registrationSummarySchema.extend({
   homeAddress: z.string(),
   institution: z.string(),
   fieldOfStudy: z.string(),
+  /** The internship area the applicant chose; null for training or older registrations. */
+  internshipTrack: z.enum(INTERNSHIP_TRACKS).nullable(),
+  /**
+   * FR-ID-01: the ID the account would get if it were created now, shown
+   * before confirming. Null once an account exists, or when no code is known.
+   */
+  nextMemberId: z.string().nullable(),
   educationLevel: z.enum(EDUCATION_LEVELS),
   hasLaptop: z.boolean(),
   referralSource: z.enum(REFERRAL_SOURCES).nullable(),
@@ -189,6 +196,18 @@ export const registrationDetailResponseSchema = z.object({
  * applicant already had a trainee account (same email): the programs were
  * added to it instead.
  */
+/**
+ * POST /api/admin/registrations/:id/trainee body: the Admin may set or
+ * correct the internship area before the Intern ID is generated.
+ */
+export const enrolFromRegistrationSchema = z
+  .object({
+    internshipTrack: z.enum(INTERNSHIP_TRACKS).nullish(),
+  })
+  // No body at all is fine: the area saved on the registration is used.
+  .default({});
+export type EnrolFromRegistrationInput = z.infer<typeof enrolFromRegistrationSchema>;
+
 export const enrolFromRegistrationResponseSchema = z.object({
   memberId: z.string(),
   created: z.boolean(),

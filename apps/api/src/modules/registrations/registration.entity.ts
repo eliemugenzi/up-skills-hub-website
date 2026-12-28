@@ -7,6 +7,8 @@ import {
   PAYMENT_METHODS,
   type PaymentFrequency,
   type PaymentMethod,
+  INTERNSHIP_TRACKS,
+  type InternshipTrack,
   REFERRAL_SOURCES,
   RegistrationStatus,
 } from '@up-skills-hub/shared';
@@ -85,6 +87,16 @@ export class Registration extends BaseEntity {
   /** True when the Academic Internship was chosen: the account becomes an intern (USH-INT-…). */
   @Column({ name: 'academic_internship', type: 'boolean' })
   academicInternship: boolean;
+
+  /** SRD 5.1: the internship area (ICT, BM, OF); null for training and older registrations. */
+  @Column({
+    name: 'internship_track',
+    type: 'enum',
+    enum: INTERNSHIP_TRACKS,
+    enumName: 'internship_track',
+    nullable: true,
+  })
+  internshipTrack: InternshipTrack | null;
 
   /** When the applicant accepted that the fees are required and non-refundable. */
   @Column({ name: 'fee_terms_at', type: 'timestamptz' })

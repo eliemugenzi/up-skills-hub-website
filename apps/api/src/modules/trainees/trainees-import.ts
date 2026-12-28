@@ -1,10 +1,13 @@
 import {
   COURSE_MODES,
   type CourseMode,
+  INTERNSHIP_TRACKS,
+  type InternshipTrack,
   MemberKind,
   staffPhoneSchema,
   TRAINEE_IMPORT_COLUMNS,
   TRAINEE_IMPORT_MAX_ROWS,
+  TRAINEE_IMPORT_OPTIONAL_COLUMNS,
 } from '@up-skills-hub/shared';
 import { z } from 'zod';
 
@@ -50,7 +53,14 @@ export function parseCsv(text: string): string[][] {
   return rows.filter((cells) => cells.some((cell) => cell.trim() !== ''));
 }
 
-export type ImportProgram = { id: string; slug: string; name: string; modes: CourseMode[] };
+export type ImportProgram = {
+  id: string;
+  slug: string;
+  name: string;
+  modes: CourseMode[];
+  /** SRD 5.1 program code; a trainee's first program needs one for their ID. */
+  code: string | null;
+};
 
 export type CheckedRow = {
   line: number;
@@ -59,6 +69,8 @@ export type CheckedRow = {
   phone: string;
   kind: MemberKind | null;
   programs: { program: ImportProgram; mode: CourseMode }[];
+  /** Interns only: ICT, BM or OF (SRD 5.1). */
+  internshipTrack: InternshipTrack | null;
   errors: string[];
 };
 
@@ -96,8 +108,9 @@ export function checkImport(
     };
   }
 
-  const cell = (cells: string[], name: (typeof TRAINEE_IMPORT_COLUMNS)[number]) =>
-    (cells[columns.indexOf(name)] ?? '').trim();
+  type Column =
+    (typeof TRAINEE_IMPORT_COLUMNS)[number] | (typeof TRAINEE_IMPORT_OPTIONAL_COLUMNS)[number];
+  const cell = (cells: string[], name: Column) => (cells[columns.indexOf(name)] ?? '').trim();
   const findProgram = (value: string) =>
     catalogue.programs.find(
       (program) =>
@@ -154,6 +167,17 @@ export function checkImport(
     if (kind === MemberKind.TRAINEE && programNames.length === 0) {
       errors.push('Trainees need at least one program.');
     }
+    const first = programs[0]?.program;
+    if (kind === MemberKind.TRAINEE && first && !first.code) {
+      errors.push(`${first.name} has no program code yet; add one in Programs.`);
+    }
+    const trackText = cell(cells, 'internship_area').toUpperCase();
+    const internshipTrack = (INTERNSHIP_TRACKS as readonly string[]).includes(trackText)
+      ? (trackText as InternshipTrack)
+      : null;
+    if (kind === MemberKind.INTERN && !internshipTrack) {
+      errors.push('Internship area must be ICT, BM or OF.');
+    }
 
     return {
       line,
@@ -162,6 +186,7 @@ export function checkImport(
       phone,
       kind,
       programs,
+      internshipTrack: kind === MemberKind.INTERN ? internshipTrack : null,
       // One message per problem, in the order found.
       errors: [...new Set(errors)],
     };

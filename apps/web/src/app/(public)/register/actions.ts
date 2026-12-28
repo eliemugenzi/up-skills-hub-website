@@ -17,6 +17,7 @@ const TEXT_FIELDS = [
   'homeAddress',
   'institution',
   'fieldOfStudy',
+  'internshipTrack',
   'educationLevel',
   'referralSource',
   'message',

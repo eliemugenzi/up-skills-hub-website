@@ -110,6 +110,8 @@ async function completeSteps() {
   if (screen.queryByRole('radiogroup', { name: 'How you will follow Frontend Development' })) {
     chooseMode('Frontend Development', 'Onsite');
   }
+  const area = screen.queryByRole('combobox', { name: /Internship area/ });
+  if (area) chooseOption(area, 'ICT & Technology');
   fireEvent.click(continueButton());
   await screen.findByRole('heading', { level: 2, name: 'About you' });
   fireEvent.change(screen.getByLabelText(/Full name/), { target: { value: 'Test Applicant' } });
@@ -219,6 +221,13 @@ describe('RegistrationForm (P4 registration)', () => {
   it('accepts the internship track instead of a program, with no mode to choose', async () => {
     renderForm(vi.fn(), []);
     fireEvent.click(screen.getByLabelText(/Academic Internship/));
+    // SRD 5.1: the internship area is needed first.
+    fireEvent.click(continueButton());
+    expect(await screen.findByText('Choose your internship area.')).toBeInTheDocument();
+    chooseOption(
+      screen.getByRole('combobox', { name: /Internship area/ }),
+      'Business & Management',
+    );
     fireEvent.click(continueButton());
     const heading = await screen.findByRole('heading', { level: 2, name: 'About you' });
     await waitFor(() => expect(heading).toHaveFocus());
@@ -301,6 +310,7 @@ describe('RegistrationForm (P4 registration)', () => {
     await screen.findByRole('heading', { name: 'Thank you for registering at Up Skills Hub!' });
     const formData = action.mock.calls[0]![0] as FormData;
     expect(formData.get('academicInternship')).toBe('true');
+    expect(formData.get('internshipTrack')).toBe('ICT');
     expect((formData.get('recommendationLetter') as File).name).toBe('letter.pdf');
   });
 

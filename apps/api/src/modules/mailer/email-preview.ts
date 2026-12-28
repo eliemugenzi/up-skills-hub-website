@@ -107,7 +107,7 @@ function samples(web: string): Record<string, EmailMessage> {
     'trainee-account': traineeAccountEmail(
       {
         fullName: 'Aline Uwase',
-        memberId: 'USH-2026-0042',
+        memberId: 'USH-2026-TRA-FD-0042',
         kind: MemberKind.TRAINEE,
         password: 'Tq4-nB8r-2Zs',
       },
@@ -118,7 +118,7 @@ function samples(web: string): Record<string, EmailMessage> {
     'trainee-new-password': traineeNewPasswordEmail(
       {
         fullName: 'Aline Uwase',
-        memberId: 'USH-2026-0042',
+        memberId: 'USH-2026-TRA-FD-0042',
         kind: MemberKind.TRAINEE,
         password: 'Hx7-pW3k-9Lm',
       },

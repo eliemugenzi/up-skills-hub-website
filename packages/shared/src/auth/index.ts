@@ -17,10 +17,28 @@ export const AUTH_COOKIES = {
   REFRESH_TOKEN: 'ush_refresh',
 } as const;
 
-/** FR-AUTH-01: Trainee ID format USH-YYYY-NNNN, e.g. USH-2027-0042. */
+/**
+ * SRD 5.1 (FR-ID-01..06): Trainee and Intern IDs are
+ * USH-{YEAR}-{TRA|INT}-{CODE}-{NNNN}, e.g. USH-2026-TRA-FD-0001 or
+ * USH-2026-INT-ICT-0001. CODE is the program's code (or the internship
+ * track); the number counts separately per year, type and code.
+ */
+export const MEMBER_ID_PATTERN = /^USH-\d{4}-(TRA|INT)-[A-Z]{2,4}-\d{4}$/;
+/** FR-ID-05: IDs issued before SRD 5.1 still sign in. USH-YYYY-NNNN. */
 export const TRAINEE_ID_PATTERN = /^USH-\d{4}-\d{4}$/;
-/** Interns get their own series, USH-INT-YYYY-NNNN (revised A1 design). */
+/** Legacy intern series, USH-INT-YYYY-NNNN (revised A1 design). */
 export const INTERN_ID_PATTERN = /^USH-INT-\d{4}-\d{4}$/;
+
+/** FR-ID-06: a program code is 2–4 capital letters, e.g. FD, API, ICT. */
+export const PROGRAM_CODE_PATTERN = /^[A-Z]{2,4}$/;
+export const programCodeSchema = z
+  .string()
+  .trim()
+  .toUpperCase()
+  .regex(PROGRAM_CODE_PATTERN, 'Use 2 to 4 letters, e.g. FD.');
+
+/** The TYPE part of an ID: TRA for training (languages included), INT for internships. */
+export const MEMBER_ID_TYPE = { TRAINEE: 'TRA', INTERN: 'INT' } as const;
 
 /** Who a trainee account belongs to: a course trainee or an intern. */
 export const MemberKind = {
@@ -45,18 +63,40 @@ export const PASSWORD_RESET_MINUTES = 60;
 export const ADMIN_CODE_MINUTES = 10;
 export const ADMIN_CODE_LENGTH = 6;
 
-/** Trims and upper-cases a typed ID, so "ush-2026-0042 " is accepted. */
+/** Trims and upper-cases a typed ID, so "ush-2026-tra-fd-0001 " is accepted. */
 export const memberIdSchema = z
   .string()
   .trim()
   .toUpperCase()
   .refine(
-    (value) => TRAINEE_ID_PATTERN.test(value) || INTERN_ID_PATTERN.test(value),
-    'Enter your ID as it appears in your email, e.g. USH-2026-0042.',
+    (value) =>
+      MEMBER_ID_PATTERN.test(value) ||
+      TRAINEE_ID_PATTERN.test(value) ||
+      INTERN_ID_PATTERN.test(value),
+    'Enter your ID as it appears in your email, e.g. USH-2026-TRA-FD-0001.',
   );
 
 export function memberKindOf(memberId: string): MemberKind {
+  const match = MEMBER_ID_PATTERN.exec(memberId);
+  if (match) return match[1] === MEMBER_ID_TYPE.INTERN ? MemberKind.INTERN : MemberKind.TRAINEE;
   return INTERN_ID_PATTERN.test(memberId) ? MemberKind.INTERN : MemberKind.TRAINEE;
+}
+
+/** The ID prefix shared by one numbering series, e.g. "USH-2026-TRA-FD-". */
+export function memberIdPrefix(kind: MemberKind, code: string, year: number): string {
+  return `USH-${year}-${MEMBER_ID_TYPE[kind]}-${code}-`;
+}
+
+/** The ID after `last` in the same series (null: the first, 0001). */
+export function nextMemberIdAfter(
+  kind: MemberKind,
+  code: string,
+  year: number,
+  last: string | null,
+): string {
+  const prefix = memberIdPrefix(kind, code, year);
+  const lastNumber = last?.startsWith(prefix) ? Number(last.slice(prefix.length)) : 0;
+  return `${prefix}${String(lastNumber + 1).padStart(4, '0')}`;
 }
 
 /** A trimmed, lower-case email address, as accounts store it. */

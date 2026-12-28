@@ -2,6 +2,8 @@
 
 import {
   cancelRegistrationSchema,
+  enrolFromRegistrationSchema,
+  type InternshipTrack,
   type EnrolFromRegistrationResponse,
   recordRegistrationPaymentSchema,
   registrationNotesSchema,
@@ -72,9 +74,15 @@ export async function saveNotesAction(id: string, input: unknown) {
 
 export async function createAccountAction(
   id: string,
+  internshipTrack: InternshipTrack | null = null,
 ): Promise<RegistrationActionResult<EnrolFromRegistrationResponse>> {
   if (!idSchema.safeParse(id).success) return notFoundResult();
+  const body = enrolFromRegistrationSchema.safeParse({ internshipTrack });
+  if (!body.success) return notFoundResult();
   return adminCall((api) =>
-    api.POST('/api/admin/registrations/{id}/trainee', { params: { path: { id } } }),
+    api.POST('/api/admin/registrations/{id}/trainee', {
+      params: { path: { id } },
+      body: body.data,
+    }),
   );
 }

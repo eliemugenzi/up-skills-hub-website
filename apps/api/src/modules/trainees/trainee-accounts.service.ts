@@ -1,16 +1,18 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import {
   ErrorCode,
-  type MemberKind,
+  type InternshipTrack,
+  MemberKind,
   type CourseMode,
   Role,
   UserStatus,
 } from '@up-skills-hub/shared';
-import { type EntityManager } from 'typeorm';
+import { type EntityManager, In } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
+import { Program } from '../programs/program.entity';
 import { User } from '../users/user.entity';
 import { Enrolment } from './enrolment.entity';
-import { MemberIdService } from './member-id.service';
+import { type MemberIdBasis, MemberIdService } from './member-id.service';
 import { TraineeProfile } from './trainee-profile.entity';
 
 export type NewTraineeAccount = {
@@ -18,6 +20,8 @@ export type NewTraineeAccount = {
   email: string;
   phone: string;
   kind: MemberKind;
+  /** SRD 5.1: what the ID is built from (see `idBasis`). */
+  idBasis: MemberIdBasis;
   /** First program, shown on the first-login screen. */
   program: string | null;
 };
@@ -27,6 +31,28 @@ export type EnrolmentChoice = {
   programOptionId: string | null;
   mode: CourseMode | null;
 };
+
+/**
+ * FR-ID-03: one ID per person, from their first program; interns' IDs use
+ * their internship area. Older internship registrations without an area
+ * count as Other Fields.
+ */
+export function idBasis(
+  kind: MemberKind,
+  choices: Pick<EnrolmentChoice, 'programId' | 'programOptionId'>[],
+  track: InternshipTrack | null | undefined,
+): MemberIdBasis {
+  if (kind === MemberKind.INTERN) return { kind, track: track ?? 'OF' };
+  const first = choices[0];
+  if (!first) {
+    throw new ApiException(
+      HttpStatus.BAD_REQUEST,
+      ErrorCode.VALIDATION_FAILED,
+      'Choose at least one program.',
+    );
+  }
+  return { kind, programId: first.programId, programOptionId: first.programOptionId };
+}
 
 /**
  * Creates trainee and intern accounts (FR-AUTH-01/02) for every way they
@@ -59,6 +85,7 @@ export class TraineeAccountsService {
     account: NewTraineeAccount,
     passwordHash: string,
   ): Promise<TraineeProfile> {
+    const memberId = await this.memberIds.next(account.idBasis, new Date(), manager);
     const users = manager.getRepository(User);
     const user = await users.save(
       users.create({
@@ -74,7 +101,7 @@ export class TraineeAccountsService {
     return profiles.save(
       profiles.create({
         userId: user.id,
-        memberId: await this.memberIds.next(account.kind, new Date(), manager),
+        memberId,
         kind: account.kind,
         fullName: account.fullName,
         program: account.program?.slice(0, 120) ?? null,
@@ -88,8 +115,18 @@ export class TraineeAccountsService {
     traineeProfileId: string,
     choices: EnrolmentChoice[],
     registrationId: string | null,
+    /** Stored on the Academic Internship enrolment (SRD 5.1). */
+    internshipTrack: InternshipTrack | null = null,
   ): Promise<number> {
     const enrolments = manager.getRepository(Enrolment);
+    const internshipIds = new Set(
+      (
+        await manager.getRepository(Program).find({
+          select: { id: true },
+          where: { id: In(choices.map((choice) => choice.programId)), kind: 'INTERNSHIP' },
+        })
+      ).map((program) => program.id),
+    );
     let added = 0;
     for (const choice of choices) {
       const already = await enrolments.existsBy({
@@ -103,6 +140,7 @@ export class TraineeAccountsService {
         programId: choice.programId,
         programOptionId: choice.programOptionId,
         mode: choice.mode,
+        internshipTrack: internshipIds.has(choice.programId) ? (internshipTrack ?? 'OF') : null,
         registrationId,
       });
       added += 1;

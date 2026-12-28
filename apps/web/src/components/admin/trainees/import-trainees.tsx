@@ -3,6 +3,7 @@
 import {
   TRAINEE_IMPORT_COLUMNS,
   TRAINEE_IMPORT_MAX_BYTES,
+  TRAINEE_IMPORT_OPTIONAL_COLUMNS,
   type TraineeImportResponse,
 } from '@up-skills-hub/shared';
 import { Download, Upload } from 'lucide-react';
@@ -17,9 +18,9 @@ import { FileUpload } from '@/components/ui/file-upload';
 import { KIND_TONES } from './trainee-format';
 
 const TEMPLATE = [
-  TRAINEE_IMPORT_COLUMNS.join(','),
-  'Aline Uwase,aline@example.com,0788 123 456,TRAINEE,Microsoft Excel for Business; AI for Business,ONSITE',
-  'Eric Ndayisaba,eric@example.com,0788 123 457,INTERN,,',
+  [...TRAINEE_IMPORT_COLUMNS, ...TRAINEE_IMPORT_OPTIONAL_COLUMNS].join(','),
+  'Aline Uwase,aline@example.com,0788 123 456,TRAINEE,Microsoft Excel for Business; AI for Business,ONSITE,',
+  'Eric Ndayisaba,eric@example.com,0788 123 457,INTERN,,,ICT',
 ].join('\r\n');
 const TEMPLATE_HREF = `data:text/csv;charset=utf-8,${encodeURIComponent(`\uFEFF${TEMPLATE}\r\n`)}`;
 

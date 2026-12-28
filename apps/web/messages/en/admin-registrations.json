@@ -99,7 +99,12 @@
       "accountCreated": "Account created. {kind} ID {memberId} was emailed to {email}.",
       "programsAdded": "{memberId} already had an account: the programs were added to it and {email} was told.",
       "accountExists": "Account: {memberId}",
-      "cancelled": "This registration was cancelled."
+      "cancelled": "This registration was cancelled.",
+      "area": "Internship area",
+      "areaPlaceholder": "Choose the area",
+      "areaRequired": "Choose the internship area before creating the account.",
+      "nextId": "Next ID: <id>{memberId}</id>",
+      "nextIdArea": "The Intern ID is built from the area you choose."
     },
     "kinds": {
       "TRAINEE": "Trainee",
@@ -136,6 +141,8 @@
     "errors": {
       "generic": "That did not work. Please try again.",
       "expired": "Your session has ended. Log in again."
-    }
+    },
+    "internshipArea": "Internship area",
+    "internshipAreaMissing": "Not chosen yet"
   }
 }

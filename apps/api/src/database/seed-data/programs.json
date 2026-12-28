@@ -48,6 +48,7 @@
     {
       "number": 1,
       "slug": "software-engineering",
+      "code": "SE",
       "name": "Software Engineering",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "code",
@@ -78,6 +79,7 @@
     {
       "number": 2,
       "slug": "frontend-development",
+      "code": "FD",
       "name": "Frontend Development",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "layout",
@@ -110,6 +112,7 @@
     {
       "number": 3,
       "slug": "backend-development",
+      "code": "BD",
       "name": "Backend Development",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "server",
@@ -140,6 +143,7 @@
     {
       "number": 4,
       "slug": "full-stack-development",
+      "code": "FS",
       "name": "Full-Stack Development",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "layers",
@@ -170,6 +174,7 @@
     {
       "number": 5,
       "slug": "api-development-integration",
+      "code": "API",
       "name": "API Development & Integration",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "layers",
@@ -200,6 +205,7 @@
     {
       "number": 6,
       "slug": "database-management",
+      "code": "DBM",
       "name": "Database Management",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "server",
@@ -230,6 +236,7 @@
     {
       "number": 7,
       "slug": "software-testing-qa",
+      "code": "QA",
       "name": "Software Testing & QA",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "folder-check",
@@ -260,6 +267,7 @@
     {
       "number": 8,
       "slug": "e-commerce-development",
+      "code": "ECD",
       "name": "E-Commerce Development",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "laptop",
@@ -287,6 +295,7 @@
     {
       "number": 9,
       "slug": "mobile-app-development",
+      "code": "MAD",
       "name": "Mobile App Development",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "smartphone",
@@ -317,6 +326,7 @@
     {
       "number": 10,
       "slug": "devops-cloud-computing",
+      "code": "DVO",
       "name": "DevOps & Cloud Computing",
       "category": "CLOUD_DEVOPS",
       "icon": "cloud",
@@ -347,6 +357,7 @@
     {
       "number": 11,
       "slug": "cloud-administration",
+      "code": "CLA",
       "name": "Cloud Administration",
       "category": "CLOUD_DEVOPS",
       "icon": "cloud",
@@ -377,6 +388,7 @@
     {
       "number": 12,
       "slug": "cybersecurity-fundamentals-ethical-hacking",
+      "code": "CEH",
       "name": "Cybersecurity Fundamentals & Ethical Hacking",
       "category": "CYBERSECURITY",
       "icon": "shield-check",
@@ -407,6 +419,7 @@
     {
       "number": 13,
       "slug": "web-network-security-digital-forensics",
+      "code": "WNF",
       "name": "Web, Network Security & Digital Forensics",
       "category": "CYBERSECURITY",
       "icon": "shield-check",
@@ -434,6 +447,7 @@
     {
       "number": 14,
       "slug": "soc-analyst-incident-response",
+      "code": "SOC",
       "name": "SOC Analyst, Incident Response & Cyber Threat Intelligence",
       "category": "CYBERSECURITY",
       "icon": "shield-check",
@@ -464,6 +478,7 @@
     {
       "number": 15,
       "slug": "ai-for-business",
+      "code": "AIB",
       "name": "AI for Business",
       "category": "AI_DATA",
       "icon": "cpu",
@@ -495,6 +510,7 @@
     {
       "number": 16,
       "slug": "generative-ai-prompt-engineering",
+      "code": "GAI",
       "name": "Generative AI & Prompt Engineering",
       "category": "AI_DATA",
       "icon": "lightbulb",
@@ -522,6 +538,7 @@
     {
       "number": 17,
       "slug": "ai-engineering",
+      "code": "AIE",
       "name": "AI Engineering",
       "category": "AI_DATA",
       "icon": "cpu",
@@ -549,6 +566,7 @@
     {
       "number": 18,
       "slug": "machine-learning",
+      "code": "ML",
       "name": "Machine Learning",
       "category": "AI_DATA",
       "icon": "cpu",
@@ -579,6 +597,7 @@
     {
       "number": 19,
       "slug": "e-commerce-digital-selling",
+      "code": "EDS",
       "name": "E-Commerce & Digital Selling",
       "category": "BUSINESS_MARKETING",
       "icon": "trending-up",
@@ -606,6 +625,7 @@
     {
       "number": 20,
       "slug": "power-bi-data-analysis",
+      "code": "PBI",
       "name": "Power BI & Data Analysis",
       "category": "AI_DATA",
       "icon": "bar-chart",
@@ -636,6 +656,7 @@
     {
       "number": 21,
       "slug": "microsoft-excel-for-business",
+      "code": "MEB",
       "name": "Microsoft Excel for Business",
       "category": "OFFICE_PROFESSIONAL",
       "icon": "file-spreadsheet",
@@ -666,6 +687,7 @@
     {
       "number": 22,
       "slug": "graphic-ui-ux-design-branding",
+      "code": "GUX",
       "name": "Graphic, UI/UX Design & Branding",
       "category": "DESIGN_MEDIA",
       "icon": "palette",
@@ -696,6 +718,7 @@
     {
       "number": 23,
       "slug": "web-design",
+      "code": "WD",
       "name": "Web Design",
       "category": "DESIGN_MEDIA",
       "icon": "layout",
@@ -723,6 +746,7 @@
     {
       "number": 24,
       "slug": "canva-visual-design",
+      "code": "CVD",
       "name": "Canva & Visual Design",
       "category": "DESIGN_MEDIA",
       "icon": "palette",
@@ -750,6 +774,7 @@
     {
       "number": 25,
       "slug": "modern-marketing",
+      "code": "MM",
       "name": "Modern Marketing",
       "category": "BUSINESS_MARKETING",
       "icon": "megaphone",
@@ -777,6 +802,7 @@
     {
       "number": 26,
       "slug": "social-media-management",
+      "code": "SMM",
       "name": "Social Media Management",
       "category": "BUSINESS_MARKETING",
       "icon": "megaphone",
@@ -804,6 +830,7 @@
     {
       "number": 27,
       "slug": "multimedia-content-creation",
+      "code": "MCC",
       "name": "Multimedia & Content Creation",
       "category": "DESIGN_MEDIA",
       "icon": "pen-tool",
@@ -834,6 +861,7 @@
     {
       "number": 28,
       "slug": "ai-automation-for-business",
+      "code": "AAB",
       "name": "AI Automation for Business",
       "category": "AI_DATA",
       "icon": "wrench",
@@ -861,6 +889,7 @@
     {
       "number": 29,
       "slug": "global-project-management-mastery",
+      "code": "GPM",
       "name": "Global Project Management Mastery",
       "category": "OFFICE_PROFESSIONAL",
       "icon": "folder-kanban",
@@ -891,6 +920,7 @@
     {
       "number": 30,
       "slug": "microsoft-office",
+      "code": "MO",
       "name": "Microsoft Office",
       "category": "OFFICE_PROFESSIONAL",
       "icon": "file-spreadsheet",
@@ -921,6 +951,7 @@
     {
       "number": 31,
       "slug": "professional-presentation-communication",
+      "code": "PPC",
       "name": "Professional Presentation & Communication",
       "category": "OFFICE_PROFESSIONAL",
       "icon": "users",
@@ -951,6 +982,7 @@
     {
       "number": 32,
       "slug": "wordpress-development",
+      "code": "WPD",
       "name": "WordPress Development",
       "category": "SOFTWARE_DEVELOPMENT",
       "icon": "globe",
@@ -978,6 +1010,7 @@
     {
       "number": 33,
       "slug": "business-technology-digital-transformation",
+      "code": "BDT",
       "name": "Business Technology & Digital Transformation",
       "category": "BUSINESS_MARKETING",
       "icon": "rocket",
@@ -1008,6 +1041,7 @@
     {
       "number": 34,
       "slug": "entrepreneurship-digital-business",
+      "code": "EDB",
       "name": "Entrepreneurship & Digital Business",
       "category": "BUSINESS_MARKETING",
       "icon": "briefcase",
@@ -1035,6 +1069,7 @@
     {
       "number": 35,
       "slug": "sales-copywriting-prompting",
+      "code": "SCP",
       "name": "Sales Copywriting & Prompting",
       "category": "BUSINESS_MARKETING",
       "icon": "pen-tool",
@@ -1065,6 +1100,7 @@
     {
       "number": 36,
       "slug": "accounting-bookkeeping-taxation-quickbooks",
+      "code": "ABT",
       "name": "Accounting, Bookkeeping & Taxation with QuickBooks",
       "category": "ACCOUNTING_FINANCE",
       "icon": "calculator",
@@ -1095,6 +1131,7 @@
     {
       "number": 37,
       "slug": "cpa-examination-preparation",
+      "code": "CPA",
       "name": "CPA Examination Preparation",
       "category": "ACCOUNTING_FINANCE",
       "icon": "calculator",
@@ -1119,6 +1156,7 @@
     {
       "number": 38,
       "slug": "english-french-a1-a2",
+      "code": null,
       "name": "English & French A1–A2",
       "category": "LANGUAGES_EXAMS",
       "icon": "languages",
@@ -1135,19 +1173,23 @@
         "items": [
           {
             "slug": "english-a1",
-            "label": "English A1"
+            "label": "English A1",
+            "code": "EN"
           },
           {
             "slug": "english-a2",
-            "label": "English A2"
+            "label": "English A2",
+            "code": "EN"
           },
           {
             "slug": "french-a1",
-            "label": "French A1"
+            "label": "French A1",
+            "code": "FR"
           },
           {
             "slug": "french-a2",
-            "label": "French A2"
+            "label": "French A2",
+            "code": "FR"
           }
         ]
       },
@@ -1166,6 +1208,7 @@
     {
       "number": 39,
       "slug": "english-french-b1-b2",
+      "code": null,
       "name": "English & French B1–B2",
       "category": "LANGUAGES_EXAMS",
       "icon": "languages",
@@ -1182,19 +1225,23 @@
         "items": [
           {
             "slug": "english-b1",
-            "label": "English B1"
+            "label": "English B1",
+            "code": "EN"
           },
           {
             "slug": "english-b2",
-            "label": "English B2"
+            "label": "English B2",
+            "code": "EN"
           },
           {
             "slug": "french-b1",
-            "label": "French B1"
+            "label": "French B1",
+            "code": "FR"
           },
           {
             "slug": "french-b2",
-            "label": "French B2"
+            "label": "French B2",
+            "code": "FR"
           }
         ]
       },
@@ -1213,6 +1260,7 @@
     {
       "number": 40,
       "slug": "english-exam-preparation",
+      "code": "EEP",
       "name": "English Exam Preparation",
       "category": "LANGUAGES_EXAMS",
       "icon": "languages",
@@ -1229,31 +1277,38 @@
         "items": [
           {
             "slug": "ielts",
-            "label": "IELTS Academic & General Training"
+            "label": "IELTS Academic & General Training",
+            "code": null
           },
           {
             "slug": "toefl-ibt",
-            "label": "TOEFL iBT"
+            "label": "TOEFL iBT",
+            "code": null
           },
           {
             "slug": "duolingo-english-test",
-            "label": "Duolingo English Test"
+            "label": "Duolingo English Test",
+            "code": null
           },
           {
             "slug": "pte-academic",
-            "label": "PTE Academic"
+            "label": "PTE Academic",
+            "code": null
           },
           {
             "slug": "cambridge-english-b1",
-            "label": "Cambridge English B1"
+            "label": "Cambridge English B1",
+            "code": null
           },
           {
             "slug": "cambridge-english-b2",
-            "label": "Cambridge English B2"
+            "label": "Cambridge English B2",
+            "code": null
           },
           {
             "slug": "cambridge-english-c1",
-            "label": "Cambridge English C1"
+            "label": "Cambridge English C1",
+            "code": null
           }
         ]
       },
@@ -1272,6 +1327,7 @@
     {
       "number": 41,
       "slug": "french-exam-preparation",
+      "code": "FEP",
       "name": "French Exam Preparation",
       "category": "LANGUAGES_EXAMS",
       "icon": "languages",
@@ -1288,31 +1344,38 @@
         "items": [
           {
             "slug": "delf-a1-b2",
-            "label": "DELF A1–B2"
+            "label": "DELF A1–B2",
+            "code": null
           },
           {
             "slug": "dalf-c1-c2",
-            "label": "DALF C1–C2"
+            "label": "DALF C1–C2",
+            "code": null
           },
           {
             "slug": "tcf-canada",
-            "label": "TCF Canada"
+            "label": "TCF Canada",
+            "code": null
           },
           {
             "slug": "tef-canada",
-            "label": "TEF Canada"
+            "label": "TEF Canada",
+            "code": null
           },
           {
             "slug": "tcf-tout-public",
-            "label": "TCF Tout Public"
+            "label": "TCF Tout Public",
+            "code": null
           },
           {
             "slug": "tcf-irn",
-            "label": "TCF IRN"
+            "label": "TCF IRN",
+            "code": null
           },
           {
             "slug": "tef-irn",
-            "label": "TEF IRN"
+            "label": "TEF IRN",
+            "code": null
           }
         ]
       },

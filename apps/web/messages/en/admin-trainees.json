@@ -165,14 +165,14 @@
       "phoneHelp": "Rwandan mobile number, or an international number starting with +.",
       "kindLegend": "Kind",
       "kindTrainee": "Trainee",
-      "kindTraineeHelp": "Gets a Trainee ID (USH-YYYY-NNNN).",
+      "kindTraineeHelp": "Gets a Trainee ID from their first program, e.g. USH-2026-TRA-FD-0001.",
       "kindIntern": "Intern",
-      "kindInternHelp": "Joins the Academic Internship and gets an Intern ID (USH-INT-YYYY-NNNN).",
+      "kindInternHelp": "Joins the Academic Internship and gets an Intern ID for their area, e.g. USH-2026-INT-ICT-0001.",
       "programsOptional": "Programs to add (optional for interns)",
       "language": "Language course",
       "languageNone": "No language course",
       "languageMode": "Mode for {language}",
-      "idNote": "The ID is generated when you create the account.",
+      "idNote": "The ID is generated when you create the account, from the first program (or the internship area).",
       "cancel": "Cancel",
       "submit": "Create account",
       "creating": "Creating…",
@@ -181,7 +181,9 @@
       "programsAdded": "This person already had an account ({memberId}); the programs were added to it.",
       "viewAccount": "View the account",
       "createAnother": "Create another",
-      "modeMissing": "Choose onsite or online."
+      "modeMissing": "Choose onsite or online.",
+      "internshipArea": "Internship area",
+      "internshipAreaPlaceholder": "Choose the area"
     },
     "import": {
       "title": "Import trainees and interns",
@@ -355,7 +357,8 @@
         "unnamed": "Stage",
         "saved": "Stage saved. The intern sees it on their dashboard."
       },
-      "noTrainingPrograms": "No training programs on this account. The internship is managed from Programs and badges."
+      "noTrainingPrograms": "No training programs on this account. The internship is managed from Programs and badges.",
+      "legacyId": "Old ID {memberId} still signs in."
     },
     "close": "Close",
     "progress": {

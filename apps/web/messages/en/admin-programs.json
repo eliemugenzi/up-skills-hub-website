@@ -38,7 +38,8 @@
       "clear": "Clear filters",
       "moveNote": "Moving works within a category and only while no filter is on.",
       "published": "Published",
-      "hidden": "Hidden"
+      "hidden": "Hidden",
+      "levelCodesHint": "Codes used in IDs, chosen by level or internship area"
     },
     "modes": {
       "ONLINE": "Online",
@@ -168,7 +169,13 @@
       "create": "Save program",
       "saving": "Saving…",
       "saved": "{name} saved.",
-      "created": "{name} added. It is hidden until you publish it."
+      "created": "{name} added. It is hidden until you publish it.",
+      "code": "Program code",
+      "codeHelperAuto": "Made from the name. Used in Trainee and certificate IDs, e.g. USH-2026-TRA-{code}-0001. Change it if you prefer another.",
+      "codeHelper": "2 to 4 letters, used in Trainee and certificate IDs, e.g. USH-2026-TRA-{code}-0001. Leave it empty to make one from the name. Language levels can have their own code instead.",
+      "codeLocked": "Fixed: Trainee IDs already use this code.",
+      "optionCode": "Code for option {number}",
+      "optionCodePlaceholder": "Code"
     },
     "internship": {
       "intro": "Levels, fees, stages and areas shown on the Academic Internship page.",
@@ -179,6 +186,8 @@
       "durationNote": "Duration note",
       "durationNotePlaceholder": "e.g. Based on recommendation letter",
       "pageIntro": "Page introduction",
+      "idCodes": "Codes in Intern IDs",
+      "idCodesHelp": "Each intern's ID uses the area they choose: {codes}. For example USH-2026-INT-ICT-0001.",
       "levels": "Internship levels & fees",
       "levelsHelper": "The mentorship & certificate fee is paid once on confirmation. Registration fee: {fee} (a setting).",
       "level": "Level {number}",

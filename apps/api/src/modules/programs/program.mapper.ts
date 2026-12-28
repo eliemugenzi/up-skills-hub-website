@@ -39,6 +39,7 @@ export function toProgramView(program: Program): ProgramView {
     kind: 'TRAINING',
     number: program.number,
     slug: program.slug,
+    code: program.code,
     name: program.name,
     category: program.category as Exclude<CourseCategory, 'ACADEMIC_INTERNSHIP'>,
     icon: program.icon,
@@ -58,7 +59,11 @@ export function toProgramView(program: Program): ProgramView {
       program.optionsKind && options.length
         ? {
             kind: program.optionsKind,
-            items: options.map((option) => ({ slug: option.slug, label: option.label })),
+            items: options.map((option) => ({
+              slug: option.slug,
+              label: option.label,
+              code: option.code,
+            })),
           }
         : null,
     level: program.level ?? '',
@@ -111,6 +116,7 @@ export function programColumns(view: ProgramView, sortOrder = view.number): Part
   const course: Course = view;
   return {
     ...shared,
+    code: course.code ?? null,
     overview: course.overview,
     durationValue: course.duration?.value ?? null,
     durationUnit: course.duration?.unit ?? null,
@@ -135,9 +141,14 @@ export function programColumns(view: ProgramView, sortOrder = view.number): Part
 
 export function optionRows(
   view: ProgramView,
-): Pick<ProgramOption, 'slug' | 'label' | 'sortOrder'>[] {
+): Pick<ProgramOption, 'slug' | 'label' | 'code' | 'sortOrder'>[] {
   if (view.kind !== 'TRAINING' || !view.options) return [];
-  return view.options.items.map((item, index) => ({ ...item, sortOrder: index }));
+  return view.options.items.map((item, index) => ({
+    slug: item.slug,
+    label: item.label,
+    code: item.code ?? null,
+    sortOrder: index,
+  }));
 }
 
 export function levelRows(

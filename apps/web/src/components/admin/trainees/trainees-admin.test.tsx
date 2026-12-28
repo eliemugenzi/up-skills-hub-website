@@ -174,6 +174,7 @@ describe('EnrolmentBadges (Ad2)', () => {
     status: 'ACTIVE' as const,
     completedOn: null,
     internship: false,
+    internshipTrack: null,
     stage: null,
     createdAt: '2026-12-01T08:00:00.000Z',
   };
@@ -198,7 +199,7 @@ describe('EnrolmentBadges (Ad2)', () => {
       <EnrolmentBadges
         traineeId="t-1"
         fullName="Ann One"
-        enrolments={[{ ...enrolment, internship: true, mode: null }]}
+        enrolments={[{ ...enrolment, internship: true, internshipTrack: 'ICT', mode: null }]}
         stages={['Registration', 'Orientation', 'Project Assignment']}
       />,
     );

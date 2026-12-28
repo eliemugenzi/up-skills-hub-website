@@ -93,6 +93,17 @@ export async function ProgramList({
                         </Link>
                       </h3>
                       <p className="text-body-sm text-on-surface-variant">
+                        {program.code || program.levelCodes.length ? (
+                          <>
+                            <span
+                              className="font-semibold tabular-nums"
+                              title={program.code ? undefined : t('list.levelCodesHint')}
+                            >
+                              {program.code ?? program.levelCodes.join(' / ')}
+                            </span>
+                            {' · '}
+                          </>
+                        ) : null}
                         {program.modes.map((mode) => t(`modes.${mode}`)).join(' · ')}
                         {' · '}
                         {t('list.enrolledCount', { count: program.enrolled })}

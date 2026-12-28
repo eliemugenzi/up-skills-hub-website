@@ -23,6 +23,7 @@ const PNG = Buffer.concat([
 const PROGRAM = {
   name: 'Mobile Apps with Flutter',
   slug: 'mobile-apps-flutter',
+  code: 'MAF',
   category: 'SOFTWARE_DEVELOPMENT',
   icon: 'code',
   shortDescription: 'Build Android and iOS apps.',
@@ -127,6 +128,18 @@ describe('AD5 programs (e2e, FR-ADM-03)', () => {
     expect(body.programs).toHaveLength(42);
     const frontend = body.programs.find((p: { slug: string }) => p.slug === 'frontend-development');
     expect(frontend).toMatchObject({ enrolled: 1, deletable: false, published: true });
+    // FR-ID-06: where IDs take their code from the level or area instead.
+    const codes = (slug: string) =>
+      body.programs.find((p: { slug: string }) => p.slug === slug) as {
+        code: string | null;
+        levelCodes: string[];
+      };
+    expect(codes('frontend-development')).toMatchObject({ code: 'FD', levelCodes: [] });
+    expect(codes('english-french-a1-a2')).toMatchObject({ code: null, levelCodes: ['EN', 'FR'] });
+    expect(codes('academic-internship')).toMatchObject({
+      code: null,
+      levelCodes: ['ICT', 'BM', 'OF'],
+    });
   });
 
   it('adds a hidden program, publishes it (locking the slug) and shows it publicly', async () => {
@@ -160,6 +173,51 @@ describe('AD5 programs (e2e, FR-ADM-03)', () => {
     expect(await audits('program.publish')).toBe(1);
   });
 
+  it('makes a code from the name when none is typed (FR-ID-06)', async () => {
+    const made = await call('post', '/api/admin/programs', { ...PROGRAM, code: null }).expect(201);
+    expect(made.body.program.code).toBe('MAF');
+    // The same name again: MAF is taken, so the next one.
+    const next = await call('post', '/api/admin/programs', {
+      ...PROGRAM,
+      slug: 'mobile-apps-flutter-2',
+      code: null,
+    }).expect(201);
+    expect(next.body.program.code).toBe('MOA');
+    // Clearing the code on an unused program makes a fresh one.
+    const cleared = await call('put', `/api/admin/programs/${made.body.program.id}`, {
+      ...PROGRAM,
+      code: null,
+    }).expect(200);
+    expect(cleared.body.program.code).toBe('MAF');
+  });
+
+  it('keeps program codes unique and fixes one once a Trainee ID uses it (FR-ID-06)', async () => {
+    const taken = await call('post', '/api/admin/programs', { ...PROGRAM, code: 'fd' }).expect(409);
+    expect(taken.body.code).toBe('PROGRAM_CODE_TAKEN');
+    expect(taken.body.message).toBe('FD is already used by Frontend Development.');
+    const area = await call('post', '/api/admin/programs', { ...PROGRAM, code: 'ICT' }).expect(409);
+    expect(area.body.message).toBe('ICT is already used by an internship area.');
+    const level = await call('post', '/api/admin/programs', { ...PROGRAM, code: 'EN' }).expect(409);
+    expect(level.body.message).toContain('EN is already used by');
+
+    const created = (await call('post', '/api/admin/programs', PROGRAM).expect(201)).body.program;
+    expect(created).toMatchObject({ code: 'MAF', codeLocked: false });
+    const renamed = await call('put', `/api/admin/programs/${created.id}`, {
+      ...PROGRAM,
+      code: 'MAP',
+    }).expect(200);
+    expect(renamed.body.program.code).toBe('MAP');
+
+    await createTrainee(ctx.db, { memberId: 'USH-2026-TRA-MAP-0001' });
+    const locked = await call('put', `/api/admin/programs/${created.id}`, {
+      ...PROGRAM,
+      code: 'MAX',
+    }).expect(200);
+    expect(locked.body.program).toMatchObject({ code: 'MAP', codeLocked: true });
+    const list = (await call('get', '/api/admin/programs').expect(200)).body.programs;
+    expect(list.find((p: { id: string }) => p.id === created.id).code).toBe('MAP');
+  });
+
   it('refuses a slug another program uses, and a missing fee', async () => {
     const taken = await call('post', '/api/admin/programs', {
       ...PROGRAM,
@@ -184,8 +242,15 @@ describe('AD5 programs (e2e, FR-ADM-03)', () => {
       name: expect.stringContaining('(copy)'),
     });
     expect(body.program.options.items).toHaveLength(4);
+    // Every level has its own code (EN, FR), so the copy needs none.
+    expect(body.program.code).toBeNull();
     const again = await call('post', `/api/admin/programs/${id}/duplicate`).expect(201);
     expect(again.body.program.slug).toBe('english-french-a1-a2-copy-2');
+
+    // Any other copy gets the next free code for its name (WD is taken).
+    const web = await programId('web-design');
+    const copy = await call('post', `/api/admin/programs/${web}/duplicate`).expect(201);
+    expect(copy.body.program.code).toBe('WED');
   });
 
   it('moves a program within its category only', async () => {
@@ -236,13 +301,16 @@ describe('AD5 programs (e2e, FR-ADM-03)', () => {
       ...PROGRAM,
       name: program.name,
       slug: program.slug,
+      code: null,
       category: program.category,
       options: { kind: 'LEVELS', items },
     });
     const removing = await call(
       'put',
       `/api/admin/programs/${id}`,
-      input(rest.map((o: { id: string; label: string }) => ({ ...o, visible: true }))),
+      input(
+        rest.map((o: { id: string; label: string; code: string }) => ({ ...o, visible: true })),
+      ),
     ).expect(400);
     expect(removing.body.message).toContain('Hide it instead');
 
@@ -250,13 +318,14 @@ describe('AD5 programs (e2e, FR-ADM-03)', () => {
       'put',
       `/api/admin/programs/${id}`,
       input([
-        { id: first.id, label: 'English A1 (Beginner)', visible: false },
-        ...rest.map((o: { id: string; label: string }) => ({
+        { id: first.id, label: 'English A1 (Beginner)', code: 'EN', visible: false },
+        ...rest.map((o: { id: string; label: string; code: string }) => ({
           id: o.id,
           label: o.label,
+          code: o.code,
           visible: true,
         })),
-        { id: null, label: 'Kinyarwanda A1', visible: true },
+        { id: null, label: 'Kinyarwanda A1', code: 'KIN', visible: true },
       ]),
     ).expect(200);
     const items = saved.body.program.options.items;

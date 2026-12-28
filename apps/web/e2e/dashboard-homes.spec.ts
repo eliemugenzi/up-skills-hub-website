@@ -55,7 +55,13 @@ test('a trainee and an intern each see their own home', async ({ page }) => {
   );
   const intern = await createAccount(
     page,
-    { fullName: 'Home Intern', phone: '0788 123 457', programs: [], academicInternship: true },
+    {
+      fullName: 'Home Intern',
+      phone: '0788 123 457',
+      programs: [],
+      academicInternship: true,
+      internshipTrack: 'BM',
+    },
     `home-intern-${stamp}@example.com`,
   );
   const detail = await page.request.get(`/api/admin/trainees/${intern.id}`);

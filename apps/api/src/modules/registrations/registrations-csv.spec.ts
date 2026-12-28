@@ -65,6 +65,8 @@ function sample(): RegistrationDetail {
     homeAddress: 'Kigali',
     institution: 'University of Rwanda',
     fieldOfStudy: 'Computer Science',
+    internshipTrack: null,
+    nextMemberId: null,
     educationLevel: 'UNIVERSITY',
     hasLaptop: true,
     referralSource: null,

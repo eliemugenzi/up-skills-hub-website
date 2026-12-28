@@ -48,9 +48,13 @@ export class UsersService {
   }
 
   /** Trainees and interns log in with their member ID (FR-AUTH-01). */
+  /** FR-ID-05: the current ID, or an ID issued before SRD 5.1 (kept as an alias). */
   findByMemberId(memberId: string): Promise<User | null> {
     return this.users.findOne({
-      where: { role: Role.TRAINEE, traineeProfile: { memberId } },
+      where: [
+        { role: Role.TRAINEE, traineeProfile: { memberId } },
+        { role: Role.TRAINEE, traineeProfile: { legacyMemberId: memberId } },
+      ],
       relations: { traineeProfile: true },
     });
   }

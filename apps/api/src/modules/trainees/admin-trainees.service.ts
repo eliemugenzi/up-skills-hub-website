@@ -46,7 +46,7 @@ import { choiceName, toChoiceView, toPaymentView } from '../registrations/regist
 import { User } from '../users/user.entity';
 import { displayNameOf } from '../users/users.service';
 import { Enrolment } from './enrolment.entity';
-import { TraineeAccountsService } from './trainee-accounts.service';
+import { idBasis, TraineeAccountsService } from './trainee-accounts.service';
 import { TraineeProfile } from './trainee-profile.entity';
 import { checkImport, type CheckedRow, parseCsv } from './trainees-import';
 
@@ -137,6 +137,7 @@ export class AdminTraineesService {
           where
             .where('profile.fullName ILIKE :q', { q })
             .orWhere('profile.memberId ILIKE :q', { q })
+            .orWhere('profile.legacyMemberId ILIKE :q', { q })
             .orWhere('user.email ILIKE :q', { q })
             .orWhere("regexp_replace(coalesce(user.phone, ''), '[^0-9+]', '', 'g') ILIKE :digits", {
               digits: likePattern(text.replace(/[^0-9+]/g, '') || text),
@@ -176,6 +177,7 @@ export class AdminTraineesService {
 
     return {
       ...this.toSummary(profile, enrolments),
+      legacyMemberId: profile.legacyMemberId,
       enrolments: enrolments.map(toEnrolmentView),
       registrations: registrations.map((registration) => ({
         id: registration.id,
@@ -203,6 +205,12 @@ export class AdminTraineesService {
     const password = generatePassword();
     const passwordHash = await hashPassword(password);
 
+    const enrolChoices = choices.map((choice) => ({
+      programId: choice.program.id,
+      programOptionId: choice.option?.id ?? null,
+      mode: choice.mode,
+    }));
+    const track = input.internshipTrack ?? null;
     const profile = await this.dataSource
       .transaction(async (manager) => {
         if (await this.accounts.findByEmail(manager, input.email)) throw emailTaken();
@@ -213,20 +221,12 @@ export class AdminTraineesService {
             email: input.email,
             phone: input.phone,
             kind,
+            idBasis: idBasis(kind, enrolChoices, track),
             program: choices[0] ? choiceLine(choices[0]).name : null,
           },
           passwordHash,
         );
-        await this.accounts.enrol(
-          manager,
-          created.id,
-          choices.map((choice) => ({
-            programId: choice.program.id,
-            programOptionId: choice.option?.id ?? null,
-            mode: choice.mode,
-          })),
-          null,
-        );
+        await this.accounts.enrol(manager, created.id, enrolChoices, null, track);
         await this.audit.record(
           {
             actorId: adminId,
@@ -449,6 +449,7 @@ export class AdminTraineesService {
           slug: program.slug,
           name: program.name,
           modes: program.modes,
+          code: program.code,
         })),
         internshipOpen: internship !== null,
       },
@@ -488,6 +489,14 @@ export class AdminTraineesService {
               email: row.email,
               phone: row.phone,
               kind: row.kind!,
+              idBasis: idBasis(
+                row.kind!,
+                row.programs.map(({ program }) => ({
+                  programId: program.id,
+                  programOptionId: null,
+                })),
+                row.internshipTrack,
+              ),
               program:
                 row.programs[0]?.program.name ??
                 (row.kind === MemberKind.INTERN ? (internship?.name ?? null) : null),
@@ -508,6 +517,7 @@ export class AdminTraineesService {
                 : []),
             ],
             null,
+            row.internshipTrack,
           );
           await this.audit.record(
             {
@@ -746,6 +756,7 @@ function toEnrolmentView(enrolment: Enrolment): EnrolmentView {
     status: enrolment.status,
     completedOn: enrolment.completedOn,
     internship: enrolment.program?.kind === 'INTERNSHIP',
+    internshipTrack: enrolment.internshipTrack,
     stage: enrolment.stage,
     createdAt: enrolment.createdAt.toISOString(),
   };

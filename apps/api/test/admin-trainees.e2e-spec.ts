@@ -25,7 +25,7 @@ const manual = {
   academicInternship: false,
 };
 
-const CSV_HEADER = 'full_name,email,phone,kind,programs,mode';
+const CSV_HEADER = 'full_name,email,phone,kind,programs,mode,internship_area';
 
 describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
   let ctx: TestApp;
@@ -113,12 +113,12 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
       );
       expect(results.map((res) => res.status)).toEqual([201, 201, 201, 201, 201]);
       const ids = results.map((res) => res.body.memberId as string).sort();
-      expect(ids).toEqual([1, 2, 3, 4, 5].map((n) => `USH-${year}-000${n}`));
+      expect(ids).toEqual([1, 2, 3, 4, 5].map((n) => `USH-${year}-TRA-MEB-000${n}`));
     });
 
     it('creates the account with its programs, emails the login and audits it', async () => {
       const res = await as(admin).post('/api/admin/trainees', manual).expect(201);
-      expect(res.body.memberId).toBe(`USH-${year}-0001`);
+      expect(res.body.memberId).toBe(`USH-${year}-TRA-MEB-0001`);
 
       const detail = await as(admin).get(`/api/admin/trainees/${res.body.id}`).expect(200);
       expect(detail.body.trainee).toMatchObject({
@@ -132,13 +132,13 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
       expect(detail.body.trainee.activity[0]).toMatchObject({
         action: 'trainee.create',
         actor: 'admin',
-        detail: `USH-${year}-0001`,
+        detail: `USH-${year}-TRA-MEB-0001`,
       });
 
       const welcome = ctx.mailer.lastTo('walk.in@example.com');
-      expect(welcome?.subject).toBe(`Your Up Skills Hub Trainee ID: USH-${year}-0001`);
+      expect(welcome?.subject).toBe(`Your Up Skills Hub Trainee ID: USH-${year}-TRA-MEB-0001`);
       const password = /Temporary password: (\S+)/.exec(welcome?.text ?? '')?.[1];
-      await loginTrainee(`USH-${year}-0001`, password!).expect(200);
+      await loginTrainee(`USH-${year}-TRA-MEB-0001`, password!).expect(200);
     });
 
     it('gives interns an Intern ID and refuses emails already in use', async () => {
@@ -150,9 +150,10 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
           languageSlug: '',
           languageMode: undefined,
           academicInternship: true,
+          internshipTrack: 'ICT',
         })
         .expect(201);
-      expect(intern.body.memberId).toBe(`USH-INT-${year}-0001`);
+      expect(intern.body.memberId).toBe(`USH-${year}-INT-ICT-0001`);
 
       const taken = await as(admin)
         .post('/api/admin/trainees', { ...manual, email: 'ADMIN@example.com' })
@@ -325,8 +326,8 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
 
   describe('CSV import', () => {
     const lines = [
-      'Aline Uwase,aline@example.com,0788 123 456,TRAINEE,Microsoft Excel for Business,ONSITE',
-      'Eric Intern,eric@example.com,0788 123 457,INTERN,,',
+      'Aline Uwase,aline@example.com,0788 123 456,TRAINEE,Microsoft Excel for Business,ONSITE,',
+      'Eric Intern,eric@example.com,0788 123 457,INTERN,,,ICT',
     ];
 
     it('previews without creating, then creates every account and emails each one', async () => {
@@ -338,11 +339,11 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
       const done = await importCsv(admin, lines, false).expect(200);
       expect(done.body).toMatchObject({ dryRun: false, created: 2 });
       expect(done.body.rows.map((row: { memberId: string }) => row.memberId)).toEqual([
-        `USH-${year}-0001`,
-        `USH-INT-${year}-0001`,
+        `USH-${year}-TRA-MEB-0001`,
+        `USH-${year}-INT-ICT-0001`,
       ]);
       expect(ctx.mailer.lastTo('eric@example.com')?.subject).toBe(
-        `Your Up Skills Hub Intern ID: USH-INT-${year}-0001`,
+        `Your Up Skills Hub Intern ID: USH-${year}-INT-ICT-0001`,
       );
       const intern = await as(admin).get(`/api/admin/trainees?kind=INTERN`).expect(200);
       expect(intern.body.trainees[0].programs).toEqual([

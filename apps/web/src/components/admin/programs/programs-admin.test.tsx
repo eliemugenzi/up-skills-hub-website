@@ -48,6 +48,8 @@ const SUMMARY: AdminProgramSummary = {
   kind: 'TRAINING',
   number: 4,
   slug: 'frontend-development',
+  code: 'FD',
+  levelCodes: [],
   name: 'Frontend Development',
   category: 'SOFTWARE_DEVELOPMENT',
   fee: 70_000,
@@ -134,6 +136,7 @@ describe('toProgramInput', () => {
   const base = {
     name: 'X',
     slug: 'x',
+    code: ' fd ',
     category: 'SOFTWARE_DEVELOPMENT',
     icon: 'code',
     shortDescription: 'x',
@@ -168,6 +171,21 @@ describe('toProgramInput', () => {
     expect(input.schedule).toEqual([{ mode: 'ONSITE', days: 'Mon–Fri', time: '', location: '' }]);
     expect(input.skillsLearned).toEqual(['HTML']);
     expect(input.options).toBeNull();
+    expect(input.code).toBe('FD');
+  });
+
+  it('sends each language level’s code, and none for exams (FR-ID-06)', () => {
+    const levels = {
+      ...structuredClone(base),
+      code: '',
+      hasOptions: true,
+      options: [{ id: null, label: 'English A1', code: 'en', visible: true, inUse: false }],
+    };
+    const input = toProgramInput(levels as never);
+    expect(input.code).toBeNull();
+    expect(input.options?.items[0]?.code).toBe('EN');
+    const exams = toProgramInput({ ...levels, optionsKind: 'EXAMS' } as never);
+    expect(exams.options?.items[0]?.code).toBeNull();
   });
 
   it('sends no fee or duration while they are to be confirmed', () => {
@@ -211,6 +229,14 @@ describe('ProgramForm', () => {
     ).toBeInTheDocument();
   });
 
+  it('keeps a code used in Trainee IDs read-only (FR-ID-06)', () => {
+    renderAdmin(
+      <ProgramForm program={{ ...PROGRAM, code: 'FD', codeLocked: true }} registrationFee={5000} />,
+    );
+    expect(screen.getByLabelText(/^Program code/)).toHaveAttribute('readonly');
+    expect(screen.getByText('Fixed: Trainee IDs already use this code.')).toBeInTheDocument();
+  });
+
   it('keeps a published program’s slug read-only and an option in use unremovable', () => {
     renderAdmin(<ProgramForm program={PROGRAM} registrationFee={5000} />);
     expect(screen.getByLabelText(/^Web address/)).toHaveAttribute('readonly');
@@ -227,6 +253,7 @@ describe('ProgramForm', () => {
     });
     renderAdmin(<ProgramForm program={null} registrationFee={5000} />);
     fireEvent.change(screen.getByLabelText(/^Program name/), { target: { value: 'Frontend' } });
+    fireEvent.change(screen.getByLabelText(/^Program code/), { target: { value: 'fe' } });
     fireEvent.change(screen.getByLabelText(/^Short description/), { target: { value: 'x' } });
     fireEvent.change(screen.getByLabelText(/^Tuition fee/), { target: { value: '1000' } });
     fireEvent.change(screen.getByLabelText(/^Length/), { target: { value: '1' } });
@@ -237,13 +264,17 @@ describe('ProgramForm', () => {
 
   it('opens the new program after adding it', async () => {
     actions.saveProgramAction.mockResolvedValue({ ok: true, id: 'new-id' });
-    renderAdmin(<ProgramForm program={null} registrationFee={5000} />);
+    renderAdmin(<ProgramForm program={null} registrationFee={5000} takenCodes={['FR']} />);
+    // FR-ID-06: the code follows the name, skipping codes in use.
     fireEvent.change(screen.getByLabelText(/^Program name/), { target: { value: 'Frontend' } });
+    expect(screen.getByLabelText(/^Program code/)).toHaveValue('FRO');
+    expect(screen.getByText(/^Made from the name/)).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/^Short description/), { target: { value: 'x' } });
     fireEvent.click(screen.getByRole('checkbox', { name: /Fee and duration to be confirmed/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Save program' }));
     await waitFor(() => expect(router.push).toHaveBeenCalledWith('/admin/programs/new-id'));
     expect(actions.saveProgramAction.mock.calls[0]![1]).toMatchObject({
+      code: 'FRO',
       fee: null,
       duration: null,
     });

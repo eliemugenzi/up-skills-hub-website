@@ -31,6 +31,8 @@ const registration = {
   fullName: 'Test Applicant',
   email: 'applicant@example.com',
   memberId: null,
+  internshipTrack: null,
+  nextMemberId: null,
 };
 
 // jsdom does not implement the modal methods of <dialog>.
@@ -111,11 +113,32 @@ describe('RegistrationActions (Ad7)', () => {
     await waitFor(() => expect(actions.confirmRegistrationAction).toHaveBeenCalledWith('reg-1'));
   });
 
-  it('creates the intern account and says where the ID went', async () => {
+  it('shows the next ID, creates the intern account and says where the ID went (FR-ID-01)', async () => {
     actions.createAccountAction.mockResolvedValue({
       ok: true,
-      data: { memberId: 'USH-INT-2026-0007', created: true },
+      data: { memberId: 'USH-2026-INT-BM-0007', created: true },
     });
+    renderAdmin(
+      <RegistrationActions
+        registration={{
+          ...registration,
+          status: RegistrationStatus.CONFIRMED,
+          track: MemberKind.INTERN,
+          internshipTrack: 'BM',
+          nextMemberId: 'USH-2026-INT-BM-0007',
+        }}
+        feeLabel="5,000 RWF"
+      />,
+    );
+    expect(screen.getByText('USH-2026-INT-BM-0007')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Create intern account' }));
+    expect(
+      await screen.findByText(/USH-2026-INT-BM-0007 was emailed to applicant@example.com/),
+    ).toBeInTheDocument();
+    expect(actions.createAccountAction).toHaveBeenCalledWith('reg-1', 'BM');
+  });
+
+  it('asks for the internship area before creating an intern account', async () => {
     renderAdmin(
       <RegistrationActions
         registration={{
@@ -128,8 +151,9 @@ describe('RegistrationActions (Ad7)', () => {
     );
     fireEvent.click(screen.getByRole('button', { name: 'Create intern account' }));
     expect(
-      await screen.findByText(/USH-INT-2026-0007 was emailed to applicant@example.com/),
+      await screen.findByText('Choose the internship area before creating the account.'),
     ).toBeInTheDocument();
+    expect(actions.createAccountAction).not.toHaveBeenCalled();
   });
 
   it('cancels with an optional reason and shows API errors', async () => {

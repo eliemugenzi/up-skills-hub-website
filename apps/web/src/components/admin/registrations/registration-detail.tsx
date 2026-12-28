@@ -48,6 +48,7 @@ export async function RegistrationDetail({
 }) {
   const t = await getTranslations('AdminRegistrations');
   const tr = await getTranslations('Registration');
+  const common = await getTranslations('Common');
   const { id, status, payment } = registration;
   const intern = registration.track === MemberKind.INTERN;
   const feeLabel = formatRwf(payment?.amount ?? registrationFee);
@@ -220,6 +221,13 @@ export async function RegistrationDetail({
         <Facts columns={3}>
           <Fact label={t('school')}>{registration.institution}</Fact>
           <Fact label={t('fieldOfStudy')}>{registration.fieldOfStudy}</Fact>
+          {intern ? (
+            <Fact label={t('internshipArea')}>
+              {registration.internshipTrack
+                ? `${common(`internshipTracks.${registration.internshipTrack}`)} (${registration.internshipTrack})`
+                : t('internshipAreaMissing')}
+            </Fact>
+          ) : null}
           <Fact label={t('level')}>{tr(`education.${registration.educationLevel}`)}</Fact>
           <Fact label={t('laptop')}>{registration.hasLaptop ? t('yes') : t('no')}</Fact>
         </Facts>
@@ -280,6 +288,8 @@ export async function RegistrationDetail({
           fullName: registration.fullName,
           email: registration.email,
           memberId: registration.memberId,
+          internshipTrack: registration.internshipTrack,
+          nextMemberId: registration.nextMemberId,
         }}
         feeLabel={feeLabel}
       />

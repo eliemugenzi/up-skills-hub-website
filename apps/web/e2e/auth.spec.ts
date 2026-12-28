@@ -8,11 +8,13 @@ import { latestEmail } from './mailpit';
  * Emails are read from Mailpit.
  *
  * Seeded accounts (apps/api/src/database/seed.ts), password SEED_PASSWORD:
- * USH-2026-0002 (ready trainee), hiring@kigalitech.example.com (approved
+ * USH-2026-TRA-BD-0001, once USH-2026-0002 (ready trainee), hiring@kigalitech.example.com (approved
  * employer). Staff sign in as the tests' own admin (e2e/test-admin.ts).
  */
 const PASSWORD = process.env.SEED_PASSWORD ?? 'Kigali2026';
-const TRAINEE_ID = 'USH-2026-0002';
+const TRAINEE_ID = 'USH-2026-TRA-BD-0001';
+/** FR-ID-05: the same trainee's ID from before SRD 5.1, which still signs in. */
+const LEGACY_TRAINEE_ID = 'USH-2026-0002';
 const TRAINEE_EMAIL = 'eric.trainee@example.com';
 const EMPLOYER_EMAIL = 'hiring@kigalitech.example.com';
 async function logOut(page: Page) {
@@ -52,6 +54,15 @@ test('a trainee logs in with their ID, lands on their dashboard and logs out', a
   await logOut(page);
   await page.goto('/trainee');
   await expect(page).toHaveURL(/\/login/);
+
+  // FR-ID-05: the old ID still signs in, and the dashboard shows the new one.
+  await page.goto('/login');
+  await page.getByLabel('Trainee or Intern ID').fill(LEGACY_TRAINEE_ID);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Log in' }).click();
+  await expect(page).toHaveURL(/\/trainee$/);
+  await expect(page.locator('#main').getByText(TRAINEE_ID, { exact: true })).toBeVisible();
+  await logOut(page);
 });
 
 test('a wrong password shows how many attempts are left', async ({ page }) => {

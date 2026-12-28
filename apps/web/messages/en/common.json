@@ -11,6 +11,11 @@
       "ONSITE": "Onsite"
     },
     "formError": "Something went wrong. Please check your connection and try again.",
-    "sending": "Sending…"
+    "sending": "Sending…",
+    "internshipTracks": {
+      "ICT": "ICT & Technology",
+      "BM": "Business & Management",
+      "OF": "Other Fields"
+    }
   }
 }

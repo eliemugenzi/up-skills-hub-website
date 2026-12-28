@@ -89,7 +89,16 @@ export type ProgramDuration = z.infer<typeof programDurationSchema>;
  */
 export const programOptionsSchema = z.object({
   kind: z.enum(['LEVELS', 'EXAMS']),
-  items: z.array(z.object({ slug: z.string().regex(/^[a-z0-9-]+$/), label: z.string() })).min(1),
+  items: z
+    .array(
+      z.object({
+        slug: z.string().regex(/^[a-z0-9-]+$/),
+        label: z.string(),
+        /** SRD 5.1: a language level's own ID code (EN, FR). */
+        code: z.string().nullish(),
+      }),
+    )
+    .min(1),
 });
 export type ProgramOptions = z.infer<typeof programOptionsSchema>;
 
@@ -118,6 +127,8 @@ export const courseSchema = z.object({
   kind: z.literal('TRAINING'),
   number: z.number().int().positive(),
   slug: z.string().regex(/^[a-z0-9-]+$/),
+  /** SRD 5.1 program code used in Trainee and certificate IDs (FD…). */
+  code: z.string().nullish(),
   name: z.string(),
   category: trainingCategorySchema,
   icon: contentIconSchema,

@@ -46,6 +46,13 @@ export const isoDateSchema = z.iso.date('Choose a date.');
 export const EDUCATION_LEVELS = ['SECONDARY', 'UNIVERSITY', 'GRADUATE', 'OTHER'] as const;
 export const GENDERS = ['FEMALE', 'MALE'] as const;
 /**
+ * SRD 5.1 / FR-INT-04: the internship area an intern joins. The value is
+ * also the code in their Intern ID and certificate ID (OF to be confirmed, Q19).
+ */
+export const INTERNSHIP_TRACKS = ['ICT', 'BM', 'OF'] as const;
+export type InternshipTrack = (typeof INTERNSHIP_TRACKS)[number];
+export const internshipTrackSchema = z.enum(INTERNSHIP_TRACKS, 'Choose your internship area.');
+/**
  * Every country, as ISO 3166-1 alpha-2 codes (RW, KE…), from the
  * i18n-iso-countries package rather than a hand-kept list.
  */
@@ -99,6 +106,8 @@ export const registrationSchema = z
     /** Onsite or online for the language course; needed only when one is chosen. */
     languageMode: learningModeSchema.optional(),
     academicInternship: z.boolean(),
+    /** Required with the internship: ICT & Technology, Business & Management or Other Fields. */
+    internshipTrack: internshipTrackSchema.nullish(),
     // Step 2: about you
     fullName: requiredText(120, 'Enter your full name.'),
     email: emailSchema,
@@ -141,6 +150,14 @@ export const registrationSchema = z
   .refine((v) => v.programs.length > 0 || Boolean(v.languageSlug) || v.academicInternship, {
     path: ['programs'],
     message: 'Choose at least one program, a language course or the internship track.',
+  })
+  .refine((v) => !v.academicInternship || Boolean(v.internshipTrack), {
+    path: ['internshipTrack'],
+    message: 'Choose your internship area.',
+    when: ({ issues }) =>
+      !issues.some((issue) =>
+        ['academicInternship', 'internshipTrack'].includes(String(issue.path?.[0])),
+      ),
   });
 export type RegistrationInput = z.infer<typeof registrationSchema>;
 

@@ -36,6 +36,15 @@ export class Program extends BaseEntity {
   @Column({ type: 'varchar', length: 80 })
   slug: string;
 
+  /**
+   * FR-ID-06: the code in Trainee IDs and certificate IDs (SRD 5.1), e.g. FD.
+   * Null for the internship (its tracks have fixed codes) and for language
+   * programs whose levels carry their own code (EN, FR).
+   */
+  @Index('UQ_programs_code', { unique: true, where: '"code" IS NOT NULL' })
+  @Column({ type: 'varchar', length: 4, nullable: true })
+  code: string | null;
+
   @Column({ type: 'varchar', length: 160 })
   name: string;
 
@@ -172,6 +181,10 @@ export class ProgramOption extends BaseEntity {
 
   @Column({ type: 'varchar', length: 120 })
   label: string;
+
+  /** FR-ID-06: a language level's own ID code (EN, FR); null uses the program's code. */
+  @Column({ type: 'varchar', length: 4, nullable: true })
+  code: string | null;
 
   /** Hidden options are not offered any more; past registrations keep them. */
   @Column({ type: 'boolean', default: true })

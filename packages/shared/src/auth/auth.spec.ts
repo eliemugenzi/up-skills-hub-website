@@ -11,12 +11,25 @@ import {
   traineeLoginSchema,
 } from './index.js';
 
-describe('memberIdSchema (FR-AUTH-01)', () => {
-  it.each(['USH-2026-0042', 'ush-2026-0042 ', 'USH-INT-2026-0007'])('accepts %s', (id) => {
+describe('memberIdSchema (FR-AUTH-01, FR-ID-04/05)', () => {
+  it.each([
+    'USH-2026-TRA-FD-0001',
+    'ush-2026-int-ict-0001 ',
+    'USH-2026-TRA-API-0042',
+    'USH-2026-0042',
+    'USH-INT-2026-0007',
+  ])('accepts %s', (id) => {
     expect(memberIdSchema.safeParse(id).success).toBe(true);
   });
 
-  it.each(['USH-26-42', 'USH-INT-2026-07', 'jane@example.com', ''])('rejects %s', (id) => {
+  it.each([
+    'USH-26-42',
+    'USH-INT-2026-07',
+    'USH-2026-XYZ-FD-0001',
+    'USH-2026-TRA-F-0001',
+    'jane@example.com',
+    '',
+  ])('rejects %s', (id) => {
     expect(memberIdSchema.safeParse(id).success).toBe(false);
   });
 
@@ -27,6 +40,8 @@ describe('memberIdSchema (FR-AUTH-01)', () => {
   it('tells trainees and interns apart', () => {
     expect(memberKindOf('USH-2026-0042')).toBe('TRAINEE');
     expect(memberKindOf('USH-INT-2026-0007')).toBe('INTERN');
+    expect(memberKindOf('USH-2026-TRA-FD-0001')).toBe('TRAINEE');
+    expect(memberKindOf('USH-2026-INT-BM-0001')).toBe('INTERN');
   });
 });
 
