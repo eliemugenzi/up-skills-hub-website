@@ -51,7 +51,20 @@ describe('registrationSchema', () => {
       registrationSchema.safeParse({ ...base, languageSlug: 'french-a1', languageMode: 'ONLINE' })
         .success,
     ).toBe(true);
-    expect(registrationSchema.safeParse({ ...base, academicInternship: true }).success).toBe(true);
+    expect(
+      registrationSchema.safeParse({ ...base, academicInternship: true, internshipTrack: 'ICT' })
+        .success,
+    ).toBe(true);
+  });
+
+  it('needs an internship area with the internship (SRD 5.1)', () => {
+    const result = registrationSchema.safeParse({ ...valid, academicInternship: true });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues.map((issue) => issue.path)).toEqual([['internshipTrack']]);
+    expect(
+      registrationSchema.safeParse({ ...valid, academicInternship: true, internshipTrack: 'XX' })
+        .success,
+    ).toBe(false);
   });
 
   it('needs something to learn', () => {

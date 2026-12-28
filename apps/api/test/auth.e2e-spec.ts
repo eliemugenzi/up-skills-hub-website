@@ -89,6 +89,32 @@ describe('Auth (e2e)', () => {
       await loginTrainee('USH-2026-0001').expect(429);
     });
 
+    it('signs in with the new ID in any case, or the old one (FR-ID-04/05)', async () => {
+      const user = await createTrainee(db, { memberId: 'USH-2026-TRA-FD-0001' });
+      await db.query(
+        `UPDATE trainee_profiles SET legacy_member_id = 'USH-2026-0001' WHERE user_id = $1`,
+        [user.id],
+      );
+      const current = await loginTrainee('ush-2026-tra-fd-0001').expect(200);
+      expect(current.body.user.memberId).toBe('USH-2026-TRA-FD-0001');
+      const legacy = await loginTrainee('USH-2026-0001').expect(200);
+      expect(legacy.body.user.memberId).toBe('USH-2026-TRA-FD-0001');
+    });
+
+    it('locks the account once, whichever of its IDs was typed', async () => {
+      const user = await createTrainee(db, { memberId: 'USH-2026-TRA-FD-0001' });
+      await db.query(
+        `UPDATE trainee_profiles SET legacy_member_id = 'USH-2026-0001' WHERE user_id = $1`,
+        [user.id],
+      );
+      for (let attempt = 1; attempt < LOGIN_MAX_ATTEMPTS; attempt += 1) {
+        const id = attempt % 2 ? 'USH-2026-0001' : 'USH-2026-TRA-FD-0001';
+        await loginTrainee(id, 'wrong-1').expect(401);
+      }
+      await loginTrainee('USH-2026-0001', 'wrong-1').expect(429);
+      await loginTrainee('USH-2026-TRA-FD-0001').expect(429);
+    });
+
     it('answers the same for an unknown ID, without revealing it', async () => {
       const res = await loginTrainee('USH-2026-0999', 'whatever').expect(401);
       expect(res.body).toMatchObject({ code: 'INVALID_CREDENTIALS', details: { attemptsLeft: 4 } });

@@ -26,6 +26,7 @@ async function register(page: Page, { intern = false } = {}) {
   const data = {
     programs: intern ? [] : [{ slug: 'microsoft-excel-for-business', mode: 'ONSITE' }],
     academicInternship: intern,
+    internshipTrack: intern ? 'BM' : null,
     fullName,
     email,
     phone: '0788 123 456',
@@ -84,11 +85,18 @@ test('an admin records the fee, confirms and creates the trainee account', async
   await detail.getByRole('button', { name: 'Confirm registration' }).click();
   const create = detail.getByRole('button', { name: 'Create trainee account' });
   await expect(create).toBeEnabled();
+  // FR-ID-01: the ID it will get, from the first program's code.
+  const next = detail.getByText(/Next ID: USH-\d{4}-TRA-MEB-\d{4}/);
+  await expect(next).toBeVisible();
+  const expected = /USH-\d{4}-TRA-MEB-\d{4}/.exec((await next.textContent()) ?? '')![0];
   const since = Date.now();
   await create.click();
-  const done = detail.getByText(/Account created\. Trainee ID (USH-\d{4}-\d{4}) was emailed to/);
+  const done = detail.getByText(
+    /Account created\. Trainee ID (USH-\d{4}-TRA-[A-Z]{2,4}-\d{4}) was emailed to/,
+  );
   await expect(done).toBeVisible();
-  const memberId = /USH-\d{4}-\d{4}/.exec((await done.textContent()) ?? '')![0];
+  const memberId = /USH-\d{4}-TRA-[A-Z]{2,4}-\d{4}/.exec((await done.textContent()) ?? '')![0];
+  expect(memberId).toBe(expected);
   expect(await latestEmail(page, email, since)).toContain(memberId);
 
   // It now sits under "Account created".
@@ -118,6 +126,7 @@ test('an admin cancels a registration, and phones see the list then the detail',
   const detail = page.getByRole('article', { name: fullName });
   await expect(detail).toBeVisible();
   await expect(detail.getByRole('button', { name: 'Create intern account' })).toBeDisabled();
+  await expect(detail.getByText('Business & Management (BM)')).toBeVisible();
 
   await detail.getByRole('button', { name: 'Cancel registration' }).click();
   const dialog = page.getByRole('dialog', { name: 'Cancel this registration?' });

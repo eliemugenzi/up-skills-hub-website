@@ -161,6 +161,13 @@ test.describe('P4 registration', () => {
       page.getByRole('heading', { level: 1, name: 'Register with Up Skills Hub' }),
     ).toBeVisible();
     await expect(page.getByRole('checkbox', { name: 'Academic Internship' })).toBeChecked();
+    // SRD 5.1: interns choose their area, which goes into their Intern ID.
+    const area = page.getByRole('combobox', { name: /Internship area/ });
+    await expect(area).toBeVisible();
+    await area.click();
+    await expect(page.getByRole('option', { name: 'ICT & Technology' })).toBeVisible();
+    await expect(page.getByRole('option', { name: 'Business & Management' })).toBeVisible();
+    await expect(page.getByRole('option', { name: 'Other Fields' })).toBeVisible();
   });
 
   test('old registration links redirect to the shared form', async ({ page }) => {
@@ -190,6 +197,11 @@ test.describe('P4 registration', () => {
   }) => {
     // The internship has no onsite/online choice.
     await page.goto('/register?track=internship');
+    // SRD 5.1: the area is needed before going on.
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByText('Choose your internship area.')).toBeVisible();
+    await page.getByRole('combobox', { name: /Internship area/ }).click();
+    await page.getByRole('option', { name: 'Business & Management' }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await expect(page.getByRole('heading', { level: 2, name: 'About you' })).toBeFocused();

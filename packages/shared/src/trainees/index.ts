@@ -2,7 +2,7 @@ import { isValidPhoneNumber } from 'libphonenumber-js';
 import { z } from 'zod';
 import { COURSE_MODES } from '../content/index.js';
 import { MemberKind } from '../auth/index.js';
-import { programChoiceSchema, rwandaPhoneSchema } from '../leads/index.js';
+import { INTERNSHIP_TRACKS, programChoiceSchema, rwandaPhoneSchema } from '../leads/index.js';
 import {
   EnrolmentStatus,
   registrationPaymentSchema,
@@ -97,6 +97,8 @@ export const enrolmentViewSchema = z.object({
   completedOn: z.iso.date().nullable(),
   /** True for the Academic Internship, whose stages an admin moves along. */
   internship: z.boolean(),
+  /** The intern's area (ICT, BM, OF); null for training programs. */
+  internshipTrack: z.enum(INTERNSHIP_TRACKS).nullable(),
   /** Internship stage, 1 = the first step of the internship journey; null when not set. */
   stage: z.number().int().nullable(),
   createdAt: z.iso.datetime(),
@@ -123,6 +125,8 @@ export const traineeActivitySchema = z.object({
 export type TraineeActivity = z.infer<typeof traineeActivitySchema>;
 
 export const traineeDetailSchema = traineeSummarySchema.extend({
+  /** FR-ID-05: the ID issued before SRD 5.1; it still signs in. */
+  legacyMemberId: z.string().nullable(),
   enrolments: z.array(enrolmentViewSchema),
   registrations: z.array(traineeRegistrationViewSchema),
   activity: z.array(traineeActivitySchema),
@@ -151,6 +155,12 @@ export const createTraineeSchema = z
     languageMode: z.enum(COURSE_MODES, 'Choose onsite or online.').optional(),
     /** Interns join the Academic Internship and get an Intern ID. */
     academicInternship: z.boolean(),
+    /** Required with the internship (SRD 5.1): the code in the Intern ID. */
+    internshipTrack: z.enum(INTERNSHIP_TRACKS, 'Choose the internship area.').nullish(),
+  })
+  .refine((v) => !v.academicInternship || Boolean(v.internshipTrack), {
+    path: ['internshipTrack'],
+    message: 'Choose the internship area.',
   })
   .refine((v) => !v.languageSlug || v.languageMode !== undefined, {
     path: ['languageMode'],
@@ -227,6 +237,8 @@ export type SetInternshipStageInput = z.infer<typeof setInternshipStageSchema>;
  * CSV import (FR-ADM-01 bulk creation). Columns, by header name:
  * full_name, email, phone, kind (TRAINEE or INTERN), programs (names or
  * slugs separated by ";"), mode (ONSITE or ONLINE, for every program).
+ * internship_area (ICT, BM or OF) is required for interns, so files saved
+ * from the older template without it still load for trainees.
  */
 export const TRAINEE_IMPORT_COLUMNS = [
   'full_name',
@@ -236,6 +248,7 @@ export const TRAINEE_IMPORT_COLUMNS = [
   'programs',
   'mode',
 ] as const;
+export const TRAINEE_IMPORT_OPTIONAL_COLUMNS = ['internship_area'] as const;
 export const TRAINEE_IMPORT_MAX_ROWS = 300;
 export const TRAINEE_IMPORT_MAX_BYTES = 512 * 1024;
 

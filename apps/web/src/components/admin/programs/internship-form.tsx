@@ -5,6 +5,7 @@ import {
   CONTENT_ICONS,
   formatRwf,
   INTERNSHIP_AREAS_MAX,
+  INTERNSHIP_TRACKS,
   INTERNSHIP_LEVELS_MAX,
   INTERNSHIP_STEPS_MAX,
   type InternshipInput,
@@ -221,6 +222,17 @@ export function InternshipForm({ internship }: { internship: AdminInternship }) 
             placeholder: t('durationNotePlaceholder'),
           })}
           {box('intro', t('pageIntro'), { max: 300, multiline: true })}
+          {/* FR-ID-06: fixed codes, so shown rather than edited. */}
+          <div className="flex flex-col gap-xs">
+            <h3 className="text-label text-on-surface">{t('idCodes')}</h3>
+            <p className="text-body-sm text-on-surface-variant">
+              {t('idCodesHelp', {
+                codes: INTERNSHIP_TRACKS.map(
+                  (track) => `${tCommon(`internshipTracks.${track}`)} (${track})`,
+                ).join(', '),
+              })}
+            </p>
+          </div>
         </Section>
 
         <Section

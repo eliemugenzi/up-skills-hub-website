@@ -100,6 +100,11 @@ export default async function TraineePage({ params, searchParams }: Props) {
                 .filter(Boolean)
                 .join(' · ')}
             </p>
+            {trainee.legacyMemberId ? (
+              <p className="text-caption text-on-surface-variant">
+                {t('detail.legacyId', { memberId: trainee.legacyMemberId })}
+              </p>
+            ) : null}
           </div>
         </div>
         <AccountActions

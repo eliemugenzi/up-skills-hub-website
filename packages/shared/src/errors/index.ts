@@ -22,6 +22,10 @@ export const ErrorCode = {
   TOKEN_EXPIRED: 'TOKEN_EXPIRED',
   TOKEN_INVALID: 'TOKEN_INVALID',
   EMAIL_TAKEN: 'EMAIL_TAKEN',
+  /** SRD 5.1: a program has no code, so no ID can be built for it. */
+  PROGRAM_CODE_MISSING: 'PROGRAM_CODE_MISSING',
+  /** FR-ID-06: another program or language level already uses the code. */
+  PROGRAM_CODE_TAKEN: 'PROGRAM_CODE_TAKEN',
   // Registrations and enrolments (FR-ADM-01, FR-ADM-07).
   ALREADY_ENROLLED: 'ALREADY_ENROLLED',
   /** The action does not fit the registration's status (e.g. confirming before payment). */

@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { PROGRAM_CODE_PATTERN, programCodeSchema } from '../auth/index.js';
+import { INTERNSHIP_TRACKS } from '../leads/index.js';
 import {
   contentIconSchema,
   courseModeSchema,
@@ -41,6 +43,43 @@ export const programSlugSchema = z
   .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Use lowercase letters, numbers and single dashes.');
 
 /** A web-address slug from a name: "Cloud & AWS (Intro)" → "cloud-aws-intro". */
+/** Small words left out of a generated program code ("Microsoft Excel for Business" → MEB). */
+const CODE_SKIP_WORDS = new Set(['A', 'AN', 'AND', 'FOR', 'IN', 'OF', 'ON', 'THE', 'TO', 'WITH']);
+
+/**
+ * FR-ID-06: codes to try for a program, best first: the initials of its main
+ * words (Frontend Development → FD), then more letters of the first word
+ * (Cloud Administration → CLA), then a fourth letter. Always 2–4 letters.
+ */
+export function programCodeCandidates(name: string): string[] {
+  const words = name
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+    .split(/[^A-Z]+/)
+    .filter((word) => word && !CODE_SKIP_WORDS.has(word));
+  const [first = 'PR', ...rest] = words.length ? words : ['PROGRAM'];
+  const initials = rest.map((word) => word[0]).join('');
+  const bases: string[] = [];
+  for (let letters = 1; letters <= first.length; letters += 1) {
+    bases.push((first.slice(0, letters) + initials).slice(0, 3));
+  }
+  const short = bases.filter((code) => code.length >= 2);
+  const base = short[0] ?? `${first}X`.slice(0, 2);
+  const longer = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((letter) => base.slice(0, 3) + letter);
+  return [...new Set([...short, ...longer])].filter((code) => PROGRAM_CODE_PATTERN.test(code));
+}
+
+/**
+ * The first candidate nobody uses yet. The internship areas (ICT, BM, OF)
+ * are always taken; pass every program's and language level's code too.
+ */
+export function suggestProgramCode(name: string, taken: Iterable<string>): string {
+  const used = new Set<string>([...INTERNSHIP_TRACKS, ...taken]);
+  const candidates = programCodeCandidates(name);
+  return candidates.find((code) => !used.has(code)) ?? candidates[candidates.length - 1]!;
+}
+
 export function slugFrom(name: string): string {
   return name
     .normalize('NFKD')
@@ -67,6 +106,11 @@ export const programOptionInputSchema = z.object({
   /** Null for a new option. */
   id: z.uuid().nullable(),
   label: text(120, 'Enter the option.'),
+  /**
+   * FR-ID-06: a language level's own code (EN, FR), used in the IDs of people
+   * who choose it instead of the program's code. Null: the program's code.
+   */
+  code: programCodeSchema.nullish(),
   /** Hidden options stay on past registrations but are not offered any more. */
   visible: z.boolean(),
 });
@@ -77,6 +121,12 @@ export const programInputSchema = z
     name: text(PROGRAM_NAME_MAX, 'Enter the program name.'),
     /** Ignored once the program has been published. */
     slug: programSlugSchema,
+    /**
+     * FR-ID-06: the code in Trainee IDs and certificate IDs (SRD 5.1), e.g. FD.
+     * Ignored once an ID uses it. Null: the API makes one from the name
+     * (suggestProgramCode), unless every language level has its own code.
+     */
+    code: programCodeSchema.nullable(),
     category: trainingCategorySchema,
     icon: contentIconSchema,
     shortDescription: text(400, 'Enter a short description.'),
@@ -151,6 +201,7 @@ export const adminProgramOptionSchema = z.object({
   id: z.uuid(),
   slug: z.string(),
   label: z.string(),
+  code: z.string().nullable(),
   visible: z.boolean(),
   /** Someone registered for it, so it can be hidden but not removed. */
   inUse: z.boolean(),
@@ -162,6 +213,13 @@ export const adminProgramSummarySchema = z.object({
   kind: z.enum(['TRAINING', 'INTERNSHIP']),
   number: z.number().int(),
   slug: z.string(),
+  /** SRD 5.1 program code; null for the internship (its tracks have fixed codes). */
+  code: z.string().nullable(),
+  /**
+   * The codes IDs use instead when the program has none: each language
+   * level's (EN, FR) or the internship areas (ICT, BM, OF). Empty otherwise.
+   */
+  levelCodes: z.array(z.string()),
   name: z.string(),
   category: z.string(),
   fee: z.number().int().nullable(),
@@ -182,6 +240,9 @@ export const adminProgramSchema = z.object({
   slug: z.string(),
   /** Published at least once: the slug can no longer change. */
   slugLocked: z.boolean(),
+  code: z.string().nullable(),
+  /** FR-ID-06: an issued ID uses the code, so it can no longer change. */
+  codeLocked: z.boolean(),
   published: z.boolean(),
   deletable: z.boolean(),
   name: z.string(),

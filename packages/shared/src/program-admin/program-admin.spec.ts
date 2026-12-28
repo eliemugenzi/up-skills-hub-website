@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { internshipInputSchema, isPdf, programInputSchema, slugFrom } from './index.js';
+import {
+  internshipInputSchema,
+  isPdf,
+  programCodeCandidates,
+  programInputSchema,
+  slugFrom,
+  suggestProgramCode,
+} from './index.js';
 
 const program = {
   name: 'Frontend Development',
   slug: 'frontend-development',
+  code: 'fd',
   category: 'SOFTWARE_DEVELOPMENT',
   icon: 'code',
   shortDescription: 'Build interfaces.',
@@ -26,6 +34,12 @@ const program = {
 };
 
 describe('programInputSchema (AD5)', () => {
+  it('upper-cases the program code, and leaves it empty for the API to make (FR-ID-06)', () => {
+    expect(programInputSchema.parse(program).code).toBe('FD');
+    expect(programInputSchema.safeParse({ ...program, code: 'F1' }).success).toBe(false);
+    expect(programInputSchema.parse({ ...program, code: null }).code).toBeNull();
+  });
+
   it('drops empty lines and empty FAQs', () => {
     const parsed = programInputSchema.parse(program);
     expect(parsed.skillsLearned).toEqual(['HTML', 'React']);
@@ -82,6 +96,35 @@ describe('internshipInputSchema (AD5)', () => {
       'steps',
       'areas.0.fields',
     ]);
+  });
+});
+
+describe('suggestProgramCode (FR-ID-06)', () => {
+  it('uses the initials of the main words', () => {
+    expect(suggestProgramCode('Frontend Development', [])).toBe('FD');
+    expect(suggestProgramCode('Microsoft Excel for Business', [])).toBe('MEB');
+    expect(suggestProgramCode('Graphic, UI/UX Design & Branding', [])).toBe('GUU');
+    expect(suggestProgramCode('Café Ops', [])).toBe('CO');
+  });
+
+  it('takes more letters of the first word when the initials are used', () => {
+    expect(suggestProgramCode('Cloud Administration', ['CA'])).toBe('CLA');
+    expect(suggestProgramCode('Cybersecurity', [])).toBe('CY');
+    expect(suggestProgramCode('Cybersecurity', ['CY', 'CYB'])).toBe('CYA');
+  });
+
+  it('never gives an internship area or a taken code', () => {
+    expect(suggestProgramCode('Business Management', [])).toBe('BUM');
+    expect(suggestProgramCode('Other Fields', [])).toBe('OTF');
+    const taken = programCodeCandidates('Web Design').slice(0, 5);
+    expect(taken).toContain('WD');
+    expect(taken).not.toContain(suggestProgramCode('Web Design', taken));
+  });
+
+  it('always returns 2 to 4 letters, even from a name without letters', () => {
+    for (const name of ['2026', 'A', 'Web Design', 'Software Testing & QA']) {
+      expect(suggestProgramCode(name, [])).toMatch(/^[A-Z]{2,4}$/);
+    }
   });
 });
 

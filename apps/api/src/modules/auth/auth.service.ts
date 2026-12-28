@@ -77,9 +77,14 @@ export class AuthService implements OnModuleInit {
 
   /** FR-AUTH-01, FR-AUTH-07. Called by the trainee-local strategy. */
   async validateTrainee({ memberId, password }: Pick<TraineeLoginInput, 'memberId' | 'password'>) {
-    const key = attemptKey(Role.TRAINEE, memberId);
-    await this.attempts.assertNotLocked(key);
+    const typedKey = attemptKey(Role.TRAINEE, memberId);
+    await this.attempts.assertNotLocked(typedKey);
     const user = await this.users.findByMemberId(memberId);
+    // FR-ID-05: the old ID is an alias, so failures count against the
+    // account's current ID whichever one was typed (one lock per account).
+    const current = user?.traineeProfile?.memberId;
+    const key = current ? attemptKey(Role.TRAINEE, current) : typedKey;
+    if (key !== typedKey) await this.attempts.assertNotLocked(key);
     return this.checkPassword(user, password, key, BAD_ID_MESSAGE);
   }
 

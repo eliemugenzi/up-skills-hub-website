@@ -80,7 +80,7 @@ docs/  design/  DESIGN.md  CLAUDE.md
 ## Business rules (enforced in the API, mirrored in the UI)
 
 - **Roles:** visitor, trainee, employer, admin. Every endpoint is protected unless marked `@Public()`. Hiding a button in the web app is not access control.
-- **Trainees** cannot self-register. Only an admin creates them. The API generates a Trainee ID `USH-YYYY-NNNN`, emails a temporary password and forces a password change on first login.
+- **Trainees** cannot self-register. Only an admin creates them. The API generates a Trainee or Intern ID `USH-{YEAR}-{TRA|INT}-{CODE}-{NNNN}` (SRD 5.1: CODE is the first program's code, a language level's EN/FR, or the internship area ICT/BM/OF; numbered per year, type and code inside a transaction), emails a temporary password and forces a password change on first login. IDs issued before SRD 5.1 stay as login aliases (`legacy_member_id`).
 - **Employers** submit a sign-up request. The account stays `PENDING` until an admin approves it; on approval the API emails a generated password. Only approved employers can post tasks.
 - **Money:** integer RWF only, no decimals or floats. Display as `300,000 RWF` using the shared formatter.
 - **Posting fee:** `ceil(budget × feePercent / 100)` with a minimum fee. Defaults: fee 1%, minimum fee 500 RWF, minimum budget 10,000 RWF. All three are admin settings stored in the database, never constants.

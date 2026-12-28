@@ -27,6 +27,7 @@ export async function signInAsNewTrainee(
       phone: '0788 123 458',
       programs: internship ? [] : [{ slug: 'frontend-development', mode: 'ONSITE' }],
       academicInternship: internship,
+      internshipTrack: internship ? 'ICT' : null,
       email,
     },
   });

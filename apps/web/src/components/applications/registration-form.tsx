@@ -7,6 +7,7 @@ import {
   type EnrolmentInfo,
   GENDERS,
   HONEYPOT_FIELD,
+  INTERNSHIP_TRACKS,
   REFERRAL_SOURCES,
   registrationSchema,
   formatRwf,
@@ -54,7 +55,7 @@ const STEPS = ['learn', 'about', 'education', 'payment'] as const;
 
 /** Fields checked before leaving each step (the last step submits the whole form). */
 const STEP_FIELDS: FieldName[][] = [
-  ['programs', 'languageSlug', 'languageMode', 'academicInternship'],
+  ['programs', 'languageSlug', 'languageMode', 'academicInternship', 'internshipTrack'],
   ['fullName', 'email', 'phone', 'gender', 'country', 'homeAddress'],
   ['institution', 'fieldOfStudy', 'educationLevel', 'hasLaptop'],
   ['referralSource', 'message', 'feeTerms', 'consent'],
@@ -433,6 +434,39 @@ export function RegistrationForm({
                 </span>
               </span>
             </label>
+            {academicInternship ? (
+              <Field
+                id="internshipTrack"
+                label={t('fields.internshipArea')}
+                helper={t('fields.internshipAreaHint')}
+                required
+                error={errors.internshipTrack ? t('fields.internshipAreaError') : undefined}
+                className="mt-sm sm:w-96"
+              >
+                <Select
+                  id="internshipTrack"
+                  defaultValue=""
+                  aria-invalid={errors.internshipTrack ? true : undefined}
+                  aria-describedby={describedBy('internshipTrack', {
+                    helper: true,
+                    error: errors.internshipTrack,
+                  })}
+                  aria-required
+                  {...register('internshipTrack', {
+                    setValueAs: (value: string) => value || null,
+                  })}
+                >
+                  <option value="" disabled>
+                    {t('fields.internshipAreaPlaceholder')}
+                  </option>
+                  {INTERNSHIP_TRACKS.map((track) => (
+                    <option key={track} value={track}>
+                      {common(`internshipTracks.${track}`)}
+                    </option>
+                  ))}
+                </Select>
+              </Field>
+            ) : null}
           </div>
         </StepPanel>
 

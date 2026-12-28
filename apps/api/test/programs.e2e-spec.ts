@@ -45,7 +45,11 @@ describe('Programs (e2e, FR-CRS-01..03, FR-CRD-01)', () => {
   it('returns one program with its options, and 404 for an unknown slug', async () => {
     const res = await request(server).get('/api/programs/english-french-a1-a2').expect(200);
     expect(res.body.program.options).toMatchObject({ kind: 'LEVELS' });
-    expect(res.body.program.options.items[0]).toEqual({ slug: 'english-a1', label: 'English A1' });
+    expect(res.body.program.options.items[0]).toEqual({
+      slug: 'english-a1',
+      label: 'English A1',
+      code: 'EN',
+    });
     const missing = await request(server).get('/api/programs/cooking').expect(404);
     expect(missing.body.code).toBe('NOT_FOUND');
   });

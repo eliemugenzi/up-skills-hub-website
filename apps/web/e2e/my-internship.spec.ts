@@ -54,7 +54,7 @@ test('staff set up an internship; the intern submits work and it is reviewed', a
     email: EMAIL,
     internship: true,
   });
-  expect(memberId).toMatch(/^USH-INT-/);
+  expect(memberId).toMatch(/^USH-\d{4}-INT-ICT-\d{4}$/);
   const list = (await (
     await adminApi.get(`/api/admin/trainees?q=${encodeURIComponent(memberId)}`)
   ).json()) as { trainees: { id: string; memberId: string }[] };

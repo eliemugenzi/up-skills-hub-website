@@ -5,6 +5,7 @@ import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import {
   type CancelRegistrationInput,
+  type EnrolFromRegistrationInput,
   type EnrolFromRegistrationResponse,
   ErrorCode,
   MemberKind,
@@ -33,7 +34,8 @@ import {
 } from '../mailer/templates';
 import { choiceLine, ProgramsService } from '../programs/programs.service';
 import { StorageService } from '../storage/storage.service';
-import { TraineeAccountsService } from '../trainees/trainee-accounts.service';
+import { MemberIdService } from '../trainees/member-id.service';
+import { idBasis, TraineeAccountsService } from '../trainees/trainee-accounts.service';
 import { User } from '../users/user.entity';
 import { checkRegistrationFiles, type UploadedFile } from './registration-files';
 import { assertRegistrationMove } from './registration-status';
@@ -79,6 +81,7 @@ export class RegistrationsService {
     private readonly storage: StorageService,
     private readonly mailer: MailerService,
     private readonly accounts: TraineeAccountsService,
+    private readonly memberIds: MemberIdService,
     private readonly audit: AuditService,
     private readonly config: ConfigService<Env, true>,
   ) {}
@@ -134,6 +137,7 @@ export class RegistrationsService {
         referralSource: input.referralSource ?? null,
         message: input.message?.trim() || null,
         academicInternship: input.academicInternship,
+        internshipTrack: input.academicInternship ? (input.internshipTrack ?? null) : null,
         feeTermsAt: now,
         consentAt: now,
         paymentProofKey: keys.paymentProof ?? null,
@@ -188,13 +192,34 @@ export class RegistrationsService {
   }
 
   async get(id: string): Promise<RegistrationDetail> {
-    return toRegistrationDetail(await this.load(this.dataSource.manager, id));
+    const registration = await this.load(this.dataSource.manager, id);
+    return toRegistrationDetail(registration, await this.previewMemberId(registration));
+  }
+
+  /**
+   * FR-ID-01: the ID the account would get if created now; null once an
+   * account exists (from this registration or the same email) or when the
+   * first program has no code.
+   */
+  private async previewMemberId(registration: Registration): Promise<string | null> {
+    if (registration.traineeProfileId) return null;
+    if (registration.status === RegistrationStatus.CANCELLED) return null;
+    const existing = await this.dataSource
+      .getRepository(User)
+      .existsBy({ email: registration.email });
+    if (existing) return null;
+    const kind = registration.academicInternship ? MemberKind.INTERN : MemberKind.TRAINEE;
+    const choices = (registration.choices ?? []).toSorted((a, b) => a.sortOrder - b.sortOrder);
+    if (kind === MemberKind.TRAINEE && choices.length === 0) return null;
+    return this.memberIds.preview(idBasis(kind, choices, registration.internshipTrack));
   }
 
   /** The matching registrations as CSV, with the payment columns. */
   async exportCsv(query: RegistrationListQuery): Promise<string> {
     const registrations = await this.search(query, EXPORT_LIMIT, true);
-    return registrationsCsv(registrations.map(toRegistrationDetail));
+    return registrationsCsv(
+      registrations.map((registration) => toRegistrationDetail(registration)),
+    );
   }
 
   /** A stored upload, for an Admin to view; 404 when there is none. */
@@ -295,7 +320,11 @@ export class RegistrationsService {
    * followed programs are skipped). The login details are emailed after the
    * transaction commits.
    */
-  async enrol(id: string, adminId: string): Promise<EnrolFromRegistrationResponse> {
+  async enrol(
+    id: string,
+    adminId: string,
+    input: EnrolFromRegistrationInput = {},
+  ): Promise<EnrolFromRegistrationResponse> {
     let password: string | null = null;
     const outcome = await this.dataSource.transaction(async (manager) => {
       const registration = await this.load(manager, id, { lock: true });
@@ -308,9 +337,26 @@ export class RegistrationsService {
       }
       assertRegistrationMove(registration.status, RegistrationStatus.ACCOUNT_CREATED);
 
+      // SRD 5.1: the Admin may set or correct the internship area first.
+      const track = registration.academicInternship
+        ? (input.internshipTrack ?? registration.internshipTrack ?? null)
+        : null;
+      if (registration.academicInternship && !track) {
+        throw new ApiException(
+          HttpStatus.BAD_REQUEST,
+          ErrorCode.VALIDATION_FAILED,
+          'Choose the internship area before creating the account.',
+        );
+      }
+      if (track !== registration.internshipTrack) {
+        await manager
+          .getRepository(Registration)
+          .update(registration.id, { internshipTrack: track });
+      }
       let profile = await this.accounts.findByEmail(manager, registration.email);
       const created = profile === null;
       const choices = (registration.choices ?? []).toSorted((a, b) => a.sortOrder - b.sortOrder);
+      const kind = registration.academicInternship ? MemberKind.INTERN : MemberKind.TRAINEE;
       if (!profile) {
         password = generatePassword();
         const first = choices[0];
@@ -320,7 +366,8 @@ export class RegistrationsService {
             fullName: registration.fullName,
             email: registration.email,
             phone: registration.phone,
-            kind: registration.academicInternship ? MemberKind.INTERN : MemberKind.TRAINEE,
+            kind,
+            idBasis: idBasis(kind, choices, track),
             program: first ? choiceName(toChoiceView(first)) : null,
           },
           await hashPassword(password),
@@ -335,6 +382,7 @@ export class RegistrationsService {
           mode: choice.mode,
         })),
         registration.id,
+        track,
       );
 
       await manager.getRepository(Registration).update(registration.id, {

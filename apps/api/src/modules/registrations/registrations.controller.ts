@@ -32,6 +32,7 @@ import { OkResponseDto } from '../auth/auth.dto';
 import { type UploadedFile } from './registration-files';
 import {
   CancelRegistrationDto,
+  EnrolFromRegistrationDto,
   EnrolFromRegistrationResponseDto,
   RecordRegistrationPaymentDto,
   RegistrationCountsResponseDto,
@@ -214,7 +215,11 @@ export class AdminRegistrationsController {
    */
   @Post(':id/trainee')
   @ZodResponse({ status: 201, type: EnrolFromRegistrationResponseDto })
-  async enrol(@Param('id', ParseUUIDPipe) id: string, @CurrentUser() admin: AuthUser) {
-    return this.registrations.enrol(id, admin.id);
+  async enrol(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() body: EnrolFromRegistrationDto,
+    @CurrentUser() admin: AuthUser,
+  ) {
+    return this.registrations.enrol(id, admin.id, body);
   }
 }

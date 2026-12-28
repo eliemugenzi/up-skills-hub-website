@@ -14,6 +14,7 @@ import {
   type ProgramInput,
   programInputSchema,
   slugFrom,
+  suggestProgramCode,
   type TrainingCategory,
 } from '@up-skills-hub/shared';
 import { ExternalLink, Plus, X } from 'lucide-react';
@@ -42,6 +43,7 @@ type ListName = (typeof LISTS)[number];
 export interface ProgramForm {
   name: string;
   slug: string;
+  code: string;
   category: TrainingCategory;
   icon: (typeof CONTENT_ICONS)[number];
   shortDescription: string;
@@ -63,8 +65,18 @@ export interface ProgramForm {
   faqs: { question: string; answer: string }[];
   hasOptions: boolean;
   optionsKind: 'LEVELS' | 'EXAMS';
-  options: { id: string | null; label: string; visible: boolean; inUse: boolean }[];
+  options: { id: string | null; label: string; code: string; visible: boolean; inUse: boolean }[];
 }
+
+/** An empty code box means "none" (FR-ID-06). */
+const toCode = (value: string) => value.trim().toUpperCase() || null;
+/** Shows a code as it will be saved (FD, not fd) while the Admin types. */
+const upperCaseInput = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const input = event.target;
+  const caret = input.selectionStart;
+  input.value = input.value.toUpperCase();
+  if (caret !== null) input.setSelectionRange(caret, caret);
+};
 
 const toNumber = (value: string) => {
   const digits = value.replace(/[\s,]/g, '');
@@ -78,6 +90,7 @@ export function toProgramInput(values: ProgramForm): ProgramInput {
   return {
     name: values.name,
     slug: values.slug,
+    code: toCode(values.code),
     category: values.category,
     icon: values.icon,
     shortDescription: values.shortDescription,
@@ -99,7 +112,12 @@ export function toProgramInput(values: ProgramForm): ProgramInput {
     options: values.hasOptions
       ? {
           kind: values.optionsKind,
-          items: values.options.map(({ id, label, visible }) => ({ id, label, visible })),
+          items: values.options.map(({ id, label, code, visible }) => ({
+            id,
+            label,
+            code: values.optionsKind === 'LEVELS' ? toCode(code) : null,
+            visible,
+          })),
         }
       : null,
   };
@@ -114,6 +132,7 @@ function toForm(program: AdminProgram | null): ProgramForm {
   return {
     name: program?.name ?? '',
     slug: program?.slug ?? '',
+    code: program?.code ?? '',
     category: program?.category ?? 'SOFTWARE_DEVELOPMENT',
     icon: program?.icon ?? 'code',
     shortDescription: program?.shortDescription ?? '',
@@ -136,9 +155,10 @@ function toForm(program: AdminProgram | null): ProgramForm {
     hasOptions: Boolean(program?.options),
     optionsKind: program?.options?.kind ?? 'LEVELS',
     options:
-      program?.options?.items.map(({ id, label, visible, inUse }) => ({
+      program?.options?.items.map(({ id, label, code, visible, inUse }) => ({
         id,
         label,
+        code: code ?? '',
         visible,
         inUse,
       })) ?? [],
@@ -168,11 +188,14 @@ export function ProgramForm({
   program,
   registrationFee,
   aside,
+  takenCodes = [],
 }: {
   program: AdminProgram | null;
   registrationFee: number;
   /** The Files and Visibility panels, shown after the form's sections. */
   aside?: ReactNode;
+  /** Codes other programs use, so the one made from a new program's name is free. */
+  takenCodes?: string[];
 }) {
   const t = useTranslations('AdminPrograms.form');
   const tCategory = useTranslations('CourseCard.categories');
@@ -182,6 +205,8 @@ export function ProgramForm({
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const [slugEdited, setSlugEdited] = useState(Boolean(program));
+  // FR-ID-06: a new program's code follows its name until the Admin types one.
+  const [codeEdited, setCodeEdited] = useState(Boolean(program?.code));
   const methods = useForm<ProgramForm>({
     resolver: schemaResolver<ProgramForm>(programInputSchema, toProgramInput),
     defaultValues: toForm(program),
@@ -205,6 +230,8 @@ export function ProgramForm({
     modes,
     hasOptions,
     icon,
+    code,
+    optionsKind,
   ] = useWatch({
     control,
     name: [
@@ -217,11 +244,14 @@ export function ProgramForm({
       'modes',
       'hasOptions',
       'icon',
+      'code',
+      'optionsKind',
     ],
   });
   const faqs = useFieldArray({ control, name: 'faqs' });
   const options = useFieldArray({ control, name: 'options' });
   const slugLocked = program?.slugLocked ?? false;
+  const codeLocked = program?.codeLocked ?? false;
 
   const error = (name: string) => (get(errors, name) as { message?: string } | undefined)?.message;
 
@@ -281,8 +311,14 @@ export function ProgramForm({
             {...props}
             {...register(name, {
               onChange:
-                name === 'name' && !slugEdited && !slugLocked
-                  ? (event) => setValue('slug', slugFrom(event.target.value))
+                name === 'name'
+                  ? (event) => {
+                      const value = event.target.value;
+                      if (!slugEdited && !slugLocked) setValue('slug', slugFrom(value));
+                      if (!codeEdited && !codeLocked) {
+                        setValue('code', value.trim() ? suggestProgramCode(value, takenCodes) : '');
+                      }
+                    }
                   : undefined,
             })}
           />
@@ -343,6 +379,41 @@ export function ProgramForm({
                   error: error('slug'),
                 })}
                 {...register('slug', { onChange: () => setSlugEdited(true) })}
+              />
+            </Field>
+            <Field
+              id="program-code"
+              label={t('code')}
+              helper={
+                codeLocked
+                  ? t('codeLocked')
+                  : t(codeEdited ? 'codeHelper' : 'codeHelperAuto', {
+                      code: toCode(code ?? '') ?? 'FD',
+                    })
+              }
+              error={error('code')}
+              className="sm:w-80"
+            >
+              <Input
+                id="program-code"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                maxLength={4}
+                readOnly={codeLocked}
+                aria-readonly={codeLocked || undefined}
+                aria-invalid={error('code') ? true : undefined}
+                aria-describedby={describedBy('program-code', {
+                  helper: true,
+                  error: error('code'),
+                })}
+                {...register('code', {
+                  onChange: (event: React.ChangeEvent<HTMLInputElement>) => {
+                    upperCaseInput(event);
+                    // Emptied: back to following the name (the API also makes one).
+                    setCodeEdited(Boolean(event.target.value.trim()));
+                  },
+                })}
               />
             </Field>
             <div className="grid gap-lg sm:grid-cols-2">
@@ -545,6 +616,19 @@ export function ProgramForm({
                           autoComplete="off"
                           {...register(`options.${index}.label`)}
                         />
+                        {optionsKind === 'LEVELS' ? (
+                          <Input
+                            aria-label={t('optionCode', { number: index + 1 })}
+                            aria-invalid={error(`options.items.${index}.code`) ? true : undefined}
+                            placeholder={t('optionCodePlaceholder')}
+                            className="sm:w-24"
+                            maxLength={4}
+                            autoComplete="off"
+                            autoCapitalize="characters"
+                            spellCheck={false}
+                            {...register(`options.${index}.code`, { onChange: upperCaseInput })}
+                          />
+                        ) : null}
                         <Checkbox
                           id={`program-option-${index}-visible`}
                           label={t('optionVisible')}
@@ -570,6 +654,11 @@ export function ProgramForm({
                           {error(`options.items.${index}.label`)}
                         </p>
                       ) : null}
+                      {error(`options.items.${index}.code`) ? (
+                        <p className="text-body-sm text-error">
+                          {error(`options.items.${index}.code`)}
+                        </p>
+                      ) : null}
                     </li>
                   ))}
                 </ol>
@@ -585,7 +674,7 @@ export function ProgramForm({
                     size="compact"
                     className="self-start"
                     onClick={() =>
-                      options.append({ id: null, label: '', visible: true, inUse: false })
+                      options.append({ id: null, label: '', code: '', visible: true, inUse: false })
                     }
                   >
                     <Plus className="size-4" strokeWidth={1.75} aria-hidden />

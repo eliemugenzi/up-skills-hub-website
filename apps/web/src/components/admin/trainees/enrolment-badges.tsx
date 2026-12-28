@@ -33,6 +33,7 @@ export function EnrolmentBadges({
   stages?: string[];
 }) {
   const t = useTranslations('AdminTrainees');
+  const common = useTranslations('Common');
   const [awarding, setAwarding] = useState<EnrolmentView | null>(null);
   const [date, setDate] = useState(kigaliToday());
   const [error, setError] = useState<string | null>(null);
@@ -87,6 +88,11 @@ export function EnrolmentBadges({
                       <span className="inline-flex items-center gap-xs">
                         <MapPin className="size-3.5" strokeWidth={1.75} aria-hidden />
                         {t(`detail.mode.${enrolment.mode}`)}
+                      </span>
+                    ) : null}
+                    {enrolment.internshipTrack ? (
+                      <span>
+                        {`${common(`internshipTracks.${enrolment.internshipTrack}`)} (${enrolment.internshipTrack})`}
                       </span>
                     ) : null}
                     {completed && enrolment.completedOn ? (

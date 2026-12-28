@@ -69,7 +69,10 @@ export function toRegistrationSummary(registration: Registration): RegistrationS
   };
 }
 
-export function toRegistrationDetail(registration: Registration): RegistrationDetail {
+export function toRegistrationDetail(
+  registration: Registration,
+  nextMemberId: string | null = null,
+): RegistrationDetail {
   return {
     ...toRegistrationSummary(registration),
     gender: registration.gender,
@@ -77,6 +80,8 @@ export function toRegistrationDetail(registration: Registration): RegistrationDe
     homeAddress: registration.homeAddress,
     institution: registration.institution,
     fieldOfStudy: registration.fieldOfStudy,
+    internshipTrack: registration.internshipTrack,
+    nextMemberId,
     educationLevel: registration.educationLevel,
     hasLaptop: registration.hasLaptop,
     referralSource: registration.referralSource,

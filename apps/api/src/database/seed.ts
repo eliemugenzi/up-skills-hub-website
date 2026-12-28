@@ -21,7 +21,10 @@ const PASSWORD = process.env.SEED_PASSWORD ?? 'Kigali2026';
 const ADMIN_EMAIL = (process.env.SEED_ADMIN_EMAIL ?? 'admin@upskillshub.rw').toLowerCase();
 
 interface SeedMember {
+  /** SRD 5.1 ID. */
   memberId: string;
+  /** FR-ID-05: the pre-5.1 ID, kept as a login alias (the tests still sign in with it). */
+  legacyMemberId: string;
   fullName: string;
   email: string;
   program: string;
@@ -31,21 +34,24 @@ interface SeedMember {
 
 const members: SeedMember[] = [
   {
-    memberId: 'USH-2026-0001',
+    memberId: 'USH-2026-TRA-FD-0001',
+    legacyMemberId: 'USH-2026-0001',
     fullName: 'Aline Uwase',
     email: 'aline.trainee@example.com',
     program: 'Frontend Development',
     mustChangePassword: true,
   },
   {
-    memberId: 'USH-2026-0002',
+    memberId: 'USH-2026-TRA-BD-0001',
+    legacyMemberId: 'USH-2026-0002',
     fullName: 'Eric Mugisha',
     email: 'eric.trainee@example.com',
     program: 'Backend Development',
     mustChangePassword: false,
   },
   {
-    memberId: 'USH-INT-2026-0001',
+    memberId: 'USH-2026-INT-ICT-0001',
+    legacyMemberId: 'USH-INT-2026-0001',
     fullName: 'Grace Ingabire',
     email: 'grace.intern@example.com',
     program: 'Academic Internship · University',
@@ -92,7 +98,15 @@ async function seedAdmin(manager: EntityManager, passwordHash: string): Promise<
 }
 
 async function seedMember(manager: EntityManager, member: SeedMember, passwordHash: string) {
-  if (await manager.getRepository(TraineeProfile).existsBy({ memberId: member.memberId })) return;
+  const profiles = manager.getRepository(TraineeProfile);
+  const exists = await profiles.exists({
+    where: [
+      { memberId: member.memberId },
+      { memberId: member.legacyMemberId },
+      { legacyMemberId: member.legacyMemberId },
+    ],
+  });
+  if (exists) return;
   const user = await manager.getRepository(User).save(
     manager.getRepository(User).create({
       role: Role.TRAINEE,
@@ -106,6 +120,7 @@ async function seedMember(manager: EntityManager, member: SeedMember, passwordHa
   await manager.getRepository(TraineeProfile).insert({
     userId: user.id,
     memberId: member.memberId,
+    legacyMemberId: member.legacyMemberId,
     kind:
       memberKindOf(member.memberId) === MemberKind.INTERN ? MemberKind.INTERN : MemberKind.TRAINEE,
     fullName: member.fullName,

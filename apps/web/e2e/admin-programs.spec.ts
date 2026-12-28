@@ -24,15 +24,24 @@ test.afterAll(async () => {
 const stamp = Date.now();
 const name = `${E2E_PROGRAM_PREFIX} ${stamp}`;
 const slug = `e2e-program-${stamp}`;
+/** FR-ID-06: a unique 4-letter program code, e.g. "QBXK", from the stamp. */
+const code = [...String(stamp).slice(-4)].map((d) => 'QWXZJKVBYP'[Number(d)]).join('');
 const PDF = Buffer.from('%PDF-1.7\n1 0 obj << >> endobj\ntrailer << >>\n%%EOF');
 
 test('adds a hidden program, uploads its outline and publishes it', async ({ page }) => {
   await page.goto('/admin/programs');
   await expect(page.getByRole('heading', { level: 1, name: 'Programs' })).toBeVisible();
+  // FR-ID-06: programs whose IDs use level or area codes show those instead.
+  await expect(page.getByText('EN / FR', { exact: true }).first()).toBeVisible();
   await page.getByRole('link', { name: 'Add program' }).click();
 
   await page.getByLabel(/^Program name/).fill(name);
   await expect(page.getByLabel(/^Web address/)).toHaveValue(slug);
+  // FR-ID-06: a code is made from the name; the Admin may type another.
+  await expect(page.getByLabel(/^Program code/)).toHaveValue(/^[A-Z]{2,4}$/);
+  await expect(page.getByText(/^Made from the name/)).toBeVisible();
+  await page.getByLabel(/^Program code/).fill(code.toLowerCase());
+  await expect(page.getByLabel(/^Program code/)).toHaveValue(code);
   await page.getByLabel(/^Short description/).fill('Build things that matter.');
   await page.getByLabel(/^Tuition fee/).fill('60000');
   await page.getByLabel(/^Length/).fill('3');
@@ -96,6 +105,10 @@ test('edits the Academic Internship page', async ({ page }) => {
     page
       .getByRole('tab', { name: 'Academic Internship', selected: true })
       .or(page.getByRole('link', { name: 'Academic Internship', exact: true }).first()),
+  ).toBeVisible();
+  // FR-ID-06: the fixed area codes in Intern IDs.
+  await expect(
+    page.getByText(/ICT & Technology \(ICT\), Business & Management \(BM\), Other Fields \(OF\)/),
   ).toBeVisible();
   const intro = `Real projects, real mentors (${stamp}).`;
   await page.getByLabel(/^Page introduction/).fill(intro);

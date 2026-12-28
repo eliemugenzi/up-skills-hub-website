@@ -1,7 +1,12 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { type CourseMode, createTraineeSchema } from '@up-skills-hub/shared';
+import {
+  type CourseMode,
+  createTraineeSchema,
+  INTERNSHIP_TRACKS,
+  type InternshipTrack,
+} from '@up-skills-hub/shared';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -28,6 +33,7 @@ type FormValues = {
   email: string;
   phone: string;
   academicInternship: boolean;
+  internshipTrack: InternshipTrack | null;
   programs: PickerChoice[];
   languageSlug: string;
   languageMode?: CourseMode;
@@ -38,6 +44,7 @@ const EMPTY: FormValues = {
   email: '',
   phone: '',
   academicInternship: false,
+  internshipTrack: null,
   programs: [],
   languageSlug: '',
   languageMode: undefined,
@@ -80,6 +87,7 @@ export function CreateManual({
     setServerError(null);
     const result = await createTraineeAction({
       ...values,
+      internshipTrack: values.academicInternship ? values.internshipTrack : null,
       languageMode: values.languageSlug ? values.languageMode : undefined,
     });
     if (result.ok) {
@@ -187,6 +195,39 @@ export function CreateManual({
           />
         </div>
       </fieldset>
+
+      {intern ? (
+        <Field
+          id="manual-internship-track"
+          label={t('create.internshipArea')}
+          required
+          error={errors.internshipTrack?.message}
+          className="sm:w-96"
+        >
+          <Select
+            id="manual-internship-track"
+            defaultValue=""
+            aria-invalid={errors.internshipTrack ? true : undefined}
+            aria-describedby={describedBy('manual-internship-track', {
+              error: errors.internshipTrack,
+            })}
+            aria-required
+            {...register('internshipTrack', {
+              setValueAs: (value: string | null) => value || null,
+              onChange: () => clearErrors('internshipTrack'),
+            })}
+          >
+            <option value="" disabled>
+              {t('create.internshipAreaPlaceholder')}
+            </option>
+            {INTERNSHIP_TRACKS.map((track) => (
+              <option key={track} value={track}>
+                {common(`internshipTracks.${track}`)} ({track})
+              </option>
+            ))}
+          </Select>
+        </Field>
+      ) : null}
 
       <ProgramPicker
         programs={programs}

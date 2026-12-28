@@ -134,7 +134,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
     });
 
     it('keeps an intern’s recommendation letter, and ignores it for trainees', async () => {
-      await submit({ ...valid, academicInternship: true })
+      await submit({ ...valid, academicInternship: true, internshipTrack: 'ICT' })
         .attach('recommendationLetter', PDF, {
           filename: 'letter.pdf',
           contentType: 'application/pdf',
@@ -329,13 +329,17 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .post(`/api/admin/registrations/${id}/trainee`)
         .set('Cookie', admin)
         .expect(201);
-      expect(res.body).toEqual({ memberId: `USH-${year}-0001`, created: true, enrolments: 3 });
+      expect(res.body).toEqual({
+        memberId: `USH-${year}-TRA-MEB-0001`,
+        created: true,
+        enrolments: 3,
+      });
 
       const enrolments = await ctx.db.query(
         `SELECT p.slug, o.slug AS option, e.mode, e.status FROM enrolments e
          JOIN programs p ON p.id = e.program_id LEFT JOIN program_options o ON o.id = e.program_option_id
          JOIN trainee_profiles t ON t.id = e.trainee_profile_id WHERE t.member_id = $1 ORDER BY p.number`,
-        [`USH-${year}-0001`],
+        [`USH-${year}-TRA-MEB-0001`],
       );
       expect(enrolments).toEqual([
         { slug: 'ai-for-business', option: null, mode: 'ONLINE', status: 'ACTIVE' },
@@ -355,11 +359,11 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
 
       // The emailed temporary password works, and must be changed first (FR-AUTH-03).
       const welcome = ctx.mailer.lastTo('aline.uwase@example.com');
-      expect(welcome?.subject).toBe(`Your Up Skills Hub Trainee ID: USH-${year}-0001`);
+      expect(welcome?.subject).toBe(`Your Up Skills Hub Trainee ID: USH-${year}-TRA-MEB-0001`);
       const password = /Temporary password: (\S+)/.exec(welcome?.text ?? '')?.[1];
       const login = await request(server)
         .post('/api/auth/login/trainee')
-        .send({ memberId: `USH-${year}-0001`, password })
+        .send({ memberId: `USH-${year}-TRA-MEB-0001`, password })
         .expect(200);
       expect(login.body.user).toMatchObject({
         mustChangePassword: true,
@@ -373,11 +377,11 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .expect(409);
       expect(again.body.code).toBe('ALREADY_ENROLLED');
       const list = await request(server).get('/api/admin/registrations').set('Cookie', admin);
-      expect(list.body.registrations[0].memberId).toBe(`USH-${year}-0001`);
+      expect(list.body.registrations[0].memberId).toBe(`USH-${year}-TRA-MEB-0001`);
     });
 
     it('gives the internship track an intern ID', async () => {
-      await submit({ ...valid, academicInternship: true }).expect(201);
+      await submit({ ...valid, academicInternship: true, internshipTrack: 'ICT' }).expect(201);
       const [row] = await ctx.db.query(`SELECT id FROM registrations`);
       const admin = await loginAsAdmin(server, ctx.mailer);
       await ready(row.id, admin);
@@ -385,8 +389,82 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .post(`/api/admin/registrations/${row.id}/trainee`)
         .set('Cookie', admin)
         .expect(201);
-      expect(res.body.memberId).toBe(`USH-INT-${new Date().getFullYear()}-0001`);
+      expect(res.body.memberId).toBe(`USH-${new Date().getFullYear()}-INT-ICT-0001`);
       expect(res.body.enrolments).toBe(4);
+    });
+
+    it('previews the next ID and lets the Admin correct the internship area (FR-ID-01, SRD 5.1)', async () => {
+      const year = new Date().getFullYear();
+      await submit(valid).expect(201);
+      await submit({
+        ...valid,
+        email: 'intern@example.com',
+        academicInternship: true,
+        internshipTrack: 'ICT',
+      }).expect(201);
+      const rows: { id: string; academic_internship: boolean }[] = await ctx.db.query(
+        `SELECT id, academic_internship FROM registrations`,
+      );
+      const trainee = rows.find((row) => !row.academic_internship)!.id;
+      const intern = rows.find((row) => row.academic_internship)!.id;
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const detail = async (id: string) =>
+        (
+          await request(server)
+            .get(`/api/admin/registrations/${id}`)
+            .set('Cookie', admin)
+            .expect(200)
+        ).body.registration;
+      expect((await detail(trainee)).nextMemberId).toBe(`USH-${year}-TRA-MEB-0001`);
+      expect(await detail(intern)).toMatchObject({
+        internshipTrack: 'ICT',
+        nextMemberId: `USH-${year}-INT-ICT-0001`,
+      });
+
+      await ready(intern, admin);
+      await request(server)
+        .post(`/api/admin/registrations/${intern}/trainee`)
+        .set('Cookie', admin)
+        .send({ internshipTrack: 'XX' })
+        .expect(400);
+      const res = await request(server)
+        .post(`/api/admin/registrations/${intern}/trainee`)
+        .set('Cookie', admin)
+        .send({ internshipTrack: 'BM' })
+        .expect(201);
+      expect(res.body.memberId).toBe(`USH-${year}-INT-BM-0001`);
+      expect(await detail(intern)).toMatchObject({ internshipTrack: 'BM', nextMemberId: null });
+      const tracks = await ctx.db.query(
+        `SELECT e.internship_track FROM enrolments e JOIN programs p ON p.id = e.program_id
+          WHERE p.kind = 'INTERNSHIP'`,
+      );
+      expect(tracks).toEqual([{ internship_track: 'BM' }]);
+    });
+
+    it('explains when the first program has no code yet', async () => {
+      await ctx.db.query(
+        `UPDATE programs SET code = NULL WHERE slug = 'microsoft-excel-for-business'`,
+      );
+      const id = await registrationId();
+      const admin = await loginAsAdmin(server, ctx.mailer);
+      const detail = await request(server)
+        .get(`/api/admin/registrations/${id}`)
+        .set('Cookie', admin)
+        .expect(200);
+      expect(detail.body.registration.nextMemberId).toBeNull();
+      await ready(id, admin);
+      const res = await request(server)
+        .post(`/api/admin/registrations/${id}/trainee`)
+        .set('Cookie', admin)
+        .expect(409);
+      expect(res.body).toMatchObject({
+        code: 'PROGRAM_CODE_MISSING',
+        message:
+          'Microsoft Excel for Business has no program code yet. Add one in Programs, then create the account.',
+      });
+      expect(
+        (await ctx.db.query(`SELECT count(*)::int AS n FROM users WHERE role = 'TRAINEE'`))[0].n,
+      ).toBe(0);
     });
 
     it('adds the programs to an existing trainee with the same email, skipping repeats', async () => {
@@ -551,6 +629,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         fullName: 'Patrick Habimana',
         email: 'patrick@example.com',
         academicInternship: true,
+        internshipTrack: 'ICT',
       }).expect(201);
       const admin = await loginAsAdmin(server, ctx.mailer);
       const names = async (query: string) => {

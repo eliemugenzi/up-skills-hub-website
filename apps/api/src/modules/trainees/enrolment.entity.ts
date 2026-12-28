@@ -1,4 +1,10 @@
-import { COURSE_MODES, type CourseMode, EnrolmentStatus } from '@up-skills-hub/shared';
+import {
+  COURSE_MODES,
+  type CourseMode,
+  EnrolmentStatus,
+  INTERNSHIP_TRACKS,
+  type InternshipTrack,
+} from '@up-skills-hub/shared';
 import { Column, Entity, Index, JoinColumn, ManyToOne } from 'typeorm';
 import { BaseEntity } from '../../database/base.entity';
 import { Program, ProgramOption } from '../programs/program.entity';
@@ -47,6 +53,16 @@ export class Enrolment extends BaseEntity {
   /** Null for the internship. */
   @Column({ type: 'enum', enum: COURSE_MODES, enumName: 'course_mode', nullable: true })
   mode: CourseMode | null;
+
+  /** SRD 5.1: the intern's area (ICT, BM, OF) for the Academic Internship; null otherwise. */
+  @Column({
+    name: 'internship_track',
+    type: 'enum',
+    enum: INTERNSHIP_TRACKS,
+    enumName: 'internship_track',
+    nullable: true,
+  })
+  internshipTrack: InternshipTrack | null;
 
   @Column({
     type: 'enum',

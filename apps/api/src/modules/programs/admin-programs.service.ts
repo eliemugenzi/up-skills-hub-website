@@ -4,6 +4,8 @@ import {
   type AdminProgram,
   type AdminProgramSummary,
   ErrorCode,
+  INTERNSHIP_TRACKS,
+  suggestProgramCode,
   type InternshipInputParsed,
   isPdf,
   type MoveDirection,
@@ -57,7 +59,10 @@ export class AdminProgramsService {
 
   async list(): Promise<AdminProgramSummary[]> {
     const [programs, usage] = await Promise.all([
-      this.dataSource.getRepository(Program).find({ order: { sortOrder: 'ASC', number: 'ASC' } }),
+      this.dataSource.getRepository(Program).find({
+        relations: { options: true },
+        order: { sortOrder: 'ASC', number: 'ASC' },
+      }),
       this.usage(),
     ]);
     return programs.map((program) => {
@@ -67,6 +72,8 @@ export class AdminProgramsService {
         kind: program.kind,
         number: program.number,
         slug: program.slug,
+        code: program.code,
+        levelCodes: levelCodesOf(program),
         name: program.name,
         category: program.category,
         fee: program.fee,
@@ -93,7 +100,10 @@ export class AdminProgramsService {
       this.optionsInUse((program.options ?? []).map((option) => option.id)),
     ]);
     const used = usage.get(id) ?? { enrolled: 0, registered: 0 };
-    return toAdminProgram(program, used.enrolled + used.registered === 0, optionsInUse);
+    const codeLocked = program.code
+      ? await codeInUse(this.dataSource.manager, program.code)
+      : false;
+    return toAdminProgram(program, used.enrolled + used.registered === 0, optionsInUse, codeLocked);
   }
 
   /** A new program starts hidden, numbered after the last one. */
@@ -101,6 +111,8 @@ export class AdminProgramsService {
     const id = await this.dataSource.transaction(async (manager) => {
       await manager.query('LOCK TABLE "programs" IN SHARE ROW EXCLUSIVE MODE');
       await this.checkSlugFree(manager, input.slug);
+      const code = await this.codeOrNew(manager, input.name, input.code, input.options, null);
+      await this.checkCodes(manager, code, input.options, null);
       const { number, sortOrder } = await this.nextPosition(manager);
       const repo = manager.getRepository(Program);
       const saved = await repo.save(
@@ -108,6 +120,7 @@ export class AdminProgramsService {
           ...programFields(input),
           kind: 'TRAINING',
           slug: input.slug,
+          code,
           number,
           sortOrder,
           isPublished: false,
@@ -126,15 +139,24 @@ export class AdminProgramsService {
       const program = await this.lockTraining(manager, id);
       const slug = program.slugLockedAt ? program.slug : input.slug;
       if (slug !== program.slug) await this.checkSlugFree(manager, slug, id);
+      // FR-ID-06: a code already in an issued ID never changes.
+      const code =
+        program.code && (await codeInUse(manager, program.code))
+          ? program.code
+          : await this.codeOrNew(manager, input.name, input.code, input.options, id);
+      await this.checkCodes(manager, code, input.options, id);
       // Moving to another category puts the program at the end of it.
       const sortOrder =
         input.category === program.category
           ? program.sortOrder
           : (await this.nextPosition(manager)).sortOrder;
-      await manager.getRepository(Program).update(id, { ...programFields(input), slug, sortOrder });
+      await manager
+        .getRepository(Program)
+        .update(id, { ...programFields(input), slug, code, sortOrder });
       await this.syncOptions(manager, program, input.options);
       await this.record(manager, actorId, 'program.update', program, {
         ...(slug !== program.slug ? { slug: { from: program.slug, to: slug } } : {}),
+        ...(code !== program.code ? { code: { from: program.code, to: code } } : {}),
       });
     });
     return this.get(id);
@@ -164,6 +186,19 @@ export class AdminProgramsService {
           ...columns,
           name: `${source.name} (copy)`.slice(0, PROGRAM_NAME_MAX),
           slug,
+          // Codes are unique: the copy gets the next free one for its name.
+          code: await this.codeOrNew(
+            manager,
+            source.name,
+            null,
+            options?.length
+              ? {
+                  kind: source.optionsKind ?? 'EXAMS',
+                  items: options.map((option) => ({ code: option.code })),
+                }
+              : null,
+            null,
+          ),
           number,
           sortOrder,
           isPublished: false,
@@ -177,6 +212,7 @@ export class AdminProgramsService {
             programId: copy.id,
             slug: await this.freeOptionSlug(manager, `${slug}-${slugFrom(option.label)}`),
             label: option.label,
+            code: option.code,
             visible: option.visible,
             sortOrder: option.sortOrder,
           }),
@@ -451,17 +487,90 @@ export class AdminProgramsService {
     if (removed.length) await repo.delete({ id: In(removed.map((option) => option.id)) });
     for (const [index, item] of items.entries()) {
       if (item.id) {
-        await repo.update(item.id, { label: item.label, visible: item.visible, sortOrder: index });
+        const existing = current.find((option) => option.id === item.id)!;
+        const code =
+          existing.code && (await codeInUse(manager, existing.code))
+            ? existing.code
+            : (item.code ?? null);
+        await repo.update(item.id, {
+          label: item.label,
+          code,
+          visible: item.visible,
+          sortOrder: index,
+        });
       } else {
         await repo.save(
           repo.create({
             programId: program.id,
             slug: await this.freeOptionSlug(manager, `${program.slug}-${slugFrom(item.label)}`),
             label: item.label,
+            code: item.code ?? null,
             visible: item.visible,
             sortOrder: index,
           }),
         );
+      }
+    }
+  }
+
+  /**
+   * FR-ID-06: a program code is unique among programs and differs from the
+   * internship area codes and other programs' language level codes (EN, FR),
+   * so every ID series names one thing. Level codes may repeat across
+   * programs (EN is English at every level).
+   */
+  /**
+   * FR-ID-06: the code typed, or one made from the name (Frontend Development
+   * → FD, the next free one if taken). None when every language level has
+   * its own code (English & French A1–A2), as IDs then use the level's code.
+   */
+  private async codeOrNew(
+    manager: EntityManager,
+    name: string,
+    code: string | null,
+    options: { kind: string; items: { code?: string | null }[] } | null,
+    exceptId: string | null,
+  ): Promise<string | null> {
+    if (code) return code;
+    if (options?.kind === 'LEVELS' && options.items.every((item) => item.code)) return null;
+    const programs = await manager
+      .getRepository(Program)
+      .find({ relations: { options: true }, select: { id: true, code: true } });
+    const taken = programs
+      .filter((program) => program.id !== exceptId)
+      .flatMap((program) => [program.code, ...(program.options ?? []).map((o) => o.code)])
+      .filter((value): value is string => Boolean(value));
+    return suggestProgramCode(name, taken);
+  }
+
+  private async checkCodes(
+    manager: EntityManager,
+    code: string | null,
+    options: ProgramInputParsed['options'],
+    exceptId: string | null,
+  ): Promise<void> {
+    const others = await manager
+      .getRepository(Program)
+      .find({ relations: { options: true }, select: { id: true, name: true, code: true } });
+    const rest = others.filter((program) => program.id !== exceptId);
+    const reserved = new Map<string, string>(
+      INTERNSHIP_TRACKS.map((track) => [track, 'an internship area']),
+    );
+    const levelCodes = new Map<string, string>();
+    for (const program of rest) {
+      if (program.code) reserved.set(program.code, program.name);
+      for (const option of program.options ?? []) {
+        if (option.code) levelCodes.set(option.code, `${program.name} levels`);
+      }
+    }
+    if (code) {
+      const owner = reserved.get(code) ?? levelCodes.get(code);
+      if (owner) throw codeTaken(['code'], code, owner);
+    }
+    for (const [index, item] of (options?.items ?? []).entries()) {
+      const owner = item.code ? reserved.get(item.code) : undefined;
+      if (item.code && (owner || item.code === code)) {
+        throw codeTaken(['options', 'items', index, 'code'], item.code, owner ?? 'this program');
       }
     }
   }
@@ -593,10 +702,37 @@ function outlineName(original: string | undefined): string {
   return name ? (name.toLowerCase().endsWith('.pdf') ? name : `${name}.pdf`) : 'outline.pdf';
 }
 
+/** FR-ID-06: an issued Trainee ID uses the code (certificates join in Phase 4b, PR 3). */
+async function codeInUse(manager: EntityManager, code: string): Promise<boolean> {
+  const rows: unknown[] = await manager.query(
+    `SELECT 1 FROM "trainee_profiles" WHERE "member_id" LIKE $1 LIMIT 1`,
+    [`USH-____-TRA-${code}-%`],
+  );
+  return rows.length > 0;
+}
+
+/** FR-ID-06: the codes in IDs when a program has none of its own (EN / FR, ICT / BM / OF). */
+function levelCodesOf(program: Program): string[] {
+  if (program.code) return [];
+  if (program.kind === 'INTERNSHIP') return [...INTERNSHIP_TRACKS];
+  const sorted = [...(program.options ?? [])].sort((a, b) => a.sortOrder - b.sortOrder);
+  return [...new Set(sorted.flatMap((option) => (option.code ? [option.code] : [])))];
+}
+
+function codeTaken(path: (string | number)[], code: string, owner: string): ApiException {
+  return new ApiException(
+    HttpStatus.CONFLICT,
+    ErrorCode.PROGRAM_CODE_TAKEN,
+    `${code} is already used by ${owner}.`,
+    [{ path, message: `${code} is already used by ${owner}.` }],
+  );
+}
+
 function toAdminProgram(
   program: Program,
   deletable: boolean,
   optionsInUse: Set<string>,
+  codeLocked = false,
 ): AdminProgram {
   const options = (program.options ?? []).toSorted((a, b) => a.sortOrder - b.sortOrder);
   return {
@@ -604,6 +740,8 @@ function toAdminProgram(
     number: program.number,
     slug: program.slug,
     slugLocked: program.slugLockedAt !== null,
+    code: program.code,
+    codeLocked,
     published: program.isPublished,
     deletable,
     name: program.name,
@@ -635,6 +773,7 @@ function toAdminProgram(
               id: option.id,
               slug: option.slug,
               label: option.label,
+              code: option.code,
               visible: option.visible,
               inUse: optionsInUse.has(option.id),
             })),

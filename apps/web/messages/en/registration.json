@@ -63,7 +63,11 @@
       "countryNoResults": "No country matches your search.",
       "phonePlaceholderOther": "Your phone number",
       "recommendationLetter": "Recommendation letter",
-      "recommendationLetterHelper": "From your school or university. PDF, max 5 MB. You can also bring it to {office}."
+      "recommendationLetterHelper": "From your school or university. PDF, max 5 MB. You can also bring it to {office}.",
+      "internshipArea": "Internship area",
+      "internshipAreaHint": "Your field of study decides who mentors you and is part of your Intern ID.",
+      "internshipAreaPlaceholder": "Choose your area",
+      "internshipAreaError": "Choose your internship area."
     },
     "genders": {
       "FEMALE": "Female",
