@@ -38,13 +38,19 @@ export function SettingsSection({
   title,
   intro,
   action,
+  id,
 }: {
   title: string;
   intro: string;
   action?: ReactNode;
+  /** Anchor for links into the section, e.g. /admin/settings#trainers. */
+  id?: string;
 }) {
   return (
-    <div className="flex flex-col gap-md sm:flex-row sm:items-end sm:justify-between">
+    <div
+      id={id}
+      className="flex scroll-mt-xl flex-col gap-md sm:flex-row sm:items-end sm:justify-between"
+    >
       <div className="flex max-w-prose flex-col gap-xs">
         <h2 className="text-h3 text-on-surface">{title}</h2>
         <p className="text-body-sm text-on-surface-variant">{intro}</p>

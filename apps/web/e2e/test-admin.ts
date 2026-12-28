@@ -353,3 +353,28 @@ export async function removeTestTrainers(): Promise<void> {
     await db.end();
   }
 }
+
+/** Walk-ins the AD15 flow creates (and their certificates); removed before and after it. */
+export const E2E_CERTIFICATE_PREFIX = 'e2e-certificate-';
+
+export async function removeCertificateTestData(): Promise<void> {
+  const db = new Client({ connectionString: databaseUrl() });
+  await db.connect();
+  try {
+    const people = `SELECT tp.id FROM trainee_profiles tp JOIN users u ON u.id = tp.user_id
+                     WHERE u.email LIKE $1`;
+    const pattern = `${E2E_CERTIFICATE_PREFIX}%@example.com`;
+    await db.query(
+      `DELETE FROM audit_logs WHERE entity_id IN (SELECT id FROM certificates
+         WHERE trainee_profile_id IN (${people}))`,
+      [pattern],
+    );
+    // Certificates are never deleted by the app (RESTRICT); a test removes its own.
+    await db.query(`DELETE FROM certificates WHERE trainee_profile_id IN (${people})`, [pattern]);
+    await db.query(`DELETE FROM audit_logs WHERE entity_id IN (${people})`, [pattern]);
+    await db.query(`DELETE FROM trainee_profiles WHERE id IN (${people})`, [pattern]);
+    await db.query(`DELETE FROM users WHERE email LIKE $1`, [pattern]);
+  } finally {
+    await db.end();
+  }
+}

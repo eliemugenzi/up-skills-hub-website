@@ -1,5 +1,6 @@
 import {
   Award,
+  BadgeCheck,
   BarChart2,
   BookOpen,
   Briefcase,
@@ -65,6 +66,7 @@ export const DASHBOARD_NAV: Record<DashboardNavKind, DashboardNavGroup[]> = {
           count: 'newRegistrations',
         },
         { key: 'trainees', icon: Users, href: '/admin/trainees' },
+        { key: 'certificates', icon: BadgeCheck, href: '/admin/certificates' },
         { key: 'employers', icon: Building2, href: '/admin/employers', count: 'pendingEmployers' },
       ],
     },
