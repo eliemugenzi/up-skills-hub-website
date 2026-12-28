@@ -1,0 +1,18 @@
+{
+  "Maintenance": {
+    "metaTitle": "Scheduled maintenance",
+    "badge": "Scheduled update",
+    "title": "We're improving Up Skills Hub",
+    "estimated": "Estimated return",
+    "backIn": "Back in {time}",
+    "backInMinutes": "Back in about {minutes, plural, one {# minute} other {# minutes}}.",
+    "soon": "Back soon",
+    "anyMinute": "Back any minute now",
+    "around": "around {time} Kigali time",
+    "changing": "What's changing",
+    "contactLabel": "Contact Up Skills Hub",
+    "whatsapp": "WhatsApp",
+    "newTab": "(opens in a new tab)",
+    "copyright": "© {year} Up Skills Hub"
+  }
+}

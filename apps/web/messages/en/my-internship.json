@@ -1,0 +1,110 @@
+{
+  "MyInternship": {
+    "metaTitle": "My internship",
+    "title": "My internship",
+    "viewPublicProfile": "View public profile",
+    "newTab": "(opens in a new tab)",
+    "overline": "Academic Internship",
+    "levels": {
+      "SECONDARY": "Secondary school",
+      "UNIVERSITY": "University",
+      "GRADUATE": "Master's",
+      "OTHER": "Other"
+    },
+    "status": {
+      "ACTIVE": "In progress",
+      "COMPLETED": "Completed",
+      "WITHDRAWN": "Withdrawn"
+    },
+    "started": "Started {date}",
+    "duration": "Based on your recommendation letter: {months, plural, one {# month} other {# months}}",
+    "durationUnknown": "Length based on your recommendation letter",
+    "completedOn": "Completed {date}",
+    "stages": {
+      "title": "Internship stages",
+      "of": "Stage {current} of {total}",
+      "done": "{total} of {total} completed",
+      "notStarted": "Up Skills Hub will set your stage after registration.",
+      "stateDone": "done",
+      "stateCurrent": "current stage"
+    },
+    "project": {
+      "overline": "My project",
+      "waitingTitle": "Your mentor will assign your project after orientation",
+      "waitingText": "During orientation you'll review your goals and be matched to a real project with a local organisation.",
+      "meeting": "Next meeting: {meeting}",
+      "deliverables": "Deliverables",
+      "noDeliverables": "Your mentor hasn't added deliverables yet.",
+      "due": "Due {date}",
+      "noDue": "No due date",
+      "statuses": {
+        "PENDING": "To do",
+        "SUBMITTED": "Submitted",
+        "APPROVED": "Approved",
+        "CHANGES_REQUESTED": "Changes requested"
+      },
+      "submittedFile": "Your file: {name} ({size})",
+      "openFile": "Open {name}",
+      "yourNote": "Your note: {note}",
+      "mentorComment": "Mentor: {comment}",
+      "submit": "Submit a deliverable",
+      "allDone": "Every deliverable is submitted or approved."
+    },
+    "submit": {
+      "title": "Submit a deliverable",
+      "deliverable": "Deliverable",
+      "file": "File",
+      "fileHelp": "PDF, Word, Excel, PowerPoint, ZIP or image (PNG, JPG, WebP), up to 10 MB.",
+      "drop": "Drag and drop your file here, or",
+      "browse": "browse",
+      "choose": "Choose file",
+      "remove": "Remove {name}",
+      "note": "Note for your mentor",
+      "noteHelp": "What you did, or what you'd like feedback on.",
+      "optional": "Optional",
+      "replaces": "This replaces the file you sent before.",
+      "cancel": "Cancel",
+      "send": "Submit",
+      "sent": "Submitted. Your mentor has been told.",
+      "chooseFile": "Choose a file to submit.",
+      "tooBig": "Files can be up to 10 MB.",
+      "wrongType": "Upload a PDF, Word, Excel, PowerPoint, ZIP or image file."
+    },
+    "completed": {
+      "title": "Internship completed",
+      "text": "Well done. Every deliverable was approved on {date}."
+    },
+    "mentor": {
+      "overline": "Mentor",
+      "none": "Up Skills Hub will introduce your mentor soon.",
+      "meeting": "Next meeting: {meeting}",
+      "message": "Message mentor",
+      "messageLabel": "Email {name}"
+    },
+    "documents": {
+      "title": "Documents",
+      "letter": "Recommendation letter",
+      "agreement": "Internship agreement",
+      "received": "Received",
+      "missing": "Not received",
+      "signed": "Signed {date}",
+      "notSigned": "Not signed yet"
+    },
+    "fees": {
+      "title": "Fees",
+      "recorded": "Recorded by Up Skills Hub",
+      "program": "Program fee",
+      "mentorship": "Mentorship & certificate fee",
+      "registration": "Registration fee",
+      "paid": "Paid",
+      "paidOn": "Paid {date}",
+      "notRecorded": "Not recorded",
+      "unknown": "Up Skills Hub will confirm your fees."
+    },
+    "empty": {
+      "title": "No internship yet",
+      "text": "When Up Skills Hub confirms your Academic Internship registration, it appears here.",
+      "action": "About the internship"
+    }
+  }
+}

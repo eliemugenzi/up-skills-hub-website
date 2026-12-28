@@ -856,3 +856,55 @@ export function disputeResolvedEmail(
     ],
   );
 }
+
+/** I2 (FR-INT-01): tells staff an intern submitted a deliverable. */
+export function deliverableSubmittedEmail(
+  intern: { fullName: string; memberId: string },
+  deliverable: { title: string },
+  adminUrl: string,
+): EmailMessage {
+  return email(
+    `Deliverable submitted: ${intern.fullName}`,
+    `${intern.fullName} submitted “${deliverable.title}”.`,
+    [
+      { type: 'heading', overline: 'Academic Internship', text: 'New deliverable to review' },
+      {
+        type: 'details',
+        rows: [
+          { label: 'Intern', value: `${intern.fullName} (${intern.memberId})` },
+          { label: 'Deliverable', value: deliverable.title },
+        ],
+      },
+      { type: 'button', label: 'Review it', url: adminUrl },
+    ],
+  );
+}
+
+/** I2: tells the intern their deliverable was approved, or what to change. */
+export function deliverableReviewedEmail(
+  fullName: string,
+  deliverable: { title: string },
+  approved: boolean,
+  comment: string | null,
+  internshipUrl: string,
+): EmailMessage {
+  const text = approved
+    ? `Your deliverable “${deliverable.title}” was approved.`
+    : `Your mentor asked for changes to “${deliverable.title}”.`;
+  return email(approved ? 'Deliverable approved' : 'Changes requested on your deliverable', text, [
+    {
+      type: 'heading',
+      overline: 'Academic Internship',
+      text: approved ? 'Approved' : 'Changes requested',
+    },
+    { type: 'paragraph', text: `Hello ${fullName},` },
+    {
+      type: 'status',
+      tone: approved ? 'success' : 'warning',
+      label: approved ? 'Approved' : 'Changes requested',
+      text,
+    },
+    ...(comment ? [{ type: 'paragraph' as const, text: `Comment: ${comment}` }] : []),
+    { type: 'button', label: 'Open My internship', url: internshipUrl },
+  ]);
+}

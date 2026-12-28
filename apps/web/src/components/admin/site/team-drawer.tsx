@@ -40,6 +40,7 @@ export function TeamDrawer({ member }: { member?: AdminTeamMember }) {
     name: member?.name ?? '',
     role: member?.role ?? '',
     linkedinUrl: member?.linkedinUrl ?? '',
+    email: member?.email ?? '',
     visible: member?.visible ?? true,
   };
   const {
@@ -81,7 +82,12 @@ export function TeamDrawer({ member }: { member?: AdminTeamMember }) {
     }
     for (const [field, message] of Object.entries(result.fieldErrors ?? {})) {
       if (field === 'photo') setPhotoError(message);
-      else if (field === 'name' || field === 'role' || field === 'linkedinUrl') {
+      else if (
+        field === 'name' ||
+        field === 'role' ||
+        field === 'linkedinUrl' ||
+        field === 'email'
+      ) {
         setError(field, { message });
       }
     }
@@ -170,6 +176,26 @@ export function TeamDrawer({ member }: { member?: AdminTeamMember }) {
                 error: errors.linkedinUrl,
               })}
               {...register('linkedinUrl')}
+            />
+          </Field>
+          <Field
+            id={`${id}-email`}
+            label={t('team.email')}
+            optionalLabel={t('optional')}
+            helper={t('team.emailHelper')}
+            error={errors.email?.message}
+          >
+            <Input
+              id={`${id}-email`}
+              type="email"
+              inputMode="email"
+              autoComplete="off"
+              aria-invalid={errors.email ? true : undefined}
+              aria-describedby={describedBy(`${id}-email`, {
+                helper: true,
+                error: errors.email,
+              })}
+              {...register('email')}
             />
           </Field>
           <Checkbox id={`${id}-visible`} label={t('team.visible')} {...register('visible')} />

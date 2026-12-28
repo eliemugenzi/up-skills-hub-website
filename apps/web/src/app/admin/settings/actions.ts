@@ -3,6 +3,7 @@
 import {
   changePasswordSchema,
   inviteAdminSchema,
+  maintenanceInputSchema,
   marketplaceFeesSchema,
   updateAdminAccountSchema,
 } from '@up-skills-hub/shared';
@@ -72,4 +73,11 @@ export async function saveFeesAction(input: unknown) {
   const parsed = marketplaceFeesSchema.safeParse(input);
   if (!parsed.success) return invalidInput(parsed);
   return adminCall((api) => api.PUT('/api/admin/settings/fees', { body: parsed.data }));
+}
+
+/** S5: maintenance mode on or off, with the expected return and what's changing. */
+export async function saveMaintenanceAction(input: unknown) {
+  const parsed = maintenanceInputSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed);
+  return adminCall((api) => api.PUT('/api/admin/settings/maintenance', { body: parsed.data }));
 }

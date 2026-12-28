@@ -16,6 +16,8 @@ const CATALOGUE_WRITES = /(admin-programs|admin-marketplace)\.spec\.ts/;
 // `test:e2e:headed` (E2E_WATCH=1): the user watches a few specs in a visible
 // browser. Then the desktop project runs the catalogue specs as well, so a
 // watched spec doesn't wait for the whole suite to run first.
+/** Turns maintenance mode on, which would shut every other spec out: runs last, alone. */
+const MAINTENANCE = /maintenance\.spec\.ts/;
 const watching = process.env.E2E_WATCH === '1';
 
 export default defineConfig({
@@ -39,14 +41,14 @@ export default defineConfig({
       name: 'desktop',
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['admin-setup'],
-      testIgnore: watching ? undefined : CATALOGUE_WRITES,
+      testIgnore: watching ? MAINTENANCE : [CATALOGUE_WRITES, MAINTENANCE],
     },
     // DESIGN.md / NFR-02: everything must work from 360px wide.
     {
       name: 'mobile-360',
       use: { ...devices['Desktop Chrome'], viewport: { width: 360, height: 740 } },
       dependencies: ['admin-setup'],
-      testIgnore: CATALOGUE_WRITES,
+      testIgnore: [CATALOGUE_WRITES, MAINTENANCE],
     },
     // AD5 adds and publishes programs, which would change the counts other
     // specs check (42 programs, 37 checkboxes…), so it runs after them.
@@ -55,6 +57,12 @@ export default defineConfig({
       testMatch: CATALOGUE_WRITES,
       use: { ...devices['Desktop Chrome'] },
       dependencies: ['desktop', 'mobile-360'],
+    },
+    {
+      name: 'maintenance',
+      testMatch: MAINTENANCE,
+      use: { ...devices['Desktop Chrome'] },
+      dependencies: ['catalogue'],
     },
   ],
   // Fresh servers every run (never reused), so the test database is always rebuilt.

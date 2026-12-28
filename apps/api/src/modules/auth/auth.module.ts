@@ -5,6 +5,8 @@ import { JwtModule } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { SettingsModule } from '../settings/settings.module';
+import { MaintenanceGuard } from '../../common/guards/maintenance.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { type Env } from '../../config/env';
 import { UsersModule } from '../users/users.module';
@@ -28,6 +30,7 @@ import {
     UsersModule,
     PassportModule,
     TypeOrmModule.forFeature([Session, PasswordResetToken, AdminLoginChallenge, LoginAttempt]),
+    SettingsModule,
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService<Env, true>) => ({
@@ -51,6 +54,8 @@ import {
     // Every endpoint needs a login unless it is @Public(); then @Roles() is checked.
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: RolesGuard },
+    // S5: while maintenance mode is on, only admins get through.
+    { provide: APP_GUARD, useClass: MaintenanceGuard },
   ],
 })
 export class AuthModule {}

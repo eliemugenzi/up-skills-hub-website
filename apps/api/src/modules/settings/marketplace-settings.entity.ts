@@ -27,4 +27,14 @@ export class MarketplaceSettings {
   /** T7 (FR-TRN-01): monthly training fees are due by this day of each month. */
   @Column({ name: 'training_fee_due_day', type: 'smallint', default: 5 })
   trainingFeeDueDay: number;
+
+  /** S5: when on, only admins get through (MaintenanceGuard). */
+  @Column({ name: 'maintenance_enabled', type: 'boolean', default: false })
+  maintenanceEnabled: boolean;
+
+  @Column({ name: 'maintenance_until', type: 'timestamptz', nullable: true })
+  maintenanceUntil: Date | null;
+
+  @Column({ name: 'maintenance_notes', type: 'text', array: true, default: () => "'{}'" })
+  maintenanceNotes: string[];
 }

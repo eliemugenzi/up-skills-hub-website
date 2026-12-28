@@ -10,15 +10,23 @@ const NEW_PASSWORD = 'ProfileTest2026';
  */
 export async function signInAsNewTrainee(
   page: Page,
-  { fullName, email }: { fullName: string; email: string },
+  {
+    fullName,
+    email,
+    internship = false,
+  }: {
+    fullName: string;
+    email: string;
+    /** An intern on the Academic Internship. */ internship?: boolean;
+  },
 ): Promise<string> {
   const since = Date.now();
   const created = await page.request.post('/api/admin/trainees', {
     data: {
       fullName,
       phone: '0788 123 458',
-      programs: [{ slug: 'frontend-development', mode: 'ONSITE' }],
-      academicInternship: false,
+      programs: internship ? [] : [{ slug: 'frontend-development', mode: 'ONSITE' }],
+      academicInternship: internship,
       email,
     },
   });

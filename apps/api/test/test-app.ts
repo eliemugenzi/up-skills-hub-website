@@ -127,6 +127,8 @@ const TABLES = [
   'partners',
   'inbox_notes',
   'inbox_messages',
+  'internship_deliverables',
+  'internships',
   'enrolment_fee_payments',
   'program_announcements',
   'enrolments',
@@ -147,7 +149,8 @@ const TABLES = [
 export async function resetDatabase(db: DataSource): Promise<void> {
   await db.query(`TRUNCATE ${TABLES.map((t) => `"${t}"`).join(', ')} CASCADE`);
   await db.query(
-    `UPDATE marketplace_settings SET fee_percent = 1, minimum_fee_rwf = 500, minimum_budget_rwf = 10000, training_fee_due_day = 5`,
+    `UPDATE marketplace_settings SET fee_percent = 1, minimum_fee_rwf = 500, minimum_budget_rwf = 10000, training_fee_due_day = 5,
+       maintenance_enabled = false, maintenance_until = NULL, maintenance_notes = '{}'`,
   );
 }
 

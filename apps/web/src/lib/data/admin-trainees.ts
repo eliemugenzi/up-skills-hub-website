@@ -1,6 +1,7 @@
 import 'server-only';
 import {
   type AdminEnrolmentProgress,
+  type AdminInternRecord,
   type TraineeDetail,
   type TraineeListQuery,
   type TraineeListResponse,
@@ -30,6 +31,17 @@ export async function getTrainee(id: string): Promise<TraineeDetail | null> {
 }
 
 /** T7 (FR-TRN-01): one training enrolment's start date, schedule, topics and fee months. */
+/** I2 staff side: an intern's internship record (FR-INT-01). */
+export async function getInternRecord(id: string, enrolmentId: string): Promise<AdminInternRecord> {
+  const { data, error } = await (
+    await serverApi()
+  ).GET('/api/admin/trainees/{id}/enrolments/{enrolmentId}/internship', {
+    params: { path: { id, enrolmentId } },
+  });
+  if (!data) throw new Error(`Could not load the internship: ${JSON.stringify(error)}`);
+  return data.internship as AdminInternRecord;
+}
+
 export async function getEnrolmentProgress(
   id: string,
   enrolmentId: string,

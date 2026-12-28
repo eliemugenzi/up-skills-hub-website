@@ -2,13 +2,14 @@ import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { LinkTabs } from '@/components/ui/link-tabs';
 
-export type SettingsTab = 'users' | 'account' | 'security' | 'fees';
+export type SettingsTab = 'users' | 'account' | 'security' | 'fees' | 'maintenance';
 
 const HREFS: Record<SettingsTab, string> = {
   users: '/admin/settings',
   account: '/admin/settings/account',
   security: '/admin/settings/security',
   fees: '/admin/settings/fees',
+  maintenance: '/admin/settings/maintenance',
 };
 
 /**
