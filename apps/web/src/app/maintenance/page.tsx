@@ -1,10 +1,11 @@
+import { formatPhone } from '@up-skills-hub/shared';
 import { Check, Mail, MessageCircle, Phone, Sparkles, Wrench } from 'lucide-react';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { kigaliTime } from '@/components/admin/registrations/registration-format';
 import { Logo } from '@/components/brand/logo';
-import { whatsappHref } from '@/lib/contact';
+import { telHref, whatsappHref } from '@/lib/contact';
 import { Countdown } from '@/components/maintenance/countdown';
 import { getSiteContent } from '@/lib/data/content';
 import { maintenanceStatus } from '@/lib/site-status';
@@ -81,11 +82,11 @@ export default async function MaintenancePage() {
             className="flex w-full flex-wrap items-center justify-center gap-x-lg gap-y-sm rounded-lg border border-outline bg-surface px-lg py-md"
           >
             <a
-              href={`tel:${contact.phone.replace(/\s/g, '')}`}
+              href={telHref(contact.phone)}
               className="inline-flex min-h-11 items-center gap-xs rounded-sm text-label text-on-surface hover:underline focus-ring"
             >
               <Phone className="size-4 text-primary" strokeWidth={1.75} aria-hidden />
-              {contact.phone}
+              {formatPhone(contact.phone)}
             </a>
             {contact.whatsapp ? (
               <a

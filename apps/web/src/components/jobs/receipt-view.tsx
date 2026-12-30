@@ -1,4 +1,10 @@
-import { formatDate, formatRwf, type Receipt, type SiteContent } from '@up-skills-hub/shared';
+import {
+  formatDate,
+  formatRwf,
+  type Receipt,
+  type SiteContent,
+  formatPhone,
+} from '@up-skills-hub/shared';
 import { getTranslations } from 'next-intl/server';
 import { Logo } from '@/components/brand/logo';
 import { ButtonLink } from '@/components/ui/button';
@@ -21,7 +27,9 @@ export async function ReceiptView({
     [t('receipt.receiptNo'), payment.reference],
     [t('receipt.date'), formatDate(payment.paidAt ?? payment.createdAt)],
     [t('receipt.method'), t(`methods.${payment.method}`)],
-    ...(payment.phone ? ([[t('receipt.phone'), payment.phone]] as [string, string][]) : []),
+    ...(payment.phone
+      ? ([[t('receipt.phone'), formatPhone(payment.phone)]] as [string, string][])
+      : []),
   ];
 
   return (
@@ -60,7 +68,7 @@ export async function ReceiptView({
               <p className="text-label text-on-surface">{t('receipt.company')}</p>
               <p className="text-body-sm text-on-surface-variant">{contact.address}</p>
               <p className="text-body-sm text-on-surface-variant">{contact.email}</p>
-              <p className="text-body-sm text-on-surface-variant">{contact.phone}</p>
+              <p className="text-body-sm text-on-surface-variant">{formatPhone(contact.phone)}</p>
             </section>
             <section className="flex flex-col gap-xs">
               <h2 className="text-overline text-on-surface-variant uppercase">

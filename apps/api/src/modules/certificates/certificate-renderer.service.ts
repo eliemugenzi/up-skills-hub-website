@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Injectable, Logger, type OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SiteSection } from '@up-skills-hub/shared';
+import { SiteSection, formatPhone } from '@up-skills-hub/shared';
 import { type Browser, chromium } from 'playwright-core';
 import QRCode from 'qrcode';
 import { DataSource } from 'typeorm';
@@ -159,7 +159,7 @@ export class CertificateRendererService implements OnModuleDestroy {
       address: contact.address ?? 'Remera, Kigali, Rwanda',
       website,
       email: contact.email ?? '',
-      phone: contact.phone ?? '',
+      phone: contact.phone ? formatPhone(contact.phone) : '',
     };
   }
 }

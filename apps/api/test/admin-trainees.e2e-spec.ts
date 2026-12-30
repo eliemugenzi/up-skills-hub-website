@@ -237,7 +237,8 @@ describe('Admin trainees and interns (e2e, FR-ADM-01, FR-AUTH-02)', () => {
       expect(res.body.trainee).toMatchObject({
         fullName: 'Renamed Trainee',
         email: 'new@example.com',
-        phone: '+33 6 12 34 56 78',
+        // Stored in full international form; the web app shows +33 6 12 34 56 78.
+        phone: '+33612345678',
       });
       await as(admin)
         .patch(`/api/admin/trainees/${id}`, {

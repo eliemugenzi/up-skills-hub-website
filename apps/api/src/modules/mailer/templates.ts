@@ -3,6 +3,7 @@ import {
   formatRwf,
   MemberKind,
   PASSWORD_RESET_MINUTES,
+  formatPhone,
 } from '@up-skills-hub/shared';
 import { type ChoiceLine, email, type EmailMessage } from './email-layout';
 
@@ -279,7 +280,7 @@ export function newRegistrationEmail(
         rows: [
           { label: 'Name', value: applicant.fullName },
           { label: 'Email', value: applicant.email },
-          { label: 'Phone', value: applicant.phone },
+          { label: 'Phone', value: formatPhone(applicant.phone) },
         ],
       },
       { type: 'programs', items: choices },
@@ -309,7 +310,7 @@ export function newInboxMessageEmail(
     { label: 'From', value: item.fullName },
     ...(item.organisation ? [{ label: 'Organisation', value: item.organisation }] : []),
     { label: 'Email', value: item.email },
-    ...(item.phone ? [{ label: 'Phone', value: item.phone }] : []),
+    ...(item.phone ? [{ label: 'Phone', value: formatPhone(item.phone) }] : []),
     { label: contact ? 'Subject' : 'Service', value: item.subjectLine },
   ];
   return email(

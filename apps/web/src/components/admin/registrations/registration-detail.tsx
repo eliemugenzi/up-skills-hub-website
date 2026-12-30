@@ -1,9 +1,11 @@
+import { telHref } from '@/lib/contact';
 import {
   formatDate,
   formatRwf,
   MemberKind,
   type RegistrationDetail as Registration,
   RegistrationStatus,
+  formatPhone,
 } from '@up-skills-hub/shared';
 import { Eye, FileText, MapPin } from 'lucide-react';
 import Image from 'next/image';
@@ -203,10 +205,10 @@ export async function RegistrationDetail({
           </Fact>
           <Fact label={t('phone')}>
             <a
-              href={`tel:${registration.phone.replace(/\s/g, '')}`}
+              href={telHref(registration.phone)}
               className="text-primary underline-offset-2 hover:underline focus-ring"
             >
-              {registration.phone}
+              {formatPhone(registration.phone)}
             </a>
           </Fact>
           <Fact label={t('gender')}>{tr(`genders.${registration.gender}`)}</Fact>

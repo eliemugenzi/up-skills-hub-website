@@ -1,4 +1,4 @@
-import { formatDate, Role } from '@up-skills-hub/shared';
+import { formatDate, Role, formatPhone } from '@up-skills-hub/shared';
 import { CheckCircle2, Headphones } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -52,7 +52,7 @@ export default async function EmployerHomePage() {
             <Fact label={t('type')}>{t(`types.${home.type}`)}</Fact>
             <Fact label={t('contactPerson')}>{home.contactPerson}</Fact>
             <Fact label={t('email')}>{home.email ?? none}</Fact>
-            <Fact label={t('phone')}>{home.phone ?? none}</Fact>
+            <Fact label={t('phone')}>{home.phone ? formatPhone(home.phone) : none}</Fact>
             <Fact label={t('website')}>
               {home.website ? (
                 <a
@@ -103,7 +103,10 @@ export default async function EmployerHomePage() {
             <Headphones className="size-5" strokeWidth={1.75} aria-hidden />
           </span>
           <p className="text-body-sm text-on-surface">
-            {t('questions', { phone: content.contact.phone, email: content.contact.email })}
+            {t('questions', {
+              phone: formatPhone(content.contact.phone),
+              email: content.contact.email,
+            })}
           </p>
         </div>
         <Link href="/contact" className={buttonVariants({ variant: 'secondary', size: 'compact' })}>

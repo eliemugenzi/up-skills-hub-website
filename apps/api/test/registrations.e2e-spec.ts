@@ -120,6 +120,23 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       expect(ctx.mailer.lastTo('admin@example.com')?.subject).toBe('New registration: Aline Uwase');
     });
 
+    it('stores the phone with the country code of the chosen country', async () => {
+      await submit(valid).expect(201);
+      await submit({
+        ...valid,
+        email: 'brazil@example.com',
+        country: 'BR',
+        phone: '11 91234-5678',
+      }).expect(201);
+      const rows: { country: string; phone: string }[] = await ctx.db.query(
+        `SELECT country, phone FROM registrations ORDER BY country`,
+      );
+      expect(rows).toEqual([
+        { country: 'BR', phone: '+5511912345678' },
+        { country: 'RW', phone: '+250788123456' },
+      ]);
+    });
+
     it('records an exam preparation as paid once', async () => {
       await submit({
         ...valid,
@@ -643,6 +660,11 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
       expect(await names('?track=TRAINEE')).toEqual(['Aline Uwase']);
       expect(await names('?q=habim')).toEqual(['Patrick Habimana']);
       expect(await names('?q=ALINE.UWASE@')).toEqual(['Aline Uwase']);
+      // The phone is stored as +250788123456 but found as typed locally.
+      expect((await names('?q=0788 123 456')).toSorted()).toEqual([
+        'Aline Uwase',
+        'Patrick Habimana',
+      ]);
       expect((await names('?q=excel')).toSorted()).toEqual(['Aline Uwase', 'Patrick Habimana']);
       expect(await names('?q=%25')).toEqual([]);
     });

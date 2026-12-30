@@ -1,6 +1,6 @@
 'use client';
 
-import { type MemberKind } from '@up-skills-hub/shared';
+import { type MemberKind, formatPhone } from '@up-skills-hub/shared';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
@@ -109,7 +109,7 @@ export function CreateFromRegistration({
           </div>
           <div className="flex flex-col gap-xs">
             <dt className="text-caption text-on-surface-variant">{t('create.phone')}</dt>
-            <dd className="text-body-md text-on-surface">{chosen.phone}</dd>
+            <dd className="text-body-md text-on-surface">{formatPhone(chosen.phone)}</dd>
           </div>
           <div className="flex flex-col gap-xs sm:col-span-2">
             <dt className="text-caption text-on-surface-variant">{t('columns.programs')}</dt>

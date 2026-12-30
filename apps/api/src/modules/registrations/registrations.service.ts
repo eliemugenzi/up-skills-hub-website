@@ -19,6 +19,7 @@ import {
   type RegistrationSummary,
   Role,
   UserStatus,
+  toInternationalPhone,
 } from '@up-skills-hub/shared';
 import { DataSource, type EntityManager, Repository } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
@@ -128,7 +129,7 @@ export class RegistrationsService {
         status: RegistrationStatus.NEW,
         fullName: input.fullName,
         email: input.email.trim().toLowerCase(),
-        phone: input.phone,
+        phone: toInternationalPhone(input.phone, input.country),
         gender: input.gender,
         country: input.country,
         homeAddress: input.homeAddress,
@@ -502,14 +503,19 @@ export class RegistrationsService {
       });
     }
     if (query.q) {
+      // Phones are stored as +250788412900, so "0788 412 900" matches on its
+      // digits without the leading 0.
+      const digits = query.q.replace(/\D/g, '').replace(/^0+/, '');
       builder.andWhere(
-        `(r.fullName ILIKE :q OR r.email ILIKE :q OR r.phone ILIKE :q OR EXISTS (
+        `(r.fullName ILIKE :q OR r.email ILIKE :q OR r.phone ILIKE :q OR (
+          length(:digits) >= 6 AND regexp_replace(r.phone, '\\D', '', 'g') LIKE '%' || :digits || '%'
+        ) OR EXISTS (
           SELECT 1 FROM registration_choices c
           JOIN programs p ON p.id = c.program_id
           LEFT JOIN program_options o ON o.id = c.program_option_id
           WHERE c.registration_id = r.id AND (p.name ILIKE :q OR o.label ILIKE :q)
         ))`,
-        { q: likePattern(query.q) },
+        { q: likePattern(query.q), digits },
       );
     }
     return builder.getMany();

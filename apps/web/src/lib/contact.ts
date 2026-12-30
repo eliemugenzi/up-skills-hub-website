@@ -1,6 +1,9 @@
+import { formatPhone } from '@up-skills-hub/shared';
+
 /** The phone number as a tel: link (click to call on mobile, FR-CNT-01). */
 export function telHref(phone: string): string {
-  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+  // Always dial the full international number, e.g. tel:+250788412900.
+  return `tel:${formatPhone(phone).replace(/[^\d+]/g, '')}`;
 }
 
 /** Google Maps embed URL for a search query; needs no API key. */
@@ -15,5 +18,6 @@ export function mapLinkUrl(query: string): string {
 
 /** wa.me wants the number in international form with digits only. */
 export function whatsappHref(number: string): string {
-  return `https://wa.me/${number.replace(/\D/g, '')}`;
+  // wa.me needs the full international number without the +.
+  return `https://wa.me/${formatPhone(number).replace(/\D/g, '')}`;
 }

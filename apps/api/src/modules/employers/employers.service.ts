@@ -5,6 +5,7 @@ import {
   ErrorCode,
   Role,
   UserStatus,
+  toInternationalPhone,
 } from '@up-skills-hub/shared';
 import { DataSource } from 'typeorm';
 import { ApiException } from '../../common/exceptions/api.exception';
@@ -40,9 +41,10 @@ export class EmployersService {
           existing.status === UserStatus.REJECTED &&
           existing.employerProfile
         ) {
-          await manager
-            .getRepository(User)
-            .update(existing.id, { phone: input.phone, status: UserStatus.PENDING });
+          await manager.getRepository(User).update(existing.id, {
+            phone: toInternationalPhone(input.phone),
+            status: UserStatus.PENDING,
+          });
           await manager.getRepository(EmployerProfile).update(existing.employerProfile.id, {
             ...this.profileFields(input),
             rejectedBy: null,
@@ -63,7 +65,7 @@ export class EmployersService {
           manager.getRepository(User).create({
             role: Role.EMPLOYER,
             email: input.email,
-            phone: input.phone,
+            phone: toInternationalPhone(input.phone),
             passwordHash: null,
             status: UserStatus.PENDING,
             mustChangePassword: true,

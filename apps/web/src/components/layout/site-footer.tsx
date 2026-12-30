@@ -1,3 +1,4 @@
+import { formatPhone } from '@up-skills-hub/shared';
 import { Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
@@ -84,7 +85,7 @@ export async function SiteFooter() {
                 aria-hidden
               />
               <a href={telHref(contact.phone)} className={`${linkClasses} tabular-nums`}>
-                {contact.phone}
+                {formatPhone(contact.phone)}
               </a>
             </li>
             <li className="flex items-center gap-sm">

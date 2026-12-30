@@ -1,4 +1,4 @@
-import { type SiteContent } from '@up-skills-hub/shared';
+import { type SiteContent, formatPhone } from '@up-skills-hub/shared';
 import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { SocialIcon, socialNetworkNames } from '@/components/brand/social-icon';
@@ -23,12 +23,12 @@ export async function ContactDetails({
       <h2 className="sr-only">{t('label')}</h2>
       <ul className="flex flex-col gap-lg">
         <DetailCard icon={<Phone strokeWidth={1.75} aria-hidden />} title={t('phone')}>
-          <p className="text-body-md text-on-surface tabular-nums">{contact.phone}</p>
+          <p className="text-body-md text-on-surface tabular-nums">{formatPhone(contact.phone)}</p>
           <div className="flex flex-wrap items-center justify-between gap-md">
             <span className="text-caption text-on-surface-variant">{t('phoneNote')}</span>
             <a
               href={telHref(contact.phone)}
-              aria-label={t('callLabel', { phone: contact.phone })}
+              aria-label={t('callLabel', { phone: formatPhone(contact.phone) })}
               className="inline-flex min-h-11 items-center gap-xs rounded-sm text-label text-primary hover:text-primary-hover focus-ring"
             >
               {t('call')}

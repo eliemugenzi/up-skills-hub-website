@@ -19,6 +19,7 @@ import {
   type ServiceRequestInput,
   type TraineeActivity,
   UserStatus,
+  toInternationalPhone,
 } from '@up-skills-hub/shared';
 import { Brackets, DataSource, In, Repository, type SelectQueryBuilder } from 'typeorm';
 import { type z } from 'zod';
@@ -68,7 +69,7 @@ export class InboxService {
         kind: InboxKind.CONTACT,
         fullName: input.fullName,
         email: input.email.trim().toLowerCase(),
-        phone: input.phone ?? null,
+        phone: input.phone ? toInternationalPhone(input.phone) : null,
         subject: input.subject,
         message: input.message,
         consentedAt: new Date(),
@@ -93,7 +94,7 @@ export class InboxService {
         kind: InboxKind.SERVICE_REQUEST,
         fullName: input.fullName,
         email: input.email.trim().toLowerCase(),
-        phone: input.phone,
+        phone: toInternationalPhone(input.phone),
         organisation: input.organisation?.trim() || null,
         serviceSlug: input.serviceSlug,
         budget: input.budget ?? null,
