@@ -154,7 +154,9 @@ test('a visitor finds a public trainee, opens their profile and is asked to sign
     page.getByRole('link', { name: /Live site of Kigali Farmers Market/ }),
   ).toHaveAttribute('href', 'https://example.com/market');
   await expect(page.getByText(EMAIL)).toBeHidden();
-  await expect(page.getByText(/USH-\d{4}-(TRA|INT)-[A-Z]{2,4}-\d{4}|USH-\d{4}-\d{4}/)).toBeHidden();
+  await expect(
+    page.getByText(/USH-\d{4}-(TRA|INT)-[A-Z]{2,4}-\d{4,6}|USH-\d{4}-\d{4}/),
+  ).toBeHidden();
   await shot(page, 'm2-profile');
   await fitsPhone(page);
 

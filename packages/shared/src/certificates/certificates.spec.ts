@@ -72,6 +72,8 @@ describe('certificate numbers on /verify (FR-CRT-42)', () => {
     expect(normaliseCertificateNumber('  ush–2026–tra–wd–0004 ')).toBe('USH-2026-TRA-WD-0004');
     expect(normaliseCertificateNumber('USH-2026 - INT-ICT-0012')).toBe('USH-2026-INT-ICT-0012');
     expect(isCertificateNumber('USH-2026-TRA-WD-0004')).toBe(true);
+    expect(isCertificateNumber('USH-2026-TRA-WD-000504')).toBe(true);
+    expect(isCertificateNumber('USH-2026-TRA-WD-00504')).toBe(false);
     expect(isCertificateNumber('USH-2026-WD-000004')).toBe(false);
   });
 

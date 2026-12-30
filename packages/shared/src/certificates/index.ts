@@ -225,7 +225,7 @@ export function certificateLabel(input: {
 /* ------------------------------------------------------------------ */
 
 /** Example shown on /verify and in its "not found" hint. */
-export const CERTIFICATE_NUMBER_EXAMPLE = 'USH-2026-TRA-WD-0004';
+export const CERTIFICATE_NUMBER_EXAMPLE = 'USH-2026-TRA-WD-000504';
 
 /**
  * A typed or scanned certificate number in its stored form (FR-CRT-42):

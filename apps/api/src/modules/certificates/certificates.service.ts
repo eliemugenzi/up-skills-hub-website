@@ -65,7 +65,7 @@ function likePattern(text: string): string {
 const isUniqueViolation = (error: unknown) =>
   error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23505';
 
-/** "USH-2026-TRA-WD-0004 Web Design.pdf" style names for downloads. */
+/** "USH-2026-TRA-WD-000504 Web Design.pdf" style names for downloads. */
 export function certificateFileName(certificate: Pick<Certificate, 'number' | 'programLabel'>) {
   const program = (certificate.programLabel.split('/').pop() ?? '')
     .trim()

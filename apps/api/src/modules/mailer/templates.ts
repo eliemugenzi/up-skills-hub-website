@@ -946,7 +946,7 @@ export function trainerAccountEmail(
   );
 }
 
-/** One person in a trainer email: "Aline Uwase (USH-2026-TRA-FD-0001), Frontend Development". */
+/** One person in a trainer email: "Aline Uwase (USH-2026-TRA-FD-000500), Frontend Development". */
 export interface AssignedPersonLine {
   fullName: string;
   memberId: string;

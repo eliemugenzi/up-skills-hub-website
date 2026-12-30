@@ -330,7 +330,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .set('Cookie', admin)
         .expect(201);
       expect(res.body).toEqual({
-        memberId: `USH-${year}-TRA-MEB-0001`,
+        memberId: `USH-${year}-TRA-MEB-000500`,
         created: true,
         enrolments: 3,
       });
@@ -339,7 +339,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         `SELECT p.slug, o.slug AS option, e.mode, e.status FROM enrolments e
          JOIN programs p ON p.id = e.program_id LEFT JOIN program_options o ON o.id = e.program_option_id
          JOIN trainee_profiles t ON t.id = e.trainee_profile_id WHERE t.member_id = $1 ORDER BY p.number`,
-        [`USH-${year}-TRA-MEB-0001`],
+        [`USH-${year}-TRA-MEB-000500`],
       );
       expect(enrolments).toEqual([
         { slug: 'ai-for-business', option: null, mode: 'ONLINE', status: 'ACTIVE' },
@@ -359,11 +359,11 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
 
       // The emailed temporary password works, and must be changed first (FR-AUTH-03).
       const welcome = ctx.mailer.lastTo('aline.uwase@example.com');
-      expect(welcome?.subject).toBe(`Your Up Skills Hub Trainee ID: USH-${year}-TRA-MEB-0001`);
+      expect(welcome?.subject).toBe(`Your Up Skills Hub Trainee ID: USH-${year}-TRA-MEB-000500`);
       const password = /Temporary password: (\S+)/.exec(welcome?.text ?? '')?.[1];
       const login = await request(server)
         .post('/api/auth/login/trainee')
-        .send({ memberId: `USH-${year}-TRA-MEB-0001`, password })
+        .send({ memberId: `USH-${year}-TRA-MEB-000500`, password })
         .expect(200);
       expect(login.body.user).toMatchObject({
         mustChangePassword: true,
@@ -377,7 +377,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .expect(409);
       expect(again.body.code).toBe('ALREADY_ENROLLED');
       const list = await request(server).get('/api/admin/registrations').set('Cookie', admin);
-      expect(list.body.registrations[0].memberId).toBe(`USH-${year}-TRA-MEB-0001`);
+      expect(list.body.registrations[0].memberId).toBe(`USH-${year}-TRA-MEB-000500`);
     });
 
     it('gives the internship track an intern ID', async () => {
@@ -389,7 +389,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .post(`/api/admin/registrations/${row.id}/trainee`)
         .set('Cookie', admin)
         .expect(201);
-      expect(res.body.memberId).toBe(`USH-${new Date().getFullYear()}-INT-ICT-0001`);
+      expect(res.body.memberId).toBe(`USH-${new Date().getFullYear()}-INT-ICT-000500`);
       expect(res.body.enrolments).toBe(4);
     });
 
@@ -415,10 +415,10 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
             .set('Cookie', admin)
             .expect(200)
         ).body.registration;
-      expect((await detail(trainee)).nextMemberId).toBe(`USH-${year}-TRA-MEB-0001`);
+      expect((await detail(trainee)).nextMemberId).toBe(`USH-${year}-TRA-MEB-000500`);
       expect(await detail(intern)).toMatchObject({
         internshipTrack: 'ICT',
-        nextMemberId: `USH-${year}-INT-ICT-0001`,
+        nextMemberId: `USH-${year}-INT-ICT-000500`,
       });
 
       await ready(intern, admin);
@@ -432,7 +432,7 @@ describe('Registrations (e2e, FR-CRD-05, FR-INT-03, FR-ADM-01, FR-ADM-07)', () =
         .set('Cookie', admin)
         .send({ internshipTrack: 'BM' })
         .expect(201);
-      expect(res.body.memberId).toBe(`USH-${year}-INT-BM-0001`);
+      expect(res.body.memberId).toBe(`USH-${year}-INT-BM-000500`);
       expect(await detail(intern)).toMatchObject({ internshipTrack: 'BM', nextMemberId: null });
       const tracks = await ctx.db.query(
         `SELECT e.internship_track FROM enrolments e JOIN programs p ON p.id = e.program_id
