@@ -1,9 +1,11 @@
+import { telHref } from '@/lib/contact';
 import {
   AdminUserStatus,
   EnrolmentStatus,
   formatDate,
   formatRwf,
   type TraineeDetail,
+  formatPhone,
 } from '@up-skills-hub/shared';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -104,7 +106,11 @@ export default async function TraineePage({ params, searchParams }: Props) {
               </Badge>
             </div>
             <p className="text-body-sm break-words text-on-surface-variant">
-              {[trainee.programs.join(', '), trainee.email, trainee.phone]
+              {[
+                trainee.programs.join(', '),
+                trainee.email,
+                trainee.phone && formatPhone(trainee.phone),
+              ]
                 .filter(Boolean)
                 .join(' · ')}
             </p>
@@ -277,11 +283,8 @@ async function Profile({ trainee }: { trainee: TraineeDetail }) {
           </Fact>
           <Fact label={t('detail.phone')}>
             {trainee.phone ? (
-              <a
-                href={`tel:${trainee.phone.replace(/\s/g, '')}`}
-                className="text-primary hover:underline focus-ring"
-              >
-                {trainee.phone}
+              <a href={telHref(trainee.phone)} className="text-primary hover:underline focus-ring">
+                {formatPhone(trainee.phone)}
               </a>
             ) : (
               '—'

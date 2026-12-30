@@ -23,6 +23,7 @@ import {
   traineeListQuerySchema,
   type UpdateTraineeInput,
   UserStatus,
+  toInternationalPhone,
 } from '@up-skills-hub/shared';
 import {
   Brackets,
@@ -254,7 +255,7 @@ export class AdminTraineesService {
           {
             fullName: input.fullName,
             email: input.email,
-            phone: input.phone,
+            phone: toInternationalPhone(input.phone),
             kind,
             idBasis: idBasis(kind, enrolChoices, track),
             program: choices[0] ? choiceLine(choices[0]).name : null,
@@ -307,7 +308,9 @@ export class AdminTraineesService {
         if (input.fullName !== profile.fullName) fields.push('name');
         if (!fields.length) return;
 
-        await manager.getRepository(User).update(user.id, { email, phone: input.phone });
+        await manager
+          .getRepository(User)
+          .update(user.id, { email, phone: toInternationalPhone(input.phone) });
         await manager
           .getRepository(TraineeProfile)
           .update(profile.id, { fullName: input.fullName });
@@ -524,7 +527,7 @@ export class AdminTraineesService {
             {
               fullName: row.fullName,
               email: row.email,
-              phone: row.phone,
+              phone: toInternationalPhone(row.phone),
               kind: row.kind!,
               idBasis: idBasis(
                 row.kind!,

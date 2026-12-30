@@ -187,7 +187,7 @@
       "durationNotePlaceholder": "e.g. Based on recommendation letter",
       "pageIntro": "Page introduction",
       "idCodes": "Codes in Intern IDs",
-      "idCodesHelp": "Each intern's ID uses the area they choose: {codes}. For example USH-2026-INT-ICT-0001.",
+      "idCodesHelp": "Each intern's ID uses the area they choose: {codes}. For example USH-2026-INT-ICT-000500.",
       "levels": "Internship levels & fees",
       "levelsHelper": "The mentorship & certificate fee is paid once on confirmation. Registration fee: {fee} (a setting).",
       "level": "Level {number}",

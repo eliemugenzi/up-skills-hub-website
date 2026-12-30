@@ -4,6 +4,7 @@ import {
   formatRwf,
   type MyProgram,
   TopicState,
+  formatPhone,
 } from '@up-skills-hub/shared';
 import {
   ArrowRight,
@@ -22,7 +23,7 @@ import {
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { type ReactNode } from 'react';
-import { whatsappHref } from '@/lib/contact';
+import { telHref, whatsappHref } from '@/lib/contact';
 import { fileSize } from '@/components/messages/messages-format';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
@@ -319,12 +320,12 @@ export async function HelpCard({
       </p>
       <div className="flex flex-col gap-sm">
         <a
-          href={`tel:${contact.phone.replace(/\s/g, '')}`}
-          aria-label={t('call', { phone: contact.phone })}
+          href={telHref(contact.phone)}
+          aria-label={t('call', { phone: formatPhone(contact.phone) })}
           className={buttonVariants({ variant: 'secondary', size: 'compact' })}
         >
           <Phone className="size-4" strokeWidth={1.75} aria-hidden />
-          {contact.phone}
+          {formatPhone(contact.phone)}
         </a>
         {contact.whatsapp ? (
           <a

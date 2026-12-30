@@ -1,6 +1,12 @@
 'use client';
 
-import { formatRwf, type Payment, PaymentStatus, SimulatedAnswer } from '@up-skills-hub/shared';
+import {
+  formatRwf,
+  type Payment,
+  PaymentStatus,
+  SimulatedAnswer,
+  formatPhone,
+} from '@up-skills-hub/shared';
 import { LoaderCircle, Smartphone } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
@@ -127,7 +133,7 @@ export function PaymentPrompt({
         <p className="text-body-md text-on-surface-variant">
           {t.rich('text', {
             method: methodLabel,
-            phone: payment.phone ?? '',
+            phone: payment.phone ? formatPhone(payment.phone) : '',
             b: (chunks) => <strong className="text-on-surface">{chunks}</strong>,
           })}
         </p>

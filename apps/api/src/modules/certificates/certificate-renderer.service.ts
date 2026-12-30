@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Injectable, Logger, type OnModuleDestroy } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SiteSection } from '@up-skills-hub/shared';
+import { SiteSection, formatPhone } from '@up-skills-hub/shared';
 import { type Browser, chromium } from 'playwright-core';
 import QRCode from 'qrcode';
 import { DataSource } from 'typeorm';
@@ -133,8 +133,14 @@ export class CertificateRendererService implements OnModuleDestroy {
           return `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;src:url(data:font/woff2;base64,${data}) format('woff2');}`;
         }),
       );
-      const emblem = (await readFile(join(__dirname, 'assets', 'emblem.jpeg'))).toString('base64');
-      return { fontFaces: faces.join(''), emblem: `data:image/jpeg;base64,${emblem}` };
+      const asset = async (file: string, type: string) =>
+        `data:${type};base64,${(await readFile(join(__dirname, 'assets', file))).toString('base64')}`;
+      return {
+        fontFaces: faces.join(''),
+        emblem: await asset('emblem.jpeg', 'image/jpeg'),
+        ceoSignature: await asset('clarisse-signature.png', 'image/png'),
+        directorSignature: await asset('christophe-signature.png', 'image/png'),
+      };
     })().catch((error: unknown) => {
       this.assets = undefined;
       throw error;
@@ -153,7 +159,7 @@ export class CertificateRendererService implements OnModuleDestroy {
       address: contact.address ?? 'Remera, Kigali, Rwanda',
       website,
       email: contact.email ?? '',
-      phone: contact.phone ?? '',
+      phone: contact.phone ? formatPhone(contact.phone) : '',
     };
   }
 }

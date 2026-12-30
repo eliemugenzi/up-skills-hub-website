@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   detectUploadType,
   formatPhone,
+  toInternationalPhone,
   COUNTRY_CODES,
   isValidApplicantPhone,
   registrationSchema,
@@ -196,5 +197,22 @@ describe('formatPhone', () => {
   it('keeps other countries and leaves unreadable numbers as stored', () => {
     expect(formatPhone('+254712345678')).toBe('+254 712 345678');
     expect(formatPhone('12')).toBe('12');
+  });
+});
+
+describe('toInternationalPhone', () => {
+  it('stores numbers with their country code', () => {
+    expect(toInternationalPhone('0788 412 900')).toBe('+250788412900');
+    expect(toInternationalPhone('788412900')).toBe('+250788412900');
+    expect(toInternationalPhone('11 91234-5678', 'BR')).toBe('+5511912345678');
+    expect(toInternationalPhone('+254 712 345 678', 'RW')).toBe('+254712345678');
+  });
+
+  it('keeps what it cannot read', () => {
+    expect(toInternationalPhone(' 12345 ')).toBe('12345');
+  });
+
+  it('displays a stored foreign number with its own country code', () => {
+    expect(formatPhone('+5511912345678')).toBe('+55 11 91234 5678');
   });
 });

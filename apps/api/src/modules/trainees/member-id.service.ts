@@ -4,7 +4,6 @@ import {
   ErrorCode,
   type InternshipTrack,
   MemberKind,
-  memberIdPrefix,
   nextMemberIdAfter,
 } from '@up-skills-hub/shared';
 import { type EntityManager, Repository } from 'typeorm';
@@ -19,13 +18,18 @@ export type MemberIdBasis =
 
 /**
  * SRD 5.1 (FR-ID-01..03): generates Trainee and Intern IDs,
- * USH-{YEAR}-{TRA|INT}-{CODE}-{NNNN}, numbered per year, type and code.
+ * USH-{YEAR}-{TRA|INT}-{CODE}-{NNNNNN}. The number is one count shared by
+ * every type, code and year, so it is unique on its own; it starts at 500
+ * because lower numbers belong to pre-system IDs (decided 30 Dec 2026).
  * Call `next` inside the transaction that creates the profile: it takes a
- * transaction-scoped advisory lock per series, so two accounts created at
+ * transaction-scoped advisory lock on that count, so two accounts created at
  * once get consecutive IDs instead of the same one (FR-ID-02). Numbers are
  * never reused: deactivated accounts keep theirs, and old IDs moved to
  * legacy_member_id never match a new-format prefix.
  */
+/** Advisory lock key for the one shared ID number count. */
+const MEMBER_NUMBER_LOCK = 'member-id-number';
+
 @Injectable()
 export class MemberIdService {
   constructor(
@@ -52,9 +56,10 @@ export class MemberIdService {
   /** The next ID in the series, reserved until the caller's transaction ends. */
   async next(basis: MemberIdBasis, now = new Date(), manager?: EntityManager): Promise<string> {
     const code = await this.codeFor(basis, manager);
-    const prefix = memberIdPrefix(basis.kind, code, kigaliYear(now));
     // Held until the caller's transaction ends; a no-op outside one.
-    if (manager) await manager.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [prefix]);
+    if (manager) {
+      await manager.query(`SELECT pg_advisory_xact_lock(hashtext($1))`, [MEMBER_NUMBER_LOCK]);
+    }
     return this.after(basis.kind, code, now, manager);
   }
 
@@ -75,17 +80,18 @@ export class MemberIdService {
     now: Date,
     manager?: EntityManager,
   ): Promise<string> {
-    const year = kigaliYear(now);
-    const prefix = memberIdPrefix(kind, code, year);
     const repo = manager ? manager.getRepository(TraineeProfile) : this.profiles;
-    const latest = await repo
+    // The highest number any new-format ID has used, whatever its type, code
+    // or year. Compared as numbers: 4-digit and 6-digit IDs don't sort as text.
+    const row = await repo
       .createQueryBuilder('profile')
-      .select('profile.member_id', 'memberId')
-      .where('profile.member_id LIKE :prefix', { prefix: `${prefix}%` })
-      .orderBy('profile.member_id', 'DESC')
-      .limit(1)
-      .getRawOne<{ memberId: string }>();
-    return nextMemberIdAfter(kind, code, year, latest?.memberId ?? null);
+      .select(`MAX(CAST(split_part(profile.member_id, '-', 5) AS integer))`, 'last')
+      .where(`profile.member_id ~ :pattern`, {
+        pattern: '^USH-[0-9]{4}-(TRA|INT)-[A-Z]{2,4}-([0-9]{4}|[0-9]{6})$',
+      })
+      .getRawOne<{ last: number | string | null }>();
+    const last = row?.last === null || row?.last === undefined ? null : Number(row.last);
+    return nextMemberIdAfter(kind, code, kigaliYear(now), last);
   }
 }
 

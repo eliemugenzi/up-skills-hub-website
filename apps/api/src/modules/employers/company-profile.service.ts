@@ -6,6 +6,7 @@ import {
   detectImageType,
   ErrorCode,
   type updateCompanyProfileSchema,
+  toInternationalPhone,
 } from '@up-skills-hub/shared';
 import { DataSource, type EntityManager } from 'typeorm';
 import { type z } from 'zod';
@@ -61,8 +62,9 @@ export class CompanyProfileService {
         contactPerson: input.contactPerson,
       });
       await manager.getRepository(EmployerProfile).save(profile);
-      await manager.update(User, { id: userId }, { phone: input.phone });
-      profile.user!.phone = input.phone;
+      const phone = toInternationalPhone(input.phone);
+      await manager.update(User, { id: userId }, { phone });
+      profile.user!.phone = phone;
       await this.audit.record(
         {
           actorId: userId,

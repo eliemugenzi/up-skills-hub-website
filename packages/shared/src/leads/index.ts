@@ -33,6 +33,21 @@ export function formatPhone(value: string): string {
   return parsed?.isValid() ? parsed.formatInternational() : value;
 }
 
+/**
+ * A phone number as it is stored: the full international form, e.g.
+ * "0788 412 900" becomes "+250788412900" and a Brazilian "11 91234-5678"
+ * with country BR becomes "+5511912345678". `country` is the country the
+ * number was checked against (Rwanda by default); a number already starting
+ * with + keeps its own country code. Anything that cannot be parsed is kept
+ * as typed (trimmed).
+ */
+export function toInternationalPhone(value: string, country = 'RW'): string {
+  const trimmed = value.trim();
+  const region = isSupportedCountry(country) ? country : 'RW';
+  const parsed = parsePhoneNumberFromString(trimmed, region);
+  return parsed?.isValid() ? parsed.number : trimmed;
+}
+
 /** Rwanda Law N° 058/2021: every form that collects personal data asks for consent. */
 export const consentSchema = z.literal(true, {
   error: 'Please agree so we can process your details.',

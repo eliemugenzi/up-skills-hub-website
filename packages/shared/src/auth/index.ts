@@ -19,11 +19,21 @@ export const AUTH_COOKIES = {
 
 /**
  * SRD 5.1 (FR-ID-01..06): Trainee and Intern IDs are
- * USH-{YEAR}-{TRA|INT}-{CODE}-{NNNN}, e.g. USH-2026-TRA-FD-0001 or
- * USH-2026-INT-ICT-0001. CODE is the program's code (or the internship
- * track); the number counts separately per year, type and code.
+ * USH-{YEAR}-{TRA|INT}-{CODE}-{NNNNNN}, e.g. USH-2026-TRA-FD-000500 or
+ * USH-2026-INT-ICT-000500. CODE is the program's code (or the internship
+ * track); the number is one count shared by all types, codes and years.
  */
-export const MEMBER_ID_PATTERN = /^USH-\d{4}-(TRA|INT)-[A-Z]{2,4}-\d{4}$/;
+export const MEMBER_ID_PATTERN = /^USH-\d{4}-(TRA|INT)-[A-Z]{2,4}-(\d{4}|\d{6})$/;
+
+/**
+ * Decided 30 Dec 2026: numbers have 6 digits and start at 500, because people
+ * already hold Trainee IDs issued before the system. One count is shared by
+ * every type, code and year, so the number is unique on its own (the year in
+ * the ID is when the account was made). The first new-format IDs, 4 digits
+ * below 500, stay valid.
+ */
+export const FIRST_MEMBER_NUMBER = 500;
+export const MEMBER_NUMBER_DIGITS = 6;
 /** FR-ID-05: IDs issued before SRD 5.1 still sign in. USH-YYYY-NNNN. */
 export const TRAINEE_ID_PATTERN = /^USH-\d{4}-\d{4}$/;
 /** Legacy intern series, USH-INT-YYYY-NNNN (revised A1 design). */
@@ -73,7 +83,7 @@ export const memberIdSchema = z
       MEMBER_ID_PATTERN.test(value) ||
       TRAINEE_ID_PATTERN.test(value) ||
       INTERN_ID_PATTERN.test(value),
-    'Enter your ID as it appears in your email, e.g. USH-2026-TRA-FD-0001.',
+    'Enter your ID as it appears in your email, e.g. USH-2026-TRA-FD-000500.',
   );
 
 export function memberKindOf(memberId: string): MemberKind {
@@ -82,21 +92,30 @@ export function memberKindOf(memberId: string): MemberKind {
   return INTERN_ID_PATTERN.test(memberId) ? MemberKind.INTERN : MemberKind.TRAINEE;
 }
 
-/** The ID prefix shared by one numbering series, e.g. "USH-2026-TRA-FD-". */
+/** The start of an ID made in `year`, e.g. "USH-2026-TRA-FD-". */
 export function memberIdPrefix(kind: MemberKind, code: string, year: number): string {
   return `USH-${year}-${MEMBER_ID_TYPE[kind]}-${code}-`;
 }
 
-/** The ID after `last` in the same series (null: the first, 0001). */
+/** The number at the end of a new-format ID, or null for anything else. */
+export function memberIdNumber(memberId: string): number | null {
+  return MEMBER_ID_PATTERN.test(memberId)
+    ? Number(memberId.slice(memberId.lastIndexOf('-') + 1))
+    : null;
+}
+
+/**
+ * The next ID, given the highest number used so far by any ID (null: none
+ * yet). Never below FIRST_MEMBER_NUMBER.
+ */
 export function nextMemberIdAfter(
   kind: MemberKind,
   code: string,
   year: number,
-  last: string | null,
+  lastNumber: number | null,
 ): string {
-  const prefix = memberIdPrefix(kind, code, year);
-  const lastNumber = last?.startsWith(prefix) ? Number(last.slice(prefix.length)) : 0;
-  return `${prefix}${String(lastNumber + 1).padStart(4, '0')}`;
+  const next = Math.max((lastNumber ?? 0) + 1, FIRST_MEMBER_NUMBER);
+  return `${memberIdPrefix(kind, code, year)}${String(next).padStart(MEMBER_NUMBER_DIGITS, '0')}`;
 }
 
 /** A trimmed, lower-case email address, as accounts store it. */

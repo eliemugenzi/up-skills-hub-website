@@ -33,7 +33,7 @@ describe('VerifyForm (S7, FR-CRT-38, FR-CRT-42)', () => {
     type('USH-2026-WD-000004');
     submit();
     expect(
-      screen.getByText(/Certificate numbers look like USH-2026-TRA-WD-0004/),
+      screen.getByText(/Certificate numbers look like USH-2026-TRA-WD-000504/),
     ).toBeInTheDocument();
     expect(push).not.toHaveBeenCalled();
   });

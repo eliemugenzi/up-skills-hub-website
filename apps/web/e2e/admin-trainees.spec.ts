@@ -50,8 +50,8 @@ test('an admin creates a walk-in, gives a badge, resets and deactivates', async 
   await drawer.getByRole('radio', { name: 'Onsite' }).first().check({ force: true });
   const since = Date.now();
   await drawer.getByRole('button', { name: 'Create account' }).click();
-  await expect(drawer.getByText(/Account created\. USH-\d{4}-TRA-[A-Z]{2,4}-\d{4}/)).toBeVisible();
-  const memberId = /USH-\d{4}-TRA-[A-Z]{2,4}-\d{4}/.exec(
+  await expect(drawer.getByText(/Account created\. USH-\d{4}-TRA-[A-Z]{2,4}-\d{6}/)).toBeVisible();
+  const memberId = /USH-\d{4}-TRA-[A-Z]{2,4}-\d{6}/.exec(
     await drawer.getByText(/Account created/).innerText(),
   )![0];
   expect(await latestEmail(page, email, since)).toContain(memberId);

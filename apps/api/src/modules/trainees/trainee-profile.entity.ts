@@ -19,7 +19,7 @@ export class TraineeProfile extends BaseEntity {
   @JoinColumn({ name: 'user_id' })
   user?: User;
 
-  /** SRD 5.1: USH-{YEAR}-{TRA|INT}-{CODE}-{NNNN}, e.g. USH-2026-TRA-FD-0001. */
+  /** SRD 5.1: USH-{YEAR}-{TRA|INT}-{CODE}-{NNNNNN}, e.g. USH-2026-TRA-FD-000500 (the first IDs had 4 digits). */
   @Index('UQ_trainee_profiles_member_id', { unique: true })
   @Column({ name: 'member_id', type: 'varchar', length: 24 })
   memberId: string;

@@ -4,6 +4,7 @@ import {
   formatRwf,
   PaymentStatus,
   TaskStatus,
+  formatPhone,
 } from '@up-skills-hub/shared';
 import { Download, FileText } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -174,7 +175,7 @@ export default async function TaskReviewPage({ params }: Props) {
               </div>
               {task.employerDetails.phone ? (
                 <div className="col-span-2">
-                  <Fact label={t('detail.phone')}>{task.employerDetails.phone}</Fact>
+                  <Fact label={t('detail.phone')}>{formatPhone(task.employerDetails.phone)}</Fact>
                 </div>
               ) : null}
             </dl>

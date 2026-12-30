@@ -1,4 +1,4 @@
-import { type Course, estimatedTotal, formatRwf } from '@up-skills-hub/shared';
+import { type Course, estimatedTotal, formatRwf, formatPhone } from '@up-skills-hub/shared';
 import { FileText } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { ButtonLink, buttonVariants } from '@/components/ui/button';
@@ -92,7 +92,7 @@ export function CourseSummaryCard({
               href={telHref(phone)}
               className="rounded-sm text-primary tabular-nums underline-offset-2 hover:underline focus-ring"
             >
-              {phone}
+              {formatPhone(phone)}
             </a>
           ),
         })}

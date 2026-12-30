@@ -1,8 +1,10 @@
+import { telHref } from '@/lib/contact';
 import {
   type AdminDisputeDetail,
   DisputeStatus,
   formatDate,
   formatRwf,
+  formatPhone,
 } from '@up-skills-hub/shared';
 import { Lock, Mail, Phone } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -188,11 +190,11 @@ function Contact({
           ) : null}
           {contact.phone ? (
             <a
-              href={`tel:${contact.phone.replaceAll(' ', '')}`}
+              href={telHref(contact.phone)}
               className="inline-flex min-h-11 items-center gap-xs rounded-sm text-primary hover:underline focus-ring"
             >
               <Phone className="size-4" strokeWidth={1.75} aria-hidden />
-              {contact.phone}
+              {formatPhone(contact.phone)}
             </a>
           ) : null}
         </div>

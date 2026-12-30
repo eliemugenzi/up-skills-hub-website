@@ -97,16 +97,16 @@ test('an admin records the fee, confirms and creates the trainee account', async
   }
   await page.setViewportSize({ width: 1280, height: 800 });
   // FR-ID-01: the ID it will get, from the first program's code.
-  const next = detail.getByText(/Next ID: USH-\d{4}-TRA-MEB-\d{4}/);
+  const next = detail.getByText(/Next ID: USH-\d{4}-TRA-MEB-\d{6}/);
   await expect(next).toBeVisible();
-  const expected = /USH-\d{4}-TRA-MEB-\d{4}/.exec((await next.textContent()) ?? '')![0];
+  const expected = /USH-\d{4}-TRA-MEB-\d{6}/.exec((await next.textContent()) ?? '')![0];
   const since = Date.now();
   await create.click();
   const done = detail.getByText(
-    /Account created\. Trainee ID (USH-\d{4}-TRA-[A-Z]{2,4}-\d{4}) was emailed to/,
+    /Account created\. Trainee ID (USH-\d{4}-TRA-[A-Z]{2,4}-\d{6}) was emailed to/,
   );
   await expect(done).toBeVisible();
-  const memberId = /USH-\d{4}-TRA-[A-Z]{2,4}-\d{4}/.exec((await done.textContent()) ?? '')![0];
+  const memberId = /USH-\d{4}-TRA-[A-Z]{2,4}-\d{6}/.exec((await done.textContent()) ?? '')![0];
   expect(memberId).toBe(expected);
   expect(await latestEmail(page, email, since)).toContain(memberId);
 

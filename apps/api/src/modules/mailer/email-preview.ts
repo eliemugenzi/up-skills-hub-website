@@ -59,7 +59,7 @@ function samples(web: string): Record<string, EmailMessage> {
     }),
     'certificate-request-to-review': certificateRequestToReviewEmail({
       personName: 'Aline Uwase',
-      memberId: 'USH-2026-TRA-WD-0042',
+      memberId: 'USH-2026-TRA-WD-000542',
       resubmitted: false,
       ...request,
     }),
@@ -69,7 +69,7 @@ function samples(web: string): Record<string, EmailMessage> {
     }),
     'certificate-request-ready': certificateRequestReadyEmail({
       personName: 'Aline Uwase',
-      memberId: 'USH-2026-TRA-WD-0042',
+      memberId: 'USH-2026-TRA-WD-000542',
       trainerName: 'Jean Claude Niyonzima',
       ...request,
     }),
@@ -142,7 +142,7 @@ function samples(web: string): Record<string, EmailMessage> {
     'trainee-account': traineeAccountEmail(
       {
         fullName: 'Aline Uwase',
-        memberId: 'USH-2026-TRA-FD-0042',
+        memberId: 'USH-2026-TRA-FD-000542',
         kind: MemberKind.TRAINEE,
         password: 'Tq4-nB8r-2Zs',
       },
@@ -153,7 +153,7 @@ function samples(web: string): Record<string, EmailMessage> {
     'trainee-new-password': traineeNewPasswordEmail(
       {
         fullName: 'Aline Uwase',
-        memberId: 'USH-2026-TRA-FD-0042',
+        memberId: 'USH-2026-TRA-FD-000542',
         kind: MemberKind.TRAINEE,
         password: 'Hx7-pW3k-9Lm',
       },

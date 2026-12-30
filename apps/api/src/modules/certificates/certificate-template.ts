@@ -17,6 +17,10 @@ export type CertificateTemplateAssets = {
   fontFaces: string;
   /** The logo badge as a data URL. */
   emblem: string;
+  /** Clarisse Uwizeyimana's signature (Founder & CEO) as a data URL. */
+  ceoSignature: string;
+  /** Christophe Nshimiyimana's signature (Program Director) as a data URL. */
+  directorSignature: string;
 };
 
 export type CertificateTemplateInput = {
@@ -58,12 +62,9 @@ export function escapeHtml(value: string): string {
 const date = (value: string | null) => (value ? formatDate(value) : '—');
 
 /*
- * The signatures and seal are the drawn stand-ins from the Stitch export
- * (CQ7). Decided 28 Dec 2026: they are used everywhere until Up Skills Hub
- * sends the real transparent files, which then replace these three constants.
+ * The seal is the drawn stand-in from the Stitch export (CQ7) until Up Skills
+ * Hub sends the real one. The signatures are the real scans (30 Dec 2026).
  */
-const CEO_SIGNATURE = `<svg class="signature" viewBox="0 0 180 64" fill="none" aria-hidden="true"><path d="M68 16C52 8 20 14 18 29C16 42 50 42 74 31M67 29C64 43 59 54 54 58C58 49 66 36 74 31C78 29 79 34 83 33C86 28 89 34 92 33C95 28 98 34 101 33C104 28 107 34 110 33C113 28 116 34 119 33C124 30 132 29 148 28M86 22C91 18 96 24 101 21" stroke="#4A5568" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const DIRECTOR_SIGNATURE = `<svg class="signature" viewBox="0 0 180 64" fill="none" aria-hidden="true"><path d="M18 48L66 15L61 44M32 35L152 22M64 37C68 31 71 39 75 35C78 30 81 37 84 34C87 29 90 36 93 32C96 28 99 34 103 31C107 27 112 31 120 27M118 35L140 18" stroke="#4A5568" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const SEAL = `<svg class="seal" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><path id="sealTop" d="M 16,50 A 34,34 0 1,1 84,50"/><path id="sealBottom" d="M 16,50 A 34,34 0 0,0 84,50"/></defs><circle cx="50" cy="50" r="44" stroke="#8C939D" stroke-width="2"/><circle cx="50" cy="50" r="27" stroke="#8C939D" stroke-width="1.25"/><text fill="#6E7580" font-size="8.2" font-weight="700" font-family="Figtree, sans-serif" letter-spacing="1.1"><textPath href="#sealTop" startOffset="50%" text-anchor="middle">UP SKILLS HUB LTD</textPath></text><text fill="#6E7580" font-size="7.2" font-weight="600" font-family="Figtree, sans-serif" letter-spacing="1.2"><textPath href="#sealBottom" startOffset="50%" text-anchor="middle">· KIGALI · RWANDA ·</textPath></text><text x="50" y="47" text-anchor="middle" fill="#6E7580" font-size="14" font-weight="800" font-family="Figtree, sans-serif">U</text><text x="50" y="61" text-anchor="middle" fill="#6E7580" font-size="14" font-weight="800" font-family="Figtree, sans-serif">SH</text></svg>`;
 
 const STYLES = `
@@ -98,7 +99,11 @@ h1 { font-size: 42px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01
 .bottom { display: flex; flex-direction: column; gap: 16px; }
 .row { display: grid; grid-template-columns: 1.25fr auto auto auto 1.25fr; align-items: end; gap: 24px; padding: 0 8px; }
 .signer { display: flex; flex-direction: column; align-items: center; }
-.signature { width: 160px; height: 56px; margin-bottom: 4px; }
+.signature { width: 170px; height: 72px; margin-bottom: 2px; object-fit: contain; mix-blend-mode: multiply; }
+/* The scans have a white background and wide margins: multiply drops the white
+   on the cream page, and object-view-box crops to the ink (insets in image px). */
+.signature.ceo { object-view-box: inset(40px 6px 8px 45px); }
+.signature.director { object-view-box: inset(34px 44px 49px 53px); }
 .line { width: 100%; height: 1px; background: ${NAVY}; }
 .signer b { font-size: 12px; margin-top: 6px; }
 .signer small { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: ${GREY}; }
@@ -166,11 +171,11 @@ export function renderCertificateHtml(
       </div>
       <div class="bottom sans">
         <div class="row">
-          <div class="signer">${CEO_SIGNATURE}<div class="line"></div><b>Clarisse Uwizeyimana</b><small>Founder &amp; CEO</small></div>
+          <div class="signer"><img class="signature ceo" src="${assets.ceoSignature}" alt="Signature of Clarisse Uwizeyimana"><div class="line"></div><b>Clarisse Uwizeyimana</b><small>Founder &amp; CEO</small></div>
           <div class="mark">${SEAL}</div>
           <div class="mark"><img class="emblem" src="${assets.emblem}" alt="Up Skills Hub"></div>
           <div class="qr"><div>${input.qrSvg}</div><span>Scan to verify</span></div>
-          <div class="signer">${DIRECTOR_SIGNATURE}<div class="line"></div><b>Christophe Nshimiyimana</b><small>Program Director</small></div>
+          <div class="signer"><img class="signature director" src="${assets.directorSignature}" alt="Signature of Christophe Nshimiyimana"><div class="line"></div><b>Christophe Nshimiyimana</b><small>Program Director</small></div>
         </div>
         <div class="footer">
           <span>Up Skills Hub, ${escapeHtml(input.footer.address)}</span>

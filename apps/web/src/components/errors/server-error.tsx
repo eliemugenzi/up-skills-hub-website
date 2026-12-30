@@ -1,5 +1,6 @@
 'use client';
 
+import { formatPhone } from '@up-skills-hub/shared';
 import { MessageCircle, RotateCw } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -61,7 +62,7 @@ export function ServerError({
   const help = contact?.whatsapp
     ? { label: t('stuckWhatsapp'), number: contact.whatsapp, href: whatsappHref(contact.whatsapp) }
     : contact?.phone
-      ? { label: t('stuckCall'), number: contact.phone, href: telHref(contact.phone) }
+      ? { label: t('stuckCall'), number: formatPhone(contact.phone), href: telHref(contact.phone) }
       : null;
 
   useEffect(() => {
