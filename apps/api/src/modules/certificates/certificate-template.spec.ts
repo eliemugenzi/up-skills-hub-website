@@ -16,7 +16,12 @@ const fields = {
 };
 
 describe('CT1 certificate template (FR-CRT-18..24)', () => {
-  const assets = { fontFaces: '', emblem: 'data:image/jpeg;base64,AA==' };
+  const assets = {
+    fontFaces: '',
+    emblem: 'data:image/jpeg;base64,AA==',
+    ceoSignature: 'data:image/png;base64,Q0VP',
+    directorSignature: 'data:image/png;base64,RElS',
+  };
   const page = (overrides: Partial<typeof fields> = {}) =>
     renderCertificateHtml(
       {
@@ -57,6 +62,17 @@ describe('CT1 certificate template (FR-CRT-18..24)', () => {
     );
     expect(html).toContain('<div class="revoked" role="img" aria-label="Revoked">');
     expect(html).toContain('>REVOKED</span>');
+  });
+
+  it('puts each real signature above its signer (CQ7)', () => {
+    const html = page();
+    const ceo = html.indexOf('src="data:image/png;base64,Q0VP"');
+    const director = html.indexOf('src="data:image/png;base64,RElS"');
+    expect(ceo).toBeGreaterThan(-1);
+    expect(director).toBeGreaterThan(-1);
+    expect(ceo).toBeLessThan(html.indexOf('Clarisse Uwizeyimana'));
+    expect(html.indexOf('Clarisse Uwizeyimana')).toBeLessThan(director);
+    expect(director).toBeLessThan(html.indexOf('Christophe Nshimiyimana'));
   });
 
   it('escapes what staff type', () => {
